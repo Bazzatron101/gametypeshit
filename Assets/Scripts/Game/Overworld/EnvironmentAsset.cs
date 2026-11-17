@@ -33,6 +33,7 @@ namespace HunterSystem.Game
             public bool castShadows = true;
             [Min(0f), Tooltip("Grows only within this many metres of steep ground (mountain sides): boulders under the peaks. 0 = anywhere.")] public float nearSteepWithin;
             [Range(5f, 80f), Tooltip("What counts as steep ground for Near Steep Within, in degrees")] public float steepDegrees = 30f;
+            [Tooltip("A forest tree: where its patches lie is forest, for a place's trade (ticket 85)")] public bool tree;
         }
 
         /// <summary>One kind of building, for town layouts.</summary>
@@ -43,7 +44,8 @@ namespace HunterSystem.Game
             public Mesh mesh;
             [Tooltip("One per submesh")] public Material[] materials = new Material[0];
             [Tooltip("Width (X) and depth (Z) of the ground it blocks, in metres. Its door faces +Z.")] public Vector2 footprint = new Vector2(6f, 6f);
-            [Tooltip("What it is in a layout: hall, inn, shop, house, well, tower or keep")] public string role = "house";
+            [Tooltip("What it is in a layout: hall, inn, shop, house, well, tower, keep, or a trade's (ticket 85): sawmill, mine, net-shed…")] public string role = "house";
+            [Tooltip("Walked over rather than round (a stump, a cart track): the bake leaves its ground open (ticket 85)")] public bool walkable;
         }
 
         /// <summary>
@@ -87,6 +89,21 @@ namespace HunterSystem.Game
                     if (swap != null && swap.from != null && swap.to != null && result[i] == swap.from) { result[i] = swap.to; break; }
             return result;
         }
+
+        /// <summary>
+        /// Whether (x, z) lies in a forest (ticket 85): under the patches of a tree kind that grows thick (at least
+        /// <see cref="forestPerHectare"/> a hectare). The patches alone: the ground there is not checked.
+        /// </summary>
+        public bool IsWoodland(float x, float z)
+        {
+            foreach (var k in props)
+                if (k != null && k.tree && k.perHectare >= forestPerHectare && k.patchSize > 0f &&
+                    EnvironmentScatter.Patch(seed, k.patchGroup, x / k.patchSize, z / k.patchSize) <= k.cover)
+                    return true;
+            return false;
+        }
+
+        [Tooltip("A tree kind this thick a hectare or more makes forest, for a place's trade (ticket 85)")] [Min(0f)] public float forestPerHectare = 80f;
 
         public BuildingKind Building(string id)
         {

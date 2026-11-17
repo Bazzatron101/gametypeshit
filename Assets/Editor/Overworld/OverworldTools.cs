@@ -204,7 +204,9 @@ namespace HunterSystem.Editor
             var ground = new HeightmapGround(source.origin.x, source.origin.y, cellSize, columns, rows, heights, kinds);
 
             // Towns and villages get their buildings (ticket 49), and nobody walks through them: their footprints are blocked.
-            var buildings = PlanBuildings(source, (x, z) => ground.HeightAt(new Vec3(x, 0f, z)), (x, z) => ground.KindAt(new Vec3(x, 0f, z)) == GroundKind.Walkable, out var streets);
+            var towns = PlanTowns(source, (x, z) => ground.HeightAt(new Vec3(x, 0f, z)), (x, z) => ground.KindAt(new Vec3(x, 0f, z)) == GroundKind.Walkable,
+                (x, z) => ground.KindAt(new Vec3(x, 0f, z)) == GroundKind.Water);
+            var buildings = towns.Buildings;
             BlockFootprints(kinds, columns, rows, source.origin.x, source.origin.y, cellSize, buildings);
             ground = new HeightmapGround(source.origin.x, source.origin.y, cellSize, columns, rows, heights, kinds);
 
@@ -247,7 +249,7 @@ namespace HunterSystem.Editor
             AssetDatabase.Refresh();
             var coarseAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(source.CoarsePath);
 
-            var asset = WriteOverworldAsset(source, coarseAsset, p => OnGround(ground, p), buildings, out var gateCount, out var roadCount, streets);
+            var asset = WriteOverworldAsset(source, coarseAsset, p => OnGround(ground, p), towns, out var gateCount, out var roadCount);
             Debug.Log($"Baked {source.outputName}: {columns} × {rows} cells of {cellSize:0.###} m, {gateCount} gates, {roadCount} roads, " +
                       $"{kinds.Count(k => k == GroundKind.Blocked)} blocked, {kinds.Count(k => k == GroundKind.Water)} water, {kinds.Count(k => k == GroundKind.Climbable)} climbable cells.");
             return asset;
@@ -285,8 +287,10 @@ namespace HunterSystem.Editor
 
             // Towns and villages get their buildings (ticket 49), planned on the recipe's ground; each tile blocks the footprints on it.
             var dryAbove = source.rules.seaLevel + 1.5f;
-            var buildings = PlanBuildings(source, (x, z) => heights.Sample(x, z, areaMin, areaSize),
-                (x, z) => heights.Sample(x, z, areaMin, areaSize) >= dryAbove && !heights.IsPaintedWater(x, z, areaMin, areaSize), out var streets);
+            var towns = PlanTowns(source, (x, z) => heights.Sample(x, z, areaMin, areaSize),
+                (x, z) => heights.Sample(x, z, areaMin, areaSize) >= dryAbove && !heights.IsPaintedWater(x, z, areaMin, areaSize),
+                (x, z) => heights.Sample(x, z, areaMin, areaSize) < source.rules.seaLevel || heights.IsPaintedWater(x, z, areaMin, areaSize));
+            var buildings = towns.Buildings;
             try
             {
                 for (var j = 0; j < source.tilesZ; j++)
@@ -358,7 +362,7 @@ namespace HunterSystem.Editor
             var coarseAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(source.CoarsePath);
 
             Vector3 OnRecipe(Vector3 p) => new Vector3(p.x, heights.Sample(p.x, p.z, areaMin, areaSize), p.z);
-            var asset = WriteOverworldAsset(source, coarseAsset, OnRecipe, buildings, out var gateCount, out var roadCount, streets);
+            var asset = WriteOverworldAsset(source, coarseAsset, OnRecipe, towns, out var gateCount, out var roadCount);
             Debug.Log($"Baked {source.outputName} from its recipe in {clock.Elapsed.TotalSeconds:0.0} s: {total} tiles ({sculpted} sculpted), " +
                       $"{gateCount} gates, {roadCount} roads, {buildings.Count} buildings, {blocked} blocked, {water} water, {climbable} climbable cells.");
             return asset;
@@ -366,7 +370,7 @@ namespace HunterSystem.Editor
 
         /// <summary>The overworld asset from the scene's markers: gates, the town, roads and landmarks, each put on the ground.</summary>
         private static OverworldAsset WriteOverworldAsset(OverworldSourceAsset source, TextAsset coarseAsset, Func<Vector3, Vector3> onGround,
-            List<OverworldAsset.BuildingData> buildings, out int gateCount, out int roadCount, List<OverworldAsset.RoadData> streets = null)
+            PlannedTowns towns, out int gateCount, out int roadCount)
         {
             var gates = new List<OverworldAsset.GateSiteData>();
             var roads = new List<OverworldAsset.RoadData>();
@@ -388,8 +392,11 @@ namespace HunterSystem.Editor
                         roads.Add(new OverworldAsset.RoadData { halfWidth = marker.Radius, points = marker.RoadPoints().Select(onGround).ToList() });
                         break;
                     case OverworldMarkerKind.Landmark:
-                    case OverworldMarkerKind.Village: // a village is named on the map like any landmark
                         landmarks.Add(new OverworldAsset.LandmarkData { label = marker.Label, position = at });
+                        break;
+                    case OverworldMarkerKind.Village: // a village is named on the map like any landmark, with its trade (ticket 85)
+                        var settlement = towns.Settlements.FirstOrDefault(t => t.label == marker.Label);
+                        landmarks.Add(new OverworldAsset.LandmarkData { label = settlement != null ? settlement.Title : marker.Label, position = at });
                         break;
                 }
             }
@@ -403,7 +410,8 @@ namespace HunterSystem.Editor
             }
             asset.Set(source.origin, source.tileSize, source.tilesX, source.tilesZ, source.TileFolder, coarseAsset,
                 gates, town != null, town != null ? onGround(town.transform.position) : Vector3.zero, town != null ? town.Radius : 0f,
-                roads, landmarks, source.rules.seaLevel, source.meshCellSize, source.farMeshCellSize, buildings, PlanBridges(source, onGround), streets);
+                roads, landmarks, source.rules.seaLevel, source.meshCellSize, source.farMeshCellSize, towns.Buildings,
+                PlanBridges(source, onGround).Concat(towns.Docks).ToList(), towns.Streets, towns.Settlements); // docks are decks like bridges (ticket 85)
             EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssets();
             gateCount = gates.Count;
@@ -468,23 +476,37 @@ namespace HunterSystem.Editor
 
         // --- Buildings (ticket 49) ------------------------------------------------------------------------
 
+        /// <summary>What the bake lays out in and round the towns: buildings, streets, docks, and each place's trade (ticket 85).</summary>
+        public sealed class PlannedTowns
+        {
+            public readonly List<OverworldAsset.BuildingData> Buildings = new List<OverworldAsset.BuildingData>();
+            public readonly List<OverworldAsset.RoadData> Streets = new List<OverworldAsset.RoadData>();
+            public readonly List<OverworldAsset.BridgeData> Docks = new List<OverworldAsset.BridgeData>();
+            public readonly List<OverworldAsset.SettlementData> Settlements = new List<OverworldAsset.SettlementData>();
+        }
+
         /// <summary>
         /// Lays out the buildings of the scene's town and villages (<see cref="TownPlanner"/>) from the environment's
         /// building kinds, on the ground given, off the roads and clear of the gate board. None without an environment.
         /// </summary>
         public static List<OverworldAsset.BuildingData> PlanBuildings(OverworldSourceAsset source, Func<float, float, float> heightAt, Func<float, float, bool> buildable) =>
-            PlanBuildings(source, heightAt, buildable, out _);
+            PlanTowns(source, heightAt, buildable, null).Buildings;
 
-        /// <summary>As above, and the towns' streets (ticket 83), to be drawn and kept clear as roads.</summary>
-        public static List<OverworldAsset.BuildingData> PlanBuildings(OverworldSourceAsset source, Func<float, float, float> heightAt, Func<float, float, bool> buildable,
-            out List<OverworldAsset.RoadData> streets)
+        /// <summary>
+        /// Every place's trade (ticket 85), set by hand on its marker or worked out from the land round it (water,
+        /// steep ground, forest), and its layout: the style's buildings and the trade's along its streets (ticket 83),
+        /// then what the trade puts round it (<see cref="TradeGrounds"/>): stumps, a mine, docks over the water.
+        /// </summary>
+        public static PlannedTowns PlanTowns(OverworldSourceAsset source, Func<float, float, float> heightAt, Func<float, float, bool> buildable, Func<float, float, bool> isWater)
         {
-            var result = new List<OverworldAsset.BuildingData>();
-            streets = new List<OverworldAsset.RoadData>();
+            var planned = new PlannedTowns();
             var environment = AssetDatabase.LoadAssetAtPath<EnvironmentAsset>(EnvironmentArtSetup.EnvironmentPath);
-            if (environment == null || environment.buildings.Length == 0) return result;
+            if (environment == null || environment.buildings.Length == 0) return planned;
             var kinds = environment.buildings.Where(b => b != null && !string.IsNullOrEmpty(b.id))
                 .Select(b => new TownPlanner.Kind(b.id, b.role, b.footprint)).ToList();
+            var walkable = new HashSet<string>(environment.buildings.Where(b => b != null && b.walkable).Select(b => b.id));
+            isWater ??= (x, z) => heightAt(x, z) < source.rules.seaLevel || source.heights.IsPaintedWater(x, z, source.origin, source.AreaSize);
+            var land = new TradeChooser.Land { HeightAt = heightAt, IsWater = isWater, IsForest = environment.IsWoodland };
 
             var markers = Object.FindObjectsByType<OverworldMarker>(FindObjectsSortMode.InstanceID);
             var roads = markers.Where(m => m.Kind == OverworldMarkerKind.Road)
@@ -501,42 +523,64 @@ namespace HunterSystem.Editor
             var hub = hubAsset != null ? hubAsset.ToDefinition() : null;
             var board = hub != null ? new Vector2(hub.BoardOffset.X, hub.BoardOffset.Z) : new Vector2(0f, 7f);
 
+            OverworldAsset.BuildingData Stand(TownPlanner.Placement p, float? height, string region) => new OverworldAsset.BuildingData
+            {
+                // It stands on its lowest corner, so no gap shows underneath on a gentle slope; a boat floats.
+                kindId = p.Id, yaw = p.Yaw, footprint = p.Footprint, region = region, walkable = walkable.Contains(p.Id),
+                position = new Vector3(p.Centre.x, height ?? TownPlanner.Corners(p, 0f).Append(p.Centre).Min(c => heightAt(c.x, c.y)), p.Centre.y),
+            };
+
             foreach (var marker in markers.Where(m => m.Kind == OverworldMarkerKind.Town || m.Kind == OverworldMarkerKind.Village))
             {
                 var centre = new Vector2(marker.transform.position.x, marker.transform.position.z);
                 var isTown = marker.Kind == OverworldMarkerKind.Town;
+                var style = isTown ? TownStyle.GuildTown : marker.Castle ? TownStyle.Castle : TownStyle.Village;
+                var trade = marker.Trade;
+                var shares = default(TradeChooser.Shares);
+                // The guild town lives by the guild; every other place by the land round it, unless set by hand.
+                if (trade == SettlementTrade.Auto && !isTown) trade = TradeChooser.Choose(centre, marker.Radius, land, out shares);
                 var site = new TownPlanner.Site
                 {
                     Centre = centre,
                     Radius = marker.Radius,
-                    Style = isTown ? TownStyle.GuildTown : marker.Castle ? TownStyle.Castle : TownStyle.Village,
+                    Style = style,
                     SquareRadius = isTown ? environment.squareRadius : marker.Castle ? Mathf.Max(environment.squareRadius * 0.6f, 10f) : environment.squareRadius * 0.6f, // a keep needs room
                     RoadClearance = environment.roadClearance,
                     Gap = environment.buildingGap,
                     HeightAt = heightAt,
                     Buildable = buildable,
+                    Trade = trade,
                 };
                 if (roads.Count > 0) site.DistanceToRoad = DistanceToRoad;
                 if (isTown) site.KeepClear.Add((centre + board, 4f));
                 var layout = TownPlanner.PlanTown(site, kinds);
-                foreach (var p in layout.Buildings)
-                {
-                    // It stands on its lowest corner, so no gap shows underneath on a gentle slope.
-                    var low = TownPlanner.Corners(p, 0f).Append(p.Centre).Min(c => heightAt(c.x, c.y));
-                    result.Add(new OverworldAsset.BuildingData
-                    {
-                        kindId = p.Id, position = new Vector3(p.Centre.x, low, p.Centre.y), yaw = p.Yaw, footprint = p.Footprint,
-                        region = isTown ? "greenmarch" : marker.Region, // its region's look (ticket 84)
-                    });
-                }
+                var region = isTown ? "greenmarch" : marker.Region; // its region's look (ticket 84)
+                foreach (var p in layout.Buildings) planned.Buildings.Add(Stand(p, null, region));
                 foreach (var street in layout.Streets)
-                    streets.Add(new OverworldAsset.RoadData
+                    planned.Streets.Add(new OverworldAsset.RoadData
                     {
                         halfWidth = street.HalfWidth,
                         points = new List<Vector3> { new Vector3(street.From.x, heightAt(street.From.x, street.From.y), street.From.y), new Vector3(street.To.x, heightAt(street.To.x, street.To.y), street.To.y) },
                     });
+
+                // What the trade puts round the place (ticket 85), and docks for any place by the water.
+                var grounds = TradeGrounds.Plan(site, trade, kinds, layout, land, source.rules.seaLevel);
+                foreach (var piece in grounds.Pieces) planned.Buildings.Add(Stand(piece.Placement, piece.Height, region));
+                for (var i = 0; i < grounds.Docks.Count; i++)
+                    planned.Docks.Add(new OverworldAsset.BridgeData
+                    {
+                        label = $"Docks: {marker.Label}" + (i > 0 ? $" {i + 1}" : ""), halfWidth = TradeGrounds.Result.DockHalfWidth, points = grounds.Docks[i],
+                    });
+
+                planned.Settlements.Add(new OverworldAsset.SettlementData
+                {
+                    label = marker.Label, centre = new Vector3(centre.x, heightAt(centre.x, centre.y), centre.y), radius = marker.Radius, style = style, trade = trade,
+                });
+                if (!isTown)
+                    Debug.Log($"Trade: {marker.Label} is {TradeChooser.Describe(trade, style)}" + (marker.Trade == SettlementTrade.Auto ? $" ({shares})" : " (set by hand)") +
+                              $"; {grounds.Pieces.Count} pieces round it, {grounds.Docks.Count} docks.");
             }
-            return result;
+            return planned;
         }
 
         /// <summary>Marks every cell whose middle lies under a building as blocked. Returns how many it changed.</summary>
@@ -545,6 +589,7 @@ namespace HunterSystem.Editor
             var count = 0;
             foreach (var b in buildings)
             {
+                if (b.walkable) continue; // stumps and cart tracks are walked over (ticket 85)
                 var reach = b.footprint.magnitude / 2f;
                 var c0 = Mathf.Max(0, Mathf.FloorToInt((b.position.x - reach - minX) / cellSize));
                 var c1 = Mathf.Min(columns - 1, Mathf.FloorToInt((b.position.x + reach - minX) / cellSize));

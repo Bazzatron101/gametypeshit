@@ -79,6 +79,7 @@ namespace HunterSystem.Game
         {
             if (!Application.isPlaying) return;
             if (GetComponent<MountHud>() == null) gameObject.AddComponent<MountHud>(); // says why R does nothing (ticket 42)
+            if (GetComponent<PlaceNameHud>() == null) gameObject.AddComponent<PlaceNameHud>(); // names each place and its trade on the way in (ticket 85)
             foreach (var terrain in FindObjectsByType<Terrain>(FindObjectsSortMode.None)) terrain.gameObject.SetActive(false);
             if (overworld == null || !overworld.IsBaked) return;
             _ground ??= overworld.CreateTiledGround();

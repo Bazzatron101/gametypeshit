@@ -34,6 +34,7 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Town: how far its edge reaches. Road: its half-width.")] private float radius = 40f;
         [SerializeField, Tooltip("Landmark or village: its name")] private string label;
         [SerializeField, Tooltip("Village: a castle town (a keep and towers) rather than a village")] private bool castle;
+        [SerializeField, Tooltip("Village: what it lives by (ticket 85); Auto works it out from the land round it at bake time")] private SettlementTrade trade;
 
         public OverworldMarkerKind Kind => kind;
         public GateDefinitionAsset Gate => gate;
@@ -42,6 +43,7 @@ namespace HunterSystem.Game
         public float Radius => radius;
         public string Label => string.IsNullOrEmpty(label) ? name : label;
         public bool Castle => castle;
+        public SettlementTrade Trade => trade;
 
         /// <summary>A road's points: this marker, then its children in order.</summary>
         public IEnumerable<Vector3> RoadPoints()
@@ -51,9 +53,11 @@ namespace HunterSystem.Game
         }
 
         /// <summary>For editor tooling that places markers in code.</summary>
-        public void Set(OverworldMarkerKind markerKind, GateDefinitionAsset markerGate = null, string markerRegion = null, bool known = false, float markerRadius = 40f, string markerLabel = null, bool isCastle = false)
+        public void Set(OverworldMarkerKind markerKind, GateDefinitionAsset markerGate = null, string markerRegion = null, bool known = false, float markerRadius = 40f, string markerLabel = null, bool isCastle = false,
+            SettlementTrade markerTrade = SettlementTrade.Auto)
         {
             castle = isCastle;
+            trade = markerTrade;
             kind = markerKind;
             gate = markerGate;
             region = markerRegion ?? region;

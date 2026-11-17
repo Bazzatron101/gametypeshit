@@ -100,7 +100,7 @@ namespace HunterSystem.Editor
             foreach (var place in ContinentLayout.Settlements)
                 Marker((place.Castle ? "Castle: " : "Village: ") + place.Name, at(place.Pixel))
                     .Set(OverworldMarkerKind.Village, markerRegion: ContinentLayout.RegionNear(place.Pixel), markerRadius: place.Castle ? 58f : 48f, // bigger places (ticket 84)
-                        markerLabel: place.Name, isCastle: place.Castle);
+                        markerLabel: place.Name, isCastle: place.Castle, markerTrade: place.Trade); // a trade set by hand, or worked out at bake (ticket 85)
 
             var gates = AssetDatabase.FindAssets("t:GateDefinitionAsset")
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GateDefinitionAsset>(AssetDatabase.GUIDToAssetPath(guid)))

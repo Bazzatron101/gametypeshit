@@ -52,6 +52,28 @@ namespace HunterSystem.Game
             [Tooltip("Degrees about Y; 0 has the door facing +Z")] public float yaw;
             public Vector2 footprint;
             [Tooltip("The region it stands in, for its look (ticket 84)")] public string region;
+            [Tooltip("Walked over rather than round (a stump, a cart track): its ground is not blocked (ticket 85)")] public bool walkable;
+        }
+
+        /// <summary>A village, castle town or the guild town (ticket 85): its name, reach and what it lives by.</summary>
+        [Serializable]
+        public sealed class SettlementData
+        {
+            public string label;
+            public Vector3 centre;
+            public float radius;
+            public TownStyle style;
+            public SettlementTrade trade;
+
+            /// <summary>How the place is named to players: "Pinewatch, a lumber village".</summary>
+            public string Title
+            {
+                get
+                {
+                    var what = TradeChooser.Describe(trade, style);
+                    return what == null ? label : $"{label}, {what}";
+                }
+            }
         }
 
         [Serializable]
@@ -77,6 +99,7 @@ namespace HunterSystem.Game
         [SerializeField] private List<RoadData> roads = new List<RoadData>();
         [SerializeField, Tooltip("The towns' streets (ticket 83): drawn and kept clear like roads, but not roads between places")] private List<RoadData> streets = new List<RoadData>();
         [SerializeField] private List<LandmarkData> landmarks = new List<LandmarkData>();
+        [SerializeField, Tooltip("Each village, castle town and the guild town, with its trade (ticket 85)")] private List<SettlementData> settlements = new List<SettlementData>();
         [SerializeField, Tooltip("Bridge decks over the water, made by the bake from the recipe's bridge stamps")] private List<BridgeData> bridges = new List<BridgeData>();
         [SerializeField, Tooltip("Laid out by the bake from the environment's buildings (ticket 49); their footprints are blocked in the tiles")] private List<BuildingData> buildings = new List<BuildingData>();
 
@@ -113,6 +136,23 @@ namespace HunterSystem.Game
         public IReadOnlyList<RoadData> Roads => roads;
         public IReadOnlyList<RoadData> Streets => streets;
         public IReadOnlyList<LandmarkData> Landmarks => landmarks;
+        public IReadOnlyList<SettlementData> Settlements => settlements;
+
+        /// <summary>The settlement whose reach (x, z) is in, or null out in the open.</summary>
+        public SettlementData SettlementAt(float x, float z)
+        {
+            SettlementData best = null;
+            var bestDistance = float.MaxValue;
+            foreach (var s in settlements)
+            {
+                if (s == null) continue;
+                var dx = x - s.centre.x;
+                var dz = z - s.centre.z;
+                var d = dx * dx + dz * dz;
+                if (d <= s.radius * s.radius && d < bestDistance) { bestDistance = d; best = s; }
+            }
+            return best;
+        }
         public IReadOnlyList<BridgeData> Bridges => bridges;
         public IReadOnlyList<BuildingData> Buildings => buildings;
         public float MeshCellSize => meshCellSize;
@@ -265,8 +305,10 @@ namespace HunterSystem.Game
         /// <summary>For the bake, which writes the whole asset at once.</summary>
         public void Set(Vector2 mapOrigin, float tile, int countX, int countZ, string folder, TextAsset coarseGround,
             List<GateSiteData> gateSites, bool town, Vector3 townAt, float townReach, List<RoadData> roadList, List<LandmarkData> landmarkList,
-            float sea, float nearCell, float farCell, List<BuildingData> buildingList = null, List<BridgeData> bridgeList = null, List<RoadData> streetList = null)
+            float sea, float nearCell, float farCell, List<BuildingData> buildingList = null, List<BridgeData> bridgeList = null, List<RoadData> streetList = null,
+            List<SettlementData> settlementList = null)
         {
+            settlements = settlementList ?? new List<SettlementData>();
             streets = streetList ?? new List<RoadData>();
             bridges = bridgeList ?? new List<BridgeData>();
             buildings = buildingList ?? new List<BuildingData>();

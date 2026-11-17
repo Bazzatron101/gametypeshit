@@ -33,12 +33,6 @@ MonoBehaviour:
   roads:
   - halfWidth: 4
     points:
-    - {x: 2512.3762, y: 23.181608, z: -2573.737}
-    - {x: 2835.8086, y: 25.114626, z: -2343.425}
-    - {x: 3182.3433, y: 33.18865, z: -2113.113}
-    - {x: 3528.878, y: 24.379875, z: -1940.3789}
-  - halfWidth: 4
-    points:
     - {x: 3528.878, y: 34.77251, z: 74.85141}
     - {x: 3182.3433, y: 56.52504, z: -558.5067}
   - halfWidth: 4
@@ -153,6 +147,12 @@ MonoBehaviour:
     - {x: -3286.3037, y: 30.850876, z: 570.0223}
     - {x: -3193.8943, y: 11.548142, z: 742.7563}
     - {x: -3401.8152, y: 16.857714, z: 915.49036}
+  - halfWidth: 4
+    points:
+    - {x: 2512.3762, y: 23.181608, z: -2573.737}
+    - {x: 2835.8086, y: 25.114626, z: -2343.425}
+    - {x: 3182.3433, y: 33.18865, z: -2113.113}
+    - {x: 3528.878, y: 24.379875, z: -1940.3789}
   streets:
   - halfWidth: 3
     points:
@@ -927,40 +927,131 @@ MonoBehaviour:
     position: {x: -4002.4753, y: 20.155104, z: 1318.5364}
   - label: 'Gate spot: Barrow (greenmarch)'
     position: {x: -2593.2344, y: 73.274315, z: 2896.1738}
-  - label: Peninsula castle
+  - label: Peninsula castle, a lumber castle town
     position: {x: -918.31683, y: 36.62297, z: -2573.737}
-  - label: Snowfoot village
+  - label: Snowfoot village, a mining village
     position: {x: -109.73598, y: 49.267605, z: -1594.9109}
-  - label: Midland town
+  - label: Midland town, a farming village
     position: {x: -259.901, y: 61.552464, z: 40.304607}
-  - label: North-east town
+  - label: North-east town, a farming castle town
     position: {x: 2835.8086, y: 33.623516, z: 3045.8767}
-  - label: North road village
+  - label: North road village, a farming village
     position: {x: -802.8053, y: 55.140026, z: 2550.7058}
-  - label: Greenmarch village
+  - label: Greenmarch village, a mining village
     position: {x: -1761.5511, y: 46.514023, z: 512.4443}
-  - label: Bay town
+  - label: Bay town, a lumber village
     position: {x: -2396.8647, y: 28.508009, z: 1203.3804}
-  - label: West island village
+  - label: West island village, a fishing village
     position: {x: -3228.5479, y: 18.447329, z: 558.5067}
-  - label: Island port
+  - label: Island port, a farming village
     position: {x: 2512.3762, y: 23.181608, z: -2573.737}
-  - label: Farwatch
+  - label: Farwatch, a farming castle town
     position: {x: 3528.878, y: 24.379875, z: -1940.3789}
-  - label: Southport
+  - label: Southport, a mining village
     position: {x: 814.35645, y: 115.19795, z: -1767.6449}
-  - label: Ember crossing
+  - label: Ember crossing, a farming castle town
     position: {x: 3182.3433, y: 56.52504, z: -558.5067}
-  - label: Saltreach
+  - label: Saltreach, a farming castle town
     position: {x: 4048.68, y: 23.233326, z: 1629.4576}
-  - label: Quarrygate
+  - label: Quarrygate, a farming castle town
     position: {x: 467.82178, y: 61.334198, z: 1399.1456}
-  - label: Stiltmoor
+  - label: Stiltmoor, a fishing village
     position: {x: -2824.2573, y: 54.119946, z: -1537.3329}
-  - label: Westkeep
+  - label: Westkeep, a lumber castle town
     position: {x: -2131.1882, y: 61.472637, z: -236.06984}
-  - label: North-west castle (the best guild's seat)
+  - label: North-west castle (the best guild's seat), a farming castle town
     position: {x: -3517.3267, y: 58.79408, z: 2539.1902}
+  settlements:
+  - label: Peninsula castle
+    centre: {x: -918.31683, y: 36.62297, z: -2573.737}
+    radius: 58
+    style: 2
+    trade: 2
+  - label: Snowfoot village
+    centre: {x: -109.73598, y: 49.267605, z: -1594.9109}
+    radius: 48
+    style: 1
+    trade: 3
+  - label: Midland town
+    centre: {x: -259.901, y: 61.552464, z: 40.304607}
+    radius: 48
+    style: 1
+    trade: 1
+  - label: North-east town
+    centre: {x: 2835.8086, y: 33.623516, z: 3045.8767}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: North road village
+    centre: {x: -802.8053, y: 55.140026, z: 2550.7058}
+    radius: 48
+    style: 1
+    trade: 1
+  - label: Greenmarch village
+    centre: {x: -1761.5511, y: 46.514023, z: 512.4443}
+    radius: 48
+    style: 1
+    trade: 3
+  - label: Bay town
+    centre: {x: -2396.8647, y: 28.508009, z: 1203.3804}
+    radius: 48
+    style: 1
+    trade: 2
+  - label: West island village
+    centre: {x: -3228.5479, y: 18.447329, z: 558.5067}
+    radius: 48
+    style: 1
+    trade: 4
+  - label: Island port
+    centre: {x: 2512.3762, y: 23.181608, z: -2573.737}
+    radius: 48
+    style: 1
+    trade: 1
+  - label: Farwatch
+    centre: {x: 3528.878, y: 24.379875, z: -1940.3789}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: Southport
+    centre: {x: 814.35645, y: 115.19795, z: -1767.6449}
+    radius: 48
+    style: 1
+    trade: 3
+  - label: Ember crossing
+    centre: {x: 3182.3433, y: 56.52504, z: -558.5067}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: Saltreach
+    centre: {x: 4048.68, y: 23.233326, z: 1629.4576}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: Quarrygate
+    centre: {x: 467.82178, y: 61.334198, z: 1399.1456}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: Stiltmoor
+    centre: {x: -2824.2573, y: 54.119946, z: -1537.3329}
+    radius: 48
+    style: 1
+    trade: 4
+  - label: Westkeep
+    centre: {x: -2131.1882, y: 61.472637, z: -236.06984}
+    radius: 58
+    style: 2
+    trade: 2
+  - label: North-west castle (the best guild's seat)
+    centre: {x: -3517.3267, y: 58.79408, z: 2539.1902}
+    radius: 58
+    style: 2
+    trade: 1
+  - label: Guild town
+    centre: {x: -4152.64, y: 28.073666, z: 765.78754}
+    radius: 60
+    style: 0
+    trade: 0
   bridges:
   - label: 'Bridge: West island road 1'
     halfWidth: 5
@@ -1621,2187 +1712,3311 @@ MonoBehaviour:
     - {x: 3275.877, y: 6.5660753, z: 377.5181}
     - {x: 3278.4326, y: 5.85458, z: 374.46088}
     - {x: 3280.988, y: 5.143109, z: 371.40363}
+  - label: 'Docks: West island village'
+    halfWidth: 1.6
+    points:
+    - {x: -3242.1365, y: 6.565157, z: 429.21887}
+    - {x: -3242.3455, y: 6.565157, z: 427.22983}
+    - {x: -3242.5547, y: 6.565157, z: 425.24078}
+    - {x: -3242.7637, y: 6.565157, z: 423.25174}
+    - {x: -3242.9727, y: 6.565157, z: 421.2627}
+    - {x: -3243.1816, y: 6.565157, z: 419.27365}
+    - {x: -3243.3909, y: 6.565157, z: 417.2846}
+    - {x: -3243.5999, y: 6.565157, z: 415.29556}
+    - {x: -3243.8088, y: 6.565157, z: 413.30652}
+    - {x: -3244.018, y: 6.565157, z: 411.31747}
+    - {x: -3244.227, y: 6.565157, z: 409.32843}
+    - {x: -3244.436, y: 6.565157, z: 407.3394}
+    - {x: -3244.5408, y: 6.565157, z: 406.34488}
+  - label: 'Docks: West island village 2'
+    halfWidth: 1.6
+    points:
+    - {x: -3280.618, y: 5.613888, z: 429.62814}
+    - {x: -3281.3672, y: 5.613888, z: 427.77377}
+    - {x: -3282.1165, y: 5.613888, z: 425.9194}
+    - {x: -3282.8655, y: 5.613888, z: 424.06503}
+    - {x: -3283.6147, y: 5.613888, z: 422.21066}
+    - {x: -3284.364, y: 5.613888, z: 420.3563}
+    - {x: -3285.1133, y: 5.613888, z: 418.50192}
+    - {x: -3285.8623, y: 5.613888, z: 416.64758}
+    - {x: -3286.6116, y: 5.613888, z: 414.7932}
+    - {x: -3287.3608, y: 5.613888, z: 412.93884}
+    - {x: -3288.11, y: 5.613888, z: 411.08447}
+    - {x: -3288.8594, y: 5.613888, z: 409.2301}
+    - {x: -3288.8594, y: 5.613888, z: 409.2301}
+  - label: 'Docks: Stiltmoor'
+    halfWidth: 1.6
+    points:
+    - {x: -2743.6912, y: 40.678356, z: -1615.1345}
+    - {x: -2742.2524, y: 40.678356, z: -1616.5238}
+    - {x: -2740.8137, y: 40.678356, z: -1617.9132}
+    - {x: -2739.375, y: 40.678356, z: -1619.3025}
+    - {x: -2737.9365, y: 40.678356, z: -1620.6918}
+    - {x: -2736.4978, y: 40.678356, z: -1622.081}
+    - {x: -2735.059, y: 40.678356, z: -1623.4705}
+    - {x: -2733.6204, y: 40.678356, z: -1624.8597}
+    - {x: -2732.1816, y: 40.678356, z: -1626.249}
+    - {x: -2730.7432, y: 40.678356, z: -1627.6384}
+    - {x: -2730.024, y: 40.678356, z: -1628.3331}
   buildings:
   - kindId: tower
     position: {x: -929.45374, y: 36.619633, z: -2562.6}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: -926.72534, y: 36.47924, z: -2587.0547}
     yaw: 32.26759
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: -907.539, y: 36.62297, z: -2585.222}
     yaw: -43.18111
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: -907.17993, y: 36.62297, z: -2562.6}
     yaw: -135
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: chapel
     position: {x: -918.6288, y: 36.62297, z: -2555.2397}
     yaw: 179.03387
     footprint: {x: 6, y: 11}
     region: saltreach
+    walkable: 0
   - kindId: inn
     position: {x: -943.83093, y: 36.25653, z: -2591.6892}
     yaw: 76.49992
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: market-hall
     position: {x: -889.0257, y: 36.62297, z: -2563}
     yaw: -88.50009
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: smithy
     position: {x: -890.15375, y: 36.62297, z: -2586.9788}
     yaw: -88.50009
     footprint: {x: 7, y: 6}
     region: saltreach
+    walkable: 0
   - kindId: stables
     position: {x: -948.92816, y: 36.536453, z: -2566.174}
     yaw: 76.49992
     footprint: {x: 11, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: warehouse
     position: {x: -870.51904, y: 36.66577, z: -2562.9846}
     yaw: -88.50009
     footprint: {x: 10, y: 8}
     region: saltreach
-  - kindId: house
-    position: {x: -960.71136, y: 36.104317, z: -2594.1992}
+    walkable: 0
+  - kindId: sawmill
+    position: {x: -961.21686, y: 35.99932, z: -2596.3774}
     yaw: 76.49992
-    footprint: {x: 6, y: 5}
+    footprint: {x: 10, y: 7}
     region: saltreach
-  - kindId: two-storey-house
-    position: {x: -872.14685, y: 36.63814, z: -2586.9502}
+    walkable: 0
+  - kindId: woodyard
+    position: {x: -871.68634, y: 36.685253, z: -2588.4626}
     yaw: -88.50009
-    footprint: {x: 6, y: 6}
+    footprint: {x: 9, y: 7}
     region: saltreach
-  - kindId: two-storey-house
-    position: {x: -966.3333, y: 36.224075, z: -2572.9238}
-    yaw: 76.49992
-    footprint: {x: 6, y: 6}
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -955.17053, y: 36.524857, z: -2571.0151}
+    yaw: -103.50008
+    footprint: {x: 4.5, y: 2.6}
     region: saltreach
-  - kindId: two-storey-house
-    position: {x: -958.6296, y: 36.18532, z: -2605.012}
-    yaw: 76.49992
-    footprint: {x: 6, y: 6}
-    region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: -968.4151, y: 35.67164, z: -2562.111}
+    position: {x: -965.84717, y: 36.325253, z: -2572.8071}
     yaw: 76.49992
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -968.90125, y: 35.511864, z: -2562.2278}
+    yaw: 76.49992
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -945.2885, y: 36.622433, z: -2604.8945}
+    yaw: -103.50008
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -884.20013, y: 36.62297, z: -2550.6223}
+    yaw: 91.49991
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: -872.9347, y: 36.73949, z: -2597.9333}
+    position: {x: -884.9567, y: 36.62297, z: -2598.619}
+    yaw: 91.49991
+    footprint: {x: 6, y: 5}
+    region: saltreach
+    walkable: 0
+  - kindId: house
+    position: {x: -871.6783, y: 36.82444, z: -2549.9497}
     yaw: -88.50009
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: long-house
     position: {x: -907.3468, y: 36.62297, z: -2547.9756}
     yaw: -156.93425
     footprint: {x: 8, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
     position: {x: -937.0376, y: 36.62297, z: -2557.168}
     yaw: 131.5108
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: cottage
     position: {x: -910.9436, y: 36.62297, z: -2596.0503}
     yaw: -18.285618
     footprint: {x: 5, y: 4.5}
     region: saltreach
+    walkable: 0
   - kindId: cottage
     position: {x: -921.66864, y: 36.62297, z: -2596.9968}
     yaw: 8.200024
     footprint: {x: 5, y: 4.5}
     region: saltreach
+    walkable: 0
   - kindId: small-cottage
     position: {x: -917.22906, y: 36.62297, z: -2543.5066}
     yaw: -177.9392
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
   - kindId: long-house
     position: {x: -918.302, y: 36.62297, z: -2534.737}
     yaw: -179.97821
     footprint: {x: 8, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: small-cottage
     position: {x: -933.4882, y: 36.62297, z: -2547.5667}
     yaw: 149.89856
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
   - kindId: cottage
     position: {x: -926.3289, y: 36.62297, z: -2604.2012}
     yaw: 14.735149
     footprint: {x: 5, y: 4.5}
     region: saltreach
+    walkable: 0
   - kindId: cottage
     position: {x: -904.238, y: 36.62297, z: -2601.9158}
     yaw: -26.548044
     footprint: {x: 5, y: 4.5}
     region: saltreach
+    walkable: 0
   - kindId: house
     position: {x: -917.10846, y: 36.62297, z: -2607.7156}
     yaw: -2.0367086
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
     position: {x: -897.7048, y: 36.62297, z: -2535.9993}
     yaw: -151.357
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -931.24994, y: 36.61451, z: -2532.728}
     yaw: 162.49615
     footprint: {x: 6, y: 6}
     region: saltreach
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -854.71686, y: 39.329624, z: -2564.737}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: saltreach
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -854.71686, y: 38.991478, z: -2585.737}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: saltreach
+    walkable: 0
+  - kindId: stump
+    position: {x: -844.1341, y: 38.667133, z: -2601.77}
+    yaw: 192.24611
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -845.204, y: 39.517063, z: -2567.6553}
+    yaw: 76.48064
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -852.9275, y: 39.434273, z: -2543.776}
+    yaw: 118.04812
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -842.81323, y: 39.63139, z: -2567.7783}
+    yaw: 25.455044
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -858.7737, y: 39.230045, z: -2557.8025}
+    yaw: 31.902988
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -858.5491, y: 38.74765, z: -2583.7034}
+    yaw: 106.77578
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -864.91595, y: 38.50686, z: -2549.931}
+    yaw: 53.45003
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -866.6489, y: 38.435955, z: -2606.3562}
+    yaw: 120.05334
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -848.0341, y: 38.509, z: -2609.2073}
+    yaw: 346.85153
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -850.5476, y: 38.397625, z: -2611.1135}
+    yaw: 156.62517
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -856.5331, y: 39.420086, z: -2548.6733}
+    yaw: 71.432915
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
+  - kindId: stump
+    position: {x: -859.2495, y: 39.27204, z: -2554.1072}
+    yaw: 322.68295
+    footprint: {x: 0.9, y: 0.9}
+    region: saltreach
+    walkable: 1
   - kindId: inn
     position: {x: -123.71651, y: 49.267605, z: -1590.3683}
     yaw: 108.00001
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: chapel
     position: {x: -114.10964, y: 48.202778, z: -1579.8324}
     yaw: 163.82469
     footprint: {x: 6, y: 11}
     region: riftlands
+    walkable: 0
   - kindId: smithy
     position: {x: -108.19693, y: 49.267605, z: -1612.664}
     yaw: 130.5
     footprint: {x: 7, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: stables
     position: {x: -99.99074, y: 49.267605, z: -1622.3029}
     yaw: -49.500008
     footprint: {x: 11, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: barn
     position: {x: -100.75566, y: 48.653812, z: -1566.8387}
     yaw: -134.99985
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: workshop
     position: {x: -115.6101, y: 49.267605, z: -1622.1135}
     yaw: 130.5
     footprint: {x: 7, y: 5}
     region: riftlands
-  - kindId: house
-    position: {x: -74.946335, y: 49.267605, z: -1594.0624}
+    walkable: 0
+  - kindId: smelter
+    position: {x: -74.23923, y: 49.267605, z: -1594.0625}
     yaw: -134.99985
-    footprint: {x: 6, y: 5}
+    footprint: {x: 7, y: 6}
     region: riftlands
+    walkable: 0
+  - kindId: warehouse
+    position: {x: -119.24917, y: 49.267605, z: -1606.7659}
+    yaw: 38.745914
+    footprint: {x: 10, y: 8}
+    region: riftlands
+    walkable: 0
   - kindId: house
-    position: {x: -116.48507, y: 49.267605, z: -1606.255}
-    yaw: 30.750113
+    position: {x: -131.16255, y: 49.267605, z: -1600.7196}
+    yaw: 74.83167
     footprint: {x: 6, y: 5}
     region: riftlands
-  - kindId: two-storey-house
-    position: {x: -121.58122, y: 49.267605, z: -1613.6866}
-    yaw: 32.246964
-    footprint: {x: 6, y: 6}
+    walkable: 0
+  - kindId: house
+    position: {x: -126.14862, y: 49.267605, z: -1621.4451}
+    yaw: 31.73871
+    footprint: {x: 6, y: 5}
     region: riftlands
-  - kindId: cottage
-    position: {x: -127.5737, y: 49.267605, z: -1605.4136}
-    yaw: 59.51089
-    footprint: {x: 5, y: 4.5}
-    region: riftlands
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -130.05963, y: 49.267605, z: -1571.2384}
     yaw: 139.35284
     footprint: {x: 6, y: 6}
     region: riftlands
-  - kindId: small-cottage
-    position: {x: -135.0152, y: 49.267605, z: -1584.2122}
-    yaw: 112.939255
-    footprint: {x: 4.5, y: 4}
-    region: riftlands
-  - kindId: long-house
-    position: {x: -134.88629, y: 49.267605, z: -1596.4927}
-    yaw: 86.40127
-    footprint: {x: 8, y: 5}
-    region: riftlands
+    walkable: 0
   - kindId: cottage
-    position: {x: -120.20064, y: 49.267605, z: -1568.1868}
-    yaw: 158.61566
+    position: {x: -136.16634, y: 49.267605, z: -1583.725}
+    yaw: 112.939255
     footprint: {x: 5, y: 4.5}
     region: riftlands
-  - kindId: small-cottage
-    position: {x: -132.01671, y: 49.267605, z: -1621.838}
-    yaw: 39.605892
-    footprint: {x: 4.5, y: 4}
-    region: riftlands
-  - kindId: house
-    position: {x: -135.61765, y: 49.267605, z: -1612.3345}
-    yaw: 56.051567
-    footprint: {x: 6, y: 5}
-    region: riftlands
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -149.78278, y: 49.28522, z: -1598.4172}
-    yaw: 84.99615
+    position: {x: -140.7028, y: 49.267605, z: -1598.7181}
+    yaw: 82.9908
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -120.40891, y: 49.267605, z: -1569.6207}
+    yaw: 157.1193
+    footprint: {x: 4.5, y: 4}
+    region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: -140.82242, y: 48.031002, z: -1576.3617}
-    yaw: 120.82446
+    position: {x: -138.05717, y: 49.267605, z: -1617.4575}
+    yaw: 51.47657
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
+  - kindId: cottage
+    position: {x: -143.80742, y: 49.267605, z: -1608.55}
+    yaw: 68.183235
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -132.0272, y: 49.267605, z: -1610.9297}
+    yaw: 54.29835
+    footprint: {x: 4.5, y: 4}
+    region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: -149.57523, y: 47.773052, z: -1589.5375}
+    yaw: 97.68157
+    footprint: {x: 6, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: mine
+    position: {x: -118.429375, y: 18.847765, z: -1539.0847}
+    yaw: -8.010745
+    footprint: {x: 7, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: spoil-heap
+    position: {x: -108.80567, y: 17.188898, z: -1535.7107}
+    yaw: -8.010745
+    footprint: {x: 5, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: spoil-heap
+    position: {x: -128.6105, y: 18.31678, z: -1538.4978}
+    yaw: -8.010745
+    footprint: {x: 5, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: cart-track
+    position: {x: -119.10795, y: 16.592615, z: -1534.0303}
+    yaw: -7.081463
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -119.53125, y: 14.47001, z: -1530.0533}
+    yaw: -5.0699987
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -119.73354, y: 12.281271, z: -1526.0613}
+    yaw: -0.7318164
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -119.46446, y: 10.067457, z: -1522.0834}
+    yaw: 8.471231
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -118.27144, y: 8.540047, z: -1518.3184}
+    yaw: 26.69231
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -115.718895, y: 8.485036, z: -1515.4073}
+    yaw: 55.798996
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -112.06584, y: 8.484674, z: -1514.2172}
+    yaw: 88.11172
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -108.2509, y: 8.515346, z: -1514.9891}
+    yaw: 114.76734
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -104.99224, y: 8.566351, z: -1517.2123}
+    yaw: 133.83696
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -102.45226, y: 8.997925, z: -1520.2695}
+    yaw: 146.7239
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -100.517166, y: 10.903341, z: -1523.7576}
+    yaw: 155.23636
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -99.021904, y: 13.271486, z: -1527.4625}
+    yaw: 160.80685
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -97.827835, y: 15.592609, z: -1531.2781}
+    yaw: 164.43796
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: cart-track
+    position: {x: -96.8346, y: 17.867582, z: -1535.152}
+    yaw: 166.801
+    footprint: {x: 1.6, y: 4}
+    region: riftlands
+    walkable: 1
+  - kindId: ore-cart
+    position: {x: -119.53125, y: 15.010426, z: -1530.0533}
+    yaw: -5.0699987
+    footprint: {x: 1.4, y: 2}
+    region: riftlands
+    walkable: 0
   - kindId: inn
     position: {x: -272.78616, y: 61.552464, z: 33.22911}
     yaw: 61.227932
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: well
     position: {x: -263.4648, y: 61.552464, z: 36.740788}
     yaw: 0
     footprint: {x: 2.4, y: 2.4}
     region: brokenstone
+    walkable: 0
   - kindId: chapel
     position: {x: -264.75256, y: 61.552464, z: 55.236195}
     yaw: 161.99998
     footprint: {x: 6, y: 11}
     region: brokenstone
+    walkable: 0
   - kindId: smithy
     position: {x: -247.3789, y: 61.552464, z: 44.03781}
     yaw: -161.5729
     footprint: {x: 7, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: stables
     position: {x: -287.12793, y: 61.552464, z: 38.308647}
     yaw: 108.4271
     footprint: {x: 11, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: barn
     position: {x: -281.7547, y: 61.552464, z: 57.599274}
     yaw: 108.4271
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: workshop
     position: {x: -232.67407, y: 61.522087, z: 42.300568}
     yaw: -71.57291
     footprint: {x: 7, y: 5}
     region: brokenstone
-  - kindId: house
-    position: {x: -241.68805, y: 61.552464, z: 53.209194}
+    walkable: 0
+  - kindId: granary
+    position: {x: -242.16241, y: 61.552464, z: 53.36724}
     yaw: 108.4271
+    footprint: {x: 6, y: 6}
+    region: brokenstone
+    walkable: 0
+  - kindId: barn
+    position: {x: -277.96152, y: 61.22072, z: 68.98399}
+    yaw: 108.4271
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: house
+    position: {x: -229.03896, y: 61.510185, z: 53.210926}
+    yaw: -71.57291
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -228.56459, y: 61.47969, z: 53.05288}
+    position: {x: -242.47289, y: 61.552464, z: 11.308907}
     yaw: -71.57291
     footprint: {x: 6, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: cottage
-    position: {x: -276.7756, y: 61.523926, z: 68.588875}
+    position: {x: -291, y: 61.552464, z: 25.896175}
     yaw: 108.4271
     footprint: {x: 5, y: 4.5}
     region: brokenstone
+    walkable: 0
   - kindId: long-house
-    position: {x: -243.26335, y: 61.552464, z: 10.5182295}
-    yaw: -71.57291
+    position: {x: -303.73087, y: 61.131683, z: 45.421494}
+    yaw: 108.427086
     footprint: {x: 8, y: 5}
     region: brokenstone
-  - kindId: two-storey-house
-    position: {x: -291.8696, y: 61.552464, z: 25.658886}
-    yaw: 108.4271
-    footprint: {x: 6, y: 6}
-    region: brokenstone
-  - kindId: cottage
-    position: {x: -280.08966, y: 61.552464, z: 22.261051}
-    yaw: -71.57291
-    footprint: {x: 5, y: 4.5}
-    region: brokenstone
-  - kindId: small-cottage
-    position: {x: -264.91708, y: 61.552464, z: 68.59049}
-    yaw: -71.57291
-    footprint: {x: 4.5, y: 4}
-    region: brokenstone
-  - kindId: two-storey-house
-    position: {x: -303.88913, y: 61.07997, z: 46.528267}
-    yaw: 108.427086
-    footprint: {x: 6, y: 6}
-    region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -220.97043, y: 61.06577, z: 18.901321}
     yaw: -71.57292
     footprint: {x: 6, y: 6}
     region: brokenstone
-  - kindId: small-cottage
-    position: {x: -298.1199, y: 60.47413, z: 60.680252}
+    walkable: 0
+  - kindId: cottage
+    position: {x: -298.27808, y: 60.380478, z: 60.996456}
     yaw: 108.427086
+    footprint: {x: 5, y: 4.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -261.4132, y: 61.552464, z: 27.946785}
+    yaw: 6.9765186
     footprint: {x: 4.5, y: 4}
     region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -254.92363, y: 61.552464, z: 61.939438}
-    yaw: -167.04382
+    position: {x: -250.33351, y: 61.552464, z: 60.337166}
+    yaw: -154.47101
     footprint: {x: 6, y: 6}
     region: brokenstone
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -261.73978, y: 61.552464, z: 71.45038}
+    yaw: 176.62132
+    footprint: {x: 6, y: 6}
+    region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -279.0346, y: 61.552464, z: 20.62192}
+    yaw: 44.18955
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -290.90936, y: 61.645664, z: 14.720976}
+    yaw: 50.475452
+    footprint: {x: 6, y: 6}
+    region: brokenstone
+    walkable: 0
   - kindId: house
-    position: {x: -239.69249, y: 61.552464, z: 64.075516}
-    yaw: -139.63092
+    position: {x: -251.22232, y: 61.552464, z: 70.27327}
+    yaw: -163.84943
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: keep
     position: {x: 2835.8086, y: 33.623516, z: 3045.8767}
     yaw: 0
     footprint: {x: 11, y: 11}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 2824.6716, y: 33.623516, z: 3057.0137}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 2825.4006, y: 33.623516, z: 3034.0557}
     yaw: 41.362164
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 2846.9456, y: 33.623516, z: 3034.7397}
     yaw: -45.00002
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 2846.2166, y: 33.623516, z: 3057.6978}
     yaw: -138.63785
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: chapel
     position: {x: 2835.4966, y: 33.623516, z: 3064.374}
     yaw: 179.03387
     footprint: {x: 6, y: 11}
     region: saltreach
+    walkable: 0
   - kindId: inn
     position: {x: 2866.2886, y: 33.623516, z: 3044.389}
     yaw: -105.34301
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: market-hall
     position: {x: 2805.3286, y: 33.623516, z: 3047.3645}
     yaw: 74.65699
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: smithy
     position: {x: 2861.0437, y: 33.623516, z: 3061.615}
     yaw: -105.34301
     footprint: {x: 7, y: 6}
     region: saltreach
+    walkable: 0
   - kindId: stables
     position: {x: 2811.585, y: 33.623516, z: 3028.342}
     yaw: 74.65699
     footprint: {x: 11, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: warehouse
     position: {x: 2801.539, y: 33.623516, z: 3059.2869}
     yaw: 74.65699
     footprint: {x: 10, y: 8}
     region: saltreach
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: 2858.0007, y: 33.623516, z: 3072.705}
     yaw: -105.34301
     footprint: {x: 6, y: 6}
     region: saltreach
-  - kindId: house
-    position: {x: 2845.9463, y: 33.623516, z: 3069.3975}
-    yaw: 74.65699
-    footprint: {x: 6, y: 5}
+    walkable: 0
+  - kindId: barn
+    position: {x: 2827.032, y: 33.623516, z: 3021.174}
+    yaw: -105.34301
+    footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2856.5771, y: 33.623516, z: 3028.7622}
+    yaw: 74.65699
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 2825.671, y: 33.623516, z: 3022.356}
+    position: {x: 2868.6316, y: 33.623516, z: 3032.0698}
     yaw: -105.34301
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
+  - kindId: house
+    position: {x: 2814.5579, y: 33.623516, z: 3062.859}
+    yaw: -105.34301
+    footprint: {x: 6, y: 5}
+    region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 2857.3433, y: 33.623516, z: 3029.75}
+    position: {x: 2846.0977, y: 33.623516, z: 3070.7354}
     yaw: 74.65699
     footprint: {x: 4.5, y: 4}
     region: saltreach
-  - kindId: two-storey-house
-    position: {x: 2869.1138, y: 33.623516, z: 3032.2021}
-    yaw: -105.34301
-    footprint: {x: 6, y: 6}
-    region: saltreach
-  - kindId: cottage
-    position: {x: 2814.4492, y: 33.623516, z: 3062.3105}
-    yaw: -105.34301
-    footprint: {x: 5, y: 4.5}
-    region: saltreach
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 2814.6748, y: 33.623516, z: 3015.191}
     yaw: 74.65699
     footprint: {x: 6, y: 6}
     region: saltreach
-  - kindId: two-storey-house
-    position: {x: 2882.7678, y: 33.623516, z: 3050.4658}
-    yaw: -105.34301
-    footprint: {x: 6, y: 6}
-    region: saltreach
-  - kindId: long-house
-    position: {x: 2877.7876, y: 33.503124, z: 3066.7275}
-    yaw: -105.34301
-    footprint: {x: 8, y: 5}
-    region: saltreach
-  - kindId: house
-    position: {x: 2789.3315, y: 33.61699, z: 3041.42}
-    yaw: 74.65699
-    footprint: {x: 6, y: 5}
-    region: saltreach
-  - kindId: two-storey-house
-    position: {x: 2793.0828, y: 33.623516, z: 3025.858}
-    yaw: 74.65699
-    footprint: {x: 6, y: 6}
-    region: saltreach
-  - kindId: two-storey-house
-    position: {x: 2795.9934, y: 33.648705, z: 3015.25}
-    yaw: 74.65699
-    footprint: {x: 6, y: 6}
-    region: saltreach
+    walkable: 0
   - kindId: cottage
-    position: {x: 2884.823, y: 33.655556, z: 3040.1416}
+    position: {x: 2881.9124, y: 33.623516, z: 3050.7495}
     yaw: -105.34301
     footprint: {x: 5, y: 4.5}
     region: saltreach
-  - kindId: small-cottage
-    position: {x: 2787.1016, y: 33.34733, z: 3051.437}
-    yaw: 74.65699
-    footprint: {x: 4.5, y: 4}
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2878.5344, y: 33.545906, z: 3065.8955}
+    yaw: -105.34301
+    footprint: {x: 6, y: 6}
     region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2788.8494, y: 33.609325, z: 3041.2876}
+    yaw: 74.65699
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: long-house
+    position: {x: 2793.8296, y: 33.623516, z: 3025.026}
+    yaw: 74.65699
+    footprint: {x: 8, y: 5}
+    region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 2874.6123, y: 33.036472, z: 3078.2998}
+    position: {x: 2884.9316, y: 33.64072, z: 3040.69}
     yaw: -105.34301
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2875.6238, y: 33.119007, z: 3076.5034}
+    yaw: -105.34301
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2785.9387, y: 33.07512, z: 3051.8955}
+    yaw: 74.65699
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: cottage
+    position: {x: 2797.1135, y: 33.687096, z: 3014.002}
+    yaw: 74.65699
+    footprint: {x: 5, y: 4.5}
+    region: saltreach
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 2835.0852, y: 33.623516, z: 3030.6438}
+    yaw: 2.7184694
+    footprint: {x: 4.5, y: 4}
+    region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 2835.5413, y: 33.623516, z: 3029.879}
-    yaw: 0.9573186
+    position: {x: 2823.7986, y: 33.623516, z: 3067.803}
+    yaw: 151.28859
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 2822.9314, y: 33.623516, z: 3067.3052}
-    yaw: 148.99675
+    position: {x: 2847.1243, y: 33.623516, z: 3023.5842}
+    yaw: -26.912577
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 2848.8696, y: 33.623516, z: 3024.5598}
-    yaw: -31.496237
+    position: {x: 2855.6978, y: 33.623516, z: 3018.301}
+    yaw: -35.80148
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
+  - kindId: house
+    position: {x: 2835.588, y: 33.623516, z: 3011.8774}
+    yaw: 0.3719441
+    footprint: {x: 6, y: 5}
+    region: saltreach
+    walkable: 0
   - kindId: inn
     position: {x: -808.61487, y: 55.140026, z: 2564.209}
     yaw: 156.72092
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: well
     position: {x: -806.36914, y: 55.140026, z: 2547.142}
     yaw: 0
     footprint: {x: 2.4, y: 2.4}
     region: greenmarch
+    walkable: 0
   - kindId: chapel
     position: {x: -794.2334, y: 55.140026, z: 2563.8591}
     yaw: -146.90825
     footprint: {x: 6, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: smithy
     position: {x: -794.84814, y: 55.140026, z: 2540.3413}
     yaw: 17.457779
     footprint: {x: 7, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: stables
     position: {x: -775.616, y: 55.140026, z: 2553.162}
     yaw: -72.542175
     footprint: {x: 11, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: barn
     position: {x: -830.6485, y: 55.140026, z: 2549.5034}
     yaw: 107.45783
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: workshop
     position: {x: -817.9473, y: 55.140026, z: 2546.5574}
     yaw: -72.542175
     footprint: {x: 7, y: 5}
     region: greenmarch
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: -780.6891, y: 55.140026, z: 2535.3643}
     yaw: -72.542175
     footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: long-house
-    position: {x: -824.14453, y: 55.140026, z: 2566.8513}
+    walkable: 0
+  - kindId: barn
+    position: {x: -824.9484, y: 55.140026, z: 2567.6284}
     yaw: 107.45783
-    footprint: {x: 8, y: 5}
+    footprint: {x: 9, y: 7}
     region: greenmarch
-  - kindId: cottage
-    position: {x: -787.1248, y: 55.140026, z: 2555.7334}
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -796.0904, y: 55.140026, z: 2529.7249}
     yaw: 107.45783
-    footprint: {x: 5, y: 4.5}
+    footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: house
-    position: {x: -795.6134, y: 55.140026, z: 2529.575}
-    yaw: 107.45783
-    footprint: {x: 6, y: 5}
-    region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -784.7661, y: 55.140026, z: 2524.067}
     yaw: -72.542175
     footprint: {x: 8, y: 5}
     region: greenmarch
-  - kindId: cottage
-    position: {x: -821.056, y: 55.140026, z: 2575.8389}
-    yaw: 107.45783
-    footprint: {x: 5, y: 4.5}
-    region: greenmarch
+    walkable: 0
   - kindId: cottage
     position: {x: -821.48584, y: 55.140026, z: 2536.139}
     yaw: -72.542175
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: house
-    position: {x: -833.44464, y: 55.140026, z: 2537.2793}
+    position: {x: -820.24445, y: 55.06064, z: 2579.2524}
     yaw: 107.45783
     footprint: {x: 6, y: 5}
     region: greenmarch
-  - kindId: small-cottage
-    position: {x: -808.8992, y: 55.140026, z: 2576.9949}
+    walkable: 0
+  - kindId: long-house
+    position: {x: -771.86597, y: 55.00539, z: 2565.0864}
     yaw: -72.542175
-    footprint: {x: 4.5, y: 4}
+    footprint: {x: 8, y: 5}
     region: greenmarch
-  - kindId: house
-    position: {x: -771.566, y: 55.00539, z: 2566.0403}
-    yaw: -72.542175
-    footprint: {x: 6, y: 5}
-    region: greenmarch
-  - kindId: two-storey-house
-    position: {x: -758.71814, y: 55.289005, z: 2545.2273}
-    yaw: -72.54234
-    footprint: {x: 6, y: 6}
-    region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -846.027, y: 54.60642, z: 2556.4365}
-    yaw: 107.45766
+    position: {x: -833.05615, y: 55.140026, z: 2537.6812}
+    yaw: 107.45783
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -808.58563, y: 55.140026, z: 2577.1582}
+    yaw: -72.542175
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -759.1951, y: 55.289005, z: 2545.3772}
+    yaw: -72.54234
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -845.71344, y: 54.65494, z: 2556.5999}
+    yaw: 107.45766
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -763.9952, y: 55.530346, z: 2530.114}
+    yaw: -72.54234
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -842.0924, y: 53.2548, z: 2571.4475}
+    yaw: 107.45766
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -805.2591, y: 55.140026, z: 2538.245}
+    yaw: 11.140393
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
   - kindId: inn
     position: {x: -1761.5237, y: 45.167435, z: 527.1442}
     yaw: -179.89305
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: chapel
     position: {x: -1748.145, y: 46.514023, z: 520.6153}
     yaw: -121.362366
     footprint: {x: 6, y: 11}
     region: brokenstone
+    walkable: 0
   - kindId: smithy
     position: {x: -1752.5126, y: 45.093327, z: 485.3326}
     yaw: 7.4998465
     footprint: {x: 7, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: stables
     position: {x: -1748.8982, y: 45.98513, z: 497.46463}
     yaw: -172.50015
     footprint: {x: 11, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: barn
     position: {x: -1776.5281, y: 46.22511, z: 502.11072}
     yaw: -172.50015
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: workshop
     position: {x: -1777.2334, y: 46.048653, z: 489.0914}
     yaw: 7.4998465
     footprint: {x: 7, y: 5}
     region: brokenstone
-  - kindId: two-storey-house
-    position: {x: -1777.194, y: 46.31549, z: 536.1042}
+    walkable: 0
+  - kindId: smelter
+    position: {x: -1776.9327, y: 46.31549, z: 536.5305}
     yaw: 121.50011
+    footprint: {x: 7, y: 6}
+    region: brokenstone
+    walkable: 0
+  - kindId: warehouse
+    position: {x: -1792.6766, y: 46.02853, z: 512.7528}
+    yaw: 121.50011
+    footprint: {x: 10, y: 8}
+    region: brokenstone
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -1741.111, y: 45.589466, z: 483.83157}
+    yaw: 7.4998465
     footprint: {x: 6, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -1790.7789, y: 46.514023, z: 513.93555}
-    yaw: 121.50011
-    footprint: {x: 6, y: 6}
-    region: brokenstone
-  - kindId: house
-    position: {x: -1761.311, y: 46.514023, z: 538.0993}
+    position: {x: -1759.8397, y: 46.514023, z: 539.54333}
     yaw: -58.499893
-    footprint: {x: 6, y: 5}
+    footprint: {x: 6, y: 6}
     region: brokenstone
-  - kindId: long-house
-    position: {x: -1770.4977, y: 45.281082, z: 546.0746}
+    walkable: 0
+  - kindId: house
+    position: {x: -1770.4977, y: 45.618797, z: 546.0746}
     yaw: 121.50011
-    footprint: {x: 8, y: 5}
-    region: brokenstone
-  - kindId: long-house
-    position: {x: -1750.5792, y: 46.514023, z: 535.1303}
-    yaw: -154.18962
-    footprint: {x: 8, y: 5}
-    region: brokenstone
-  - kindId: small-cottage
-    position: {x: -1750.3209, y: 46.459824, z: 507.0699}
-    yaw: -64.42595
-    footprint: {x: 4.5, y: 4}
-    region: brokenstone
-  - kindId: long-house
-    position: {x: -1737.2123, y: 46.514023, z: 505.91302}
-    yaw: -74.97876
-    footprint: {x: 8, y: 5}
-    region: brokenstone
-  - kindId: small-cottage
-    position: {x: -1740.8875, y: 46.514023, z: 530.514}
-    yaw: -131.16866
-    footprint: {x: 4.5, y: 4}
-    region: brokenstone
-  - kindId: house
-    position: {x: -1730.5197, y: 46.514023, z: 515.6827}
-    yaw: -95.95774
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
+  - kindId: long-house
+    position: {x: -1749.6879, y: 46.514023, z: 534.6772}
+    yaw: -151.91597
+    footprint: {x: 8, y: 5}
+    region: brokenstone
+    walkable: 0
+  - kindId: long-house
+    position: {x: -1737.2068, y: 46.514023, z: 505.93356}
+    yaw: -75.027115
+    footprint: {x: 8, y: 5}
+    region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -1750.5367, y: 46.419186, z: 506.64035}
+    yaw: -62.21349
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
+  - kindId: long-house
+    position: {x: -1753.7151, y: 45.973137, z: 547.786}
+    yaw: -167.4985
+    footprint: {x: 8, y: 5}
+    region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -1734.4067, y: 46.514023, z: 516.52856}
+    yaw: -98.55679
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
   - kindId: house
-    position: {x: -1731.6632, y: 44.9489, z: 485.56024}
-    yaw: -48.028797
+    position: {x: -1733.6818, y: 46.514023, z: 526.4707}
+    yaw: -116.71572
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
+  - kindId: house
+    position: {x: -1729.9335, y: 45.416473, z: 487.6176}
+    yaw: -51.86048
+    footprint: {x: 6, y: 5}
+    region: brokenstone
+    walkable: 0
   - kindId: cottage
-    position: {x: -1741.6895, y: 45.526863, z: 481.58328}
-    yaw: -32.764828
+    position: {x: -1728.1831, y: 46.514023, z: 497.16486}
+    yaw: -65.396736
     footprint: {x: 5, y: 4.5}
     region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -1725.7598, y: 46.54308, z: 494.14084}
-    yaw: -62.91517
+    position: {x: -1738.1702, y: 46.543056, z: 545.1455}
+    yaw: -144.43578
     footprint: {x: 6, y: 6}
     region: brokenstone
+    walkable: 0
+  - kindId: mine
+    position: {x: -1723.046, y: 46.606144, z: 512.13385}
+    yaw: -91.87272
+    footprint: {x: 7, y: 5}
+    region: brokenstone
+    walkable: 0
   - kindId: inn
     position: {x: -2410.8452, y: 28.508009, z: 1207.923}
     yaw: 108.00001
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: chapel
     position: {x: -2381.3784, y: 28.44723, z: 1205.9624}
     yaw: -99.46591
     footprint: {x: 6, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: smithy
     position: {x: -2398.1836, y: 28.228054, z: 1231.1112}
     yaw: -160.49973
     footprint: {x: 7, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: stables
     position: {x: -2404.2415, y: 28.322054, z: 1219.9957}
     yaw: 19.50028
     footprint: {x: 11, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: barn
     position: {x: -2404.426, y: 28.508009, z: 1188.4167}
     yaw: 163.50006
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: workshop
     position: {x: -2399.7751, y: 28.508009, z: 1176.236}
     yaw: -16.499945
     footprint: {x: 7, y: 5}
     region: greenmarch
-  - kindId: small-cottage
-    position: {x: -2378.015, y: 28.454733, z: 1222.9082}
+    walkable: 0
+  - kindId: sawmill
+    position: {x: -2374.9219, y: 28.456398, z: 1223.4042}
     yaw: -160.49973
+    footprint: {x: 10, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: woodyard
+    position: {x: -2376.4795, y: 28.508009, z: 1182.0935}
+    yaw: -16.499945
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2381.9883, y: 28.508009, z: 1192.7686}
+    yaw: 163.50006
+    footprint: {x: 4.5, y: 2.6}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -2374.9958, y: 28.508009, z: 1195.57}
+    yaw: 163.50006
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -2378.7522, y: 28.508009, z: 1182.724}
-    yaw: -16.499945
+    position: {x: -2413.6594, y: 28.508009, z: 1184.3779}
+    yaw: 163.50006
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
-    position: {x: -2380.6511, y: 28.508009, z: 1194.4161}
-    yaw: 163.50006
+    position: {x: -2411.7605, y: 28.507837, z: 1172.6858}
+    yaw: -16.499945
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2369.0598, y: 28.508009, z: 1219.7369}
+    position: {x: -2408.6506, y: 28.503798, z: 1233.7571}
     yaw: -160.49973
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2410.2246, y: 28.508009, z: 1173.6622}
-    yaw: -16.499945
+    position: {x: -2416.0933, y: 28.508009, z: 1224.7231}
+    yaw: 19.50028
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -2409.024, y: 28.392986, z: 1234.9501}
-    yaw: -160.49973
+    position: {x: -2418.1956, y: 28.508009, z: 1197.2295}
+    yaw: 73.91475
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -2368.4714, y: 28.508009, z: 1184.987}
-    yaw: -16.499945
+    position: {x: -2427.9807, y: 28.508009, z: 1205.6681}
+    yaw: 94.20488
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2371.64, y: 28.508009, z: 1196.564}
-    yaw: 163.50006
+    position: {x: -2369.63, y: 28.508009, z: 1206.811}
+    yaw: -97.17955
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2415.266, y: 28.508009, z: 1183.6412}
-    yaw: 163.50006
+    position: {x: -2420.4805, y: 28.508009, z: 1217.373}
+    yaw: 120.64737
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -2391.4827, y: 28.121443, z: 1247.038}
-    yaw: -160.4997
+    position: {x: -2431.4805, y: 28.232813, z: 1215.5723}
+    yaw: 109.40257
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
-    position: {x: -2421.3586, y: 28.508009, z: 1209.3038}
-    yaw: 103.594986
+    position: {x: -2425.7693, y: 28.251915, z: 1225.1742}
+    yaw: 127.01603
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
-    position: {x: -2417.2366, y: 28.508009, z: 1194.5581}
-    yaw: 66.58434
+    position: {x: -2424.4546, y: 28.508009, z: 1188.8119}
+    yaw: 62.1643
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2343.2646, y: 32.859154, z: 1206.3804}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: greenmarch
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2343.2646, y: 33.182392, z: 1200.3804}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: greenmarch
+    walkable: 0
+  - kindId: stump
+    position: {x: -2348.436, y: 32.637558, z: 1189.2239}
+    yaw: 289.1521
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2341.459, y: 34.163574, z: 1172.6007}
+    yaw: 301.24887
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2342.419, y: 32.14609, z: 1237.501}
+    yaw: 101.04549
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2342.89, y: 33.650326, z: 1196.012}
+    yaw: 28.936079
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2340.0735, y: 32.162575, z: 1230.4109}
+    yaw: 148.72688
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2334.3584, y: 34.251488, z: 1188.8851}
+    yaw: 84.75223
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2329.8286, y: 33.047386, z: 1218.7152}
+    yaw: 308.58478
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2344.185, y: 33.543446, z: 1192.0931}
+    yaw: 57.68983
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2348.68, y: 32.882706, z: 1184.7777}
+    yaw: 270.9772
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2340.3862, y: 33.557373, z: 1202.8744}
+    yaw: 85.93186
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2337.4758, y: 33.523766, z: 1205.7391}
+    yaw: 279.48093
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: stump
+    position: {x: -2340.9106, y: 33.842033, z: 1188.6527}
+    yaw: 236.86493
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
   - kindId: inn
     position: {x: -3237.773, y: 18.447329, z: 569.9518}
     yaw: 141.13022
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: well
     position: {x: -3230.4766, y: 18.447329, z: 553.85034}
     yaw: 0
     footprint: {x: 2.4, y: 2.4}
     region: fenward
+    walkable: 0
   - kindId: chapel
     position: {x: -3223.5676, y: 18.447329, z: 573.39594}
     yaw: -161.50589
     footprint: {x: 6, y: 11}
     region: fenward
+    walkable: 0
   - kindId: smithy
     position: {x: -3217.6382, y: 18.447329, z: 551.31525}
     yaw: -1.636178
     footprint: {x: 7, y: 6}
     region: fenward
+    walkable: 0
   - kindId: stables
     position: {x: -3203.658, y: 18.447329, z: 569.722}
     yaw: -91.636345
     footprint: {x: 11, y: 5}
     region: fenward
+    walkable: 0
   - kindId: barn
     position: {x: -3254.4658, y: 18.447329, z: 548.26245}
     yaw: 88.363655
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: workshop
     position: {x: -3241.4998, y: 18.447329, z: 549.6333}
     yaw: -91.636345
     footprint: {x: 7, y: 5}
     region: fenward
-  - kindId: long-house
-    position: {x: -3203.101, y: 18.447329, z: 550.2299}
+    walkable: 0
+  - kindId: net-shed
+    position: {x: -3203.3796, y: 18.447329, z: 551.22235}
     yaw: -91.636345
-    footprint: {x: 8, y: 5}
+    footprint: {x: 6, y: 4.5}
     region: fenward
-  - kindId: long-house
-    position: {x: -3253.9946, y: 18.447329, z: 566.7835}
+    walkable: 0
+  - kindId: fish-racks
+    position: {x: -3252.4521, y: 18.447329, z: 565.32697}
     yaw: 88.363655
-    footprint: {x: 8, y: 5}
+    footprint: {x: 5, y: 2}
     region: fenward
-  - kindId: small-cottage
-    position: {x: -3215.1177, y: 18.447329, z: 568.1441}
+    walkable: 0
+  - kindId: fish-racks
+    position: {x: -3214.125, y: 18.447329, z: 568.4226}
     yaw: 88.363655
-    footprint: {x: 4.5, y: 4}
+    footprint: {x: 5, y: 2}
     region: fenward
+    walkable: 0
   - kindId: long-house
     position: {x: -3214.8108, y: 18.447329, z: 539.89136}
     yaw: 88.363655
     footprint: {x: 8, y: 5}
     region: fenward
-  - kindId: small-cottage
-    position: {x: -3241.6924, y: 18.447329, z: 538.8734}
-    yaw: -91.636345
-    footprint: {x: 4.5, y: 4}
-    region: fenward
-  - kindId: small-cottage
-    position: {x: -3203.2795, y: 18.447329, z: 538.9702}
-    yaw: -91.636345
-    footprint: {x: 4.5, y: 4}
-    region: fenward
-  - kindId: house
-    position: {x: -3254.3372, y: 18.39862, z: 578.7786}
+    walkable: 0
+  - kindId: long-house
+    position: {x: -3254.28, y: 18.432005, z: 576.7794}
     yaw: 88.363655
+    footprint: {x: 8, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -3203.3367, y: 18.447329, z: 540.9694}
+    yaw: -91.636345
+    footprint: {x: 4.5, y: 4}
+    region: fenward
+    walkable: 0
+  - kindId: long-house
+    position: {x: -3241.1428, y: 18.447329, z: 537.13837}
+    yaw: -91.636345
+    footprint: {x: 8, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -3242.8489, y: 18.447329, z: 579.3569}
+    yaw: -91.636345
+    footprint: {x: 4.5, y: 4}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -3252.631, y: 18.447329, z: 536.5601}
+    yaw: 88.363655
+    footprint: {x: 4.5, y: 4}
+    region: fenward
+    walkable: 0
+  - kindId: house
+    position: {x: -3204.0435, y: 16.973381, z: 583.2165}
+    yaw: -91.636345
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: cottage
-    position: {x: -3242.6064, y: 18.447329, z: 579.6139}
-    yaw: -91.636345
+    position: {x: -3215.8315, y: 18.447329, z: 584.3804}
+    yaw: 88.363655
     footprint: {x: 5, y: 4.5}
     region: fenward
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -3253.6091, y: 18.447329, z: 535.78186}
-    yaw: 88.363655
+    position: {x: -3259.4639, y: 18.447329, z: 565.6269}
+    yaw: -91.636314
     footprint: {x: 6, y: 6}
     region: fenward
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -3231.5579, y: 18.447329, z: 545.6545}
     yaw: 13.180817
     footprint: {x: 6, y: 6}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
     position: {x: -3222.1633, y: 18.447329, z: 531.8095}
     yaw: -13.449627
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -3234.4458, y: 18.447329, z: 531.6978}
-    yaw: 12.407148
+    position: {x: -3232.4785, y: 18.447329, z: 531.3396}
+    yaw: 8.23259
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -3247.5093, y: 4, z: 409.67337}
+    yaw: -174.00002
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -3240.9453, y: 4, z: 408.9835}
+    yaw: -174.00002
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -3290.7954, y: 4, z: 413.24786}
+    yaw: -158.00002
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -3284.6758, y: 4, z: 410.77545}
+    yaw: -158.00002
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
   - kindId: inn
     position: {x: 2498.3958, y: 23.181608, z: -2569.1946}
     yaw: 108.00001
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: chapel
     position: {x: 2508.0024, y: 23.181608, z: -2558.6584}
     yaw: 163.82469
     footprint: {x: 6, y: 11}
     region: riftlands
+    walkable: 0
   - kindId: smithy
     position: {x: 2507.8062, y: 23.181608, z: -2585.9785}
     yaw: -34.499817
     footprint: {x: 7, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: stables
     position: {x: 2497.5554, y: 23.181608, z: -2596.6638}
     yaw: 55.500175
     footprint: {x: 11, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: barn
     position: {x: 2485.4033, y: 23.181608, z: -2580.7478}
     yaw: 55.500175
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: workshop
     position: {x: 2529.202, y: 23.181608, z: -2574.9138}
     yaw: 55.500175
     footprint: {x: 7, y: 5}
     region: riftlands
-  - kindId: small-cottage
-    position: {x: 2537.9714, y: 23.181608, z: -2567.37}
+    walkable: 0
+  - kindId: granary
+    position: {x: 2539.2205, y: 23.181608, z: -2567.4216}
     yaw: -124.49983
-    footprint: {x: 4.5, y: 4}
+    footprint: {x: 6, y: 6}
     region: riftlands
-  - kindId: cottage
-    position: {x: 2526.4246, y: 23.181608, z: -2550.1277}
+    walkable: 0
+  - kindId: barn
+    position: {x: 2526.3218, y: 23.181608, z: -2547.7715}
     yaw: -124.49983
-    footprint: {x: 5, y: 4.5}
+    footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: small-cottage
     position: {x: 2517.2947, y: 23.181608, z: -2556.7058}
     yaw: 55.500175
     footprint: {x: 4.5, y: 4}
     region: riftlands
-  - kindId: house
-    position: {x: 2511.693, y: 23.181608, z: -2596.0479}
+    walkable: 0
+  - kindId: cottage
+    position: {x: 2511.2039, y: 23.181608, z: -2595.7773}
     yaw: -124.49983
-    footprint: {x: 6, y: 5}
+    footprint: {x: 5, y: 4.5}
     region: riftlands
-  - kindId: long-house
-    position: {x: 2544.7556, y: 23.181608, z: -2576.3582}
-    yaw: -124.49983
-    footprint: {x: 8, y: 5}
-    region: riftlands
-  - kindId: two-storey-house
-    position: {x: 2479.868, y: 23.181608, z: -2571.811}
-    yaw: 55.500175
-    footprint: {x: 6, y: 6}
-    region: riftlands
-  - kindId: long-house
-    position: {x: 2536.282, y: 23.181608, z: -2585.2153}
-    yaw: 55.500175
-    footprint: {x: 8, y: 5}
-    region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 2489.0496, y: 23.181608, z: -2563.9841}
+    position: {x: 2544.202, y: 23.181608, z: -2576.4353}
     yaw: -124.49983
     footprint: {x: 4.5, y: 4}
     region: riftlands
-  - kindId: cottage
-    position: {x: 2520.7605, y: 23.181608, z: -2541.8865}
-    yaw: -124.49983
-    footprint: {x: 5, y: 4.5}
-    region: riftlands
-  - kindId: cottage
-    position: {x: 2505.1248, y: 23.140633, z: -2607.2358}
+    walkable: 0
+  - kindId: house
+    position: {x: 2535.7156, y: 23.181608, z: -2584.3914}
     yaw: 55.500175
-    footprint: {x: 5, y: 4.5}
+    footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
+  - kindId: long-house
+    position: {x: 2478.5808, y: 23.181608, z: -2569.0557}
+    yaw: 55.500175
+    footprint: {x: 8, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2504.7898, y: 23.060177, z: -2608.0728}
+    yaw: 55.500175
+    footprint: {x: 6, y: 6}
+    region: riftlands
+    walkable: 0
   - kindId: long-house
     position: {x: 2481.8716, y: 22.568438, z: -2605.623}
     yaw: 55.499958
     footprint: {x: 8, y: 5}
     region: riftlands
-  - kindId: two-storey-house
-    position: {x: 2471.8306, y: 22.896013, z: -2591.896}
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 2473.0796, y: 23.0094, z: -2591.9478}
     yaw: 55.499958
+    footprint: {x: 4.5, y: 4}
+    region: riftlands
+    walkable: 0
+  - kindId: cottage
+    position: {x: 2553.1533, y: 23.43544, z: -2557.239}
+    yaw: -124.500046
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: cottage
+    position: {x: 2541.2588, y: 23.529053, z: -2539.9324}
+    yaw: -124.500046
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: long-house
+    position: {x: 2522.56, y: 23.181608, z: -2583.633}
+    yaw: -45.8215
+    footprint: {x: 8, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 2518.397, y: 23.181608, z: -2604.3506}
+    yaw: -11.126515
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: tower
     position: {x: 3517.741, y: 24.379875, z: -1929.242}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: riftlands
+    walkable: 0
   - kindId: tower
     position: {x: 3524.0852, y: 24.324488, z: -1955.382}
     yaw: 17.71628
     footprint: {x: 5.5, y: 5.5}
     region: riftlands
+    walkable: 0
   - kindId: tower
     position: {x: 3540.015, y: 24.379875, z: -1951.5159}
     yaw: -45.00002
     footprint: {x: 5.5, y: 5.5}
     region: riftlands
+    walkable: 0
   - kindId: tower
     position: {x: 3536.8596, y: 24.379875, z: -1926.8011}
     yaw: -149.55132
     footprint: {x: 5.5, y: 5.5}
     region: riftlands
+    walkable: 0
   - kindId: inn
     position: {x: 3550.404, y: 24.379875, z: -1918.7487}
     yaw: -116.99983
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: market-hall
     position: {x: 3546.556, y: 24.379875, z: -1942.0336}
     yaw: 63.00017
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: chapel
     position: {x: 3560.1309, y: 24.379875, z: -1933.4332}
     yaw: -116.99983
     footprint: {x: 6, y: 11}
     region: riftlands
+    walkable: 0
   - kindId: smithy
     position: {x: 3508.2512, y: 24.197054, z: -1962.6732}
     yaw: 63.00017
     footprint: {x: 7, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: stables
     position: {x: 3508.039, y: 24.356512, z: -1934.7233}
     yaw: -116.99983
     footprint: {x: 11, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: warehouse
     position: {x: 3496.2375, y: 24.324627, z: -1941.2975}
     yaw: 63.00017
     footprint: {x: 10, y: 8}
     region: riftlands
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: 3562.8972, y: 24.379875, z: -1944.3694}
     yaw: -116.99983
     footprint: {x: 6, y: 6}
     region: riftlands
-  - kindId: house
-    position: {x: 3534.0542, y: 24.379875, z: -1915.2948}
+    walkable: 0
+  - kindId: barn
+    position: {x: 3532.4822, y: 24.379875, z: -1914.4124}
     yaw: 63.00017
-    footprint: {x: 6, y: 5}
+    footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3552.6763, y: 24.379875, z: -1952.9442}
     yaw: 63.00017
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: house
     position: {x: 3513.9177, y: 24.379875, z: -1972.6927}
     yaw: 63.00017
     footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3525.0552, y: 24.379875, z: -1967.018}
     yaw: -116.99983
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: 3543.8381, y: 24.379875, z: -1908.0651}
+    yaw: -116.99983
+    footprint: {x: 6, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 3566.678, y: 24.142876, z: -1912.1404}
+    yaw: -116.99983
+    footprint: {x: 6, y: 6}
+    region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 3543.7334, y: 24.379875, z: -1908.9602}
+    position: {x: 3572.7104, y: 24.353674, z: -1926.1823}
     yaw: -116.99983
     footprint: {x: 4.5, y: 4}
     region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: 3565.7783, y: 24.165981, z: -1911.4764}
-    yaw: -116.99983
+    position: {x: 3492.8855, y: 24.02943, z: -1971.0635}
+    yaw: 63.00017
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: 3573.9417, y: 24.312057, z: -1926.3965}
-    yaw: -116.99983
+    position: {x: 3481.9983, y: 24.172756, z: -1950.7972}
+    yaw: 63.00017
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: cottage
-    position: {x: 3492.4272, y: 24.04403, z: -1969.6135}
-    yaw: 63.00017
-    footprint: {x: 5, y: 4.5}
-    region: riftlands
-  - kindId: cottage
-    position: {x: 3482.8933, y: 24.219202, z: -1950.9023}
-    yaw: 63.00017
-    footprint: {x: 5, y: 4.5}
-    region: riftlands
-  - kindId: house
-    position: {x: 3561.2385, y: 23.78657, z: -1902.5663}
+    position: {x: 3577.3594, y: 24.371548, z: -1934.756}
     yaw: -116.99983
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: cottage
+    position: {x: 3561.243, y: 23.9014, z: -1903.1252}
+    yaw: -116.99983
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: 3498.3333, y: 24.162794, z: -1981.7555}
+    yaw: 63.00017
     footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 3577.704, y: 24.38132, z: -1935.9833}
-    yaw: -116.99983
+    position: {x: 3478.2356, y: 24.241219, z: -1941.2104}
+    yaw: 63.00017
     footprint: {x: 4.5, y: 4}
     region: riftlands
+    walkable: 0
   - kindId: house
-    position: {x: 3496.9714, y: 24.161406, z: -1979.0825}
-    yaw: 63.00017
-    footprint: {x: 6, y: 5}
-    region: riftlands
-  - kindId: house
-    position: {x: 3477.9038, y: 24.225065, z: -1941.6602}
-    yaw: 63.00017
-    footprint: {x: 6, y: 5}
-    region: riftlands
-  - kindId: two-storey-house
     position: {x: 3544.382, y: 24.379875, z: -1959.9907}
     yaw: -38.328236
-    footprint: {x: 6, y: 6}
+    footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: house
     position: {x: 3511.2595, y: 24.379875, z: -1922.6422}
     yaw: 135.19156
     footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3520.3784, y: 24.379875, z: -1916.868}
     yaw: 160.12428
     footprint: {x: 6, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: house
     position: {x: 3532.931, y: 24.379875, z: -1974.1365}
     yaw: -6.846145
     footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 3553.1672, y: 24.379875, z: -1964.1702}
+    yaw: -45.59354
+    footprint: {x: 6, y: 6}
+    region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: 3545.0051, y: 24.379875, z: -1970.3107}
+    yaw: -28.315756
+    footprint: {x: 6, y: 5}
+    region: riftlands
+    walkable: 0
   - kindId: inn
     position: {x: 801.4713, y: 115.19795, z: -1774.7203}
     yaw: 61.227932
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: well
     position: {x: 810.7926, y: 115.19795, z: -1771.2087}
     yaw: 0
     footprint: {x: 2.4, y: 2.4}
     region: riftlands
+    walkable: 0
   - kindId: chapel
     position: {x: 809.9828, y: 115.19795, z: -1752.5664}
     yaw: 163.82469
     footprint: {x: 6, y: 11}
     region: riftlands
+    walkable: 0
   - kindId: smithy
     position: {x: 821.5904, y: 115.19795, z: -1778.5265}
     yaw: 21.356441
     footprint: {x: 7, y: 6}
     region: riftlands
+    walkable: 0
   - kindId: stables
     position: {x: 834.00226, y: 115.19795, z: -1786.6011}
     yaw: -68.64355
     footprint: {x: 11, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: barn
     position: {x: 793.4151, y: 115.19795, z: -1749.256}
     yaw: 111.35645
     footprint: {x: 9, y: 7}
     region: riftlands
+    walkable: 0
   - kindId: workshop
     position: {x: 840.9215, y: 115.19795, z: -1768.9056}
     yaw: -68.64355
     footprint: {x: 7, y: 5}
     region: riftlands
-  - kindId: house
-    position: {x: 829.56335, y: 115.19795, z: -1765.0012}
+    walkable: 0
+  - kindId: smelter
+    position: {x: 829.27985, y: 115.19795, z: -1764.3535}
     yaw: 111.35645
-    footprint: {x: 6, y: 5}
+    footprint: {x: 7, y: 6}
     region: riftlands
-  - kindId: house
-    position: {x: 820.095, y: 115.19795, z: -1789.216}
+    walkable: 0
+  - kindId: warehouse
+    position: {x: 817.96967, y: 115.19795, z: -1790.5323}
     yaw: 111.35645
-    footprint: {x: 6, y: 5}
+    footprint: {x: 10, y: 8}
     region: riftlands
-  - kindId: cottage
-    position: {x: 833.62, y: 115.19795, z: -1755.3134}
-    yaw: 111.35645
-    footprint: {x: 5, y: 4.5}
-    region: riftlands
+    walkable: 0
   - kindId: house
     position: {x: 845.10944, y: 115.18851, z: -1758.1953}
     yaw: -68.64355
     footprint: {x: 6, y: 5}
     region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: 833.9334, y: 115.19795, z: -1753.8252}
+    yaw: 111.35645
+    footprint: {x: 6, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: cottage
+    position: {x: 798.94934, y: 115.19795, z: -1738.5352}
+    yaw: 111.35645
+    footprint: {x: 5, y: 4.5}
+    region: riftlands
+    walkable: 0
+  - kindId: house
+    position: {x: 793.3228, y: 115.19795, z: -1785.19}
+    yaw: -68.64355
+    footprint: {x: 6, y: 5}
+    region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 793.8586, y: 115.19795, z: -1782.4465}
+    position: {x: 828.89343, y: 114.91605, z: -1798.2933}
     yaw: -68.64355
     footprint: {x: 4.5, y: 4}
     region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: 799.26276, y: 115.19795, z: -1737.0471}
-    yaw: 111.35645
+    position: {x: 802.34216, y: 115.19795, z: -1789.7966}
+    yaw: 28.473747
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: 801.47284, y: 115.19795, z: -1789.3025}
-    yaw: 30.747381
+    position: {x: 826.486, y: 115.19795, z: -1745.5562}
+    yaw: -151.22755
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: cottage
-    position: {x: 822.7912, y: 115.19795, z: -1758.1505}
-    yaw: -138.3824
+    position: {x: 822.0383, y: 115.19795, z: -1757.5316}
+    yaw: -142.78024
     footprint: {x: 5, y: 4.5}
     region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 818.97345, y: 115.19795, z: -1748.2365}
-    yaw: -166.61873
+    position: {x: 812.5748, y: 115.19795, z: -1740.2528}
+    yaw: 176.2786
     footprint: {x: 4.5, y: 4}
     region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: 814.50525, y: 115.19795, z: -1731.4452}
-    yaw: -179.76451
+    position: {x: 812.1628, y: 114.08507, z: -1803.7783}
+    yaw: 3.4741614
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 830.2098, y: 115.19795, z: -1745.2357}
-    yaw: -144.72258
+    position: {x: 839.4254, y: 115.19795, z: -1743.2924}
+    yaw: -134.16954
     footprint: {x: 4.5, y: 4}
     region: riftlands
+    walkable: 0
   - kindId: long-house
-    position: {x: 813.94495, y: 114.06161, z: -1803.8425}
-    yaw: 0.6512715
+    position: {x: 814.7565, y: 115.19795, z: -1731.4471}
+    yaw: -179.36688
     footprint: {x: 8, y: 5}
     region: riftlands
+    walkable: 0
+  - kindId: mine
+    position: {x: 867.5162, y: 105.89899, z: -1771.8728}
+    yaw: 108.17762
+    footprint: {x: 7, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: spoil-heap
+    position: {x: 866.29675, y: 103.87178, z: -1781.9977}
+    yaw: 108.17762
+    footprint: {x: 5, y: 5}
+    region: riftlands
+    walkable: 0
+  - kindId: spoil-heap
+    position: {x: 872.536, y: 107.20099, z: -1762.9957}
+    yaw: 108.17762
+    footprint: {x: 5, y: 5}
+    region: riftlands
+    walkable: 0
   - kindId: tower
     position: {x: 3171.2063, y: 56.52504, z: -547.3698}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: ashen
+    walkable: 0
   - kindId: tower
     position: {x: 3168.2864, y: 56.52504, z: -565.6107}
     yaw: 63.18913
     footprint: {x: 5.5, y: 5.5}
     region: ashen
+    walkable: 0
   - kindId: tower
     position: {x: 3193.4802, y: 56.52504, z: -569.6436}
     yaw: -45.00002
     footprint: {x: 5.5, y: 5.5}
     region: ashen
+    walkable: 0
   - kindId: tower
     position: {x: 3197.7341, y: 56.48839, z: -555.16235}
     yaw: -102.259544
     footprint: {x: 5.5, y: 5.5}
     region: ashen
+    walkable: 0
   - kindId: inn
     position: {x: 3160.157, y: 56.52504, z: -579.45935}
     yaw: 28.500107
     footprint: {x: 9, y: 7}
     region: ashen
+    walkable: 0
   - kindId: market-hall
     position: {x: 3176.8542, y: 56.52504, z: -588.5254}
     yaw: 28.500107
     footprint: {x: 9, y: 7}
     region: ashen
+    walkable: 0
   - kindId: chapel
     position: {x: 3188.3472, y: 55.876774, z: -526.4918}
     yaw: -151.4999
     footprint: {x: 6, y: 11}
     region: ashen
+    walkable: 0
   - kindId: smithy
     position: {x: 3180.5117, y: 56.33106, z: -539.8749}
     yaw: 28.500107
     footprint: {x: 7, y: 6}
     region: ashen
+    walkable: 0
   - kindId: stables
     position: {x: 3185.6938, y: 56.52504, z: -578.5322}
     yaw: -151.4999
     footprint: {x: 11, y: 5}
     region: ashen
+    walkable: 0
   - kindId: warehouse
     position: {x: 3208.723, y: 56.415913, z: -539.2619}
     yaw: -151.4999
     footprint: {x: 10, y: 8}
     region: ashen
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: 3179.2449, y: 56.52504, z: -524.3945}
     yaw: -151.4999
     footprint: {x: 6, y: 6}
     region: ashen
+    walkable: 0
+  - kindId: barn
+    position: {x: 3156.2913, y: 56.52504, z: -561.42993}
+    yaw: -151.4999
+    footprint: {x: 9, y: 7}
+    region: ashen
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: 3172.1628, y: 56.52504, z: -535.34186}
+    position: {x: 3170.4053, y: 56.52504, z: -534.3875}
     yaw: 28.500107
     footprint: {x: 6, y: 6}
     region: ashen
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 3188.0781, y: 56.52504, z: -594.0505}
+    yaw: 28.500107
+    footprint: {x: 6, y: 6}
+    region: ashen
+    walkable: 0
   - kindId: long-house
-    position: {x: 3156.2537, y: 56.52504, z: -562.54736}
-    yaw: -151.4999
+    position: {x: 3210.1907, y: 56.52504, z: -555.42035}
+    yaw: 28.500107
     footprint: {x: 8, y: 5}
     region: ashen
+    walkable: 0
   - kindId: house
-    position: {x: 3188.3167, y: 56.52504, z: -593.6111}
+    position: {x: 3149.6487, y: 56.52504, z: -572.61597}
     yaw: 28.500107
     footprint: {x: 6, y: 5}
     region: ashen
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: 3209.0732, y: 56.52504, z: -555.3826}
-    yaw: 28.500107
-    footprint: {x: 6, y: 6}
-    region: ashen
-  - kindId: two-storey-house
-    position: {x: 3149.4102, y: 56.52504, z: -573.05536}
-    yaw: 28.500107
-    footprint: {x: 6, y: 6}
-    region: ashen
-  - kindId: cottage
-    position: {x: 3196.9993, y: 56.52504, z: -584.955}
+    position: {x: 3196.0388, y: 56.52504, z: -583.5802}
     yaw: -151.4999
-    footprint: {x: 5, y: 4.5}
+    footprint: {x: 6, y: 6}
     region: ashen
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3153.1248, y: 56.52504, z: -595.5544}
     yaw: 28.500107
     footprint: {x: 6, y: 6}
     region: ashen
-  - kindId: small-cottage
-    position: {x: 3167.004, y: 56.44496, z: -601.9523}
+    walkable: 0
+  - kindId: cottage
+    position: {x: 3167.1042, y: 56.412548, z: -602.29126}
     yaw: 28.500107
-    footprint: {x: 4.5, y: 4}
+    footprint: {x: 5, y: 4.5}
     region: ashen
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3195.7432, y: 55.4579, z: -512.8702}
     yaw: -151.49995
     footprint: {x: 6, y: 6}
     region: ashen
-  - kindId: house
-    position: {x: 3214.8386, y: 55.938023, z: -523.8071}
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 3213.9407, y: 56.165516, z: -523.8886}
     yaw: -151.4999
-    footprint: {x: 6, y: 5}
+    footprint: {x: 4.5, y: 4}
     region: ashen
+    walkable: 0
   - kindId: two-storey-house
     position: {x: 3145.2153, y: 56.5296, z: -591.2599}
     yaw: 28.500107
     footprint: {x: 6, y: 6}
     region: ashen
+    walkable: 0
   - kindId: house
-    position: {x: 3175.7732, y: 55.80964, z: -607.28253}
+    position: {x: 3176.2124, y: 55.761303, z: -607.5211}
     yaw: 28.500107
     footprint: {x: 6, y: 5}
     region: ashen
-  - kindId: cottage
-    position: {x: 3186.1577, y: 56.528374, z: -508.51907}
-    yaw: -151.49995
-    footprint: {x: 5, y: 4.5}
-    region: ashen
+    walkable: 0
   - kindId: two-storey-house
+    position: {x: 3187.8337, y: 56.446533, z: -508.5757}
+    yaw: -151.49995
+    footprint: {x: 6, y: 6}
+    region: ashen
+    walkable: 0
+  - kindId: house
     position: {x: 3163.5398, y: 56.52504, z: -542.0316}
     yaw: 131.22392
-    footprint: {x: 6, y: 6}
+    footprint: {x: 6, y: 5}
     region: ashen
-  - kindId: two-storey-house
-    position: {x: 3205.6895, y: 56.52504, z: -567.4483}
-    yaw: -69.04321
-    footprint: {x: 6, y: 6}
-    region: ashen
+    walkable: 0
   - kindId: cottage
-    position: {x: 3159.329, y: 56.52504, z: -553.75287}
-    yaw: 101.670975
+    position: {x: 3204.2888, y: 56.52504, z: -566.9118}
+    yaw: -69.04321
     footprint: {x: 5, y: 4.5}
     region: ashen
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 3208.0833, y: 56.52504, z: -580.72046}
+    yaw: -49.205696
+    footprint: {x: 6, y: 6}
+    region: ashen
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 3213.7058, y: 56.52504, z: -571.6364}
+    yaw: -67.28376
+    footprint: {x: 6, y: 6}
+    region: ashen
+    walkable: 0
+  - kindId: cottage
+    position: {x: 3159.8787, y: 56.52504, z: -551.6079}
+    yaw: 107.07156
+    footprint: {x: 5, y: 4.5}
+    region: ashen
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 3205.7368, y: 56.52504, z: -577.68494}
-    yaw: -50.654896
+    position: {x: 3219.676, y: 56.52504, z: -564.10394}
+    yaw: -81.47326
     footprint: {x: 4.5, y: 4}
     region: ashen
+    walkable: 0
   - kindId: keep
     position: {x: 4048.68, y: 23.233326, z: 1629.4576}
     yaw: 0
     footprint: {x: 11, y: 11}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 4037.543, y: 23.233326, z: 1640.5946}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 4037.543, y: 23.233326, z: 1618.3207}
     yaw: 44.999992
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 4059.817, y: 23.233326, z: 1618.3207}
     yaw: -45.00002
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 4059.817, y: 23.233326, z: 1640.5946}
     yaw: -135
     footprint: {x: 5.5, y: 5.5}
     region: saltreach
+    walkable: 0
   - kindId: inn
     position: {x: 4048.6934, y: 23.233326, z: 1611.9576}
     yaw: -0.04357729
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: chapel
     position: {x: 4048.368, y: 23.233326, z: 1647.955}
     yaw: 179.03387
     footprint: {x: 6, y: 11}
     region: saltreach
+    walkable: 0
   - kindId: market-hall
     position: {x: 4078.4167, y: 23.233326, z: 1636.3118}
     yaw: -84.84137
     footprint: {x: 9, y: 7}
     region: saltreach
+    walkable: 0
   - kindId: smithy
     position: {x: 4019.5312, y: 23.233326, z: 1623.5546}
     yaw: 95.15863
     footprint: {x: 7, y: 6}
     region: saltreach
+    walkable: 0
   - kindId: stables
     position: {x: 4075.6223, y: 23.233326, z: 1616.4827}
     yaw: -84.84137
     footprint: {x: 11, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: warehouse
     position: {x: 4020.1985, y: 23.233326, z: 1642.0695}
     yaw: 95.15863
     footprint: {x: 10, y: 8}
     region: saltreach
+    walkable: 0
+  - kindId: granary
+    position: {x: 4018.497, y: 23.233326, z: 1612.1012}
+    yaw: 95.15863
+    footprint: {x: 6, y: 6}
+    region: saltreach
+    walkable: 0
+  - kindId: barn
+    position: {x: 4079.6755, y: 23.233326, z: 1650.255}
+    yaw: -84.84137
+    footprint: {x: 9, y: 7}
+    region: saltreach
+    walkable: 0
   - kindId: long-house
-    position: {x: 4018.9053, y: 23.233326, z: 1611.0602}
+    position: {x: 4066.6833, y: 23.233326, z: 1650.9259}
     yaw: 95.15863
     footprint: {x: 8, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 4030.516, y: 23.233326, z: 1611.7692}
+    position: {x: 4030.3362, y: 23.233326, z: 1609.7772}
     yaw: -84.84137
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 4077.9792, y: 23.233326, z: 1648.149}
-    yaw: -84.84137
-    footprint: {x: 4.5, y: 4}
-    region: saltreach
-  - kindId: two-storey-house
-    position: {x: 4066.0952, y: 23.233326, z: 1649.975}
+    position: {x: 4063.2024, y: 23.233326, z: 1606.8102}
     yaw: 95.15863
+    footprint: {x: 4.5, y: 4}
+    region: saltreach
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 4035.2207, y: 23.233326, z: 1652.7621}
+    yaw: -84.84137
     footprint: {x: 6, y: 6}
     region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 4062.6372, y: 23.233326, z: 1606.1082}
+    position: {x: 4022.8616, y: 23.233326, z: 1654.882}
     yaw: 95.15863
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 4034.1575, y: 23.233326, z: 1652.1051}
+    position: {x: 4073.978, y: 23.233326, z: 1603.8292}
     yaw: -84.84137
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: 4022.3635, y: 23.233326, z: 1654.927}
-    yaw: 95.15863
+    position: {x: 4095.7107, y: 22.924665, z: 1633.2444}
+    yaw: -84.84137
     footprint: {x: 6, y: 6}
     region: saltreach
-  - kindId: house
-    position: {x: 4074.4084, y: 23.233326, z: 1603.0374}
-    yaw: -84.84137
-    footprint: {x: 6, y: 5}
-    region: saltreach
-  - kindId: cottage
-    position: {x: 4094.919, y: 23.085625, z: 1632.8138}
-    yaw: -84.84137
-    footprint: {x: 5, y: 4.5}
-    region: saltreach
+    walkable: 0
   - kindId: house
     position: {x: 4002.1472, y: 23.135777, z: 1625.6259}
     yaw: 95.15863
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
+  - kindId: cottage
+    position: {x: 4093.5703, y: 23.097723, z: 1617.8746}
+    yaw: -84.84137
+    footprint: {x: 5, y: 4.5}
+    region: saltreach
+    walkable: 0
+  - kindId: house
+    position: {x: 4003.5857, y: 23.191496, z: 1641.5612}
+    yaw: 95.15863
+    footprint: {x: 6, y: 5}
+    region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 4093.3438, y: 23.135363, z: 1618.1461}
+    position: {x: 4092.4446, y: 22.875818, z: 1608.1865}
     yaw: -84.84137
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
   - kindId: long-house
-    position: {x: 4003.6758, y: 23.1915, z: 1642.557}
+    position: {x: 4004.6648, y: 23.216553, z: 1653.5125}
     yaw: 95.15863
     footprint: {x: 8, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 4092.92, y: 22.707605, z: 1607.8927}
+    position: {x: 4096.2017, y: 22.72927, z: 1644.2449}
     yaw: -84.84137
     footprint: {x: 6, y: 5}
     region: saltreach
+    walkable: 0
   - kindId: house
-    position: {x: 4096.112, y: 22.761011, z: 1643.2489}
-    yaw: -84.84137
+    position: {x: 4001.1582, y: 22.851463, z: 1614.6704}
+    yaw: 95.15863
     footprint: {x: 6, y: 5}
     region: saltreach
-  - kindId: small-cottage
-    position: {x: 4001.7234, y: 22.98677, z: 1615.3726}
-    yaw: 95.15863
-    footprint: {x: 4.5, y: 4}
-    region: saltreach
-  - kindId: cottage
-    position: {x: 4004.9585, y: 23.237358, z: 1653.988}
-    yaw: 95.15863
-    footprint: {x: 5, y: 4.5}
-    region: saltreach
+    walkable: 0
   - kindId: small-cottage
     position: {x: 4059.0425, y: 23.233326, z: 1657.8774}
     yaw: -159.96706
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
+  - kindId: cottage
+    position: {x: 4036.4866, y: 23.233326, z: 1600.4133}
+    yaw: 22.773573
+    footprint: {x: 5, y: 4.5}
+    region: saltreach
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 4034.9832, y: 23.233326, z: 1602.4862}
-    yaw: 26.92253
+    position: {x: 4050.565, y: 23.233326, z: 1659.6488}
+    yaw: -176.42723
     footprint: {x: 4.5, y: 4}
     region: saltreach
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 4033.6777, y: 23.233326, z: 1664.0986}
+    yaw: 156.58383
+    footprint: {x: 4.5, y: 4}
+    region: saltreach
+    walkable: 0
   - kindId: tower
     position: {x: 452.67416, y: 61.00843, z: 1403.4598}
     yaw: 105.897385
     footprint: {x: 5.5, y: 5.5}
     region: brokenstone
+    walkable: 0
   - kindId: tower
     position: {x: 456.68484, y: 61.334198, z: 1388.0087}
     yaw: 44.999992
     footprint: {x: 5.5, y: 5.5}
     region: brokenstone
+    walkable: 0
   - kindId: tower
     position: {x: 481.6461, y: 61.334198, z: 1391.599}
     yaw: -61.370235
     footprint: {x: 5.5, y: 5.5}
     region: brokenstone
+    walkable: 0
   - kindId: tower
     position: {x: 478.9587, y: 61.334198, z: 1410.2826}
     yaw: -135
     footprint: {x: 5.5, y: 5.5}
     region: brokenstone
+    walkable: 0
   - kindId: inn
     position: {x: 466.6304, y: 61.334198, z: 1381.4304}
     yaw: 151.49995
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: market-hall
     position: {x: 473.31064, y: 61.334198, z: 1369.127}
     yaw: -28.500057
     footprint: {x: 9, y: 7}
     region: brokenstone
+    walkable: 0
   - kindId: chapel
     position: {x: 489.64426, y: 61.334198, z: 1375.7196}
     yaw: -28.500057
     footprint: {x: 6, y: 11}
     region: brokenstone
+    walkable: 0
   - kindId: smithy
     position: {x: 469.65338, y: 60.78122, z: 1417.7775}
     yaw: -28.500057
     footprint: {x: 7, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: stables
     position: {x: 465.44653, y: 60.428307, z: 1429.717}
     yaw: 151.49995
     footprint: {x: 11, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: warehouse
     position: {x: 441.44214, y: 61.018845, z: 1418.3905}
     yaw: 151.49995
     footprint: {x: 10, y: 8}
     region: brokenstone
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: 498.11832, y: 61.334198, z: 1383.1654}
     yaw: -28.500057
     footprint: {x: 6, y: 6}
     region: brokenstone
-  - kindId: long-house
-    position: {x: 493.91147, y: 61.334198, z: 1395.105}
+    walkable: 0
+  - kindId: barn
+    position: {x: 493.87372, y: 61.334198, z: 1396.2223}
     yaw: 151.49995
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 457.64142, y: 61.334198, z: 1375.9807}
+    yaw: 151.49995
+    footprint: {x: 6, y: 6}
+    region: brokenstone
+    walkable: 0
+  - kindId: long-house
+    position: {x: 439.97446, y: 61.334198, z: 1402.2319}
+    yaw: -28.500057
     footprint: {x: 8, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: house
-    position: {x: 440.85327, y: 61.334198, z: 1402.7091}
+    position: {x: 479.52118, y: 61.334198, z: 1423.7042}
     yaw: -28.500057
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: cottage
-    position: {x: 478.96252, y: 61.334198, z: 1423.6853}
+    position: {x: 462.1684, y: 61.334198, z: 1364.4995}
     yaw: -28.500057
     footprint: {x: 5, y: 4.5}
     region: brokenstone
-  - kindId: long-house
-    position: {x: 455.24356, y: 61.334198, z: 1374.1099}
-    yaw: 151.49995
-    footprint: {x: 8, y: 5}
-    region: brokenstone
-  - kindId: small-cottage
-    position: {x: 462.2688, y: 61.334198, z: 1364.8385}
-    yaw: -28.500057
-    footprint: {x: 4.5, y: 4}
-    region: brokenstone
+    walkable: 0
   - kindId: long-house
     position: {x: 481.86172, y: 61.334198, z: 1354.4255}
     yaw: -28.500057
     footprint: {x: 8, y: 5}
     region: brokenstone
-  - kindId: house
-    position: {x: 496.80164, y: 61.334198, z: 1362.5372}
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 495.90396, y: 61.334198, z: 1362.6188}
     yaw: -28.500057
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
+  - kindId: long-house
+    position: {x: 455.53946, y: 60.08739, z: 1444.8201}
+    yaw: 151.49995
+    footprint: {x: 8, y: 5}
+    region: brokenstone
+    walkable: 0
+  - kindId: house
+    position: {x: 435.32666, y: 60.617565, z: 1433.8453}
+    yaw: 151.49995
     footprint: {x: 6, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 454.24008, y: 60.164814, z: 1443.5455}
-    yaw: 151.49995
-    footprint: {x: 4.5, y: 4}
-    region: brokenstone
-  - kindId: long-house
-    position: {x: 434.44785, y: 60.617565, z: 1433.3682}
-    yaw: 151.49995
-    footprint: {x: 8, y: 5}
-    region: brokenstone
-  - kindId: two-storey-house
-    position: {x: 461.01318, y: 60.18872, z: 1448.361}
-    yaw: 151.49995
-    footprint: {x: 6, y: 6}
-    region: brokenstone
-  - kindId: small-cottage
-    position: {x: 505.57092, y: 61.353794, z: 1367.8676}
+    position: {x: 504.25272, y: 61.342415, z: 1367.1519}
     yaw: -28.500057
     footprint: {x: 4.5, y: 4}
     region: brokenstone
-  - kindId: small-cottage
-    position: {x: 471.73648, y: 61.371994, z: 1349.497}
+    walkable: 0
+  - kindId: long-house
+    position: {x: 470.43713, y: 61.371998, z: 1348.2224}
     yaw: -28.500057
-    footprint: {x: 4.5, y: 4}
+    footprint: {x: 8, y: 5}
     region: brokenstone
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: 425.4211, y: 60.261005, z: 1429.0359}
+    yaw: 151.49995
+    footprint: {x: 6, y: 6}
+    region: brokenstone
+    walkable: 0
   - kindId: small-cottage
-    position: {x: 465.6089, y: 61.334198, z: 1358.6868}
+    position: {x: 465.6647, y: 60.265213, z: 1449.7487}
     yaw: 151.49995
     footprint: {x: 4.5, y: 4}
     region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 429.16968, y: 61.329865, z: 1417.4165}
+    yaw: -28.500057
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: 473.54993, y: 61.325096, z: 1441.5132}
+    yaw: -28.500057
+    footprint: {x: 4.5, y: 4}
+    region: brokenstone
+    walkable: 0
   - kindId: long-house
-    position: {x: 440.8939, y: 61.334198, z: 1391.4717}
-    yaw: 74.09351
+    position: {x: 441.18506, y: 61.334198, z: 1390.5151}
+    yaw: 72.04724
     footprint: {x: 8, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: long-house
-    position: {x: 488.2257, y: 61.334198, z: 1418.3206}
-    yaw: -133.22148
+    position: {x: 488.89737, y: 61.334198, z: 1417.5798}
+    yaw: -131.17522
     footprint: {x: 8, y: 5}
     region: brokenstone
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: 491.42593, y: 61.334198, z: 1407.3823}
-    yaw: -109.23656
+    position: {x: 499.91684, y: 61.334198, z: 1410.3665}
+    yaw: -109.270256
     footprint: {x: 6, y: 6}
     region: brokenstone
+    walkable: 0
   - kindId: cottage
-    position: {x: 442.56863, y: 61.334198, z: 1380.3167}
-    yaw: 53.291485
+    position: {x: 490.30243, y: 61.334198, z: 1405.9918}
+    yaw: -106.93752
     footprint: {x: 5, y: 4.5}
     region: brokenstone
+    walkable: 0
   - kindId: inn
     position: {x: -2831.8447, y: 54.046673, z: -1524.7424}
     yaw: 148.92557
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: chapel
     position: {x: -2808.6204, y: 53.92846, z: -1538.7372}
     yaw: -84.86826
     footprint: {x: 6, y: 11}
     region: fenward
+    walkable: 0
   - kindId: smithy
     position: {x: -2849.9573, y: 54.119946, z: -1526.8329}
     yaw: 90
     footprint: {x: 7, y: 6}
     region: fenward
+    walkable: 0
   - kindId: stables
     position: {x: -2849.4573, y: 54.119946, z: -1549.8329}
     yaw: 90
     footprint: {x: 11, y: 5}
     region: fenward
+    walkable: 0
   - kindId: barn
     position: {x: -2836.4573, y: 54.119946, z: -1548.8329}
     yaw: -90
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: workshop
     position: {x: -2818.6372, y: 53.965378, z: -1510.6177}
     yaw: -145.4999
     footprint: {x: 7, y: 5}
     region: fenward
-  - kindId: two-storey-house
-    position: {x: -2799.8113, y: 54.063435, z: -1522.9497}
+    walkable: 0
+  - kindId: net-shed
+    position: {x: -2800.236, y: 54.06344, z: -1523.5677}
     yaw: -145.4999
+    footprint: {x: 6, y: 4.5}
+    region: fenward
+    walkable: 0
+  - kindId: fish-racks
+    position: {x: -2826.904, y: 54.119946, z: -1506.7561}
+    yaw: -145.4999
+    footprint: {x: 5, y: 2}
+    region: fenward
+    walkable: 0
+  - kindId: fish-racks
+    position: {x: -2793.939, y: 54.119946, z: -1529.4124}
+    yaw: -145.4999
+    footprint: {x: 5, y: 2}
+    region: fenward
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -2849.9573, y: 54.119946, z: -1515.3329}
+    yaw: 90
     footprint: {x: 6, y: 6}
     region: fenward
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -2792.394, y: 54.088116, z: -1528.0474}
-    yaw: -145.4999
-    footprint: {x: 6, y: 6}
-    region: fenward
-  - kindId: small-cottage
-    position: {x: -2837.9573, y: 54.119946, z: -1516.0829}
+    position: {x: -2836.9573, y: 54.119946, z: -1561.3329}
     yaw: -90
+    footprint: {x: 6, y: 6}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -2835.6584, y: 54.119946, z: -1512.8734}
+    yaw: 34.50011
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2848.9573, y: 54.119946, z: -1516.0829}
+    position: {x: -2795.6885, y: 54.119946, z: -1540.3441}
+    yaw: 34.50011
+    footprint: {x: 4.5, y: 4}
+    region: fenward
+    walkable: 0
+  - kindId: house
+    position: {x: -2867.4573, y: 54.55079, z: -1527.3329}
+    yaw: 90
+    footprint: {x: 6, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -2866.9573, y: 54.534637, z: -1546.5829}
     yaw: 90
     footprint: {x: 4.5, y: 4}
     region: fenward
-  - kindId: house
-    position: {x: -2828.1147, y: 54.119946, z: -1504.104}
-    yaw: -145.4999
-    footprint: {x: 6, y: 5}
-    region: fenward
-  - kindId: small-cottage
-    position: {x: -2837.9573, y: 54.119946, z: -1560.5829}
-    yaw: -90
-    footprint: {x: 4.5, y: 4}
-    region: fenward
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -2822.3381, y: 54.119946, z: -1550.3926}
     yaw: -8.36018
     footprint: {x: 6, y: 6}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
     position: {x: -2807.709, y: 54.119946, z: -1548.4753}
     yaw: -56.046543
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
   - kindId: long-house
     position: {x: -2811.5881, y: 54.119946, z: -1559.1167}
     yaw: -30.181593
     footprint: {x: 8, y: 5}
     region: fenward
+    walkable: 0
   - kindId: cottage
-    position: {x: -2829.795, y: 54.119946, z: -1565.4937}
-    yaw: 11.124712
+    position: {x: -2827.8206, y: 54.119946, z: -1565.8108}
+    yaw: 7.1319737
     footprint: {x: 5, y: 4.5}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2797.0405, y: 54.119946, z: -1540.9027}
-    yaw: -82.527596
+    position: {x: -2799.2139, y: 54.119946, z: -1548.5724}
+    yaw: -65.82936
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2795.9553, y: 54.119946, z: -1550.4641}
-    yaw: -65.110245
+    position: {x: -2829.9844, y: 54.17526, z: -1497.543}
+    yaw: 171.80954
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -2734.4744, y: 37.58849, z: -1628.6229}
+    yaw: 134
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: boat
+    position: {x: -2729.8894, y: 38.246613, z: -1623.8754}
+    yaw: 134
+    footprint: {x: 2.2, y: 5}
+    region: fenward
+    walkable: 0
   - kindId: tower
     position: {x: -2142.3252, y: 61.472637, z: -224.9329}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: fenward
+    walkable: 0
   - kindId: tower
     position: {x: -2145.245, y: 61.472637, z: -243.17383}
     yaw: 63.18913
     footprint: {x: 5.5, y: 5.5}
     region: fenward
+    walkable: 0
   - kindId: tower
     position: {x: -2125.696, y: 61.301693, z: -221.30846}
     yaw: -159.59158
     footprint: {x: 5.5, y: 5.5}
     region: fenward
+    walkable: 0
   - kindId: tower
     position: {x: -2122.5776, y: 61.472637, z: -249.25778}
     yaw: -33.140842
     footprint: {x: 5.5, y: 5.5}
     region: fenward
+    walkable: 0
   - kindId: inn
     position: {x: -2150.451, y: 61.472637, z: -260.60944}
     yaw: 16.500004
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: market-hall
     position: {x: -2109.964, y: 60.721634, z: -213.20525}
     yaw: -115.50026
     footprint: {x: 9, y: 7}
     region: fenward
+    walkable: 0
   - kindId: chapel
     position: {x: -2128.4868, y: 61.472637, z: -269.20142}
     yaw: 16.500004
     footprint: {x: 6, y: 11}
     region: fenward
+    walkable: 0
   - kindId: smithy
     position: {x: -2105.91, y: 61.355545, z: -254.22215}
     yaw: -77.999985
     footprint: {x: 7, y: 6}
     region: fenward
+    walkable: 0
   - kindId: stables
     position: {x: -2095.0508, y: 60.306343, z: -204.98398}
     yaw: -115.50026
     footprint: {x: 11, y: 5}
     region: fenward
+    walkable: 0
   - kindId: warehouse
     position: {x: -2156.1848, y: 61.47359, z: -278.20563}
     yaw: 16.500004
     footprint: {x: 10, y: 8}
     region: fenward
-  - kindId: long-house
-    position: {x: -2131.7883, y: 61.49478, z: -283.86777}
+    walkable: 0
+  - kindId: sawmill
+    position: {x: -2131.1133, y: 61.5083, z: -285.1106}
     yaw: 16.500004
+    footprint: {x: 10, y: 7}
+    region: fenward
+    walkable: 0
+  - kindId: woodyard
+    position: {x: -2088.0222, y: 61.109093, z: -259.04666}
+    yaw: -77.999985
+    footprint: {x: 9, y: 7}
+    region: fenward
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2108.566, y: 61.472637, z: -201.73592}
+    yaw: 64.49974
+    footprint: {x: 4.5, y: 2.6}
+    region: fenward
+    walkable: 0
+  - kindId: long-house
+    position: {x: -2118.792, y: 61.472637, z: -275.20206}
+    yaw: -163.5
     footprint: {x: 8, y: 5}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2088.6882, y: 61.201427, z: -257.37152}
-    yaw: -77.999985
+    position: {x: -2102.9211, y: 61.472637, z: -266.61438}
+    yaw: 102.000015
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2109.972, y: 61.472637, z: -201.5756}
-    yaw: 64.49974
-    footprint: {x: 6, y: 5}
-    region: fenward
-  - kindId: house
-    position: {x: -2119.7507, y: 61.472637, z: -274.91806}
+    position: {x: -2163.8564, y: 61.472637, z: -261.85333}
     yaw: -163.5
     footprint: {x: 6, y: 5}
     region: fenward
-  - kindId: cottage
-    position: {x: -2122.6084, y: 61.542717, z: -286.3262}
-    yaw: 16.500004
-    footprint: {x: 5, y: 4.5}
-    region: fenward
-  - kindId: long-house
-    position: {x: -2143.3867, y: 61.472637, z: -210.86679}
-    yaw: 154.17242
-    footprint: {x: 8, y: 5}
-    region: fenward
-  - kindId: long-house
-    position: {x: -2129.311, y: 61.472637, z: -208.13283}
-    yaw: -176.15607
-    footprint: {x: 8, y: 5}
-    region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2150.458, y: 61.472637, z: -220.14264}
-    yaw: 129.57504
+    position: {x: -2142.0798, y: 61.472637, z: -213.56711}
+    yaw: 154.17242
     footprint: {x: 6, y: 5}
     region: fenward
-  - kindId: small-cottage
-    position: {x: -2153.9058, y: 61.472637, z: -237.28427}
-    yaw: 86.94
-    footprint: {x: 4.5, y: 4}
-    region: fenward
-  - kindId: long-house
-    position: {x: -2163.4133, y: 61.472637, z: -258.0366}
-    yaw: 55.719154
-    footprint: {x: 8, y: 5}
-    region: fenward
+    walkable: 0
   - kindId: cottage
-    position: {x: -2162.048, y: 61.472637, z: -242.38753}
-    yaw: 78.43021
+    position: {x: -2153.2673, y: 61.472637, z: -228.02254}
+    yaw: 110.02551
     footprint: {x: 5, y: 4.5}
     region: fenward
+    walkable: 0
+  - kindId: long-house
+    position: {x: -2130.0308, y: 61.472637, z: -208.09377}
+    yaw: -177.63103
+    footprint: {x: 8, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: long-house
+    position: {x: -2158.6355, y: 61.472637, z: -241.6056}
+    yaw: 78.597145
+    footprint: {x: 8, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: house
+    position: {x: -2164.7703, y: 61.472637, z: -230.75488}
+    yaw: 98.993484
+    footprint: {x: 6, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -2155.3208, y: 61.472637, z: -217.83023}
+    yaw: 127.08235
+    footprint: {x: 4.5, y: 4}
+    region: fenward
+    walkable: 0
+  - kindId: long-house
+    position: {x: -2169.7378, y: 61.472637, z: -241.97968}
+    yaw: 81.28414
+    footprint: {x: 8, y: 5}
+    region: fenward
+    walkable: 0
+  - kindId: cottage
+    position: {x: -2167.506, y: 61.472637, z: -220.53723}
+    yaw: 113.15566
+    footprint: {x: 5, y: 4.5}
+    region: fenward
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -2165.0564, y: 61.472637, z: -233.07913}
-    yaw: 95.04637
+    position: {x: -2151.1316, y: 61.472637, z: -208.53319}
+    yaw: 144.08632
     footprint: {x: 6, y: 6}
     region: fenward
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -2166.6638, y: 61.472637, z: -223.16455}
-    yaw: 109.990364
+    position: {x: -2145.347, y: 61.472637, z: -201.07568}
+    yaw: 157.97153
     footprint: {x: 4.5, y: 4}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2159.4204, y: 61.472637, z: -217.12411}
-    yaw: 123.86425
+    position: {x: -2088.232, y: 60.977142, z: -234.12949}
+    yaw: -92.58633
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2097.421, y: 60.65305, z: -232.09993}
-    yaw: -96.70526
+    position: {x: -2117.0127, y: 61.46882, z: -195.4736}
+    yaw: -160.75166
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2105.1372, y: 61.472637, z: -270.2801}
-    yaw: -37.289227
+    position: {x: -2097.4138, y: 60.67591, z: -232.15916}
+    yaw: -96.604774
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: house
-    position: {x: -2118.9155, y: 61.46873, z: -194.85841}
-    yaw: -163.41658
+    position: {x: -2127.2864, y: 61.46832, z: -193.24722}
+    yaw: -174.7939
     footprint: {x: 6, y: 5}
     region: fenward
+    walkable: 0
   - kindId: cottage
-    position: {x: -2169.833, y: 61.472637, z: -244.24475}
-    yaw: 78.055756
+    position: {x: -2137.0999, y: 61.472637, z: -197.01474}
+    yaw: 171.39255
     footprint: {x: 5, y: 4.5}
     region: fenward
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2067.5881, y: 59.81437, z: -233.06984}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: fenward
+    walkable: 0
+  - kindId: log-pile
+    position: {x: -2067.5881, y: 60.131947, z: -239.06984}
+    yaw: -90
+    footprint: {x: 4.5, y: 2.6}
+    region: fenward
+    walkable: 0
+  - kindId: stump
+    position: {x: -2065.064, y: 59.78211, z: -228.60585}
+    yaw: 64.81028
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2072.4111, y: 59.942772, z: -227.992}
+    yaw: 342.4284
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2081.4143, y: 61.40443, z: -268.4062}
+    yaw: 207.2706
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2072.2708, y: 58.870007, z: -199.44322}
+    yaw: 357.03577
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2066.237, y: 59.274868, z: -194.65617}
+    yaw: 290.1567
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2066.9077, y: 62.378113, z: -277.13788}
+    yaw: 284.96964
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2054.1614, y: 60.087906, z: -224.49272}
+    yaw: 220.7224
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2069.4775, y: 59.55763, z: -222.70992}
+    yaw: 178.9806
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2054.1174, y: 59.91143, z: -216.8162}
+    yaw: 271.65512
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2061.542, y: 59.85457, z: -226.30966}
+    yaw: 166.357
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2074.2688, y: 60.910557, z: -259.10254}
+    yaw: 202.20105
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: stump
+    position: {x: -2060.667, y: 59.573963, z: -214.02142}
+    yaw: 67.98445
+    footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
   - kindId: keep
     position: {x: -3517.3267, y: 58.79408, z: 2539.1902}
     yaw: 0
     footprint: {x: 11, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: tower
     position: {x: -3528.4636, y: 58.79408, z: 2550.3271}
     yaw: 135
     footprint: {x: 5.5, y: 5.5}
     region: greenmarch
+    walkable: 0
   - kindId: tower
     position: {x: -3528.4636, y: 58.79408, z: 2528.0532}
     yaw: 44.999992
     footprint: {x: 5.5, y: 5.5}
     region: greenmarch
+    walkable: 0
   - kindId: tower
     position: {x: -3506.1897, y: 58.79408, z: 2528.0532}
     yaw: -45.00002
     footprint: {x: 5.5, y: 5.5}
     region: greenmarch
+    walkable: 0
   - kindId: tower
     position: {x: -3506.1897, y: 58.79408, z: 2550.3271}
     yaw: -135
     footprint: {x: 5.5, y: 5.5}
     region: greenmarch
+    walkable: 0
   - kindId: inn
     position: {x: -3517.3132, y: 58.79408, z: 2521.6902}
     yaw: -0.04357729
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: chapel
     position: {x: -3517.6387, y: 58.79408, z: 2557.6875}
     yaw: 179.03387
     footprint: {x: 6, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: market-hall
     position: {x: -3490.1987, y: 58.79408, z: 2553.1658}
     yaw: -99.11828
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: smithy
     position: {x: -3544.1196, y: 58.79408, z: 2526.2812}
     yaw: 80.88172
     footprint: {x: 7, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: stables
     position: {x: -3488.0166, y: 58.79408, z: 2533.26}
     yaw: -99.11828
     footprint: {x: 11, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: warehouse
     position: {x: -3548.0386, y: 58.79408, z: 2544.389}
     yaw: 80.88172
     footprint: {x: 10, y: 8}
     region: greenmarch
-  - kindId: two-storey-house
+    walkable: 0
+  - kindId: granary
     position: {x: -3505.1921, y: 58.79408, z: 2561.3938}
     yaw: 80.88172
     footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: two-storey-house
-    position: {x: -3542.297, y: 58.79408, z: 2514.9265}
+    walkable: 0
+  - kindId: barn
+    position: {x: -3542.553, y: 58.79408, z: 2513.3662}
     yaw: 80.88172
-    footprint: {x: 6, y: 6}
+    footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -3529.4612, y: 58.79408, z: 2516.9866}
     yaw: -99.11828
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -3492.673, y: 58.79408, z: 2565.4285}
     yaw: -99.11828
     footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: small-cottage
-    position: {x: -3497.6677, y: 58.79408, z: 2520.8235}
-    yaw: 80.88172
-    footprint: {x: 4.5, y: 4}
-    region: greenmarch
-  - kindId: small-cottage
-    position: {x: -3536.9856, y: 58.79408, z: 2557.557}
-    yaw: -99.11828
-    footprint: {x: 4.5, y: 4}
-    region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -3549.1113, y: 58.79408, z: 2557.3833}
+    position: {x: -3498.5364, y: 58.79408, z: 2519.9246}
     yaw: 80.88172
     footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: cottage
-    position: {x: -3486.2034, y: 58.79408, z: 2520.3845}
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -3536.117, y: 58.79408, z: 2558.4558}
     yaw: -99.11828
-    footprint: {x: 5, y: 4.5}
+    footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -3473.5505, y: 58.79408, z: 2553.559}
+    position: {x: -3548.0051, y: 58.79408, z: 2556.801}
+    yaw: 80.88172
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -3486.4897, y: 58.79408, z: 2520.5918}
     yaw: -99.11828
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -3561.9714, y: 58.79408, z: 2523.9224}
+    position: {x: -3472.682, y: 58.79408, z: 2554.458}
+    yaw: -99.11828
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -3561.31, y: 58.79408, z: 2524.535}
+    yaw: 80.88172
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -3471.2527, y: 58.79408, z: 2539.2422}
+    yaw: -99.11828
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -3564.507, y: 58.79408, z: 2539.7202}
     yaw: 80.88172
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -3470.9663, y: 58.79408, z: 2539.035}
+    position: {x: -3469.4607, y: 58.803066, z: 2529.655}
     yaw: -99.11828
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
-    position: {x: -3564.1716, y: 58.79408, z: 2540.7866}
+    position: {x: -3559.7344, y: 58.800037, z: 2513.1404}
     yaw: 80.88172
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
-    position: {x: -3474.6812, y: 58.802784, z: 2563.7588}
+    position: {x: -3474.919, y: 58.816406, z: 2565.24}
     yaw: -99.11828
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -3468.5615, y: 58.806637, z: 2528.7866}
-    yaw: -99.11828
-    footprint: {x: 6, y: 6}
-    region: greenmarch
-  - kindId: two-storey-house
-    position: {x: -3560.2283, y: 58.803974, z: 2513.0613}
+    position: {x: -3566.2502, y: 58.820206, z: 2550.5813}
     yaw: 80.88172
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -3527.0896, y: 58.79408, z: 2506.622}
+    yaw: 16.687191
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
   - kindId: small-cottage
-    position: {x: -3565.4607, y: 58.853695, z: 2551.9739}
-    yaw: 80.88172
+    position: {x: -3514.1833, y: 58.79408, z: 2569.2764}
+    yaw: -174.03563
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
-    position: {x: -3517.9521, y: 58.79408, z: 2511.1973}
-    yaw: 1.2799494
+    position: {x: -3515.574, y: 58.79408, z: 2511.245}
+    yaw: -3.5885823
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -3510.9958, y: 58.79408, z: 2570.0474}
-    yaw: -168.40604
+    position: {x: -3529.6062, y: 58.79408, z: 2568.1982}
+    yaw: 157.05626
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: guild-hall
     position: {x: -4152.64, y: 28.073666, z: 786.78754}
     yaw: 180
     footprint: {x: 12, y: 9}
     region: greenmarch
+    walkable: 0
   - kindId: inn
     position: {x: -4170.941, y: 28.073666, z: 759.0551}
     yaw: 69.80281
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: shop
     position: {x: -4135.521, y: 28.073666, z: 771.34985}
     yaw: -108.00001
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: market-hall
     position: {x: -4146.6143, y: 28.073666, z: 747.24194}
     yaw: -18.000008
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: chapel
     position: {x: -4162.6543, y: 28.073666, z: 747.8999}
     yaw: 29.24157
     footprint: {x: 6, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: smithy
     position: {x: -4177.566, y: 28.073666, z: 785.3124}
     yaw: 112.50035
     footprint: {x: 7, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: stables
     position: {x: -4184.375, y: 28.073666, z: 767.5674}
     yaw: 112.50035
     footprint: {x: 11, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: warehouse
     position: {x: -4118.9453, y: 27.380539, z: 764.8195}
     yaw: -67.49965
     footprint: {x: 10, y: 8}
     region: greenmarch
+    walkable: 0
   - kindId: workshop
     position: {x: -4129.707, y: 27.875902, z: 742.75854}
     yaw: -67.49965
     footprint: {x: 7, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4173.165, y: 28.073666, z: 795.93695}
     yaw: 112.50035
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4133.646, y: 28.073666, z: 731.9426}
     yaw: -67.49965
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4193.542, y: 28.053913, z: 792.4712}
     yaw: 112.50035
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4200.048, y: 27.927492, z: 776.7653}
     yaw: 112.50035
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
     position: {x: -4104.889, y: 26.930498, z: 756.2913}
     yaw: -67.49965
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4112.886, y: 27.29643, z: 736.3322}
     yaw: -67.49965
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
     position: {x: -4203.5083, y: 27.775434, z: 767.1042}
     yaw: 112.50035
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4100.64, y: 26.970184, z: 765.8963}
     yaw: -67.49965
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4188.5674, y: 28.03328, z: 804.4816}
     yaw: 112.50035
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4117.4785, y: 26.489035, z: 725.2457}
     yaw: -67.49965
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
     position: {x: -4110.0215, y: 28.06141, z: 773.29987}
     yaw: 112.50035
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4195.084, y: 28.053425, z: 757.391}
     yaw: -67.49965
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4129.6177, y: 28.073666, z: 779.8933}
     yaw: -121.495735
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4138.5273, y: 28.073666, z: 788.8056}
     yaw: -148.48686
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
     position: {x: -4143.9507, y: 28.073666, z: 798.1409}
     yaw: -164.96611
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4125.637, y: 28.073666, z: 789.5959}
     yaw: -131.40233
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4153.036, y: 28.073666, z: 801.78534}
     yaw: 179.36942
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4148.338, y: 28.073666, z: 730.04553}
     yaw: -6.8637667
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
     position: {x: -4163.965, y: 28.073666, z: 778.79956}
     yaw: 138.96616
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4158.533, y: 28.073666, z: 730.2732}
     yaw: 9.421754
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4176.575, y: 28.073666, z: 747.70123}
     yaw: 52.923813
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4184.7227, y: 28.073666, z: 740.2589}
     yaw: 51.490173
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4172.909, y: 28.073666, z: 736.0358}
     yaw: 34.26564
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
     position: {x: -4134.325, y: 28.073666, z: 801.06683}
     yaw: -152.56445
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4163.368, y: 28.073666, z: 809.49}
     yaw: 166.20766
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4153.6655, y: 28.016113, z: 817.7774}
     yaw: 178.87018
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4151.0483, y: 27.51546, z: 713.8119}
     yaw: -1.7541572
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4143.9688, y: 28.05903, z: 809.94415}
     yaw: -168.8897
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: house
     position: {x: -4123.6934, y: 28.040512, z: 800.24146}
     yaw: -139.96422
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: small-cottage
     position: {x: -4172.3027, y: 28.073816, z: 808.752}
     yaw: 155.40892
     footprint: {x: 4.5, y: 4}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4165.3735, y: 28.00159, z: 722.6266}
     yaw: 16.436932
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
     position: {x: -4187.9604, y: 27.37575, z: 727.6238}
     yaw: 42.784046
     footprint: {x: 8, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
     position: {x: -4135.0337, y: 27.6214, z: 719.52454}
     yaw: -20.835356
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
     position: {x: -4112.9526, y: 27.99383, z: 786.99884}
     yaw: -118.12278
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   startingRegions:
   - greenmarch
   entranceRadius: 3

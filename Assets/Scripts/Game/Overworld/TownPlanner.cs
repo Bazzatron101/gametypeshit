@@ -79,6 +79,8 @@ namespace HunterSystem.Game
             public Func<float, float, bool> Buildable;
             /// <summary>Most the ground may rise or fall under one building, in metres.</summary>
             public float MaxRise = 1.5f;
+            /// <summary>What the place lives by (ticket 85): adds its trade's buildings to the wanted ones.</summary>
+            public SettlementTrade Trade;
         }
 
         /// <summary>The roles a style asks for, in order of importance; houses fill what space is left (ticket 84).</summary>
@@ -87,6 +89,19 @@ namespace HunterSystem.Game
             TownStyle.GuildTown => new[] { "hall", "inn", "shop", "well", "market", "chapel", "smithy", "stables", "warehouse", "workshop" },
             TownStyle.Castle => new[] { "keep", "tower", "tower", "tower", "tower", "inn", "market", "chapel", "smithy", "stables", "warehouse" },
             _ => new[] { "inn", "well", "chapel", "smithy", "stables", "barn", "workshop" },
+        };
+
+        /// <summary>
+        /// The buildings a trade adds inside the place (ticket 85), after the style's own and before the houses.
+        /// What stands outside it (the mine, the docks, the stumps) is <see cref="TradeGrounds"/>'s.
+        /// </summary>
+        public static string[] TradeRoles(SettlementTrade trade) => trade switch
+        {
+            SettlementTrade.Lumber => new[] { "sawmill", "woodyard", "log-pile" },
+            SettlementTrade.Mining => new[] { "smelter", "warehouse" },
+            SettlementTrade.Fishing => new[] { "net-shed", "fish-racks", "fish-racks" },
+            SettlementTrade.Farming => new[] { "granary", "barn" },
+            _ => new string[0],
         };
 
         /// <summary>Houses on top of the wanted buildings: a village comes to about 10 to 20 buildings, a town 30 to 60 (ticket 84).</summary>
@@ -111,7 +126,9 @@ namespace HunterSystem.Game
 
             var forStreets = new List<Kind>();
             var n = 0;
-            foreach (var role in Wanted(site.Style))
+            var wanted = new List<string>(Wanted(site.Style));
+            wanted.AddRange(TradeRoles(site.Trade));
+            foreach (var role in wanted)
             {
                 var kind = First(kinds, role);
                 if (!kind.HasValue) continue;
@@ -321,6 +338,14 @@ namespace HunterSystem.Game
             return false;
         }
 
+        /// <summary>
+        /// Puts <paramref name="kind"/> at <paramref name="at"/> if it fits there by the site's rules (inside its reach,
+        /// off roads and streets, on buildable and flat enough ground, clear of the square and of what is placed), and
+        /// adds it to <paramref name="placed"/>. For what stands round a place rather than in it (ticket 85).
+        /// </summary>
+        public static bool TryPut(Site site, Kind kind, List<Placement> placed, List<Street> streets, Vector2 at, float yaw) =>
+            Accept(site, kind, placed, streets, at, yaw, ignoreSquare: false);
+
         private static bool Accept(Site site, Kind kind, List<Placement> placed, List<Street> streets, Vector2 at, float yaw, bool ignoreSquare)
         {
             var candidate = new Placement(kind.Id, at, yaw, kind.Footprint);
@@ -388,7 +413,7 @@ namespace HunterSystem.Game
             return Mathf.Abs(Vector2.Dot(d, right)) <= footprint.x / 2f + grow && Mathf.Abs(Vector2.Dot(d, forward)) <= footprint.y / 2f + grow;
         }
 
-        private static float DistanceToRect(Vector2 point, Placement p)
+        public static float DistanceToRect(Vector2 point, Placement p)
         {
             Axes(p.Yaw, out var right, out var forward);
             var d = point - p.Centre;

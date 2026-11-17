@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HunterSystem.Game;
 using UnityEngine;
 
 namespace HunterSystem.Editor
@@ -20,7 +21,12 @@ namespace HunterSystem.Editor
             public readonly string Name;
             public readonly Vector2 Pixel;
             public readonly bool Castle;
-            public Place(string name, float x, float y, bool castle = false) { Name = name; Pixel = new Vector2(x, y); Castle = castle; }
+            /// <summary>What the place lives by (ticket 85); Auto works it out from the land round it at bake time.</summary>
+            public readonly SettlementTrade Trade;
+            public Place(string name, float x, float y, bool castle = false, SettlementTrade trade = SettlementTrade.Auto)
+            {
+                Name = name; Pixel = new Vector2(x, y); Castle = castle; Trade = trade;
+            }
         }
 
         public readonly struct GateSpot

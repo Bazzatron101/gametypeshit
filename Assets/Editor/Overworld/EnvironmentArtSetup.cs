@@ -69,6 +69,13 @@ namespace HunterSystem.Editor
             ["MushroomStem"] = new Color(0.9f, 0.86f, 0.76f),
             ["CapRed"] = new Color(0.82f, 0.16f, 0.12f),
             ["CapBrown"] = new Color(0.55f, 0.36f, 0.2f),
+            // Trades (ticket 85).
+            ["Log"] = new Color(0.55f, 0.4f, 0.24f),
+            ["Shadow"] = new Color(0.06f, 0.05f, 0.05f),
+            ["Ore"] = new Color(0.55f, 0.32f, 0.22f),
+            ["Net"] = new Color(0.78f, 0.74f, 0.62f),
+            ["Fish"] = new Color(0.7f, 0.74f, 0.78f),
+            ["Hull"] = new Color(0.45f, 0.3f, 0.18f),
         };
 
         public static EnvironmentAsset SetUp()
@@ -86,9 +93,9 @@ namespace HunterSystem.Editor
             var props = new[]
             {
                 // An old forest (developer playtest, 2026-11-17): tall, dense woods, with old pines standing over the younger ones.
-                Prop("pine", Save("Pine", Pine()), M("Bark", "Pine"), 110f, 0.45f, 260f, 1, 1.1f, 1.9f, 30f, 4f, 0.3f, 900f, true),
-                Prop("old-pine", Save("OldPine", OldPine()), M("Bark", "Pine"), 45f, 0.45f, 260f, 1, 0.9f, 1.35f, 28f, 5f, 0.5f, 1000f, true),
-                Prop("leafy-tree", Save("LeafyTree", LeafyTree()), M("Bark", "Leaves"), 40f, 0.45f, 220f, 2, 1.1f, 1.8f, 22f, 4f, 0.3f, 900f, true),
+                Tree(Prop("pine", Save("Pine", Pine()), M("Bark", "Pine"), 110f, 0.45f, 260f, 1, 1.1f, 1.9f, 30f, 4f, 0.3f, 900f, true)),
+                Tree(Prop("old-pine", Save("OldPine", OldPine()), M("Bark", "Pine"), 45f, 0.45f, 260f, 1, 0.9f, 1.35f, 28f, 5f, 0.5f, 1000f, true)),
+                Tree(Prop("leafy-tree", Save("LeafyTree", LeafyTree()), M("Bark", "Leaves"), 40f, 0.45f, 220f, 2, 1.1f, 1.8f, 22f, 4f, 0.3f, 900f, true)),
                 Prop("bush", Save("Bush", Bush()), M("Bush"), 60f, 0.5f, 160f, 1, 0.7f, 1.4f, 30f, 2f, 0.2f, 250f, true),
                 Prop("rock", Save("Rock", Rock(3)), M("Rock"), 6f, 0.6f, 90f, 3, 0.6f, 1.6f, 45f, 2f, 0.3f, 400f, true),
                 Prop("boulder", Save("Boulder", Rock(11)), M("Rock"), 1.2f, 0.5f, 140f, 4, 2f, 3.5f, 40f, 4f, 0.6f, 600f, true),
@@ -124,6 +131,20 @@ namespace HunterSystem.Editor
                 Building("warehouse", "warehouse", new Vector2(10f, 8f), Save("Warehouse", House(10f, 8f, 4.2f, 2.2f)), M("Timber", "Tiles", "Door", "Timber")),
                 Building("workshop", "workshop", new Vector2(7f, 5f), Save("Workshop", Workshop()), M("Plaster", "Tiles", "Door", "Timber")),
                 Building("market-hall", "market", new Vector2(9f, 7f), Save("MarketHall", MarketHall()), M("Stone", "Tiles", "Timber", "Banner")),
+                // Trades (ticket 85): in the place's streets, and round it.
+                Building("sawmill", "sawmill", new Vector2(10f, 7f), Save("Sawmill", Sawmill()), M("Timber", "Thatch", "Log", "Iron")),
+                Building("woodyard", "woodyard", new Vector2(9f, 7f), Save("Woodyard", Woodyard()), M("Timber", "Log", "Thatch")),
+                Building("log-pile", "log-pile", new Vector2(4.5f, 2.6f), Save("LogPile", LogPile()), M("Log", "Timber")),
+                Building("stump", "stump", new Vector2(0.9f, 0.9f), Save("Stump", Stump()), M("Log", "Timber"), walkable: true),
+                Building("mine", "mine", new Vector2(7f, 5f), Save("MineEntrance", MineEntrance()), M("Rock", "Timber", "Shadow")),
+                Building("spoil-heap", "spoil", new Vector2(5f, 5f), Save("SpoilHeap", SpoilHeap()), M("Rock", "Ore")),
+                Building("cart-track", "track", new Vector2(1.6f, 4f), Save("CartTrack", CartTrack()), M("Timber", "Iron"), walkable: true),
+                Building("ore-cart", "ore-cart", new Vector2(1.4f, 2f), Save("OreCart", OreCart()), M("Iron", "Ore", "Timber")),
+                Building("smelter", "smelter", new Vector2(7f, 6f), Save("Smelter", Smelter()), M("Stone", "Slate", "Door", "Shadow")),
+                Building("net-shed", "net-shed", new Vector2(6f, 4.5f), Save("NetShed", NetShed()), M("Timber", "Thatch", "Door", "Net")),
+                Building("fish-racks", "fish-racks", new Vector2(5f, 2f), Save("FishRacks", FishRacks()), M("Timber", "Fish")),
+                Building("boat", "boat", new Vector2(2.2f, 5f), Save("Boat", Boat()), M("Hull", "Timber", "Net")),
+                Building("granary", "granary", new Vector2(6f, 6f), Save("Granary", Granary()), M("Timber", "Thatch", "Door", "Stone")),
             };
 
             // A look per region (ticket 84): the same buildings in each region's own materials.
@@ -150,8 +171,16 @@ namespace HunterSystem.Editor
             else
             {
                 // Keep the numbers and any real art; fill in what is missing, and add kinds that are new.
-                environment.props = Merge(environment.props, props, k => k.id, (have, made) => { if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; } });
-                environment.buildings = Merge(environment.buildings, buildings, k => k.id, (have, made) => { if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; } });
+                environment.props = Merge(environment.props, props, k => k.id, (have, made) =>
+                {
+                    if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
+                    have.tree |= made.tree; // forest, for a place's trade (ticket 85)
+                });
+                environment.buildings = Merge(environment.buildings, buildings, k => k.id, (have, made) =>
+                {
+                    if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
+                    have.walkable |= made.walkable;
+                });
                 environment.regionLooks = Merge(environment.regionLooks, looks, l => l.region, (have, made) => { if (have.swaps == null || have.swaps.Length == 0) have.swaps = made.swaps; });
                 EditorUtility.SetDirty(environment);
             }
@@ -185,8 +214,14 @@ namespace HunterSystem.Editor
             return kind;
         }
 
-        private static EnvironmentAsset.BuildingKind Building(string id, string role, Vector2 footprint, Mesh mesh, Material[] materials) =>
-            new EnvironmentAsset.BuildingKind { id = id, role = role, footprint = footprint, mesh = mesh, materials = materials };
+        private static EnvironmentAsset.BuildingKind Building(string id, string role, Vector2 footprint, Mesh mesh, Material[] materials, bool walkable = false) =>
+            new EnvironmentAsset.BuildingKind { id = id, role = role, footprint = footprint, mesh = mesh, materials = materials, walkable = walkable };
+
+        private static EnvironmentAsset.PropKind Tree(EnvironmentAsset.PropKind kind)
+        {
+            kind.tree = true;
+            return kind;
+        }
 
         // --- Assets --------------------------------------------------------------------------------------
 
@@ -462,6 +497,203 @@ namespace HunterSystem.Editor
             kit.Cone(1, new Vector3(0f, 13f, 0f), 2.5f, 3f, 8);
             kit.Box(2, new Vector3(-1.3f, 0f, 5.45f), new Vector3(1.3f, 3.2f, 5.6f));
             kit.Box(3, new Vector3(-0.6f, 5f, 5.5f), new Vector3(0.6f, 8f, 5.6f));
+            return kit.Build();
+        }
+
+        // --- Trades (ticket 85) -----------------------------------------------------------------------------
+
+        /// <summary>A log lying along X: a six-sided bar, bark (submesh <paramref name="sub"/>).</summary>
+        private static void Log(MeshKit kit, int sub, Vector3 centre, float length, float radius)
+        {
+            for (var i = 0; i < 6; i++)
+            {
+                var a0 = i * Mathf.PI / 3f;
+                var a1 = (i + 1) * Mathf.PI / 3f;
+                Vector3 P(float x, float a) => centre + new Vector3(x, Mathf.Sin(a) * radius, Mathf.Cos(a) * radius);
+                kit.Quad(sub, P(-length / 2f, a0), P(length / 2f, a0), P(length / 2f, a1), P(-length / 2f, a1), centre);
+                kit.Tri(sub, P(-length / 2f, a0), P(-length / 2f, a1), centre - Vector3.right * length / 2f, centre);
+                kit.Tri(sub, P(length / 2f, a0), P(length / 2f, a1), centre + Vector3.right * length / 2f, centre);
+            }
+        }
+
+        /// <summary>A sawmill: a long shed open at the front, a log on the saw bench and a big round blade.</summary>
+        private static Mesh Sawmill()
+        {
+            var kit = new MeshKit(4);
+            kit.Box(0, new Vector3(-5f, 0f, -3.5f), new Vector3(5f, 3.4f, -2.9f)); // the back wall
+            foreach (var x in new[] { -4.8f, -1.6f, 1.6f, 4.8f })
+            foreach (var z in new[] { -3.2f, 3.2f })
+                kit.Box(0, new Vector3(x - 0.2f, 0f, z - 0.2f), new Vector3(x + 0.2f, 3.4f, z + 0.2f));
+            kit.Gable(1, 10.6f, 7.8f, 3.4f, 2.2f);
+            kit.Box(0, new Vector3(-4f, 0f, -0.5f), new Vector3(4f, 0.9f, 0.5f)); // the saw bench
+            Log(kit, 2, new Vector3(-0.5f, 1.3f, 0f), 7f, 0.4f);
+            kit.Prism(3, new Vector3(2.5f, 0.9f, 0f), 0.9f, 0.9f, 0.08f, 12); // the blade, lying flat to read from above
+            Log(kit, 2, new Vector3(0f, 0.35f, 4.6f), 6f, 0.35f); // logs waiting out front
+            Log(kit, 2, new Vector3(0.3f, 0.35f, 5.4f), 5.5f, 0.35f);
+            return kit.Build();
+        }
+
+        /// <summary>A woodcutter's yard: a fence round stacked logs, a chopping block and a small lean-to for the tools.</summary>
+        private static Mesh Woodyard()
+        {
+            var kit = new MeshKit(3);
+            for (var x = -4.4f; x <= 4.41f; x += 2.2f)
+            foreach (var z in new[] { -3.4f, 3.4f })
+                kit.Box(0, new Vector3(x - 0.1f, 0f, z - 0.1f), new Vector3(x + 0.1f, 1.1f, z + 0.1f));
+            foreach (var z in new[] { -3.4f, 3.4f })
+            {
+                kit.Box(0, new Vector3(-4.4f, 0.8f, z - 0.05f), new Vector3(-1f, 0.95f, z + 0.05f)); // a gap in the front fence for the gate
+                kit.Box(0, new Vector3(1f, 0.8f, z - 0.05f), new Vector3(4.4f, 0.95f, z + 0.05f));
+            }
+            foreach (var x in new[] { -4.4f, 4.4f }) kit.Box(0, new Vector3(x - 0.05f, 0.8f, -3.4f), new Vector3(x + 0.05f, 0.95f, 3.4f));
+            for (var row = 0; row < 3; row++)
+            for (var i = 0; i < 4 - row; i++)
+                Log(kit, 1, new Vector3(-1.5f, 0.3f + row * 0.52f, -2.2f + (i + row * 0.5f) * 0.6f), 4f, 0.3f);
+            kit.Prism(1, new Vector3(2.4f, 0f, 1f), 0.45f, 0.45f, 0.6f, 7); // the chopping block
+            kit.Slab(2, new Vector3(2f, 2.4f, -3.2f), new Vector3(4.2f, 1.8f, -1.6f), 0.1f); // the lean-to
+            foreach (var x in new[] { 2.1f, 4.1f }) kit.Box(0, new Vector3(x - 0.1f, 0f, -1.75f), new Vector3(x + 0.1f, 1.8f, -1.55f));
+            return kit.Build();
+        }
+
+        /// <summary>A pile of felled logs, held by two stakes.</summary>
+        private static Mesh LogPile()
+        {
+            var kit = new MeshKit(2);
+            for (var row = 0; row < 3; row++)
+            for (var i = 0; i < 4 - row; i++)
+                Log(kit, 0, new Vector3(0f, 0.3f + row * 0.5f, -0.9f + (i + row * 0.5f) * 0.6f), 4.2f, 0.3f);
+            foreach (var z in new[] { -1.25f, 1.25f }) kit.Box(1, new Vector3(-0.1f, 0f, z - 0.08f), new Vector3(0.1f, 1.5f, z + 0.08f));
+            return kit.Build();
+        }
+
+        /// <summary>A felled tree's stump, cut flat.</summary>
+        private static Mesh Stump()
+        {
+            var kit = new MeshKit(2);
+            kit.Prism(0, Vector3.zero, 0.42f, 0.34f, 0.5f, 7);
+            kit.Prism(1, new Vector3(0f, 0.5f, 0f), 0.3f, 0.3f, 0.02f, 7); // the cut face
+            return kit.Build();
+        }
+
+        /// <summary>A mine's mouth: a rocky mound with a dark opening framed by timber, its door to +Z.</summary>
+        private static Mesh MineEntrance()
+        {
+            var kit = new MeshKit(3);
+            kit.Blob(0, new Vector3(0f, 1.6f, -1.2f), new Vector3(3.6f, 2.6f, 2.2f), 61, 0.15f);
+            kit.Box(2, new Vector3(-1.2f, 0f, 0.9f), new Vector3(1.2f, 2.6f, 1.3f)); // the dark opening
+            foreach (var x in new[] { -1.45f, 1.45f }) kit.Box(1, new Vector3(x - 0.2f, 0f, 1.2f), new Vector3(x + 0.2f, 2.9f, 1.6f));
+            kit.Box(1, new Vector3(-1.8f, 2.8f, 1.15f), new Vector3(1.8f, 3.2f, 1.65f)); // the lintel
+            return kit.Build();
+        }
+
+        /// <summary>A heap of spoil from the mine: rubble with rusty ore through it.</summary>
+        private static Mesh SpoilHeap()
+        {
+            var kit = new MeshKit(2);
+            kit.Blob(0, new Vector3(0f, 0.6f, 0f), new Vector3(2.3f, 1.2f, 2.3f), 71, 0.25f);
+            kit.Blob(1, new Vector3(0.9f, 0.4f, 0.8f), new Vector3(0.8f, 0.5f, 0.7f), 72, 0.3f);
+            kit.Blob(0, new Vector3(-1.2f, 0.3f, 1.1f), new Vector3(0.9f, 0.5f, 0.8f), 73, 0.3f);
+            return kit.Build();
+        }
+
+        /// <summary>A length of cart track along Z: sleepers (submesh 0) under two rails (submesh 1).</summary>
+        private static Mesh CartTrack()
+        {
+            var kit = new MeshKit(2);
+            for (var z = -1.6f; z <= 1.61f; z += 0.8f) kit.Box(0, new Vector3(-0.75f, 0f, z - 0.15f), new Vector3(0.75f, 0.1f, z + 0.15f));
+            foreach (var x in new[] { -0.45f, 0.45f }) kit.Box(1, new Vector3(x - 0.05f, 0.1f, -2f), new Vector3(x + 0.05f, 0.2f, 2f));
+            return kit.Build();
+        }
+
+        /// <summary>An ore cart on four wheels, heaped with ore.</summary>
+        private static Mesh OreCart()
+        {
+            var kit = new MeshKit(3);
+            kit.Box(0, new Vector3(-0.6f, 0.45f, -0.9f), new Vector3(0.6f, 1.15f, 0.9f));
+            kit.Blob(1, new Vector3(0f, 1.15f, 0f), new Vector3(0.5f, 0.3f, 0.75f), 81, 0.3f);
+            foreach (var x in new[] { -0.5f, 0.5f })
+            foreach (var z in new[] { -0.6f, 0.6f })
+                kit.Box(2, new Vector3(x - 0.08f, 0.1f, z - 0.25f), new Vector3(x + 0.08f, 0.6f, z + 0.25f));
+            return kit.Build();
+        }
+
+        /// <summary>A smelter: a stone house with a broad furnace stack, glowing dark at its mouth.</summary>
+        private static Mesh Smelter()
+        {
+            var kit = new MeshKit(4);
+            kit.Box(0, new Vector3(-3.5f, 0f, -3f), new Vector3(1f, 3.2f, 3f));
+            kit.Gable(1, 5f, 6.8f, 3.2f, 1.8f);
+            kit.Box(2, new Vector3(-1.8f, 0f, 2.95f), new Vector3(-0.6f, 2.2f, 3.08f));
+            kit.Prism(0, new Vector3(2.3f, 0f, 0f), 1.5f, 0.9f, 8f, 8); // the furnace stack
+            kit.Box(3, new Vector3(1.8f, 0.2f, 1.2f), new Vector3(2.8f, 1.2f, 1.5f)); // its mouth
+            return kit.Build();
+        }
+
+        /// <summary>A net shed: a small timber shed, with nets hung to dry on a frame along its front.</summary>
+        private static Mesh NetShed()
+        {
+            var kit = new MeshKit(4);
+            kit.Box(0, new Vector3(-3f, 0f, -2.25f), new Vector3(1f, 2.6f, 1.25f));
+            kit.Gable(1, 4.6f, 4.2f, 2.6f, 1.5f);
+            kit.Box(2, new Vector3(-1.6f, 0f, 1.2f), new Vector3(-0.6f, 2f, 1.32f));
+            foreach (var x in new[] { 1.4f, 2.9f }) kit.Box(0, new Vector3(x - 0.08f, 0f, -0.1f), new Vector3(x + 0.08f, 2.2f, 0.1f));
+            kit.Box(0, new Vector3(1.3f, 2.1f, -0.06f), new Vector3(3f, 2.2f, 0.06f));
+            kit.Box(3, new Vector3(1.45f, 0.5f, -0.03f), new Vector3(2.85f, 2.1f, 0.03f)); // the net
+            return kit.Build();
+        }
+
+        /// <summary>Fish-drying racks: posts and rails along X, with fish hung from them.</summary>
+        private static Mesh FishRacks()
+        {
+            var kit = new MeshKit(2);
+            foreach (var x in new[] { -2.3f, 0f, 2.3f })
+            foreach (var z in new[] { -0.8f, 0.8f })
+                kit.Box(0, new Vector3(x - 0.07f, 0f, z - 0.07f), new Vector3(x + 0.07f, 1.8f, z + 0.07f));
+            foreach (var z in new[] { -0.8f, 0.8f }) kit.Box(0, new Vector3(-2.4f, 1.7f, z - 0.05f), new Vector3(2.4f, 1.8f, z + 0.05f));
+            for (var i = 0; i < 9; i++)
+            foreach (var z in new[] { -0.8f, 0.8f })
+            {
+                var x = -2f + i * 0.5f;
+                kit.Box(1, new Vector3(x - 0.07f, 1.1f, z - 0.03f), new Vector3(x + 0.07f, 1.65f, z + 0.03f));
+            }
+            return kit.Build();
+        }
+
+        /// <summary>A rowing boat along Z: a hull pointed at the bow, benches across it and a folded net.</summary>
+        private static Mesh Boat()
+        {
+            var kit = new MeshKit(3);
+            var inside = new Vector3(0f, 0.3f, 0f);
+            Vector3 Top(float x, float z) => new Vector3(x, 0.6f, z);
+            Vector3 Keel(float z) => new Vector3(0f, -0.1f, z);
+            // Sides: from the stern (z -2.3) to the bow (z 2.5), widest amidships.
+            var stations = new[] { (-2.3f, 0.75f), (-1f, 1f), (0.6f, 1f), (1.7f, 0.65f), (2.5f, 0f) };
+            for (var i = 0; i + 1 < stations.Length; i++)
+            {
+                var (z0, w0) = stations[i];
+                var (z1, w1) = stations[i + 1];
+                foreach (var side in new[] { -1f, 1f })
+                    kit.Quad(0, Top(side * w0, z0), Top(side * w1, z1), Keel(z1), Keel(z0), inside);
+            }
+            kit.Tri(0, Top(-0.75f, -2.3f), Top(0.75f, -2.3f), Keel(-2.3f), inside + Vector3.forward); // the transom
+            foreach (var z in new[] { -1.2f, 0.5f }) kit.Box(1, new Vector3(-0.95f, 0.4f, z - 0.15f), new Vector3(0.95f, 0.5f, z + 0.15f));
+            kit.Blob(2, new Vector3(0f, 0.35f, -0.4f), new Vector3(0.5f, 0.15f, 0.4f), 91, 0.2f);
+            return kit.Build();
+        }
+
+        /// <summary>A granary: a thatched store on stone staddles, raised off the ground to keep the grain dry.</summary>
+        private static Mesh Granary()
+        {
+            var kit = new MeshKit(4);
+            foreach (var x in new[] { -2.4f, 0f, 2.4f })
+            foreach (var z in new[] { -2.4f, 2.4f })
+            {
+                kit.Prism(3, new Vector3(x, 0f, z), 0.25f, 0.18f, 0.8f, 6);
+                kit.Prism(3, new Vector3(x, 0.8f, z), 0.4f, 0.4f, 0.1f, 6);
+            }
+            kit.Box(0, new Vector3(-3f, 0.9f, -3f), new Vector3(3f, 3.6f, 3f));
+            kit.Gable(1, 6.8f, 6.8f, 3.6f, 2.6f);
+            kit.Box(2, new Vector3(-0.6f, 0.9f, 2.95f), new Vector3(0.6f, 2.8f, 3.08f));
             return kit.Build();
         }
 
