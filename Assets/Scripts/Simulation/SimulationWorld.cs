@@ -230,6 +230,19 @@ namespace HunterSystem.Simulation
                     RequireGuard(guard.TurnDegreesPerSecond > 0f, "it must turn to face its target.");
                     RequireGuard(enemy.Boss == null && enemy.Ranged == null && enemy.Skirmisher == null, "a guard is for a plain melee brute.");
                 }
+                var support = enemy.Support;
+                if (support != null)
+                {
+                    void RequireSupport(bool ok, string problem)
+                    {
+                        if (!ok) throw new ArgumentException($"Support enemy '{enemy.Name}': {problem}", nameof(config));
+                    }
+                    RequireSupport(support.CastRange > 0f && support.CastSeconds > 0f, "it needs a cast range and a cast time (something to interrupt).");
+                    RequireSupport(support.KeepDistance >= 0f && support.CooldownSeconds >= 0f && support.BuffSeconds >= 0f, "no distances or times below nothing.");
+                    RequireSupport(support.HealPercent > 0 || support.BuffDamagePercent > 0 || support.BuffSpeedPercent > 0, "its cast must heal or strengthen.");
+                    RequireSupport(support.BuffDamagePercent >= 0 && support.BuffSpeedPercent >= 0, "a strengthening cannot weaken.");
+                    RequireSupport(enemy.Boss == null && enemy.Ranged == null && enemy.Skirmisher == null && enemy.Guard == null, "an enemy fights one way: a support caster is only that.");
+                }
                 var race = enemy.Race;
                 if (race == null) return;
                 void Require(bool ok, string problem)
@@ -256,7 +269,7 @@ namespace HunterSystem.Simulation
         public EnemyState GetEnemy(EnemyId id)
         {
             if (!_enemiesById.TryGetValue(id, out var e)) throw new ArgumentException($"{id} is not in the simulation.", nameof(id));
-            return new EnemyState(e.Id, e.Definition, e.Position, e.Health, e.MaxHealth, e.GuardWear, e.GuardBrokenUntilTick, e.Facing,
+            return new EnemyState(e.Id, e.Definition, e.Position, e.Health, e.MaxHealth, e.GuardWear, e.GuardBrokenUntilTick, e.CastTargetId, e.BuffedUntilTick, e.Facing,
                 e.BossAttack >= 0 ? e.Definition.Boss.Attacks[e.BossAttack] : null, e.AttackOrigin, e.AttackDirection,
                 e.AttackLandsAtTick, e.Charging, e.Enraged, e.ChargeReach,
                 e.Sweeping, e.BossAttack >= 0 && e.Definition.Boss.Attacks[e.BossAttack].Travels ? SweepTicks(e.Definition.Boss.Attacks[e.BossAttack]) : 0);

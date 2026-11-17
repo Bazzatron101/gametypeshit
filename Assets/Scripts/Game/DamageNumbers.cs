@@ -27,22 +27,30 @@ namespace HunterSystem.Game
             public readonly Vector3 Position; // where the enemy stood when hit; the number stays there
             public readonly bool Strong; // ticket 63: the hit was strong against the enemy's race
             public readonly bool Blocked, BrokeGuard; // ticket 66: the enemy's guard took it, or this hit broke the guard
+            public readonly bool Healed, Interrupted; // ticket 67: a shaman healed the enemy; this hit broke its cast
 
-            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position, bool strong = false, bool blocked = false, bool brokeGuard = false)
+            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position, bool strong = false, bool blocked = false, bool brokeGuard = false,
+                bool healed = false, bool interrupted = false)
             {
                 Enemy = enemy; Amount = amount; Mine = mine; BornAt = bornAt; Position = position; Strong = strong; Blocked = blocked; BrokeGuard = brokeGuard;
+                Healed = healed; Interrupted = interrupted;
             }
 
-            /// <summary>What it says: the damage, marked when strong; "Blocked" (with what got through) or "Guard broken!".</summary>
+            /// <summary>What it says: the damage, marked when strong; "Blocked" (with what got through), "Guard broken!", "Interrupted!" or a heal.</summary>
             public string Text =>
-                BrokeGuard ? $"Guard broken! {Amount}"
+                Healed ? $"+{Amount}"
+                : Interrupted ? $"Interrupted! {Amount}"
+                : BrokeGuard ? $"Guard broken! {Amount}"
                 : Blocked ? (Amount > 0 ? $"Blocked {Amount}" : "Blocked")
                 : Strong ? Amount + "!" : Amount.ToString();
         }
 
         private SimulationRunner _runner;
         private readonly List<Popup> _popups = new List<Popup>();
-        private GUIStyle _mine, _others, _shadowMine, _shadowOthers, _strongMine, _strongOthers, _shadowStrongMine, _shadowStrongOthers, _blockedMine, _blockedOthers;
+        private GUIStyle _mine, _others, _shadowMine, _shadowOthers, _strongMine, _strongOthers, _shadowStrongMine, _shadowStrongOthers, _blockedMine, _blockedOthers, _healed, _shadowHealed;
+
+        /// <summary>An enemy's heal from a shaman (ticket 67) shows green, with a "+".</summary>
+        public static readonly Color HealedColor = new Color(0.35f, 0.95f, 0.45f);
 
         /// <summary>A hit the enemy's guard took (ticket 66) shows grey, saying "Blocked".</summary>
         public static readonly Color BlockedColor = new Color(0.62f, 0.66f, 0.72f);
@@ -67,6 +75,13 @@ namespace HunterSystem.Game
             var present = -1; // counted once a frame, only if needed
             foreach (var e in _runner.FrameEvents)
             {
+                if (e is EnemyHealed healed && healed.Amount > 0 && _runner.World.HasEnemy(healed.Target))
+                {
+                    // Ticket 67: a shaman's heal, in green, so you see why it is worth killing first.
+                    _popups.Add(new Popup(healed.Target, healed.Amount, false, Time.time,
+                        _runner.GetRenderPosition(healed.Target) + new Vector3(0f, 0.2f, 0f), healed: true));
+                    continue;
+                }
                 if (e is not DamageDealt hit || (hit.Amount <= 0 && !hit.Blocked) || !_runner.World.HasEnemy(hit.Target)) continue;
                 var mine = me.HasValue && hit.Attacker == me.Value;
                 if (!mine && present < 0) present = EffectCulling.PlayersPresent(_runner.World);
@@ -74,7 +89,7 @@ namespace HunterSystem.Game
                 // Small random spread so several numbers on one enemy do not sit on top of each other.
                 var jitter = new Vector3(Random.Range(-0.35f, 0.35f), Random.Range(0f, 0.3f), Random.Range(-0.35f, 0.35f));
                 _popups.Add(new Popup(hit.Target, hit.Amount, mine, Time.time,
-                    _runner.GetRenderPosition(hit.Target) + jitter, hit.IsStrongAgainstRace, hit.Blocked, hit.BrokeGuard));
+                    _runner.GetRenderPosition(hit.Target) + jitter, hit.IsStrongAgainstRace, hit.Blocked, hit.BrokeGuard, interrupted: hit.InterruptedCast));
             }
         }
 
@@ -94,9 +109,9 @@ namespace HunterSystem.Game
                 if (screen.z <= 0f || screen.z > HiddenAfterMetres) continue;
 
                 var text = p.Text;
-                var loud = p.Strong || p.BrokeGuard; // ticket 63: strong against its race; ticket 66: the guard gave way
-                var style = p.Blocked ? (p.Mine ? _blockedMine : _blockedOthers) : loud ? (p.Mine ? _strongMine : _strongOthers) : p.Mine ? _mine : _others;
-                var shadow = p.Blocked ? (p.Mine ? _shadowMine : _shadowOthers) : loud ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
+                var loud = p.Strong || p.BrokeGuard || p.Interrupted; // ticket 63: strong against its race; 66: the guard gave way; 67: a cast broken
+                var style = p.Healed ? _healed : p.Blocked ? (p.Mine ? _blockedMine : _blockedOthers) : loud ? (p.Mine ? _strongMine : _strongOthers) : p.Mine ? _mine : _others;
+                var shadow = p.Healed ? _shadowHealed : p.Blocked ? (p.Mine ? _shadowMine : _shadowOthers) : loud ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
                 var pop = p.Mine ? 1f + 0.5f * Mathf.Clamp01(1f - t * 6f) : 1f; // your own numbers pop in big, then settle
                 var size = style.CalcSize(new GUIContent(text)) * pop;
                 var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y / 2f, size.x, size.y);
@@ -137,6 +152,10 @@ namespace HunterSystem.Game
             _blockedMine.normal.textColor = BlockedColor;
             _blockedOthers = new GUIStyle(_others);
             _blockedOthers.normal.textColor = BlockedColor;
+            _healed = new GUIStyle(_mine) { fontSize = 22 };
+            _healed.normal.textColor = HealedColor;
+            _shadowHealed = new GUIStyle(_healed);
+            _shadowHealed.normal.textColor = Color.black;
         }
     }
 }

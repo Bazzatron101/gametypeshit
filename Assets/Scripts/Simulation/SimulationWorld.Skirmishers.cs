@@ -62,7 +62,7 @@ namespace HunterSystem.Simulation
             }
 
             // Otherwise circle: to its own place round the target, so the pack comes from every side.
-            MoveEnemyToward(enemy, place, MathF.Min(definition.MoveSpeed * TickDelta, Flat(place - enemy.Position).Length), tick);
+            MoveEnemyToward(enemy, place, MathF.Min(SpeedOf(enemy) * TickDelta, Flat(place - enemy.Position).Length), tick);
         }
 
         /// <summary>
@@ -112,7 +112,7 @@ namespace HunterSystem.Simulation
                     continue;
                 }
                 NoteFight(player, tick);
-                var amount = player.TakeDamage(WithThickHide(player, enemy.Position, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, enemy.DamagePercent)), out var defeated);
+                var amount = player.TakeDamage(WithThickHide(player, enemy.Position, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, HitPercent(enemy))), out var defeated);
                 if (amount > 0)
                 {
                     Dismount(player, tick);
@@ -139,7 +139,7 @@ namespace HunterSystem.Simulation
         private void ContinueBackOff(Enemy enemy, int tick)
         {
             var skirmisher = enemy.Definition.Skirmisher;
-            var step = MathF.Min(enemy.Definition.MoveSpeed * TickDelta, enemy.ChargeReach - enemy.ChargeTravelled);
+            var step = MathF.Min(SpeedOf(enemy) * TickDelta, enemy.ChargeReach - enemy.ChargeTravelled);
             var back = enemy.AttackDirection * -1f;
             var next = Ground.Confine(enemy.Position, enemy.Position + back * Math.Max(0f, step));
             var moved = Flat(next - enemy.Position).Length;

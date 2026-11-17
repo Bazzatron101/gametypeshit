@@ -206,6 +206,12 @@ namespace HunterSystem.Simulation
             /// <summary>A guarded enemy (ticket 66): heavy damage its guard has soaked since it last broke, and the tick a broken guard is whole again (0: never broken).</summary>
             public int GuardWear;
             public int GuardBrokenUntilTick;
+            /// <summary>A support enemy's cast (ticket 67): the ally it is casting on, by id; 0 when not casting.</summary>
+            public int CastTargetId;
+            /// <summary>Strengthened by a shaman (ticket 67) until this tick, by these percentages.</summary>
+            public int BuffedUntilTick;
+            public int BuffDamagePercent;
+            public int BuffSpeedPercent;
             /// <summary>Summons already hit by the current travelling sweep, by id.</summary>
             public readonly List<int> SweepHitSummons = new List<int>();
             public bool Enraged;

@@ -41,12 +41,26 @@ namespace HunterSystem.Simulation
         /// <summary>Whether its guard is broken on <paramref name="tick"/> (always false with no guard).</summary>
         public bool GuardBrokenAt(int tick) => Definition?.Guard != null && tick < GuardBrokenUntilTick;
 
-        public EnemyState(EnemyId id, EnemyDefinition definition, Vec3 position, int health, int maxHealth, int guardWear, int guardBrokenUntilTick, Vec3 facing = default,
+        /// <summary>A support enemy's cast (ticket 67): the ally it is casting on (0: none), the cast landing at <see cref="AttackLandsAtTick"/>.</summary>
+        public readonly int CastTargetId;
+
+        /// <summary>Strengthened by a shaman (ticket 67) until this tick.</summary>
+        public readonly int BuffedUntilTick;
+
+        public bool IsCasting => Definition?.Support != null && AttackLandsAtTick != 0;
+
+        /// <summary>Whether a shaman's strength is on it on <paramref name="tick"/>.</summary>
+        public bool BuffedAt(int tick) => tick < BuffedUntilTick;
+
+        public EnemyState(EnemyId id, EnemyDefinition definition, Vec3 position, int health, int maxHealth, int guardWear, int guardBrokenUntilTick,
+            int castTargetId, int buffedUntilTick, Vec3 facing = default,
             BossAttackDefinition currentBossAttack = null, Vec3 attackOrigin = default, Vec3 attackDirection = default,
             int attackLandsAtTick = 0, bool isCharging = false, bool isEnraged = false, float attackReach = 0f,
             bool isSweeping = false, int sweepTicks = 0)
         {
             GuardWear = guardWear;
+            CastTargetId = castTargetId;
+            BuffedUntilTick = buffedUntilTick;
             GuardBrokenUntilTick = guardBrokenUntilTick;
             IsSweeping = isSweeping;
             SweepTicks = sweepTicks;

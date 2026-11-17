@@ -16,6 +16,11 @@ namespace HunterSystem.Simulation
                 UpdateBoss(enemy, tick);
                 return;
             }
+            if (enemy.Definition.Support != null)
+            {
+                UpdateSupport(enemy, tick); // ticket 67
+                return;
+            }
             if (enemy.Definition.Skirmisher != null)
             {
                 UpdateSkirmisher(enemy, tick); // ticket 65
@@ -48,7 +53,7 @@ namespace HunterSystem.Simulation
                     return;
                 }
                 var toSummon = summonDistance - enemy.Definition.StopDistance;
-                if (toSummon > 0f) MoveEnemyToward(enemy, summon.Position, MathF.Min(enemy.Definition.MoveSpeed * TickDelta, toSummon), tick);
+                if (toSummon > 0f) MoveEnemyToward(enemy, summon.Position, MathF.Min(SpeedOf(enemy) * TickDelta, toSummon), tick);
                 return;
             }
 
@@ -71,7 +76,7 @@ namespace HunterSystem.Simulation
 
             var gap = distance - enemy.Definition.StopDistance;
             if (gap <= 0f) return;
-            var step = MathF.Min(enemy.Definition.MoveSpeed * TickDelta, gap);
+            var step = MathF.Min(SpeedOf(enemy) * TickDelta, gap);
             MoveEnemyToward(enemy, target.Position, step, tick);
         }
 
@@ -84,7 +89,7 @@ namespace HunterSystem.Simulation
                 enemy.AttackLandsAtTick = 0;
                 enemy.AttackReadyAtTick = tick + enemy.AttackCooldownTicks;
                 if (summon != null && Flat(summon.Position - enemy.Position).Length <= enemy.Definition.AttackRange)
-                    DamageSummon(summon, enemy.Id, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, enemy.DamagePercent), tick);
+                    DamageSummon(summon, enemy.Id, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, HitPercent(enemy)), tick);
                 return;
             }
 
@@ -104,7 +109,7 @@ namespace HunterSystem.Simulation
             }
 
             NoteFight(target, tick);
-            var damage = WithThickHide(target, enemy.Position, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, enemy.DamagePercent)); // the wombat's perk (ticket 81)
+            var damage = WithThickHide(target, enemy.Position, PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, HitPercent(enemy))); // the wombat's perk (ticket 81)
             var amount = target.TakeDamage(damage, out var defeated);
             if (amount == 0) return; // a zero-damage hit is not news
             Dismount(target, tick); // a hit knocks a rider off (ticket 42)

@@ -167,9 +167,10 @@ namespace HunterSystem.Simulation
             }
             if (amount == 0 || IsShielded(enemy)) return 0; // a raid boss behind its crystals' shield takes nothing (ticket 29)
             enemy.Health -= amount;
+            var interrupted = InterruptCast(enemy, tick); // ticket 67: a hit breaks a shaman's cast
             NoteFight(attacker, tick);
             if (!secondary) Knockback(attacker, enemy); // the kangaroo's perk (ticket 81)
-            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary, racePercent, blocked, guardBroken));
+            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary, racePercent, blocked, guardBroken, interrupted));
             if (!secondary && skill != null && skill.LifeStealPercent > 0) // drain life (ticket 58)
                 HealPlayer(attacker, PercentOf(amount, skill.LifeStealPercent), attacker, skill, tick);
             CheckEnrage(enemy);

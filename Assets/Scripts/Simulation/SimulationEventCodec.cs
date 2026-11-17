@@ -34,6 +34,7 @@ namespace HunterSystem.Simulation
             PlayerHealed,
             SummonAppeared, SummonDamaged, SummonEnded,
             RaidShieldRaised, RaidCrystalsRegrew, RaidShieldBroken, RaidFinalPhase, RaidShelterMarked, RaidBlastLanded,
+            EnemyCastStarted, EnemyHealed, EnemyBuffed,
         }
 
         // What a reward is, in GateRewardGranted.
@@ -81,7 +82,7 @@ namespace HunterSystem.Simulation
                     break;
                 case DamageDealt d:
                     Head(w, Code.DamageDealt, e); w.Write(d.Attacker.Value); w.Write(d.Target.Value); w.Write(d.Amount);
-                    w.Write(d.RemainingHealth); SimulationWorld.WriteNullable(w, d.Skill?.Id); w.Write(d.IsSecondary); w.Write(d.RacePercent); w.Write(d.Blocked); w.Write(d.BrokeGuard);
+                    w.Write(d.RemainingHealth); SimulationWorld.WriteNullable(w, d.Skill?.Id); w.Write(d.IsSecondary); w.Write(d.RacePercent); w.Write(d.Blocked); w.Write(d.BrokeGuard); w.Write(d.InterruptedCast);
                     break;
                 case DodgePerformed d:
                     Head(w, Code.DodgePerformed, e); w.Write(d.Player.Value);
@@ -256,6 +257,15 @@ namespace HunterSystem.Simulation
                 case RaidBlastLanded x:
                     Head(w, Code.RaidBlastLanded, e); w.Write(x.Boss.Value); w.Write(x.Caught);
                     break;
+                case EnemyCastStarted x:
+                    Head(w, Code.EnemyCastStarted, e); w.Write(x.Caster.Value); w.Write(x.Target.Value); w.Write(x.LandsAtTick);
+                    break;
+                case EnemyHealed x:
+                    Head(w, Code.EnemyHealed, e); w.Write(x.Caster.Value); w.Write(x.Target.Value); w.Write(x.Amount); w.Write(x.Health);
+                    break;
+                case EnemyBuffed x:
+                    Head(w, Code.EnemyBuffed, e); w.Write(x.Caster.Value); w.Write(x.Target.Value); w.Write(x.UntilTick);
+                    break;
                 default:
                     throw new NotSupportedException($"No encoding for {e.GetType().Name}.");
             }
@@ -302,7 +312,8 @@ namespace HunterSystem.Simulation
                     var secondary = r.ReadBoolean();
                     var racePercent = r.ReadInt32();
                     var blocked = r.ReadBoolean();
-                    return new DamageDealt(tick, attacker, target, amount, remaining, skill, secondary, racePercent, blocked, r.ReadBoolean());
+                    var brokeGuard = r.ReadBoolean();
+                    return new DamageDealt(tick, attacker, target, amount, remaining, skill, secondary, racePercent, blocked, brokeGuard, r.ReadBoolean());
                 }
                 case Code.DodgePerformed: return new DodgePerformed(tick, Player());
                 case Code.EnemyAttackStarted: return new EnemyAttackStarted(tick, Enemy(), Player(), r.ReadInt32());
@@ -463,6 +474,25 @@ namespace HunterSystem.Simulation
                 {
                     var boss = Enemy();
                     return new RaidBlastLanded(tick, boss, r.ReadInt32());
+                }
+                case Code.EnemyCastStarted:
+                {
+                    var caster = Enemy();
+                    var target = Enemy();
+                    return new EnemyCastStarted(tick, caster, target, r.ReadInt32());
+                }
+                case Code.EnemyHealed:
+                {
+                    var caster = Enemy();
+                    var target = Enemy();
+                    var amount = r.ReadInt32();
+                    return new EnemyHealed(tick, caster, target, amount, r.ReadInt32());
+                }
+                case Code.EnemyBuffed:
+                {
+                    var caster = Enemy();
+                    var target = Enemy();
+                    return new EnemyBuffed(tick, caster, target, r.ReadInt32());
                 }
                 default: throw new FormatException($"Unknown event code {(byte)code}.");
             }

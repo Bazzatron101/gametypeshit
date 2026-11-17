@@ -624,7 +624,7 @@ namespace HunterSystem.Editor
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
             var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateRaidCrystal() };
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -819,6 +819,20 @@ namespace HunterSystem.Editor
                 a.SetGuard(arcDegrees: 140f, block: 80, breakDamage: 60, brokenSeconds: 4f, turnDegreesPerSecond: 90f);
                 a.SetHeight(1.4f);
                 a.SetRace(GetOrCreateBeastRace());
+            }));
+
+        /// <summary>
+        /// Ticket 67: a goblin that stays back (6 m from any hunter) and, every 4 s, casts for 1.2 s on an ally within 8 m:
+        /// a heal of a quarter of its health, or if nobody is hurt, 30% more damage and 25% more speed for 6 s. Hit it mid-cast to stop it.
+        /// </summary>
+        private static EnemyDefinitionAsset GetOrCreateGoblinShaman() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Goblin Shaman", a =>
+            {
+                a.SetStats("Goblin Shaman", maxHealth: 30, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 0, range: 0f, windupSeconds: 0.5f, cooldownSeconds: 1.5f, xpReward: 40);
+                a.SetSupport(keep: 6f, range: 8f, castFor: 1.2f, cooldown: 4f, heal: 25, buffDamage: 30, buffSpeed: 25, buffFor: 6f);
+                a.SetHeight(1.6f);
+                a.SetRace(GetOrCreateGoblinRace());
             }));
 
         // --- The room kit and the first gate (ticket 17) -----------------------------------------

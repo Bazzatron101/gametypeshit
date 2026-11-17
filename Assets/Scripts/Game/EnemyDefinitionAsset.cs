@@ -45,6 +45,17 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Guard: seconds a broken guard leaves it open")] private float guardBrokenSeconds = 4f;
         [SerializeField, Min(1f), Tooltip("Guard: how fast it turns to face its target, degrees per second")] private float guardTurnDegreesPerSecond = 90f;
 
+        [Header("Support (ticket 67)")]
+        [SerializeField, Tooltip("Keeps back and heals or strengthens its allies instead of attacking; a hit mid-cast interrupts it")] private bool support;
+        [SerializeField, Min(0f), Tooltip("Support: backs away from hunters closer than this")] private float keepDistance = 6f;
+        [SerializeField, Min(0.5f), Tooltip("Support: how far away an ally can be to cast on")] private float castRange = 8f;
+        [SerializeField, Min(0.1f), Tooltip("Support: the cast's telegraph, in seconds; a hit in this time interrupts it")] private float castSeconds = 1.2f;
+        [SerializeField, Min(0f), Tooltip("Support: seconds after a cast before the next")] private float castCooldownSeconds = 4f;
+        [SerializeField, Range(0, 100), Tooltip("Support: a heal restores this percentage of the ally's maximum health")] private int healPercent = 25;
+        [SerializeField, Min(0), Tooltip("Support: a strengthened ally does this many percent more damage")] private int buffDamagePercent = 30;
+        [SerializeField, Min(0), Tooltip("Support: and moves this many percent faster")] private int buffSpeedPercent = 25;
+        [SerializeField, Min(0f), Tooltip("Support: for this many seconds")] private float buffSeconds = 6f;
+
         [Header("Reward")]
         [SerializeField, Min(0), Tooltip("XP every player gains when this enemy is defeated")] private int xpReward = 25;
 
@@ -58,6 +69,13 @@ namespace HunterSystem.Game
                 {
                     PreferredDistance = preferredDistance, RetreatDistance = retreatDistance, ShotSpeed = shotSpeed,
                     ShotRange = shotRange, ShotRadius = shotRadius, JumpClearance = jumpClearance,
+                }
+                : null,
+            Support = support
+                ? new SupportDefinition
+                {
+                    KeepDistance = keepDistance, CastRange = castRange, CastSeconds = castSeconds, CooldownSeconds = castCooldownSeconds,
+                    HealPercent = healPercent, BuffDamagePercent = buffDamagePercent, BuffSpeedPercent = buffSpeedPercent, BuffSeconds = buffSeconds,
                 }
                 : null,
             Guard = guard
@@ -100,6 +118,21 @@ namespace HunterSystem.Game
 
         public bool IsSkirmisher => skirmisher;
         public bool IsGuarded => guard;
+        public bool IsSupport => support;
+
+        /// <summary>For editor tooling: makes it a support caster (ticket 67).</summary>
+        public void SetSupport(float keep, float range, float castFor, float cooldown, int heal, int buffDamage, int buffSpeed, float buffFor)
+        {
+            support = true;
+            keepDistance = keep;
+            castRange = range;
+            castSeconds = castFor;
+            castCooldownSeconds = cooldown;
+            healPercent = heal;
+            buffDamagePercent = buffDamage;
+            buffSpeedPercent = buffSpeed;
+            buffSeconds = buffFor;
+        }
 
         /// <summary>For editor tooling: gives it an armoured front (ticket 66).</summary>
         public void SetGuard(float arcDegrees, int block, int breakDamage, float brokenSeconds, float turnDegreesPerSecond)

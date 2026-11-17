@@ -52,6 +52,40 @@ namespace HunterSystem.Simulation
         /// gore that lands only on someone still in front of it. Heavy attacks into the guard wear it down until it breaks.
         /// </summary>
         public GuardDefinition Guard { get; set; }
+
+        /// <summary>
+        /// Set for a support caster (ticket 67): it keeps back and heals or strengthens its allies instead of attacking.
+        /// A hit while it casts interrupts the cast.
+        /// </summary>
+        public SupportDefinition Support { get; set; }
+    }
+
+    /// <summary>How a support enemy keeps back, and what its cast does (ticket 67).</summary>
+    public sealed class SupportDefinition
+    {
+        /// <summary>It backs away from any hunter closer than this.</summary>
+        public float KeepDistance { get; set; } = 6f;
+
+        /// <summary>How far away an ally can be for it to cast on them.</summary>
+        public float CastRange { get; set; } = 8f;
+
+        /// <summary>The cast's telegraph: hitting it in this time interrupts it.</summary>
+        public float CastSeconds { get; set; } = 1.2f;
+
+        /// <summary>After a cast lands (or fizzles), before the next can start. Half this after an interruption.</summary>
+        public float CooldownSeconds { get; set; } = 4f;
+
+        /// <summary>A heal restores this percentage of the ally's maximum health (so it grows with party scaling).</summary>
+        public int HealPercent { get; set; } = 25;
+
+        /// <summary>A strengthened ally's hits do this many percent more damage...</summary>
+        public int BuffDamagePercent { get; set; } = 30;
+
+        /// <summary>...and it moves this many percent faster...</summary>
+        public int BuffSpeedPercent { get; set; } = 25;
+
+        /// <summary>...for this long.</summary>
+        public float BuffSeconds { get; set; } = 6f;
     }
 
     /// <summary>An enemy's armoured front (ticket 66).</summary>

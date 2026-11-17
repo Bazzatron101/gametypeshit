@@ -75,10 +75,14 @@ namespace HunterSystem.Simulation
         /// <summary>This hit broke the target's guard (ticket 66): it landed in full, and the target is open for a while.</summary>
         public bool BrokeGuard { get; }
 
+        /// <summary>This hit broke the target's cast (ticket 67).</summary>
+        public bool InterruptedCast { get; }
+
         public DamageDealt(int tick, PlayerId attacker, EnemyId target, int amount, int remainingHealth, SkillDefinition skill = null,
-            bool isSecondary = false, int racePercent = 100, bool blocked = false, bool brokeGuard = false)
+            bool isSecondary = false, int racePercent = 100, bool blocked = false, bool brokeGuard = false, bool interruptedCast = false)
             : base(tick)
         {
+            InterruptedCast = interruptedCast;
             Blocked = blocked;
             BrokeGuard = brokeGuard;
             RacePercent = racePercent;
@@ -610,6 +614,55 @@ namespace HunterSystem.Simulation
         {
             Attacker = attacker;
             Player = player;
+        }
+    }
+
+    /// <summary>A support enemy began a cast on an ally (ticket 67): hit it before <see cref="LandsAtTick"/> to interrupt it.</summary>
+    public sealed class EnemyCastStarted : SimulationEvent
+    {
+        public EnemyId Caster { get; }
+        public EnemyId Target { get; }
+        public int LandsAtTick { get; }
+
+        public EnemyCastStarted(int tick, EnemyId caster, EnemyId target, int landsAtTick) : base(tick)
+        {
+            Caster = caster;
+            Target = target;
+            LandsAtTick = landsAtTick;
+        }
+    }
+
+    /// <summary>A support enemy healed an ally (ticket 67).</summary>
+    public sealed class EnemyHealed : SimulationEvent
+    {
+        public EnemyId Caster { get; }
+        public EnemyId Target { get; }
+
+        /// <summary>Health actually restored.</summary>
+        public int Amount { get; }
+        public int Health { get; }
+
+        public EnemyHealed(int tick, EnemyId caster, EnemyId target, int amount, int health) : base(tick)
+        {
+            Caster = caster;
+            Target = target;
+            Amount = amount;
+            Health = health;
+        }
+    }
+
+    /// <summary>A support enemy strengthened an ally (ticket 67) until <see cref="UntilTick"/>.</summary>
+    public sealed class EnemyBuffed : SimulationEvent
+    {
+        public EnemyId Caster { get; }
+        public EnemyId Target { get; }
+        public int UntilTick { get; }
+
+        public EnemyBuffed(int tick, EnemyId caster, EnemyId target, int untilTick) : base(tick)
+        {
+            Caster = caster;
+            Target = target;
+            UntilTick = untilTick;
         }
     }
 

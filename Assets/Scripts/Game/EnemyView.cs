@@ -27,6 +27,8 @@ namespace HunterSystem.Game
         private bool _raceShown;
         private Transform _aimLine; // ticket 64: a ranged enemy's line of fire while it draws
         private Renderer _plate; // ticket 66: a guarded enemy's armoured front, gone while the guard is broken
+        [SerializeField, Tooltip("Ticket 67: a support enemy glows this colour while it casts")] private Color castColor = new Color(0.45f, 1f, 0.55f);
+        [SerializeField, Tooltip("Ticket 67: an enemy a shaman has strengthened pulses this colour")] private Color buffedColor = new Color(1f, 0.35f, 0.25f);
         private float _plateFlashUntil;
         private static readonly Color PlateColor = new Color(0.42f, 0.44f, 0.48f);
         private static readonly Color PlateSparkColor = new Color(1f, 0.95f, 0.6f);
@@ -108,7 +110,12 @@ namespace HunterSystem.Game
             // Ticket 65: a skirmisher crouches low while it winds up to spring.
             if (state.Definition.Skirmisher != null && _poppedAt < 0f)
                 body.transform.localScale = _runner.World.Tick < _windupLandsAtTick ? Vector3.Scale(_bodyScale, new Vector3(1.15f, 0.6f, 1.15f)) : _bodyScale;
-            _tint.Apply(body, _runner.World.Tick < _windupLandsAtTick ? windupColor : SteadyTint ?? _raceTint);
+            var now = _runner.World.Tick;
+            Color? steady = SteadyTint ?? _raceTint;
+            if (state.BuffedAt(now) && _raceTint.HasValue && SteadyTint == null) // ticket 67: strengthened, it pulses
+                steady = Color.Lerp(_raceTint.Value, buffedColor, 0.55f + 0.45f * Mathf.Sin(Time.time * 8f));
+            else if (state.BuffedAt(now) && SteadyTint == null) steady = buffedColor;
+            _tint.Apply(body, state.IsCasting ? castColor : now < _windupLandsAtTick ? windupColor : steady);
         }
 
         /// <summary>Ticket 64: while a ranged enemy draws, a thin line on the floor along its shot's path.</summary>

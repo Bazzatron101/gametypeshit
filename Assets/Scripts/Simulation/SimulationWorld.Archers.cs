@@ -113,12 +113,12 @@ namespace HunterSystem.Simulation
             if (distance < ranged.RetreatDistance)
             {
                 var away = distance > Epsilon ? toTarget * (-1f / distance) : enemy.Facing * -1f;
-                enemy.Position = Ground.Confine(enemy.Position, enemy.Position + away * (definition.MoveSpeed * TickDelta));
+                enemy.Position = Ground.Confine(enemy.Position, enemy.Position + away * (SpeedOf(enemy) * TickDelta));
                 return;
             }
 
             var gap = distance - ranged.PreferredDistance;
-            if (gap > 0f) MoveEnemyToward(enemy, at, MathF.Min(definition.MoveSpeed * TickDelta, gap), tick);
+            if (gap > 0f) MoveEnemyToward(enemy, at, MathF.Min(SpeedOf(enemy) * TickDelta, gap), tick);
         }
 
         private void FireShot(Enemy enemy, int tick)
@@ -133,7 +133,7 @@ namespace HunterSystem.Simulation
             if (direction.Length < 0.5f) return;
             _enemyShots.Add(new EnemyShot
             {
-                Id = _nextEnemyShotId++, Owner = enemy.Id, Damage = PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, enemy.DamagePercent),
+                Id = _nextEnemyShotId++, Owner = enemy.Id, Damage = PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, HitPercent(enemy)),
                 Position = origin, Direction = direction, Speed = ranged.ShotSpeed, Radius = ranged.ShotRadius, Clearance = ranged.JumpClearance,
                 Reach = Ground.ReachAlong(origin, direction, ranged.ShotRange), LaunchTick = tick,
             });

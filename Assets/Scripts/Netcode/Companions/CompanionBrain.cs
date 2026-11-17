@@ -406,15 +406,15 @@ namespace HunterSystem.Netcode
                         break;
                     case CompanionRole.Skirmisher:
                         // The weak and the near; the boss's adds before the boss; archers first of all (ticket 64): it dives them.
-                        score = distance + health * 6f + (enemy.IsBoss && _engaged.Count > 1 ? 8f : 0f) - (IsArcher(enemy) ? 10f : 0f);
+                        score = distance + health * 6f + (enemy.IsBoss && _engaged.Count > 1 ? 8f : 0f) - (IsArcher(enemy) ? 10f : 0f) - (IsShaman(enemy) ? 6f : 0f);
                         break;
                     case CompanionRole.Marksman:
                         // Focus fire: the weakest it can reach, archers before others (they shoot back).
-                        score = health * 10f + distance * 0.3f + (distance > 12f ? 20f : 0f) - (IsArcher(enemy) ? 6f : 0f);
+                        score = health * 10f + distance * 0.3f + (distance > 12f ? 20f : 0f) - (IsArcher(enemy) ? 6f : 0f) - (IsShaman(enemy) ? 6f : 0f);
                         break;
                     default:
                         // The thickest pack, or an archer picking at the party.
-                        score = distance * 0.3f - Neighbours(enemy) * 4f - (IsArcher(enemy) ? 6f : 0f);
+                        score = distance * 0.3f - Neighbours(enemy) * 4f - (IsArcher(enemy) ? 6f : 0f) - (IsShaman(enemy) ? 6f : 0f);
                         break;
                 }
                 if (score >= bestScore) continue;
@@ -424,8 +424,13 @@ namespace HunterSystem.Netcode
             return best;
         }
 
-        /// <summary>An enemy that shoots from range (ticket 64): left alone, it keeps hurting the party from afar.</summary>
-        private static bool IsArcher(EnemyState enemy) => enemy.Definition?.Ranged != null;
+        /// <summary>
+        /// An enemy that shoots from range (ticket 64), or a shaman (ticket 67): left alone, it keeps hurting the party
+        /// from afar, or undoing the party's work. Shamans come first of all.
+        /// </summary>
+        private static bool IsArcher(EnemyState enemy) => enemy.Definition?.Ranged != null || IsShaman(enemy);
+
+        private static bool IsShaman(EnemyState enemy) => enemy.Definition?.Support != null;
 
         private float DistanceToNearestAlly(SimulationWorld world, PlayerId me, Vec3 at)
         {

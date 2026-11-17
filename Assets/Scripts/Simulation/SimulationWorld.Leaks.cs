@@ -123,7 +123,7 @@ namespace HunterSystem.Simulation
             var home = enemy.Home.Value;
             var away = Flat(home - enemy.Position).Length;
             if (away < 1f) return;
-            MoveEnemyToward(enemy, home, MathF.Min(enemy.Definition.MoveSpeed * TickDelta, away), tick);
+            MoveEnemyToward(enemy, home, MathF.Min(SpeedOf(enemy) * TickDelta, away), tick);
         }
 
         /// <summary>

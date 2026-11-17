@@ -91,6 +91,10 @@ namespace HunterSystem.Simulation
                 w.Write(e.BackingOff);
                 w.Write(e.GuardWear);
                 w.Write(e.GuardBrokenUntilTick);
+                w.Write(e.CastTargetId);
+                w.Write(e.BuffedUntilTick);
+                w.Write(e.BuffDamagePercent);
+                w.Write(e.BuffSpeedPercent);
                 WriteIds(w, e.SweepHitSummons);
                 w.Write(e.Enraged);
                 w.Write(e.EnragePending);
@@ -316,6 +320,18 @@ namespace HunterSystem.Simulation
                 w.Write(d.Guard.BrokenSeconds);
                 w.Write(d.Guard.TurnDegreesPerSecond);
             }
+            w.Write(d.Support != null);
+            if (d.Support != null)
+            {
+                w.Write(d.Support.KeepDistance);
+                w.Write(d.Support.CastRange);
+                w.Write(d.Support.CastSeconds);
+                w.Write(d.Support.CooldownSeconds);
+                w.Write(d.Support.HealPercent);
+                w.Write(d.Support.BuffDamagePercent);
+                w.Write(d.Support.BuffSpeedPercent);
+                w.Write(d.Support.BuffSeconds);
+            }
             w.Write(d.Boss != null);
             if (d.Boss == null) return;
             w.Write(d.Boss.TurnDegreesPerSecond);
@@ -478,6 +494,10 @@ namespace HunterSystem.Simulation
                 e.BackingOff = r.ReadBoolean();
                 e.GuardWear = r.ReadInt32();
                 e.GuardBrokenUntilTick = r.ReadInt32();
+                e.CastTargetId = r.ReadInt32();
+                e.BuffedUntilTick = r.ReadInt32();
+                e.BuffDamagePercent = r.ReadInt32();
+                e.BuffSpeedPercent = r.ReadInt32();
                 e.SweepHitSummons.AddRange(ReadIds(r));
                 e.Enraged = r.ReadBoolean();
                 e.EnragePending = r.ReadBoolean();
@@ -694,6 +714,14 @@ namespace HunterSystem.Simulation
                 {
                     ArcDegrees = r.ReadSingle(), BlockPercent = r.ReadInt32(), BreakDamage = r.ReadInt32(),
                     BrokenSeconds = r.ReadSingle(), TurnDegreesPerSecond = r.ReadSingle(),
+                };
+            }
+            if (r.ReadBoolean())
+            {
+                d.Support = new SupportDefinition
+                {
+                    KeepDistance = r.ReadSingle(), CastRange = r.ReadSingle(), CastSeconds = r.ReadSingle(), CooldownSeconds = r.ReadSingle(),
+                    HealPercent = r.ReadInt32(), BuffDamagePercent = r.ReadInt32(), BuffSpeedPercent = r.ReadInt32(), BuffSeconds = r.ReadSingle(),
                 };
             }
             if (!r.ReadBoolean()) return d;

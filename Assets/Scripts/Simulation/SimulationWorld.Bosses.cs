@@ -61,7 +61,7 @@ namespace HunterSystem.Simulation
 
             var gap = distance - boss.Definition.StopDistance;
             if (gap <= 0f || distance < Epsilon) return;
-            var step = MathF.Min(boss.Definition.MoveSpeed * TickDelta, gap);
+            var step = MathF.Min(SpeedOf(boss) * TickDelta, gap);
             boss.Position += toTarget * (step / distance);
         }
 
@@ -144,7 +144,7 @@ namespace HunterSystem.Simulation
             }
             foreach (var summon in new List<Summon>(_summons)) // ticket 57: summons in the way are hit too
                 if (attack.Covers(boss.AttackOrigin, boss.AttackDirection, summon.Position))
-                    DamageSummon(summon, boss.Id, PartyScalingDefinition.Scale(attack.Damage, boss.DamagePercent), tick);
+                    DamageSummon(summon, boss.Id, PartyScalingDefinition.Scale(attack.Damage, HitPercent(boss)), tick);
             EndBossAttack(boss, attack, tick);
         }
 
@@ -217,7 +217,7 @@ namespace HunterSystem.Simulation
                 if (boss.SweepHitSummons.Contains(summon.Id)) continue;
                 if (!attack.SweepPasses(boss.AttackOrigin, boss.AttackDirection, summon.Position, from, to)) continue;
                 boss.SweepHitSummons.Add(summon.Id);
-                DamageSummon(summon, boss.Id, PartyScalingDefinition.Scale(attack.Damage, boss.DamagePercent), tick);
+                DamageSummon(summon, boss.Id, PartyScalingDefinition.Scale(attack.Damage, HitPercent(boss)), tick);
             }
 
             if (elapsed + 1 >= total)
@@ -260,7 +260,7 @@ namespace HunterSystem.Simulation
                 return;
             }
             NoteFight(player, tick);
-            var amount = player.TakeDamage(WithThickHide(player, boss.Position, PartyScalingDefinition.Scale(attack.Damage, boss.DamagePercent)), out var defeated);
+            var amount = player.TakeDamage(WithThickHide(player, boss.Position, PartyScalingDefinition.Scale(attack.Damage, HitPercent(boss))), out var defeated);
             if (amount == 0) return;
             Dismount(player, tick); // a hit knocks a rider off (ticket 42)
             _events.Add(new PlayerDamaged(tick, boss.Id, player.Id, amount, player.Health));
