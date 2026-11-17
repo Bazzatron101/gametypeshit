@@ -35,6 +35,67 @@ namespace HunterSystem.Simulation
         /// <summary>Sweep: the arc's full width.</summary>
         public float ArcDegrees { get; set; } = 120f;
 
+        /// <summary>
+        /// Sweep (ticket 60): how long its hit takes to travel from one end of the arc to the other once the
+        /// windup ends, so someone at the far end can still get out or dodge. 0: the whole arc is hit at once.
+        /// </summary>
+        public float SweepSeconds { get; set; }
+
+        /// <summary>Sweep: which way the hit travels round the boss, seen from above. Always the same way, so it can be learned.</summary>
+        public bool SweepClockwise { get; set; } = true;
+
+        /// <summary>A sweep whose hit travels round the arc over time (rather than landing everywhere at once).</summary>
+        public bool Travels => Kind == BossAttackKind.Sweep && SweepSeconds > 0f;
+
+        /// <summary>
+        /// Sweep: where its hit is, <paramref name="progress"/> (0 to 1) of the way round, in degrees from the
+        /// attack's direction (positive is clockwise seen from above, from +Z towards +X).
+        /// </summary>
+        public float SweepEdgeDegrees(float progress)
+        {
+            var half = ArcDegrees / 2f;
+            var p = Math.Clamp(progress, 0f, 1f);
+            return SweepClockwise ? -half + ArcDegrees * p : half - ArcDegrees * p;
+        }
+
+        /// <summary>
+        /// Sweep: how far round (0 to 1) its hit has to travel before it reaches <paramref name="point"/>. Only meaningful
+        /// when the point is inside the arc (<see cref="Covers"/>); the boss's own spot is reached at once.
+        /// </summary>
+        public float SweepReachesAt(Vec3 origin, Vec3 direction, Vec3 point)
+        {
+            if (ArcDegrees <= 0f) return 0f;
+            var offset = new Vec3(point.X - origin.X, 0f, point.Z - origin.Z);
+            if (offset.Length < 1e-4f) return 0f;
+            var start = SweepEdgeDegrees(0f);
+            var along = SweepClockwise ? AngleDegrees(direction, offset) - start : start - AngleDegrees(direction, offset);
+            return Math.Clamp(along / ArcDegrees, 0f, 1f);
+        }
+
+        /// <summary>
+        /// Sweep: whether <paramref name="point"/> is in reach and between the hit's places at <paramref name="fromProgress"/>
+        /// and <paramref name="toProgress"/> of the way round, i.e. the hit passes over it in that stretch.
+        /// </summary>
+        public bool SweepPasses(Vec3 origin, Vec3 direction, Vec3 point, float fromProgress, float toProgress)
+        {
+            var offset = new Vec3(point.X - origin.X, 0f, point.Z - origin.Z);
+            var distance = offset.Length;
+            if (distance > Range) return false;
+            if (distance < 1e-4f) return fromProgress <= 0f; // the boss's own spot: hit as it starts
+            const float slack = 1e-3f;
+            var a = SweepEdgeDegrees(fromProgress);
+            var b = SweepEdgeDegrees(toProgress);
+            var angle = AngleDegrees(direction, offset);
+            return angle >= Math.Min(a, b) - slack && angle <= Math.Max(a, b) + slack;
+        }
+
+        /// <summary>The signed angle in degrees from <paramref name="direction"/> to <paramref name="offset"/> on the floor, clockwise seen from above.</summary>
+        private static float AngleDegrees(Vec3 direction, Vec3 offset)
+        {
+            var radians = Math.Atan2(direction.Z * offset.X - direction.X * offset.Z, direction.X * offset.X + direction.Z * offset.Z);
+            return (float)(radians * 180.0 / Math.PI);
+        }
+
         /// <summary>Slam: the circle's radius. Charge: how close to its path a player is hit (half the lane's width).</summary>
         public float Radius { get; set; } = 3f;
 

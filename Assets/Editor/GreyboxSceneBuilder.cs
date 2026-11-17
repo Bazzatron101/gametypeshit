@@ -497,7 +497,8 @@ namespace HunterSystem.Editor
 
             Wire(simulation.AddComponent<BossTelegraphView>(),
                 ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
-                ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))));
+                ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
+                ("edgeMaterial", GetOrCreateMaterial("Greybox_TelegraphEdge", new Color(1f, 0.85f, 0.25f))));
             Wire(simulation.AddComponent<RaidView>(), ("markMaterial", GetOrCreateMaterial("Greybox_RaidMark", Color.white)));
             Wire(simulation.AddComponent<GateView>(),
                 ("floorMaterial", GetOrCreateMaterial("Greybox_GateFloor", new Color(0.42f, 0.44f, 0.5f))),
@@ -761,13 +762,15 @@ namespace HunterSystem.Editor
             GetOrCreate<RoomPieceAsset>("Rooms", name, a => a.Set(width, length, spawns, checkpoint));
 
         private static BossDefinitionAsset.Attack BossAttack(BossAttackKind kind, int damage, float windup, float cooldown,
-            float range = 0f, float arc = 120f, float radius = 0f, float speed = 0f) => new BossDefinitionAsset.Attack
+            float range = 0f, float arc = 120f, float radius = 0f, float speed = 0f, float sweepSeconds = 0f, bool clockwise = true) => new BossDefinitionAsset.Attack
         {
             kind = kind, damage = damage, windupSeconds = windup, cooldownSeconds = cooldown, range = range, arcDegrees = arc, radius = radius, speed = speed,
+            sweepSeconds = sweepSeconds, sweepClockwise = clockwise,
         };
 
         /// <summary>
-        /// The first boss (ticket 18): a Goblin Warlord. A sweep in front (get behind it), a slam all
+        /// The first boss (ticket 18): a Goblin Warlord. A sweep in front whose hit travels round 180° in a second,
+        /// always clockwise (ticket 60: get behind it, or out or dodge before it reaches you), a slam all
         /// around it (get out), and a charge at anyone out of reach (step aside), each with a long
         /// readable telegraph. At half health it enrages: quicker, and four goblins join.
         /// </summary>
@@ -778,7 +781,7 @@ namespace HunterSystem.Editor
             return GetOrCreate<BossDefinitionAsset>("Bosses", "Goblin Warlord", a => a.Set("Goblin Warlord", health: 600, speed: 2.4f, stop: 1.8f, xp: 300,
                 new[]
                 {
-                    BossAttack(BossAttackKind.Sweep, damage: 22, windup: 0.9f, cooldown: 1.2f, range: 4.5f, arc: 130f),
+                    BossAttack(BossAttackKind.Sweep, damage: 22, windup: 0.9f, cooldown: 1.2f, range: 4.5f, arc: 180f, sweepSeconds: 1f, clockwise: true),
                     BossAttack(BossAttackKind.Slam, damage: 30, windup: 1.1f, cooldown: 1.6f, radius: 3.5f),
                     BossAttack(BossAttackKind.Charge, damage: 26, windup: 1.0f, cooldown: 1.8f, range: 12f, radius: 1.2f, speed: 11f),
                 },

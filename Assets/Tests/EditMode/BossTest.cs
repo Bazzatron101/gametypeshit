@@ -674,5 +674,186 @@ namespace HunterSystem.Tests
             Assert.That(restored, Is.EqualTo(original));
             Assert.That(copy.CaptureSnapshot(), Is.EqualTo(world.CaptureSnapshot()));
         }
+
+        // --- A sweep that travels (ticket 60) ----------------------------------------------------
+
+        private static readonly PlayerId P3 = new PlayerId(3);
+
+        /// <summary>The Warlord with ticket 60's sweep: 180° round it, its hit taking a second to go round, clockwise.</summary>
+        private static EnemyDefinition SweepingWarlord()
+        {
+            var warlord = Warlord();
+            var sweep = warlord.Boss.Attack(BossAttackKind.Sweep);
+            sweep.ArcDegrees = 180f;
+            sweep.SweepSeconds = 1f;
+            sweep.SweepClockwise = true;
+            return warlord;
+        }
+
+        // Facing +Z, a clockwise sweep sets off from its left (-X) and ends on its right (+X).
+        private static readonly Vec3 Front = new Vec3(0f, 0f, 2f);
+        private static readonly Vec3 StartEnd = new Vec3(-3.5f, 0f, 0.3f);
+        private static readonly Vec3 FarEnd = new Vec3(3.5f, 0f, 0.3f);
+
+        /// <summary>The sweeping Warlord at the origin, a player in front (whom it aims at) and one at each end of its arc.</summary>
+        private static SimulationWorld SweepArena(out EnemyId boss, SimulationConfig config = null)
+        {
+            var world = new SimulationWorld(config ?? Config());
+            world.AddPlayer(P1, Front);
+            world.AddPlayer(P2, StartEnd);
+            world.AddPlayer(P3, FarEnd);
+            boss = world.SpawnEnemy(SweepingWarlord(), Vec3.Zero);
+            return world;
+        }
+
+        private static BossAttackStarted NextSweep(SimulationWorld world)
+        {
+            var attack = NextAttack(world);
+            Assert.That(attack.Kind, Is.EqualTo(BossAttackKind.Sweep));
+            Assert.That(attack.Direction.Z, Is.GreaterThan(0.99f), "aimed at the one in front");
+            return attack;
+        }
+
+        [Test]
+        public void TheSweepsHitTravelsRoundFromOneEndOfTheArcToTheOther()
+        {
+            var world = SweepArena(out var boss);
+            var attack = NextSweep(world);
+
+            var hitAt = new Dictionary<PlayerId, int>();
+            for (var i = 0; i < 120; i++)
+                foreach (var hit in Step(world).OfType<PlayerDamaged>())
+                    hitAt.Add(hit.Target, hit.Tick);
+
+            Assert.That(hitAt.Keys, Is.EquivalentTo(new[] { P1, P2, P3 }), "everyone in the arc is hit, once each");
+            Assert.That(hitAt[P2] - attack.LandsAtTick, Is.LessThanOrEqualTo(3), "the starting end at once");
+            Assert.That(hitAt[P1] - attack.LandsAtTick, Is.InRange(28, 32), "the front half way round, half a second on");
+            Assert.That(hitAt[P3] - attack.LandsAtTick, Is.InRange(55, 59), "the far end at the end of its second");
+            Assert.That(world.GetEnemy(boss).CurrentBossAttack, Is.Null, "and then it is over");
+        }
+
+        [Test]
+        public void TheWorldsStateSaysWhenTheSweepReachesEachSpot()
+        {
+            var world = SweepArena(out var boss);
+            var attack = NextSweep(world);
+            var state = world.GetEnemy(boss);
+
+            Assert.That(state.SweepTicks, Is.EqualTo(60));
+            Assert.That(state.SweepProgress(world.Tick), Is.Zero, "waiting at its starting end during the windup");
+            Assert.That(state.HitsAtTick(FarEnd) - attack.LandsAtTick, Is.InRange(55, 59));
+            Assert.That(state.CurrentBossAttack.SweepEdgeDegrees(0f), Is.EqualTo(-90f), "it starts on its left...");
+            Assert.That(state.CurrentBossAttack.SweepEdgeDegrees(1f), Is.EqualTo(90f), "...and goes round to its right");
+
+            Step(world, attack.LandsAtTick - world.Tick + 30);
+            state = world.GetEnemy(boss);
+            Assert.That(state.IsSweeping, Is.True);
+            Assert.That(state.SweepProgress(world.Tick), Is.EqualTo(0.5f).Within(0.02f), "half way round now");
+        }
+
+        [Test]
+        public void SomeoneAtTheFarEndCanStepOutAfterItHasStarted()
+        {
+            var world = SweepArena(out _);
+            var attack = NextSweep(world);
+            Step(world, attack.LandsAtTick - world.Tick + 15); // the hit is on its way
+
+            world.PlacePlayer(P3, new Vec3(3.5f, 0f, -2f)); // behind it, out of the arc
+            var hits = Step(world, 80).OfType<PlayerDamaged>().Select(h => h.Target).ToList();
+
+            Assert.That(hits, Has.No.Member(P3), "out before it arrived");
+            Assert.That(hits, Has.Member(P1), "the one in front still took it");
+        }
+
+        [Test]
+        public void SomeoneAtTheFarEndCanDodgeAsItArrives()
+        {
+            var world = SweepArena(out var boss);
+            var attack = NextSweep(world);
+            Step(world, world.GetEnemy(boss).HitsAtTick(FarEnd) - world.Tick - 2);
+
+            var events = Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P3] = new PlayerCommand(-1f, 0f, dodge: true) });
+            events.AddRange(Step(world, 40));
+
+            Assert.That(events.OfType<PlayerDamaged>().Where(h => h.Target == P3), Is.Empty);
+            Assert.That(events.OfType<AttackDodged>().Count(d => d.Player == P3), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ADodgeTimedForTheStartIsOverBeforeTheSweepReachesTheFarEnd()
+        {
+            var world = SweepArena(out _);
+            var attack = NextSweep(world);
+            Step(world, attack.LandsAtTick - world.Tick - 2);
+
+            var events = Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P3] = new PlayerCommand(-1f, 0f, dodge: true) }); // in towards it: still in the arc
+            events.AddRange(Step(world, 80));
+
+            Assert.That(events.OfType<PlayerDamaged>().Count(h => h.Target == P3), Is.EqualTo(1), "it came round after the dodge was spent");
+        }
+
+        [Test]
+        public void JumpingDoesNotClearTheSweep()
+        {
+            var world = SweepArena(out var boss);
+            NextSweep(world);
+            Step(world, world.GetEnemy(boss).HitsAtTick(FarEnd) - world.Tick - 10);
+
+            var events = Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P3] = new PlayerCommand(0f, 0f, jump: true) });
+            Assert.That(world.GetPlayer(P3).IsAirborne, Is.True);
+            events.AddRange(Step(world, 30));
+
+            Assert.That(events.OfType<PlayerDamaged>().Count(h => h.Target == P3), Is.EqualTo(1), "a high swing: it hits them in the air");
+            Assert.That(events.OfType<AttackJumped>(), Is.Empty);
+        }
+
+        [Test]
+        public void TheTravellingSweepStillHitsSummonsInItsWay()
+        {
+            var imp = new SkillDefinition
+            {
+                Id = "call-imp", Name = "Call Imp", Effect = SkillEffectKind.Summon, Damage = 1, SummonHealth = 400, SummonLifetimeSeconds = 10f,
+                SummonAttackRange = 1.5f, SummonAttackSeconds = 0.5f, SummonMoveSpeed = 6f, SummonCount = 1, CooldownSeconds = 0.1f,
+                ScalingStat = Stat.Intelligence, Tags = new[] { SkillTags.Summon },
+            };
+            var config = Config();
+            config.Skills = new[] { imp };
+            var world = new SimulationWorld(config);
+            world.AddPlayer(P1, new Vec3(0f, 0f, 3.5f));
+            var boss = world.SpawnEnemy(SweepingWarlord(), Vec3.Zero);
+            Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P1] = new PlayerCommand(0f, 0f, useSkillSlot: 0) });
+            Assert.That(world.Summons.Count(), Is.EqualTo(1));
+
+            var events = new List<SimulationEvent>();
+            for (var sweeps = 0; sweeps < 2;)
+            {
+                var step = Step(world);
+                events.AddRange(step);
+                if (step.OfType<BossAttackStarted>().Any()) sweeps++;
+                Assert.That(world.Tick, Is.LessThan(600), "the boss kept sweeping");
+            }
+            events.AddRange(Step(world, 80));
+
+            Assert.That(events.OfType<SummonDamaged>().Any(d => d.Attacker == boss), Is.True);
+        }
+
+        [Test]
+        public void ABossMidSweepSurvivesASnapshotAndCarriesOnTheSame()
+        {
+            var world = SweepArena(out var boss);
+            var attack = NextSweep(world);
+            Step(world, attack.LandsAtTick - world.Tick + 25); // the start end is hit, the rest are still to come
+            Assert.That(world.GetEnemy(boss).IsSweeping, Is.True);
+
+            var copy = SimulationWorld.FromSnapshot(Config(), world.CaptureSnapshot());
+            Assert.That(copy.GetEnemy(boss).IsSweeping, Is.True, "a guest sees it mid-sweep");
+            Assert.That(copy.GetEnemy(boss).SweepProgress(copy.Tick), Is.EqualTo(world.GetEnemy(boss).SweepProgress(world.Tick)));
+            var original = Step(world, 120).Select(e => e.GetType().Name + e.Tick).ToList();
+            var restored = Step(copy, 120).Select(e => e.GetType().Name + e.Tick).ToList();
+
+            Assert.That(restored, Is.EqualTo(original));
+            Assert.That(original.Count(e => e.StartsWith(nameof(PlayerDamaged))), Is.EqualTo(2), "the two it had not reached yet, once each");
+            Assert.That(copy.CaptureSnapshot(), Is.EqualTo(world.CaptureSnapshot()));
+        }
     }
 }

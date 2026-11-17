@@ -24,6 +24,8 @@ namespace HunterSystem.Game
             [Range(10f, 360f), Tooltip("Sweep: the arc's full width")] public float arcDegrees;
             [Min(0f), Tooltip("Slam: the circle's radius. Charge: half the lane's width.")] public float radius;
             [Min(0f), Tooltip("Charge: metres per second (a charge needs some)")] public float speed;
+            [Min(0f), Tooltip("Sweep: seconds its hit takes to travel from one end of the arc to the other (0: the whole arc at once)")] public float sweepSeconds;
+            [Tooltip("Sweep: the hit travels clockwise round the boss, seen from above (otherwise anticlockwise)")] public bool sweepClockwise;
         }
 
         [Serializable]
@@ -66,6 +68,7 @@ namespace HunterSystem.Game
                 {
                     Kind = a.kind, Damage = a.damage, WindupSeconds = a.windupSeconds, CooldownSeconds = a.cooldownSeconds,
                     Range = a.range, ArcDegrees = a.arcDegrees, Radius = a.radius, Speed = a.speed,
+                    SweepSeconds = a.sweepSeconds, SweepClockwise = a.sweepClockwise,
                 });
             }
             foreach (var add in enrageAdds)

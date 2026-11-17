@@ -7,7 +7,10 @@ namespace HunterSystem.Game
     /// <summary>
     /// Draws a boss's telegraph on the floor (ticket 18): the exact area its attack will hit, from
     /// the moment the attack starts until it lands, filling up as the hit approaches. An arc for a
-    /// sweep, a disc for a slam, a lane for a charge. Read from the world's state rather than from
+    /// sweep, a disc for a slam, a lane for a charge. A travelling sweep (ticket 60) also shows its
+    /// hit as a bright blade with an arrow: at the arc's starting end, pointing the way it will go,
+    /// during the windup, then moving round with the hit, the ground it has passed filled in behind.
+    /// Read from the world's state rather than from
     /// events, so the host, a guest and a late joiner all see the same marks at the same time.
     /// </summary>
     public sealed class BossTelegraphView : MonoBehaviour
@@ -17,6 +20,7 @@ namespace HunterSystem.Game
 
         [SerializeField] private Material areaMaterial;
         [SerializeField] private Material fillMaterial;
+        [SerializeField, Tooltip("A travelling sweep's hit: where it starts, which way it goes, where it is now")] private Material edgeMaterial;
 
         private SimulationRunner _runner;
         private readonly Dictionary<EnemyId, Telegraph> _shown = new Dictionary<EnemyId, Telegraph>();
@@ -25,8 +29,11 @@ namespace HunterSystem.Game
         private sealed class Telegraph
         {
             public GameObject Root;
-            public MeshFilter Area, Fill;
+            public MeshFilter Area, Fill, Edge;
             public BossAttackDefinition For;
+            /// <summary>A travelling sweep's ground passed so far, rebuilt as the hit moves.</summary>
+            public Mesh Swept;
+            public float SweptTo = float.NaN;
         }
 
         /// <summary>How many telegraphs are on the floor now (for tests).</summary>
@@ -61,6 +68,7 @@ namespace HunterSystem.Game
             foreach (var id in _shown.Keys) if (!world.HasEnemy(id)) _gone.Add(id);
             foreach (var id in _gone)
             {
+                if (_shown[id].Swept != null) Destroy(_shown[id].Swept);
                 Destroy(_shown[id].Root);
                 _shown.Remove(id);
             }
@@ -70,7 +78,21 @@ namespace HunterSystem.Game
         {
             var root = new GameObject($"Telegraph (enemy {id.Value})");
             root.transform.SetParent(transform, worldPositionStays: false);
-            return new Telegraph { Root = root, Area = Part(root, "Area", areaMaterial, Lift), Fill = Part(root, "Fill", fillMaterial, Lift * 2f) };
+            return new Telegraph
+            {
+                Root = root, Area = Part(root, "Area", areaMaterial, Lift), Fill = Part(root, "Fill", fillMaterial, Lift * 2f),
+                Edge = Part(root, "Sweep Edge", EdgeMaterial(), Lift * 3f),
+            };
+        }
+
+        private Material _edgeFallback;
+
+        /// <summary>The edge's material, or (in a scene built before ticket 60) a bright copy of the fill's.</summary>
+        private Material EdgeMaterial()
+        {
+            if (edgeMaterial != null) return edgeMaterial;
+            if (_edgeFallback == null && fillMaterial != null) _edgeFallback = new Material(fillMaterial) { name = "Telegraph Edge", color = new Color(1f, 0.85f, 0.25f) };
+            return _edgeFallback;
         }
 
         private static MeshFilter Part(GameObject root, string partName, Material material, float lift)
@@ -107,6 +129,95 @@ namespace HunterSystem.Game
             telegraph.Fill.transform.localScale = attack.Kind == BossAttackKind.Charge
                 ? new Vector3(1f, 1f, Mathf.Max(0.01f, filled * lane))
                 : new Vector3(Mathf.Max(0.01f, filled), 1f, Mathf.Max(0.01f, filled));
+
+            telegraph.Edge.gameObject.SetActive(attack.Travels);
+            if (!attack.Travels) return;
+            // Ticket 60: the blade waits at the starting end through the windup, then travels with the hit.
+            var progress = enemy.SweepProgress(world.Tick);
+            telegraph.Edge.sharedMesh = EdgeShape(attack.Range, attack.SweepClockwise);
+            telegraph.Edge.transform.localRotation = Quaternion.Euler(0f, attack.SweepEdgeDegrees(progress), 0f);
+            if (enemy.IsSweeping)
+            {
+                // Behind the hit, the ground it has passed; ahead, only the dim area still to come.
+                if (telegraph.Swept == null) telegraph.Swept = new Mesh { name = "Telegraph Swept" };
+                var to = attack.SweepEdgeDegrees(progress);
+                if (!Mathf.Approximately(telegraph.SweptTo, to))
+                {
+                    telegraph.SweptTo = to;
+                    Wedge(telegraph.Swept, attack.SweepEdgeDegrees(0f), to, attack.Range);
+                }
+                telegraph.Fill.sharedMesh = telegraph.Swept;
+                telegraph.Fill.transform.localScale = Vector3.one;
+            }
+            else
+            {
+                telegraph.Fill.sharedMesh = telegraph.Area.sharedMesh;
+                telegraph.SweptTo = float.NaN;
+            }
+        }
+
+        private static readonly Dictionary<(float, bool), Mesh> Edges = new Dictionary<(float, bool), Mesh>();
+
+        /// <summary>
+        /// A travelling sweep's hit, drawn at angle 0 (rotated round the boss to where it is): a thin blade out to the
+        /// sweep's reach, leaning the way it travels, and an arrowhead just past the rim pointing that way.
+        /// </summary>
+        private static Mesh EdgeShape(float range, bool clockwise)
+        {
+            if (Edges.TryGetValue((range, clockwise), out var mesh)) return mesh;
+            const float BladeDegrees = 6f;
+            var sign = clockwise ? 1f : -1f;
+            mesh = new Mesh { name = "Telegraph Sweep Edge" };
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            WedgeInto(vertices, triangles, Mathf.Min(0f, sign * BladeDegrees), Mathf.Max(0f, sign * BladeDegrees), range, 4);
+            var r = Mathf.Max(0.5f, range);
+            var tip = sign * Mathf.Rad2Deg * 0.8f / r;
+            AddUpFacing(vertices, triangles, OnArc(0f, r + 0.1f), OnArc(0f, r + 1f), OnArc(tip, r + 0.55f));
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            Edges[(range, clockwise)] = mesh;
+            return mesh;
+        }
+
+        /// <summary>Fills <paramref name="mesh"/> with the floor wedge between two angles (degrees from +Z, clockwise seen from above).</summary>
+        private static void Wedge(Mesh mesh, float fromDegrees, float toDegrees, float radius)
+        {
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            var lo = Mathf.Min(fromDegrees, toDegrees);
+            var hi = Mathf.Max(fromDegrees, toDegrees);
+            WedgeInto(vertices, triangles, lo, hi, radius, Mathf.Max(1, Mathf.CeilToInt(ArcSegments * (hi - lo) / 180f)));
+            mesh.Clear();
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+        }
+
+        private static void WedgeInto(List<Vector3> vertices, List<int> triangles, float lo, float hi, float radius, int segments)
+        {
+            var centre = vertices.Count;
+            vertices.Add(Vector3.zero);
+            for (var i = 0; i <= segments; i++) vertices.Add(OnArc(lo + (hi - lo) * i / segments, radius));
+            for (var i = 1; i <= segments; i++) triangles.AddRange(new[] { centre, centre + i, centre + i + 1 }); // angles rising: faces up
+        }
+
+        private static Vector3 OnArc(float degrees, float radius) =>
+            new Vector3(Mathf.Sin(degrees * Mathf.Deg2Rad) * radius, 0f, Mathf.Cos(degrees * Mathf.Deg2Rad) * radius);
+
+        /// <summary>Adds a triangle wound to face up (clockwise seen from above, Unity's front face).</summary>
+        private static void AddUpFacing(List<Vector3> vertices, List<int> triangles, Vector3 a, Vector3 b, Vector3 c)
+        {
+            var cross = (b.x - a.x) * (c.z - a.z) - (b.z - a.z) * (c.x - a.x);
+            if (cross > 0f) (b, c) = (c, b);
+            var first = vertices.Count;
+            vertices.Add(a);
+            vertices.Add(b);
+            vertices.Add(c);
+            triangles.AddRange(new[] { first, first + 1, first + 2 });
         }
 
         // Keyed by shape, not by definition object: a guest restoring snapshots gets new definition objects every time.

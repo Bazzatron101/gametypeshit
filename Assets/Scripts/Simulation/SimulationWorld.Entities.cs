@@ -197,7 +197,12 @@ namespace HunterSystem.Simulation
             public float ChargeTravelled;
             /// <summary>How far the current charge will run: its range, or less when a wall is in the way.</summary>
             public float ChargeReach;
+            /// <summary>Players already hit (or dodged) by the current charge or travelling sweep, by id.</summary>
             public readonly List<int> ChargeHit = new List<int>();
+            /// <summary>A sweep's hit is travelling round its arc (ticket 60). It started on <see cref="AttackLandsAtTick"/>, which stays set while it runs.</summary>
+            public bool Sweeping;
+            /// <summary>Summons already hit by the current travelling sweep, by id.</summary>
+            public readonly List<int> SweepHitSummons = new List<int>();
             public bool Enraged;
             /// <summary>Enraged this tick; its adds arrive once the enemies have all acted.</summary>
             public bool EnragePending;

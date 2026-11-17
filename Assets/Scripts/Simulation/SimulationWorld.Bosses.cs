@@ -13,7 +13,7 @@ namespace HunterSystem.Simulation
     /// <item>otherwise it walks closer.</item>
     /// </list>
     /// Each attack is aimed when it starts and lands on whoever is in the marked area when the
-    /// windup ends. At its enrage threshold it enrages once: faster windups and cooldowns, and
+    /// windup ends; a travelling sweep's hit then moves round its arc, so it lands later at the far end (ticket 60). At its enrage threshold it enrages once: faster windups and cooldowns, and
     /// its adds join the fight.
     /// </summary>
     public sealed partial class SimulationWorld
@@ -28,6 +28,12 @@ namespace HunterSystem.Simulation
             if (boss.Charging)
             {
                 ContinueCharge(boss, tick);
+                return;
+            }
+
+            if (boss.Sweeping)
+            {
+                ContinueSweep(boss, tick);
                 return;
             }
 
@@ -114,6 +120,16 @@ namespace HunterSystem.Simulation
                 ContinueCharge(boss, tick);
                 return;
             }
+            if (attack.Travels)
+            {
+                // Its hit sets off from one end of the arc. AttackLandsAtTick stays set while it travels: the sweep's
+                // progress is counted from it, and it names this sweep (bots dodge each once).
+                boss.Sweeping = true;
+                boss.ChargeHit.Clear();
+                boss.SweepHitSummons.Clear();
+                ContinueSweep(boss, tick);
+                return;
+            }
 
             foreach (var player in _players)
             {
@@ -172,13 +188,54 @@ namespace HunterSystem.Simulation
             }
         }
 
+        /// <summary>How many ticks a travelling sweep's hit takes to cross its arc (at least one). Not hastened by enrage: it stays learnable.</summary>
+        private int SweepTicks(BossAttackDefinition attack) => Math.Max(1, SecondsToTicks(attack.SweepSeconds));
+
+        /// <summary>
+        /// One tick of a travelling sweep (ticket 60): its hit moves on round the arc, striking whoever it passes over
+        /// (once each). Jumping does not clear it (a high swing); only a dodge's invulnerability or being out of the arc does.
+        /// </summary>
+        private void ContinueSweep(Enemy boss, int tick)
+        {
+            var attack = boss.Definition.Boss.Attacks[boss.BossAttack];
+            var total = SweepTicks(attack);
+            var elapsed = tick - boss.AttackLandsAtTick;
+            var from = (float)elapsed / total;
+            var to = (float)(elapsed + 1) / total;
+
+            foreach (var player in _players)
+            {
+                if (boss.Health <= 0) return; // a perfect dodge's counter can end it mid-swing
+                if (!player.IsAlive || player.Away || boss.ChargeHit.Contains(player.Id.Value)) continue;
+                if (!attack.SweepPasses(boss.AttackOrigin, boss.AttackDirection, player.Position, from, to)) continue;
+                boss.ChargeHit.Add(player.Id.Value);
+                HitPlayerWithBossAttack(boss, player, attack, tick);
+            }
+            if (boss.Health <= 0) return;
+            foreach (var summon in new List<Summon>(_summons)) // ticket 57: summons in its way are hit too
+            {
+                if (boss.SweepHitSummons.Contains(summon.Id)) continue;
+                if (!attack.SweepPasses(boss.AttackOrigin, boss.AttackDirection, summon.Position, from, to)) continue;
+                boss.SweepHitSummons.Add(summon.Id);
+                DamageSummon(summon, boss.Id, PartyScalingDefinition.Scale(attack.Damage, boss.DamagePercent), tick);
+            }
+
+            if (elapsed + 1 >= total)
+            {
+                boss.Sweeping = false;
+                EndBossAttack(boss, attack, tick);
+            }
+        }
+
         /// <summary>A defeated boss: whatever it was winding up or running is over.</summary>
         private static void StopBoss(Enemy boss)
         {
             boss.AttackLandsAtTick = 0;
             boss.BossAttack = -1;
             boss.Charging = false;
+            boss.Sweeping = false;
             boss.ChargeHit.Clear();
+            boss.SweepHitSummons.Clear();
             boss.ChargeReach = 0f;
             boss.EnragePending = false;
         }
@@ -188,7 +245,9 @@ namespace HunterSystem.Simulation
             boss.ChargeReach = 0f;
             boss.AttackLandsAtTick = 0;
             boss.BossAttack = -1;
+            boss.Sweeping = false;
             boss.ChargeHit.Clear();
+            boss.SweepHitSummons.Clear();
             boss.AttackReadyAtTick = tick + BossTicks(boss, attack.CooldownSeconds);
         }
 

@@ -28,10 +28,19 @@ namespace HunterSystem.Simulation
         /// <summary>A charge's actual length (to the wall, if one is in the way); 0 for other attacks.</summary>
         public readonly float AttackReach;
 
+        /// <summary>A travelling sweep's hit is on its way round the arc (ticket 60).</summary>
+        public readonly bool IsSweeping;
+
+        /// <summary>How many ticks the current sweep's hit takes to cross its arc, from <see cref="AttackLandsAtTick"/>; 0 when it is not a travelling sweep.</summary>
+        public readonly int SweepTicks;
+
         public EnemyState(EnemyId id, EnemyDefinition definition, Vec3 position, int health, int maxHealth, Vec3 facing = default,
             BossAttackDefinition currentBossAttack = null, Vec3 attackOrigin = default, Vec3 attackDirection = default,
-            int attackLandsAtTick = 0, bool isCharging = false, bool isEnraged = false, float attackReach = 0f)
+            int attackLandsAtTick = 0, bool isCharging = false, bool isEnraged = false, float attackReach = 0f,
+            bool isSweeping = false, int sweepTicks = 0)
         {
+            IsSweeping = isSweeping;
+            SweepTicks = sweepTicks;
             MaxHealth = maxHealth;
             AttackReach = attackReach;
             Id = id;
@@ -48,6 +57,21 @@ namespace HunterSystem.Simulation
         }
 
         public bool IsBoss => Definition?.Boss != null;
+
+        /// <summary>How far round its arc (0 to 1) a travelling sweep's hit is on <paramref name="tick"/>: 0 during the windup.</summary>
+        public float SweepProgress(int tick) =>
+            SweepTicks <= 0 || AttackLandsAtTick == 0 ? 0f : System.Math.Clamp((float)(tick - AttackLandsAtTick) / SweepTicks, 0f, 1f);
+
+        /// <summary>
+        /// The tick the current boss attack reaches <paramref name="point"/> (assumed inside its marked area): when it
+        /// lands, or for a travelling sweep, when its hit gets round to there. 0 with no attack.
+        /// </summary>
+        public int HitsAtTick(Vec3 point)
+        {
+            if (CurrentBossAttack == null || AttackLandsAtTick == 0) return 0;
+            if (SweepTicks <= 0) return AttackLandsAtTick;
+            return AttackLandsAtTick + (int)(CurrentBossAttack.SweepReachesAt(AttackOrigin, AttackDirection, point) * SweepTicks);
+        }
 
         public bool IsDefeated => Health <= 0;
     }

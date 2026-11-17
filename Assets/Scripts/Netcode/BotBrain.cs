@@ -137,8 +137,10 @@ namespace HunterSystem.Netcode
                 var attack = boss.CurrentBossAttack;
                 if (attack == null || boss.IsDefeated || boss.AttackLandsAtTick == _dodgedBossHitAt) continue; // each attack dodged once
                 if (!attack.Covers(boss.AttackOrigin, boss.AttackDirection, at)) continue;
-                // A charge is dodged as it comes close; anything else just before it lands.
-                if (boss.IsCharging ? Flat(boss.Position - at).Length > attack.Radius + 2.5f : boss.AttackLandsAtTick - tick > DodgeLeadTicks) continue;
+                // A charge is dodged as it comes close; anything else just before it lands (a travelling sweep: just before it gets round to here).
+                var hitsAt = boss.HitsAtTick(at);
+                if (boss.IsSweeping && hitsAt < tick) continue; // it has already gone past
+                if (boss.IsCharging ? Flat(boss.Position - at).Length > attack.Radius + 2.5f : hitsAt - tick > DodgeLeadTicks) continue;
                 _dodgedBossHitAt = boss.AttackLandsAtTick;
 
                 if (attack.Kind == BossAttackKind.Charge)

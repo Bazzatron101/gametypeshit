@@ -180,7 +180,8 @@ namespace HunterSystem.Simulation
             if (!_enemiesById.TryGetValue(id, out var e)) throw new ArgumentException($"{id} is not in the simulation.", nameof(id));
             return new EnemyState(e.Id, e.Definition, e.Position, e.Health, e.MaxHealth, e.Facing,
                 e.BossAttack >= 0 ? e.Definition.Boss.Attacks[e.BossAttack] : null, e.AttackOrigin, e.AttackDirection,
-                e.AttackLandsAtTick, e.Charging, e.Enraged, e.ChargeReach);
+                e.AttackLandsAtTick, e.Charging, e.Enraged, e.ChargeReach,
+                e.Sweeping, e.BossAttack >= 0 && e.Definition.Boss.Attacks[e.BossAttack].Travels ? SweepTicks(e.Definition.Boss.Attacks[e.BossAttack]) : 0);
         }
 
         /// <summary>

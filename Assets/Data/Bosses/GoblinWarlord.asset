@@ -24,9 +24,11 @@ MonoBehaviour:
     windupSeconds: 0.9
     cooldownSeconds: 1.2
     range: 4.5
-    arcDegrees: 130
+    arcDegrees: 180
     radius: 0
     speed: 0
+    sweepSeconds: 1
+    sweepClockwise: 1
   - kind: 1
     damage: 30
     windupSeconds: 1.1
@@ -35,6 +37,8 @@ MonoBehaviour:
     arcDegrees: 120
     radius: 3.5
     speed: 0
+    sweepSeconds: 0
+    sweepClockwise: 0
   - kind: 2
     damage: 26
     windupSeconds: 1
@@ -43,6 +47,8 @@ MonoBehaviour:
     arcDegrees: 120
     radius: 1.2
     speed: 11
+    sweepSeconds: 0
+    sweepClockwise: 0
   enrageAtHealthPercent: 50
   enragedTimePercent: 70
   enrageAdds:

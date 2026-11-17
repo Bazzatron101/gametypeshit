@@ -87,6 +87,8 @@ namespace HunterSystem.Simulation
                 w.Write(e.ChargeTravelled);
                 w.Write(e.ChargeReach);
                 WriteIds(w, e.ChargeHit);
+                w.Write(e.Sweeping);
+                WriteIds(w, e.SweepHitSummons);
                 w.Write(e.Enraged);
                 w.Write(e.EnragePending);
                 w.Write(e.AttackSummonId);
@@ -294,6 +296,8 @@ namespace HunterSystem.Simulation
                 w.Write(a.ArcDegrees);
                 w.Write(a.Radius);
                 w.Write(a.Speed);
+                w.Write(a.SweepSeconds);
+                w.Write(a.SweepClockwise);
             }
             w.Write(d.Boss.EnrageAdds.Count);
             foreach (var add in d.Boss.EnrageAdds)
@@ -432,6 +436,8 @@ namespace HunterSystem.Simulation
                 e.ChargeTravelled = r.ReadSingle();
                 e.ChargeReach = r.ReadSingle();
                 e.ChargeHit.AddRange(ReadIds(r));
+                e.Sweeping = r.ReadBoolean();
+                e.SweepHitSummons.AddRange(ReadIds(r));
                 e.Enraged = r.ReadBoolean();
                 e.EnragePending = r.ReadBoolean();
                 e.AttackSummonId = r.ReadInt32();
@@ -603,6 +609,7 @@ namespace HunterSystem.Simulation
                 {
                     Kind = (BossAttackKind)kind, Damage = r.ReadInt32(), WindupSeconds = r.ReadSingle(), CooldownSeconds = r.ReadSingle(),
                     Range = r.ReadSingle(), ArcDegrees = r.ReadSingle(), Radius = r.ReadSingle(), Speed = r.ReadSingle(),
+                    SweepSeconds = r.ReadSingle(), SweepClockwise = r.ReadBoolean(),
                 });
             }
             for (int i = 0, n = ReadCount(r); i < n; i++) addsToResolve.Add((d.Boss, r.ReadInt32(), ReadVec(r)));

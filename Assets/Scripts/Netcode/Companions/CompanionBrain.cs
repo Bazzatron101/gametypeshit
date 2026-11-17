@@ -319,7 +319,8 @@ namespace HunterSystem.Netcode
                 if (!noticed) continue;
 
                 var escape = Escape(boss, attack, self.Position);
-                var dueIn = boss.AttackLandsAtTick - tick;
+                var dueIn = boss.HitsAtTick(self.Position) - tick; // a travelling sweep reaches the far end later (ticket 60)
+                if (boss.IsSweeping && dueIn < 0) continue; // it has already gone past
                 var closeEnough = boss.IsCharging ? Flat(boss.Position - self.Position).Length <= attack.Radius + 2.5f : dueIn <= DodgeLeadTicks;
                 if (closeEnough && !self.IsDodging)
                 {
