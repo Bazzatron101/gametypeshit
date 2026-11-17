@@ -138,6 +138,7 @@ namespace HunterSystem.Simulation
             if (_worldOwner.HasValue) w.Write(_worldOwner.Value.Value);
             WriteLeaks(w);
             WriteSummons(w);
+            WriteEnemyShots(w); // ticket 64
 
             w.Flush();
             return stream.ToArray();
@@ -199,6 +200,9 @@ namespace HunterSystem.Simulation
             _summons.Clear();
             _summons.AddRange(parsed.Summons);
             _nextSummonId = parsed.NextSummonId;
+            _enemyShots.Clear();
+            _enemyShots.AddRange(parsed.EnemyShots);
+            _nextEnemyShotId = parsed.NextEnemyShotId;
             _events.Clear();
             _pendingOperations.Clear();
         }
@@ -281,6 +285,16 @@ namespace HunterSystem.Simulation
             w.Write(d.XpReward);
             w.Write(d.Height);
             WriteRace(w, d.Race);
+            w.Write(d.Ranged != null);
+            if (d.Ranged != null)
+            {
+                w.Write(d.Ranged.PreferredDistance);
+                w.Write(d.Ranged.RetreatDistance);
+                w.Write(d.Ranged.ShotSpeed);
+                w.Write(d.Ranged.ShotRange);
+                w.Write(d.Ranged.ShotRadius);
+                w.Write(d.Ranged.JumpClearance);
+            }
             w.Write(d.Boss != null);
             if (d.Boss == null) return;
             w.Write(d.Boss.TurnDegreesPerSecond);
@@ -384,6 +398,8 @@ namespace HunterSystem.Simulation
             public readonly List<(string gate, bool filled, int nextTick)> Leaks = new List<(string, bool, int)>();
             public int NextSummonId = 1;
             public List<Summon> Summons = new List<Summon>();
+            public int NextEnemyShotId = 1;
+            public List<EnemyShot> EnemyShots = new List<EnemyShot>();
         }
 
         private ParsedSnapshot Parse(byte[] snapshot)
@@ -493,6 +509,7 @@ namespace HunterSystem.Simulation
             parsed.WorldOwner = r.ReadBoolean() ? new PlayerId(r.ReadInt32()) : (PlayerId?)null;
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.Leaks.Add((r.ReadString(), r.ReadBoolean(), r.ReadInt32()));
             (parsed.NextSummonId, parsed.Summons) = ReadSummons(r, playersById);
+            (parsed.NextEnemyShotId, parsed.EnemyShots) = ReadEnemyShots(r);
 
             if (r.BaseStream.Position != r.BaseStream.Length) throw new FormatException("Unexpected bytes after the snapshot.");
             return parsed;
@@ -631,6 +648,14 @@ namespace HunterSystem.Simulation
                 Height = r.ReadSingle(),
                 Race = ReadRace(r),
             };
+            if (r.ReadBoolean())
+            {
+                d.Ranged = new RangedAttackDefinition
+                {
+                    PreferredDistance = r.ReadSingle(), RetreatDistance = r.ReadSingle(), ShotSpeed = r.ReadSingle(),
+                    ShotRange = r.ReadSingle(), ShotRadius = r.ReadSingle(), JumpClearance = r.ReadSingle(),
+                };
+            }
             if (!r.ReadBoolean()) return d;
             d.Boss = new BossDefinition
             {

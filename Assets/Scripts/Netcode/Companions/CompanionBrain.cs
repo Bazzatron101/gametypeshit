@@ -163,7 +163,7 @@ namespace HunterSystem.Netcode
                             experience.AttacksDodged++;
                             break;
                         case EnemyAttackStarted attack when attack.Target == me:
-                            _incoming.Add(new Incoming { LandsAt = attack.LandsAtTick, Noticed = Notices() });
+                            _incoming.Add(new Incoming { LandsAt = world.HitArrivesAtTick(attack), Noticed = Notices() }); // a shot arrives after it flies (ticket 64)
                             break;
                     }
                 }
@@ -405,16 +405,16 @@ namespace HunterSystem.Netcode
                         score = enemy.IsBoss ? -1000f : DistanceToNearestAlly(world, me, enemy.Position) + distance * 0.5f;
                         break;
                     case CompanionRole.Skirmisher:
-                        // The weak and the near; the boss's adds before the boss.
-                        score = distance + health * 6f + (enemy.IsBoss && _engaged.Count > 1 ? 8f : 0f);
+                        // The weak and the near; the boss's adds before the boss; archers first of all (ticket 64): it dives them.
+                        score = distance + health * 6f + (enemy.IsBoss && _engaged.Count > 1 ? 8f : 0f) - (IsArcher(enemy) ? 10f : 0f);
                         break;
                     case CompanionRole.Marksman:
-                        // Focus fire: the weakest it can reach.
-                        score = health * 10f + distance * 0.3f + (distance > 12f ? 20f : 0f);
+                        // Focus fire: the weakest it can reach, archers before others (they shoot back).
+                        score = health * 10f + distance * 0.3f + (distance > 12f ? 20f : 0f) - (IsArcher(enemy) ? 6f : 0f);
                         break;
                     default:
-                        // The thickest pack.
-                        score = distance * 0.3f - Neighbours(enemy) * 4f;
+                        // The thickest pack, or an archer picking at the party.
+                        score = distance * 0.3f - Neighbours(enemy) * 4f - (IsArcher(enemy) ? 6f : 0f);
                         break;
                 }
                 if (score >= bestScore) continue;
@@ -423,6 +423,9 @@ namespace HunterSystem.Netcode
             }
             return best;
         }
+
+        /// <summary>An enemy that shoots from range (ticket 64): left alone, it keeps hurting the party from afar.</summary>
+        private static bool IsArcher(EnemyState enemy) => enemy.Definition?.Ranged != null;
 
         private float DistanceToNearestAlly(SimulationWorld world, PlayerId me, Vec3 at)
         {

@@ -187,6 +187,7 @@ namespace HunterSystem.Simulation
             foreach (var id in _enemyIds.ToList()) DespawnEnemy(id);
             _projectiles.Clear();
             ClearSummons();
+            ClearEnemyShots();
             _gate = null;
             foreach (var player in _players)
             {

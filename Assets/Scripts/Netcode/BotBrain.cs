@@ -69,7 +69,7 @@ namespace HunterSystem.Netcode
             // such as a stat point goes out once: the input buffer queues each one it is given.
             if (tick == _decidedTick) return _decided.WithAllocateStat(null);
 
-            NoteIncomingHits(events, me, tick);
+            NoteIncomingHits(world, events, me, tick);
             var action = Act(world, me, self, tick);
             // One point a tick, alongside whatever it is doing.
             if (self.UnspentStatPoints > 0) action = action.WithAllocateStat((Stat)(_nextStat++ % PlayerStats.Count));
@@ -112,13 +112,13 @@ namespace HunterSystem.Netcode
             return PlayerCommand.None;
         }
 
-        private void NoteIncomingHits(IReadOnlyList<SimulationEvent> events, PlayerId me, int tick)
+        private void NoteIncomingHits(SimulationWorld world, IReadOnlyList<SimulationEvent> events, PlayerId me, int tick)
         {
             if (events != null)
             {
                 foreach (var e in events)
                 {
-                    if (e is EnemyAttackStarted a && a.Target == me) _incomingHits.Add(a.LandsAtTick);
+                    if (e is EnemyAttackStarted a && a.Target == me) _incomingHits.Add(world.HitArrivesAtTick(a)); // a shot arrives after it flies (ticket 64)
                 }
             }
             _incomingHits.RemoveAll(landsAt => landsAt < tick);

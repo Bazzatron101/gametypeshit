@@ -624,7 +624,7 @@ namespace HunterSystem.Editor
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
             var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateRaidCrystal() };
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateRaidCrystal() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -779,6 +779,19 @@ namespace HunterSystem.Editor
                 a.SetRace(GetOrCreateGoblinRace());
                 a.SetAttackAndReward(damage: 20, range: 1.9f, windupSeconds: 0.8f, cooldownSeconds: 2.2f, xpReward: 60);
             });
+
+        /// <summary>
+        /// Ticket 64: the first enemy that fights from range. It stands off at 7 m, backs away from anyone within 4 m,
+        /// and looses a slow, telegraphed shot that a sidestep, a dodge or a jump avoids.
+        /// </summary>
+        private static EnemyDefinitionAsset GetOrCreateGoblinArcher() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Goblin Archer", a =>
+            {
+                a.SetStats("Goblin Archer", maxHealth: 24, moveSpeed: 2.8f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 12, range: 10f, windupSeconds: 0.8f, cooldownSeconds: 2.2f, xpReward: 35);
+                a.SetRanged(preferred: 7f, retreat: 4f, speed: 14f, range: 14f);
+                a.SetRace(GetOrCreateGoblinRace());
+            }));
 
         // --- The room kit and the first gate (ticket 17) -----------------------------------------
 

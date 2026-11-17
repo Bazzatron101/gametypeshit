@@ -69,7 +69,7 @@ namespace HunterSystem.Simulation
             ValidateSpecialties();
             IndexLootAndValidateShops();
             IndexAndValidateGear();
-            ValidateRaces(config);
+            ValidateEnemies(config);
             TickDelta = 1f / config.TickRate;
             _attacks = new ResolvedAttack[AttackKindCount];
             _attacks[(int)AttackKind.Light] = Resolve(AttackKind.Light, config.LightAttack);
@@ -178,15 +178,31 @@ namespace HunterSystem.Simulation
 
         /// <summary>
         /// Ticket 63: every race an enemy in the gates names has an id and a name, and takes a known tag at a
-        /// percentage from 0 up (each tag once). Bosses' adds are checked with the rest.
+        /// percentage from 0 up (each tag once). Ticket 64: a ranged enemy's numbers make sense. Bosses' adds are
+        /// checked with the rest.
         /// </summary>
-        private void ValidateRaces(SimulationConfig config)
+        private void ValidateEnemies(SimulationConfig config)
         {
             var seen = new HashSet<EnemyDefinition>();
             void Check(EnemyDefinition enemy)
             {
                 if (enemy == null || !seen.Add(enemy)) return;
                 if (enemy.Boss != null) foreach (var add in enemy.Boss.EnrageAdds) Check(add.Enemy);
+                var ranged = enemy.Ranged;
+                if (ranged != null)
+                {
+                    void RequireRanged(bool ok, string problem)
+                    {
+                        if (!ok) throw new ArgumentException($"Ranged enemy '{enemy.Name}': {problem}", nameof(config));
+                    }
+                    RequireRanged(ranged.ShotSpeed > 0f, "its shot needs speed.");
+                    RequireRanged(ranged.ShotRange > 0f && ranged.ShotRadius > 0f, "its shot needs a range and a radius.");
+                    RequireRanged(ranged.JumpClearance > 0f, "a jump clearance of 0 would let everyone stand under its shots.");
+                    RequireRanged(ranged.RetreatDistance >= 0f && ranged.RetreatDistance < ranged.PreferredDistance, "it must back off closer in than it likes to stand.");
+                    RequireRanged(ranged.PreferredDistance <= enemy.AttackRange && enemy.AttackRange <= ranged.ShotRange,
+                        "it must shoot from where it likes to stand (preferred distance within attack range), and no further than its shot flies.");
+                    RequireRanged(enemy.Boss == null, "a boss's attacks are its own.");
+                }
                 var race = enemy.Race;
                 if (race == null) return;
                 void Require(bool ok, string problem)
@@ -317,6 +333,7 @@ namespace HunterSystem.Simulation
                 UpdateRestfulHealing(player, tick); // the koala's perk (ticket 81)
             }
             UpdateProjectiles(tick);
+            UpdateEnemyShots(tick); // ticket 64
             UpdateSummons(tick);
 
             foreach (var enemy in _enemies)

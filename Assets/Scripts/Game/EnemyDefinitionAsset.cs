@@ -20,6 +20,15 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Telegraph before the hit lands: the player's window to dodge")] private float attackWindupSeconds = 0.5f;
         [SerializeField, Min(0f)] private float attackCooldownSeconds = 1.5f;
 
+        [Header("Ranged (ticket 64)")]
+        [SerializeField, Tooltip("Shoots instead of swinging: the attack above is its shot (range: where it starts shooting from)")] private bool ranged;
+        [SerializeField, Min(0f), Tooltip("Ranged: walks in until its target is this close, no closer")] private float preferredDistance = 7f;
+        [SerializeField, Min(0f), Tooltip("Ranged: backs away from anyone closer than this")] private float retreatDistance = 4f;
+        [SerializeField, Min(0.1f), Tooltip("Ranged: the shot's speed, metres per second")] private float shotSpeed = 14f;
+        [SerializeField, Min(0.1f), Tooltip("Ranged: how far the shot flies")] private float shotRange = 14f;
+        [SerializeField, Min(0.05f), Tooltip("Ranged: how close to its line counts as a hit")] private float shotRadius = 0.4f;
+        [SerializeField, Min(0.05f), Tooltip("Ranged: a jump this high or higher lets the shot pass under")] private float jumpClearance = 0.5f;
+
         [Header("Reward")]
         [SerializeField, Min(0), Tooltip("XP every player gains when this enemy is defeated")] private int xpReward = 25;
 
@@ -28,6 +37,13 @@ namespace HunterSystem.Game
         public EnemyDefinition ToDefinition() => new EnemyDefinition
         {
             Race = race != null ? race.ToDefinition() : null,
+            Ranged = ranged
+                ? new RangedAttackDefinition
+                {
+                    PreferredDistance = preferredDistance, RetreatDistance = retreatDistance, ShotSpeed = shotSpeed,
+                    ShotRange = shotRange, ShotRadius = shotRadius, JumpClearance = jumpClearance,
+                }
+                : null,
             Name = displayName,
             MaxHealth = maxHealth,
             MoveSpeed = moveSpeed,
@@ -48,6 +64,20 @@ namespace HunterSystem.Game
             attackWindupSeconds = windupSeconds;
             attackCooldownSeconds = cooldownSeconds;
             this.xpReward = xpReward;
+        }
+
+        public bool IsRanged => ranged;
+
+        /// <summary>For editor tooling: makes it shoot (ticket 64).</summary>
+        public void SetRanged(float preferred, float retreat, float speed, float range, float radius = 0.4f, float clearance = 0.5f)
+        {
+            ranged = true;
+            preferredDistance = preferred;
+            retreatDistance = retreat;
+            shotSpeed = speed;
+            shotRange = range;
+            shotRadius = radius;
+            jumpClearance = clearance;
         }
 
         /// <summary>For editor tooling: the race it belongs to (ticket 63).</summary>

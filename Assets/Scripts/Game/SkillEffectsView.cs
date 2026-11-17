@@ -27,6 +27,9 @@ namespace HunterSystem.Game
         private SimulationRunner _runner;
         private readonly Dictionary<int, GameObject> _projectiles = new Dictionary<int, GameObject>();
         private readonly HashSet<int> _liveProjectileIds = new HashSet<int>();
+        private readonly Dictionary<int, GameObject> _enemyShots = new Dictionary<int, GameObject>();
+        private readonly HashSet<int> _liveShotIds = new HashSet<int>();
+        private static readonly Color EnemyShotColor = new Color(0.9f, 0.15f, 0.1f);
         private readonly List<(Transform shape, Vector3 fullScale, float startedAt, bool teammate)> _flashes = new List<(Transform, Vector3, float, bool)>();
         private MaterialPropertyBlock _props;
 
@@ -87,6 +90,7 @@ namespace HunterSystem.Game
             }
 
             SyncProjectiles(me);
+            SyncEnemyShots();
             AnimateFlashes();
         }
 
@@ -176,6 +180,36 @@ namespace HunterSystem.Game
                 _projectiles.Remove(id);
             }
         }
+
+        /// <summary>Ticket 64: enemies' shots in flight, as red darts along their line.</summary>
+        private void SyncEnemyShots()
+        {
+            _liveShotIds.Clear();
+            foreach (var s in _runner.World.EnemyShots)
+            {
+                _liveShotIds.Add(s.Id);
+                if (!_enemyShots.TryGetValue(s.Id, out var visual))
+                {
+                    visual = Visual(PrimitiveType.Cube, projectileMaterial, $"Enemy Shot {s.Id}");
+                    visual.transform.localScale = new Vector3(0.12f, 0.12f, 0.9f);
+                    Tint(visual, EnemyShotColor);
+                    _enemyShots.Add(s.Id, visual);
+                }
+                visual.transform.position = new Vector3(s.Position.X, s.Position.Y + EffectHeight, s.Position.Z);
+                visual.transform.rotation = Quaternion.LookRotation(new Vector3(s.Direction.X, 0f, s.Direction.Z), Vector3.up);
+            }
+            if (_enemyShots.Count == _liveShotIds.Count) return;
+            var gone = new List<int>();
+            foreach (var id in _enemyShots.Keys) if (!_liveShotIds.Contains(id)) gone.Add(id);
+            foreach (var id in gone)
+            {
+                Destroy(_enemyShots[id]);
+                _enemyShots.Remove(id);
+            }
+        }
+
+        /// <summary>How many enemy shots are drawn (for tests).</summary>
+        public int ActiveEnemyShotVisuals => _enemyShots.Count;
 
         private void Tint(GameObject go, Color color)
         {

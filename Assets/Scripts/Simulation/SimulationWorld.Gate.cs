@@ -80,6 +80,7 @@ namespace HunterSystem.Simulation
                              ?? throw new ArgumentException($"There is no gate '{gateId}' in the game's content.", nameof(gateId));
             foreach (var id in _enemyIds.ToList()) DespawnEnemy(id);
             ClearSummons();
+            ClearEnemyShots();
             _gate = NewRun(definition);
             if (_config.Overworld != null) _gate.XpPercent = XpPercentFor(definition);
             foreach (var player in _players)
@@ -354,6 +355,7 @@ namespace HunterSystem.Simulation
         {
             _gate.Attempt++;
             ClearSummons();
+            ClearEnemyShots();
             ResetRooms(_gate, onlyUnfinished: false);
             Array.Clear(_gate.CheckpointActivated, 0, _gate.CheckpointActivated.Length);
             _gate.RevivesUsed.Clear();

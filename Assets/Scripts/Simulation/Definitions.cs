@@ -34,6 +34,34 @@ namespace HunterSystem.Simulation
 
         /// <summary>What it is (ticket 63): its look and the tags it is weak or strong against. Null for none (a raid's crystal).</summary>
         public RaceDefinition Race { get; set; }
+
+        /// <summary>
+        /// Set for an enemy that fights from range (ticket 64): it shoots instead of swinging. It starts a shot when its
+        /// target is within <see cref="AttackRange"/>; the windup, cooldown and damage are the attack's above.
+        /// </summary>
+        public RangedAttackDefinition Ranged { get; set; }
+    }
+
+    /// <summary>How a ranged enemy keeps its distance and what its shot is like (ticket 64).</summary>
+    public sealed class RangedAttackDefinition
+    {
+        /// <summary>It walks in until its target is this close, and no closer.</summary>
+        public float PreferredDistance { get; set; } = 7f;
+
+        /// <summary>It backs away from a target closer than this (unless something is behind it).</summary>
+        public float RetreatDistance { get; set; } = 4f;
+
+        /// <summary>The shot's speed in metres per second: slow enough to see coming and sidestep.</summary>
+        public float ShotSpeed { get; set; } = 14f;
+
+        /// <summary>How far the shot flies before it falls.</summary>
+        public float ShotRange { get; set; } = 14f;
+
+        /// <summary>How close to its line a player or summon must be to be hit.</summary>
+        public float ShotRadius { get; set; } = 0.4f;
+
+        /// <summary>A jumping player this high off the ground or higher lets it pass under them.</summary>
+        public float JumpClearance { get; set; } = 0.5f;
     }
 
     public enum AttackKind

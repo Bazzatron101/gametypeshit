@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10eb3e51f7b727841bd0ee9328c7146e, type: 3}
+  m_Name: GoblinArcher
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.EnemyDefinitionAsset
+  displayName: Goblin Archer
+  race: {fileID: 11400000, guid: c8370232652543b4a6fb687a5cfd59f6, type: 2}
+  maxHealth: 24
+  moveSpeed: 2.8
+  stopDistance: 1.2
+  height: 1.8
+  attackDamage: 12
+  attackRange: 10
+  attackWindupSeconds: 0.8
+  attackCooldownSeconds: 2.2
+  ranged: 1
+  preferredDistance: 7
+  retreatDistance: 4
+  shotSpeed: 14
+  shotRange: 14
+  shotRadius: 0.4
+  jumpClearance: 0.5
+  xpReward: 35
