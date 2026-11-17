@@ -36,6 +36,7 @@ namespace HunterSystem.Game
         }
 
         [SerializeField] private string displayName = "Boss";
+        [SerializeField, Tooltip("What it is (ticket 63): its look and weaknesses")] private RaceAsset race;
         [SerializeField, Min(1)] private int maxHealth = 600;
         [SerializeField, Min(0f)] private float moveSpeed = 2f;
         [SerializeField, Min(0f)] private float stopDistance = 1.8f;
@@ -50,6 +51,10 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Enemies that join when it enrages")] private Add[] enrageAdds = new Add[0];
 
         public string DisplayName => displayName;
+        public RaceAsset Race => race;
+
+        /// <summary>For editor tooling: the race it belongs to (ticket 63).</summary>
+        public void SetRace(RaceAsset raceAsset) => race = raceAsset;
         public IReadOnlyList<Attack> Attacks => attacks;
         public IReadOnlyList<Add> EnrageAdds => enrageAdds;
 
@@ -79,7 +84,7 @@ namespace HunterSystem.Game
             return new EnemyDefinition
             {
                 Name = displayName, MaxHealth = maxHealth, MoveSpeed = moveSpeed, StopDistance = stopDistance, XpReward = xpReward,
-                AttackDamage = 0, AttackRange = 0f, Boss = boss, Height = height,
+                AttackDamage = 0, AttackRange = 0f, Boss = boss, Height = height, Race = race != null ? race.ToDefinition() : null,
             };
         }
 

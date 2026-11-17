@@ -144,13 +144,15 @@ namespace HunterSystem.Simulation
         /// </summary>
         private int DamageEnemy(Player attacker, Enemy enemy, int damage, int tick, SkillDefinition skill, bool secondary = false)
         {
+            var racePercent = 100;
+            if (enemy.Definition.Race != null) damage = enemy.Definition.Race.Apply(damage, skill?.Tags, out racePercent); // weaknesses (ticket 63)
             damage = WithFinishingBlow(attacker, enemy, damage); // the Tasmanian devil's perk (ticket 81)
             var amount = Math.Min(Math.Max(0, damage), enemy.Health);
             if (amount == 0 || IsShielded(enemy)) return 0; // a raid boss behind its crystals' shield takes nothing (ticket 29)
             enemy.Health -= amount;
             NoteFight(attacker, tick);
             if (!secondary) Knockback(attacker, enemy); // the kangaroo's perk (ticket 81)
-            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary));
+            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary, racePercent));
             if (!secondary && skill != null && skill.LifeStealPercent > 0) // drain life (ticket 58)
                 HealPlayer(attacker, PercentOf(amount, skill.LifeStealPercent), attacker, skill, tick);
             CheckEnrage(enemy);

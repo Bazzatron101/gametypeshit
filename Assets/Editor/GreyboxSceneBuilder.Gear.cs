@@ -44,6 +44,8 @@ namespace HunterSystem.Editor
         private static readonly string[] ShotTags = { "projectile", "physical" };
         private static readonly string[] BoltTags = { "projectile", "magic" };
         private static readonly string[] BlastTags = { "area", "magic" };
+        private static readonly string[] HolyBoltTags = { "projectile", "magic", "holy" }; // the Cleric's light (ticket 63)
+        private static readonly string[] HolyBlastTags = { "area", "magic", "holy" };
 
         private static GearData Armour(string id, string name, GearSlot slot, Rarity rarity, string[] tags, (Stat stat, int amount)[] stats, string dropsFrom,
             params GearDefinitionAsset.WornModifier[] modifiers)
@@ -152,12 +154,12 @@ namespace HunterSystem.Editor
                 Mod("dragonscale-pace", "Dragonscale Wraps: pace", "melee", cooldownPercent: -10)),
 
             // Cleric
-            Weapon("silver-sceptre", "Silver Sceptre", "cleric", Rarity.Rare, BoltTags, S((Stat.Sense, 3)),
-                Hit("silver-bolt", "Holy Bolt", SkillEffectKind.Projectile, Stat.Intelligence, 12, 0.55f, BoltTags, range: 12f, speed: 17f),
-                Hit("silver-radiance", "Radiance", SkillEffectKind.Area, Stat.Intelligence, 24, 1.6f, BlastTags, radius: 3.4f)),
-            Weapon("dawnbringer", "Dawnbringer", "cleric", Rarity.Legendary, BoltTags, S((Stat.Sense, 5), (Stat.Intelligence, 4)),
-                Hit("dawnbringer-bolt", "Dawn Bolt", SkillEffectKind.Projectile, Stat.Intelligence, 14, 0.5f, BoltTags, range: 13f, speed: 18f),
-                Hit("dawnbringer-radiance", "Sunburst", SkillEffectKind.Area, Stat.Intelligence, 30, 1.5f, BlastTags, radius: 3.8f),
+            Weapon("silver-sceptre", "Silver Sceptre", "cleric", Rarity.Rare, HolyBoltTags, S((Stat.Sense, 3)),
+                Hit("silver-bolt", "Holy Bolt", SkillEffectKind.Projectile, Stat.Intelligence, 12, 0.55f, HolyBoltTags, range: 12f, speed: 17f),
+                Hit("silver-radiance", "Radiance", SkillEffectKind.Area, Stat.Intelligence, 24, 1.6f, HolyBlastTags, radius: 3.4f)),
+            Weapon("dawnbringer", "Dawnbringer", "cleric", Rarity.Legendary, HolyBoltTags, S((Stat.Sense, 5), (Stat.Intelligence, 4)),
+                Hit("dawnbringer-bolt", "Dawn Bolt", SkillEffectKind.Projectile, Stat.Intelligence, 14, 0.5f, HolyBoltTags, range: 13f, speed: 18f),
+                Hit("dawnbringer-radiance", "Sunburst", SkillEffectKind.Area, Stat.Intelligence, 30, 1.5f, HolyBlastTags, radius: 3.8f),
                 Mod("dawnbringer-light", "Dawnbringer: light", "magic", damagePercent: 15),
                 Mod("dawnbringer-halo", "Dawnbringer: halo", "area", radiusAdd: 0.75f)),
 

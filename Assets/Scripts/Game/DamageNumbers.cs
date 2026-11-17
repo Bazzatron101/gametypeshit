@@ -25,16 +25,20 @@ namespace HunterSystem.Game
             public readonly bool Mine;
             public readonly float BornAt;
             public readonly Vector3 Position; // where the enemy stood when hit; the number stays there
+            public readonly bool Strong; // ticket 63: the hit was strong against the enemy's race
 
-            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position)
+            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position, bool strong = false)
             {
-                Enemy = enemy; Amount = amount; Mine = mine; BornAt = bornAt; Position = position;
+                Enemy = enemy; Amount = amount; Mine = mine; BornAt = bornAt; Position = position; Strong = strong;
             }
         }
 
         private SimulationRunner _runner;
         private readonly List<Popup> _popups = new List<Popup>();
-        private GUIStyle _mine, _others, _shadowMine, _shadowOthers;
+        private GUIStyle _mine, _others, _shadowMine, _shadowOthers, _strongMine, _strongOthers, _shadowStrongMine, _shadowStrongOthers;
+
+        /// <summary>A hit strong against the enemy's race (ticket 63) shows larger, in this colour, with a "!".</summary>
+        public static readonly Color StrongColor = new Color(1f, 0.45f, 0.15f);
 
         /// <summary>The numbers in the air now (for tests).</summary>
         public IReadOnlyList<Popup> Popups => _popups;
@@ -60,7 +64,7 @@ namespace HunterSystem.Game
                 // Small random spread so several numbers on one enemy do not sit on top of each other.
                 var jitter = new Vector3(Random.Range(-0.35f, 0.35f), Random.Range(0f, 0.3f), Random.Range(-0.35f, 0.35f));
                 _popups.Add(new Popup(hit.Target, hit.Amount, mine, Time.time,
-                    _runner.GetRenderPosition(hit.Target) + jitter));
+                    _runner.GetRenderPosition(hit.Target) + jitter, hit.IsStrongAgainstRace));
             }
         }
 
@@ -79,9 +83,9 @@ namespace HunterSystem.Game
                 var screen = camera.WorldToScreenPoint(at);
                 if (screen.z <= 0f || screen.z > HiddenAfterMetres) continue;
 
-                var text = p.Amount.ToString();
-                var style = p.Mine ? _mine : _others;
-                var shadow = p.Mine ? _shadowMine : _shadowOthers;
+                var text = p.Strong ? p.Amount + "!" : p.Amount.ToString(); // ticket 63: strong against its race
+                var style = p.Strong ? (p.Mine ? _strongMine : _strongOthers) : p.Mine ? _mine : _others;
+                var shadow = p.Strong ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
                 var pop = p.Mine ? 1f + 0.5f * Mathf.Clamp01(1f - t * 6f) : 1f; // your own numbers pop in big, then settle
                 var size = style.CalcSize(new GUIContent(text)) * pop;
                 var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y / 2f, size.x, size.y);
@@ -110,6 +114,14 @@ namespace HunterSystem.Game
             _shadowMine.normal.textColor = Color.black;
             _shadowOthers = new GUIStyle(_others);
             _shadowOthers.normal.textColor = Color.black;
+            _strongMine = new GUIStyle(_mine) { fontSize = 30 };
+            _strongMine.normal.textColor = StrongColor;
+            _strongOthers = new GUIStyle(_others) { fontSize = 19 };
+            _strongOthers.normal.textColor = StrongColor;
+            _shadowStrongMine = new GUIStyle(_strongMine);
+            _shadowStrongMine.normal.textColor = Color.black;
+            _shadowStrongOthers = new GUIStyle(_strongOthers);
+            _shadowStrongOthers.normal.textColor = Color.black;
         }
     }
 }

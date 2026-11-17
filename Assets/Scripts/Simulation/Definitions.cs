@@ -31,6 +31,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>Set for a boss: its telegraphed attacks and enrage replace the plain attack above. Null for ordinary enemies.</summary>
         public BossDefinition Boss { get; set; }
+
+        /// <summary>What it is (ticket 63): its look and the tags it is weak or strong against. Null for none (a raid's crystal).</summary>
+        public RaceDefinition Race { get; set; }
     }
 
     public enum AttackKind

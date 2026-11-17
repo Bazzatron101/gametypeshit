@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hobgoblin
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.EnemyDefinitionAsset
   displayName: Hobgoblin
+  race: {fileID: 11400000, guid: c8370232652543b4a6fb687a5cfd59f6, type: 2}
   maxHealth: 90
   moveSpeed: 2.2
   stopDistance: 1.4

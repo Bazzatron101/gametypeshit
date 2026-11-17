@@ -21,6 +21,7 @@ MonoBehaviour:
   tags:
   - magic
   - area
+  - holy
   scalingStat: 3
   effect: 1
   damage: 30

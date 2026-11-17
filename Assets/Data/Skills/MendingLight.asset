@@ -21,6 +21,7 @@ MonoBehaviour:
   tags:
   - magic
   - projectile
+  - holy
   scalingStat: 4
   effect: 2
   damage: 0

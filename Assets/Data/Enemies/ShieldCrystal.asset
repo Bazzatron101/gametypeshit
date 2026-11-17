@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ShieldCrystal
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.EnemyDefinitionAsset
   displayName: Shield Crystal
+  race: {fileID: 0}
   maxHealth: 150
   moveSpeed: 0
   stopDistance: 0

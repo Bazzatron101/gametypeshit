@@ -24,6 +24,8 @@ namespace HunterSystem.Game
         private readonly BodyTint _tint = new BodyTint();
         private int _windupLandsAtTick;
         private bool _bound;
+        private bool _raceShown;
+        private Color? _raceTint;
         private Vector3 _bodyScale;
         private float _poppedAt = -1f;
 
@@ -84,6 +86,7 @@ namespace HunterSystem.Game
             transform.position = _runner.GetRenderPosition(Id);
 
             if (body == null) return;
+            if (!_raceShown) ShowRace(_runner.World.GetEnemy(Id).Definition.Race);
             if (!body.gameObject.activeSelf && _runner.World.GetEnemy(Id).Health > 0) body.gameObject.SetActive(true); // a raid crystal grown back (ticket 29)
             if (_poppedAt >= 0f)
             {
@@ -91,7 +94,20 @@ namespace HunterSystem.Game
                 body.transform.localScale = _bodyScale * (t >= 1f ? 1f : Mathf.Lerp(HitPopScale, 1f, t));
                 if (t >= 1f) _poppedAt = -1f;
             }
-            _tint.Apply(body, _runner.World.Tick < _windupLandsAtTick ? windupColor : SteadyTint);
+            _tint.Apply(body, _runner.World.Tick < _windupLandsAtTick ? windupColor : SteadyTint ?? _raceTint);
         }
+
+        /// <summary>Ticket 63: its race's placeholder look, a body colour and shape. Once, when first drawn.</summary>
+        private void ShowRace(RaceDefinition race)
+        {
+            _raceShown = true;
+            if (race == null) return;
+            _raceTint = RaceAsset.ColorOf(race);
+            _bodyScale = Vector3.Scale(_bodyScale, new Vector3(race.BodyWidth, race.BodyHeight, race.BodyLength));
+            body.transform.localScale = _bodyScale;
+        }
+
+        /// <summary>The colour its race gives it, once drawn; null for no race (for tests).</summary>
+        public Color? RaceTint => _raceTint;
     }
 }

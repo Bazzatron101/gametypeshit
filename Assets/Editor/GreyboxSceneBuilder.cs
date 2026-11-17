@@ -282,33 +282,33 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "smite", Name = "Smite", ClassId = "cleric", Effect = SkillEffectKind.Projectile, Damage = 20, Range = 12f, Radius = 0.5f, ProjectileSpeed = 16f,
-                CooldownSeconds = 2.5f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" },
+                CooldownSeconds = 2.5f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "mending-light", Name = "Mending Light", ClassId = "cleric", Effect = SkillEffectKind.Projectile, Damage = 0, Healing = 30, Range = 14f, Radius = 0.8f, ProjectileSpeed = 18f,
-                CooldownSeconds = 6f, ScalingStat = Stat.Sense, Tags = new[] { "magic", "projectile" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Sense, Tags = new[] { "magic", "projectile" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "holy-nova", Name = "Holy Nova", ClassId = "cleric", Effect = SkillEffectKind.Area, Damage = 30, Radius = 3.5f,
-                CooldownSeconds = 7f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area" },
+                CooldownSeconds = 7f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "sanctuary", Name = "Sanctuary", ClassId = "cleric", Effect = SkillEffectKind.Area, Damage = 0, Healing = 28, Radius = 5f,
-                CooldownSeconds = 14f, UnlockLevel = 5, ScalingStat = Stat.Sense, Tags = new[] { "magic", "area" },
+                CooldownSeconds = 14f, UnlockLevel = 5, ScalingStat = Stat.Sense, Tags = new[] { "magic", "area" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "judgement", Name = "Judgement", ClassId = "cleric", Effect = SkillEffectKind.Cone, Damage = 50, Range = 6f, ArcDegrees = 50f,
-                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, Tags = new[] { "magic" },
+                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, Tags = new[] { "magic" , "holy" },
                 ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 12,
             },
             new SkillDefinition
             {
                 Id = "radiant-lance", Name = "Radiant Lance", ClassId = "cleric", Effect = SkillEffectKind.Projectile, Damage = 55, Range = 16f, Radius = 0.6f, ProjectileSpeed = 20f, Pierces = true,
-                CooldownSeconds = 10f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" },
+                CooldownSeconds = 10f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" , "holy" },
             },
 
             // Warlock (ticket 58): every spell drains life, healing the Warlock for part of what it deals.
@@ -623,6 +623,7 @@ namespace HunterSystem.Editor
             var skills = SkillData.Concat(SpecialtyTreeSkills).Select(data => GetOrCreateSkill(data, classes)).ToArray();
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
+            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
             var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateRaidCrystal() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
@@ -652,6 +653,7 @@ namespace HunterSystem.Editor
             // More gear (ticket 61): four sets and two weapons per class, each new piece in its gates' drop lists.
             content.SetGear(GetOrCreateMoreGear(content.Gear, gates.First(g => g.Id == "thornwood-hollow"), gates.First(g => g.IsRaid), trials));
 
+            content.SetRaces(WithEveryProjectAsset(content.Races, races));
             content.ReplaceContent(tuning, progression,
                 WithEveryProjectAsset(content.Classes, classes),
                 WithEveryProjectAsset(content.Skills, skills),
@@ -743,13 +745,38 @@ namespace HunterSystem.Editor
             GetOrCreate<ModifierDefinitionAsset>("Modifiers", data.Name, a => a.CopyFrom(data));
 
         private static EnemyDefinitionAsset GetOrCreateGoblinDefinition() =>
-            GetOrCreate<EnemyDefinitionAsset>("Enemies", "Goblin", a => a.SetStats("Goblin", maxHealth: 30, moveSpeed: 3f, stopDistance: 1.2f));
+            GetOrCreate<EnemyDefinitionAsset>("Enemies", "Goblin", a =>
+            {
+                a.SetStats("Goblin", maxHealth: 30, moveSpeed: 3f, stopDistance: 1.2f);
+                a.SetRace(GetOrCreateGoblinRace());
+            });
+
+        // --- Enemy races (ticket 63) -------------------------------------------------------------
+
+        /// <summary>The first race: small green placeholders that take half as much again from holy light.</summary>
+        private static RaceAsset GetOrCreateGoblinRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Goblins", a => a.Set("goblins", "Goblins", new Color(0.36f, 0.58f, 0.24f), new Vector3(1f, 0.9f, 1f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Holy, percent = 150 } })));
+
+        /// <summary>The Beasts: low, long, brown placeholders that take half as much again from fire. Their enemies come in tickets 65 and 66.</summary>
+        private static RaceAsset GetOrCreateBeastRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Beasts", a => a.Set("beasts", "Beasts", new Color(0.55f, 0.38f, 0.22f), new Vector3(1.2f, 0.7f, 1.5f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Fire, percent = 150 } })));
+
+        /// <summary>A placeholder look: labelled "AI" so the developer can find it to replace.</summary>
+        private static T LabelledAI<T>(T asset) where T : Object
+        {
+            var labels = AssetDatabase.GetLabels(asset);
+            if (!labels.Contains("AI")) AssetDatabase.SetLabels(asset, labels.Append("AI").ToArray());
+            return asset;
+        }
 
         /// <summary>A slower, tougher enemy with a longer, harder-hitting telegraph, so the arena has a real choice.</summary>
         private static EnemyDefinitionAsset GetOrCreateHobgoblinDefinition() =>
             GetOrCreate<EnemyDefinitionAsset>("Enemies", "Hobgoblin", a =>
             {
                 a.SetStats("Hobgoblin", maxHealth: 90, moveSpeed: 2.2f, stopDistance: 1.4f);
+                a.SetRace(GetOrCreateGoblinRace());
                 a.SetAttackAndReward(damage: 20, range: 1.9f, windupSeconds: 0.8f, cooldownSeconds: 2.2f, xpReward: 60);
             });
 
@@ -778,14 +805,23 @@ namespace HunterSystem.Editor
         {
             var goblin = GetOrCreateGoblinDefinition();
             BossDefinitionAsset.Add At(float x, float z) => new BossDefinitionAsset.Add { enemy = goblin, offset = new Vector3(x, 0f, z) };
-            return GetOrCreate<BossDefinitionAsset>("Bosses", "Goblin Warlord", a => a.Set("Goblin Warlord", health: 600, speed: 2.4f, stop: 1.8f, xp: 300,
+            return WithRace(GetOrCreate<BossDefinitionAsset>("Bosses", "Goblin Warlord", a => a.Set("Goblin Warlord", health: 600, speed: 2.4f, stop: 1.8f, xp: 300,
                 new[]
                 {
                     BossAttack(BossAttackKind.Sweep, damage: 22, windup: 0.9f, cooldown: 1.2f, range: 4.5f, arc: 180f, sweepSeconds: 1f, clockwise: true),
                     BossAttack(BossAttackKind.Slam, damage: 30, windup: 1.1f, cooldown: 1.6f, radius: 3.5f),
                     BossAttack(BossAttackKind.Charge, damage: 26, windup: 1.0f, cooldown: 1.8f, range: 12f, radius: 1.2f, speed: 11f),
                 },
-                new[] { At(-4f, 0f), At(4f, 0f), At(-2f, -3f), At(2f, -3f) }));
+                new[] { At(-4f, 0f), At(4f, 0f), At(-2f, -3f), At(2f, -3f) })), GetOrCreateGoblinRace());
+        }
+
+        /// <summary>A boss made before ticket 63 gets its race; one already set (perhaps by hand) is kept.</summary>
+        private static BossDefinitionAsset WithRace(BossDefinitionAsset boss, RaceAsset race)
+        {
+            if (boss.Race != null) return boss;
+            boss.SetRace(race);
+            EditorUtility.SetDirty(boss);
+            return boss;
         }
 
         /// <summary>
@@ -833,7 +869,7 @@ namespace HunterSystem.Editor
         {
             var goblin = GetOrCreateGoblinDefinition();
             BossDefinitionAsset.Add At(float x, float z) => new BossDefinitionAsset.Add { enemy = goblin, offset = new Vector3(x, 0f, z) };
-            return GetOrCreate<BossDefinitionAsset>("Bosses", "Goblin King", a => a.Set("Goblin King", health: 2400, speed: 2.4f, stop: 2.2f, xp: 800,
+            return WithRace(GetOrCreate<BossDefinitionAsset>("Bosses", "Goblin King", a => a.Set("Goblin King", health: 2400, speed: 2.4f, stop: 2.2f, xp: 800,
                 new[]
                 {
                     BossAttack(BossAttackKind.Sweep, damage: 26, windup: 1.0f, cooldown: 1.2f, range: 5.5f, arc: 140f),
@@ -841,7 +877,7 @@ namespace HunterSystem.Editor
                     BossAttack(BossAttackKind.Charge, damage: 30, windup: 1.1f, cooldown: 1.8f, range: 16f, radius: 1.4f, speed: 12f),
                 },
                 new[] { At(-5f, 0f), At(5f, 0f), At(-3f, -4f), At(3f, -4f), At(-3f, 4f), At(3f, 4f) },
-                enrageAt: 50, enragedTime: 75, turnRate: 55f));
+                enrageAt: 50, enragedTime: 75, turnRate: 55f)), GetOrCreateGoblinRace());
         }
 
         /// <summary>

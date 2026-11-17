@@ -65,6 +65,54 @@ namespace HunterSystem.Tests
             Assert.That(content.Skills, Is.Unique);
             Assert.That(content.Modifiers, Is.Unique);
             Assert.That(content.Enemies, Is.Unique);
+            Assert.That(All<RaceAsset>(), Is.SubsetOf(content.Races));
+            Assert.That(content.Races, Is.Unique.And.All.Not.Null);
+        }
+
+        [Test]
+        public void EveryEnemyAndBossHasARaceExceptARaidsCrystals()
+        {
+            var content = Content();
+            var crystals = content.Gates.Where(g => g.IsRaid).Select(g => g.Raid.crystal).ToList();
+
+            foreach (var enemy in content.Enemies)
+            {
+                if (crystals.Contains(enemy)) Assert.That(enemy.Race, Is.Null, $"{enemy.name}: a crystal is no race");
+                else Assert.That(content.Races, Has.Member(enemy.Race), $"{enemy.name}: needs a race from the content list (ticket 63)");
+            }
+            foreach (var boss in content.Bosses)
+                Assert.That(content.Races, Has.Member(boss.Race), $"{boss.name}: needs a race from the content list (ticket 63)");
+        }
+
+        [Test]
+        public void EveryRaceHasAUniqueIdAndAPlaceholderLookLabelledAI()
+        {
+            var content = Content();
+
+            Assert.That(content.Races.Select(r => r.Id), Is.Unique.And.All.Not.Empty);
+            Assert.That(content.Races.Select(r => r.Id), Is.SupersetOf(new[] { "goblins", "beasts" }));
+            foreach (var race in content.Races)
+                Assert.That(AssetDatabase.GetLabels(race), Has.Member("AI"), $"{race.name}: its look is a placeholder (label it AI)");
+        }
+
+        [Test]
+        public void GoblinsTakeExtraHolyAndBeastsExtraFire()
+        {
+            var races = Content().Races.ToDictionary(r => r.Id, r => r.ToDefinition());
+
+            Assert.That(races["goblins"].DamagePercentFor(new[] { SkillTags.Holy }), Is.GreaterThan(100));
+            Assert.That(races["beasts"].DamagePercentFor(new[] { SkillTags.Fire }), Is.GreaterThan(100));
+        }
+
+        [Test]
+        public void EveryClericSkillIsHoly()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+
+            var cleric = config.Skills.Where(s => s.ClassId == "cleric").ToList();
+            Assert.That(cleric, Is.Not.Empty);
+            foreach (var skill in cleric) Assert.That(skill.Tags, Has.Member(SkillTags.Holy), skill.Id);
         }
 
         [Test]

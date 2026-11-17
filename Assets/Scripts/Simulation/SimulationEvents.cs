@@ -63,10 +63,17 @@ namespace HunterSystem.Simulation
 
         public int RemainingHealth { get; }
 
+        /// <summary>The percentage the target's race took of the hit (ticket 63): over 100 when it was weak to it, under when strong.</summary>
+        public int RacePercent { get; }
+
+        /// <summary>The hit was strong against the target's race.</summary>
+        public bool IsStrongAgainstRace => RacePercent > 100;
+
         public DamageDealt(int tick, PlayerId attacker, EnemyId target, int amount, int remainingHealth, SkillDefinition skill = null,
-            bool isSecondary = false)
+            bool isSecondary = false, int racePercent = 100)
             : base(tick)
         {
+            RacePercent = racePercent;
             Skill = skill;
             IsSecondary = isSecondary;
             Attacker = attacker;

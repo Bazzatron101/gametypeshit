@@ -20,6 +20,7 @@ MonoBehaviour:
   specialty: inquisitor
   tags:
   - magic
+  - holy
   scalingStat: 3
   effect: 0
   damage: 180

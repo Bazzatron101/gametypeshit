@@ -69,6 +69,7 @@ namespace HunterSystem.Simulation
             ValidateSpecialties();
             IndexLootAndValidateShops();
             IndexAndValidateGear();
+            ValidateRaces(config);
             TickDelta = 1f / config.TickRate;
             _attacks = new ResolvedAttack[AttackKindCount];
             _attacks[(int)AttackKind.Light] = Resolve(AttackKind.Light, config.LightAttack);
@@ -173,6 +174,40 @@ namespace HunterSystem.Simulation
             _enemiesById.Add(id, enemy);
             _enemyIds.Add(id);
             return id;
+        }
+
+        /// <summary>
+        /// Ticket 63: every race an enemy in the gates names has an id and a name, and takes a known tag at a
+        /// percentage from 0 up (each tag once). Bosses' adds are checked with the rest.
+        /// </summary>
+        private void ValidateRaces(SimulationConfig config)
+        {
+            var seen = new HashSet<EnemyDefinition>();
+            void Check(EnemyDefinition enemy)
+            {
+                if (enemy == null || !seen.Add(enemy)) return;
+                if (enemy.Boss != null) foreach (var add in enemy.Boss.EnrageAdds) Check(add.Enemy);
+                var race = enemy.Race;
+                if (race == null) return;
+                void Require(bool ok, string problem)
+                {
+                    if (!ok) throw new ArgumentException($"Enemy '{enemy.Name}', race '{race.Id}': {problem}", nameof(config));
+                }
+                Require(!string.IsNullOrWhiteSpace(race.Id), "a race needs an id.");
+                Require(!string.IsNullOrWhiteSpace(race.Name), "a race needs a name.");
+                var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var entry in race.TagDamage)
+                {
+                    Require(entry.Tag != null && _knownTags.Contains(entry.Tag), $"tag '{entry.Tag}' is not a known tag.");
+                    Require(tags.Add(entry.Tag), $"tag '{entry.Tag}' is listed twice.");
+                    Require(entry.Percent >= 0, $"tag '{entry.Tag}' takes {entry.Percent}%: it must be 0 or more.");
+                }
+                Require(race.BodyWidth > 0f && race.BodyHeight > 0f && race.BodyLength > 0f, "its body shape must be bigger than nothing.");
+            }
+            foreach (var gate in config.Gates ?? Array.Empty<GateDefinition>())
+                foreach (var room in gate.Rooms)
+                    foreach (var spawn in room.Spawns)
+                        Check(spawn.Enemy);
         }
 
         public EnemyState GetEnemy(EnemyId id)

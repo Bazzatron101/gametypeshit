@@ -20,6 +20,7 @@ namespace HunterSystem.Game
         [SerializeField] private ModifierDefinitionAsset[] modifiers = new ModifierDefinitionAsset[0];
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
         [SerializeField] private EnemyDefinitionAsset[] enemies = new EnemyDefinitionAsset[0];
+        [SerializeField, Tooltip("Every enemy race (ticket 63); enemy and boss assets name theirs")] private RaceAsset[] races = new RaceAsset[0];
         [SerializeField, Tooltip("Every gate, each a chain of room pieces from the kit")] private GateDefinitionAsset[] gates = new GateDefinitionAsset[0];
         [SerializeField, Tooltip("Every boss; room pieces place them in gates")] private BossDefinitionAsset[] bosses = new BossDefinitionAsset[0];
         [SerializeField, Tooltip("The hub the party gathers in between gates (used by scenes that ask for it)")] private HubAsset hub;
@@ -91,6 +92,7 @@ namespace HunterSystem.Game
         public IReadOnlyList<ModifierDefinitionAsset> Modifiers => modifiers;
         public IReadOnlyList<GearDefinitionAsset> Gear => gear;
         public IReadOnlyList<EnemyDefinitionAsset> Enemies => enemies;
+        public IReadOnlyList<RaceAsset> Races => races ?? new RaceAsset[0];
         public IReadOnlyList<GateDefinitionAsset> Gates => gates;
         public IReadOnlyList<BossDefinitionAsset> Bosses => bosses;
         public HubAsset Hub => hub;
@@ -165,6 +167,9 @@ namespace HunterSystem.Game
             }
             config.Shops = shopList.ToArray();
         }
+
+        /// <summary>For editor tooling: the race list (ticket 63).</summary>
+        public void SetRaces(RaceAsset[] raceAssets) => races = raceAssets ?? new RaceAsset[0];
 
         /// <summary>For editor tooling: the gear list (ticket 61).</summary>
         public void SetGear(GearDefinitionAsset[] gearAssets) => gear = gearAssets ?? new GearDefinitionAsset[0];

@@ -14,7 +14,10 @@ namespace HunterSystem.Simulation
         public const string Magic = "magic";
         public const string Summon = "summon";
 
-        public static readonly IReadOnlyList<string> Standard = new[] { Melee, Physical, Area, Fire, Projectile, Magic, Summon };
+        /// <summary>The Cleric's light (ticket 63): Goblins take extra damage from it.</summary>
+        public const string Holy = "holy";
+
+        public static readonly IReadOnlyList<string> Standard = new[] { Melee, Physical, Area, Fire, Projectile, Magic, Summon, Holy };
     }
 
     /// <summary>

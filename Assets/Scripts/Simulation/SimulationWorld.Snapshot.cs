@@ -280,6 +280,7 @@ namespace HunterSystem.Simulation
             w.Write(d.AttackCooldownSeconds);
             w.Write(d.XpReward);
             w.Write(d.Height);
+            WriteRace(w, d.Race);
             w.Write(d.Boss != null);
             if (d.Boss == null) return;
             w.Write(d.Boss.TurnDegreesPerSecond);
@@ -578,6 +579,41 @@ namespace HunterSystem.Simulation
             return p;
         }
 
+        /// <summary>An enemy's race (ticket 63), written in full with each enemy type that has one.</summary>
+        private static void WriteRace(BinaryWriter w, RaceDefinition race)
+        {
+            w.Write(race != null);
+            if (race == null) return;
+            WriteNullable(w, race.Id);
+            WriteNullable(w, race.Name);
+            w.Write(race.TagDamage.Count);
+            foreach (var entry in race.TagDamage)
+            {
+                w.Write(entry.Tag ?? "");
+                w.Write(entry.Percent);
+            }
+            w.Write(race.ColorR);
+            w.Write(race.ColorG);
+            w.Write(race.ColorB);
+            w.Write(race.BodyWidth);
+            w.Write(race.BodyHeight);
+            w.Write(race.BodyLength);
+        }
+
+        private static RaceDefinition ReadRace(BinaryReader r)
+        {
+            if (!r.ReadBoolean()) return null;
+            var race = new RaceDefinition { Id = ReadNullable(r), Name = ReadNullable(r) };
+            for (int i = 0, n = ReadCount(r); i < n; i++) race.TagDamage.Add(new RaceTagDamage(r.ReadString(), r.ReadInt32()));
+            race.ColorR = r.ReadSingle();
+            race.ColorG = r.ReadSingle();
+            race.ColorB = r.ReadSingle();
+            race.BodyWidth = r.ReadSingle();
+            race.BodyHeight = r.ReadSingle();
+            race.BodyLength = r.ReadSingle();
+            return race;
+        }
+
         /// <param name="addsToResolve">A boss's adds name entries of the definitions table, which may come later; they are filled in once the table is read.</param>
         private static EnemyDefinition ReadEnemyDefinition(BinaryReader r, List<(BossDefinition, int, Vec3)> addsToResolve)
         {
@@ -593,6 +629,7 @@ namespace HunterSystem.Simulation
                 AttackCooldownSeconds = r.ReadSingle(),
                 XpReward = r.ReadInt32(),
                 Height = r.ReadSingle(),
+                Race = ReadRace(r),
             };
             if (!r.ReadBoolean()) return d;
             d.Boss = new BossDefinition

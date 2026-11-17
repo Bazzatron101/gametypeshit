@@ -85,7 +85,7 @@ namespace HunterSystem.Editor
         }
 
         private const string Summoning = SkillTags.Summon;
-        private const string Melee = SkillTags.Melee, Physical = SkillTags.Physical, AreaTag = SkillTags.Area, Fire = SkillTags.Fire, Projectile = SkillTags.Projectile, Magic = SkillTags.Magic;
+        private const string Melee = SkillTags.Melee, Physical = SkillTags.Physical, AreaTag = SkillTags.Area, Fire = SkillTags.Fire, Projectile = SkillTags.Projectile, Magic = SkillTags.Magic, Holy = SkillTags.Holy;
 
         private static SpecialtyData D(string classId, string id, string name, string flavour, ModifierDefinition[] passives, SkillDefinition skill) =>
             new SpecialtyData { ClassId = classId, Id = id, Name = name, Rank = "D", Flavour = flavour, Passives = passives, Skills = new[] { skill } };
@@ -212,26 +212,26 @@ namespace HunterSystem.Editor
             // --- Cleric (Intelligence smites, Sense heals), ticket 56 ------------------------------------------
             D("cleric", "priest", "Priest", "Keeps the party standing.",
                 new[] { OnSkill("priest-mending", "Deep Mending", "mending-light", damage: 30), OnSkill("priest-sanctuary", "Wide Sanctuary", "sanctuary", radius: 1.5f) },
-                Heal(Bolt("greater-mending", "Greater Mending", "cleric", "priest", DSkillLevel, Stat.Sense, 0, 14f, 0.9f, 8f, false, Magic, Projectile), 60)),
+                Heal(Bolt("greater-mending", "Greater Mending", "cleric", "priest", DSkillLevel, Stat.Sense, 0, 14f, 0.9f, 8f, false, Magic, Projectile, Holy), 60)),
             D("cleric", "templar", "Templar", "Carries the light into the fight.",
                 new[] { OnSkill("templar-smite", "Righteous Smite", "smite", damage: 30), OnTag("templar-zeal", "Zeal", Magic, damage: 10) },
-                Cone("hammer-of-light", "Hammer of Light", "cleric", "templar", DSkillLevel, Stat.Intelligence, 60, 3f, 100f, 6f, Magic)),
+                Cone("hammer-of-light", "Hammer of Light", "cleric", "templar", DSkillLevel, Stat.Intelligence, 60, 3f, 100f, 6f, Magic, Holy)),
             B("cleric", "priest", "oracle", "Oracle", "Sees who will fall, and gets there first.",
                 new[] { OnSkill("oracle-sanctuary", "Quick Sanctuary", "sanctuary", cooldown: -30), OnSkill("oracle-mending", "Scattered Light", "mending-light", extraProjectiles: 2) },
-                Heal(Area("circle-of-light", "Circle of Light", "cleric", "oracle", BSkillLevel, Stat.Sense, 0, 6f, 16f, Magic, AreaTag), 70),
-                Heal(Bolt("blessed-bolt", "Blessed Bolt", "cleric", "oracle", BSecondSkillLevel, Stat.Sense, 0, 16f, 0.8f, 4f, false, Magic, Projectile), 45)),
+                Heal(Area("circle-of-light", "Circle of Light", "cleric", "oracle", BSkillLevel, Stat.Sense, 0, 6f, 16f, Magic, AreaTag, Holy), 70),
+                Heal(Bolt("blessed-bolt", "Blessed Bolt", "cleric", "oracle", BSecondSkillLevel, Stat.Sense, 0, 16f, 0.8f, 4f, false, Magic, Projectile, Holy), 45)),
             B("cleric", "priest", "saint", "Saint", "Turns a lost fight around.",
                 new[] { OnSkill("saint-mending", "Swift Mending", "mending-light", cooldown: -25), OnSkill("saint-sanctuary", "Holy Ground", "sanctuary", damage: 30) },
-                Charged(Heal(Area("miracle", "Miracle", "cleric", "saint", BSkillLevel, Stat.Sense, 0, 8f, 30f, Magic, AreaTag), 120), 1.5f),
-                Heal(Area("halo", "Halo", "cleric", "saint", BSecondSkillLevel, Stat.Sense, 0, 4f, 8f, Magic, AreaTag), 40)),
+                Charged(Heal(Area("miracle", "Miracle", "cleric", "saint", BSkillLevel, Stat.Sense, 0, 8f, 30f, Magic, AreaTag, Holy), 120), 1.5f),
+                Heal(Area("halo", "Halo", "cleric", "saint", BSecondSkillLevel, Stat.Sense, 0, 4f, 8f, Magic, AreaTag, Holy), 40)),
             B("cleric", "templar", "paladin", "Paladin", "A holy knight in the front line.",
                 new[] { OnSkill("paladin-judgement", "Heavy Judgement", "judgement", damage: 35), OnSkill("paladin-nova", "Bright Nova", "holy-nova", radius: 1f) },
-                Cone("divine-hammer", "Divine Hammer", "cleric", "paladin", BSkillLevel, Stat.Intelligence, 110, 3.5f, 120f, 8f, Magic),
-                Area("consecrate", "Consecrate", "cleric", "paladin", BSecondSkillLevel, Stat.Intelligence, 90, 4.5f, 10f, Magic, AreaTag)),
+                Cone("divine-hammer", "Divine Hammer", "cleric", "paladin", BSkillLevel, Stat.Intelligence, 110, 3.5f, 120f, 8f, Magic, Holy),
+                Area("consecrate", "Consecrate", "cleric", "paladin", BSecondSkillLevel, Stat.Intelligence, 90, 4.5f, 10f, Magic, AreaTag, Holy)),
             B("cleric", "templar", "inquisitor", "Inquisitor", "Burns the wicked from far away.",
                 new[] { OnSkill("inquisitor-lance", "Searing Lance", "radiant-lance", damage: 30, cooldown: -20), OnTag("inquisitor-fervour", "Fervour", Magic, damage: 15) },
-                Bolt("searing-light", "Searing Light", "cleric", "inquisitor", BSkillLevel, Stat.Intelligence, 90, 16f, 0.6f, 7f, true, Magic, Projectile),
-                Charged(Cone("final-verdict", "Final Verdict", "cleric", "inquisitor", BSecondSkillLevel, Stat.Intelligence, 180, 7f, 30f, 15f, Magic))),
+                Bolt("searing-light", "Searing Light", "cleric", "inquisitor", BSkillLevel, Stat.Intelligence, 90, 16f, 0.6f, 7f, true, Magic, Projectile, Holy),
+                Charged(Cone("final-verdict", "Final Verdict", "cleric", "inquisitor", BSecondSkillLevel, Stat.Intelligence, 180, 7f, 30f, 15f, Magic, Holy))),
 
             // --- Warlock (Intelligence, drain life), ticket 58 -------------------------------------------------
             D("warlock", "hexer", "Hexer", "Drains its enemies dry, up close.",

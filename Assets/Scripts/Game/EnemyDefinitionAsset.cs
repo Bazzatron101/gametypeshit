@@ -8,6 +8,7 @@ namespace HunterSystem.Game
     public sealed class EnemyDefinitionAsset : ScriptableObject
     {
         [SerializeField] private string displayName = "Enemy";
+        [SerializeField, Tooltip("What it is (ticket 63): its look and weaknesses. Empty only for things that are no race, such as a raid's crystal")] private RaceAsset race;
         [SerializeField, Min(1)] private int maxHealth = 30;
         [SerializeField, Min(0f), Tooltip("Metres per second")] private float moveSpeed = 3f;
         [SerializeField, Min(0f), Tooltip("Stops chasing this close to its target, in metres")] private float stopDistance = 1.2f;
@@ -22,8 +23,11 @@ namespace HunterSystem.Game
         [Header("Reward")]
         [SerializeField, Min(0), Tooltip("XP every player gains when this enemy is defeated")] private int xpReward = 25;
 
+        public RaceAsset Race => race;
+
         public EnemyDefinition ToDefinition() => new EnemyDefinition
         {
+            Race = race != null ? race.ToDefinition() : null,
             Name = displayName,
             MaxHealth = maxHealth,
             MoveSpeed = moveSpeed,
@@ -45,6 +49,9 @@ namespace HunterSystem.Game
             attackCooldownSeconds = cooldownSeconds;
             this.xpReward = xpReward;
         }
+
+        /// <summary>For editor tooling: the race it belongs to (ticket 63).</summary>
+        public void SetRace(RaceAsset raceAsset) => race = raceAsset;
 
         /// <summary>For editor tooling that creates definitions in code. Attack values keep their defaults unless set.</summary>
         public void SetStats(string name, int maxHealth, float moveSpeed, float stopDistance)

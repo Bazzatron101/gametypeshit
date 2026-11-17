@@ -21,6 +21,7 @@ MonoBehaviour:
   - cleric
   tags:
   - magic
+  - holy
   modifiers: []
   statBonuses: []
   lightAttack:
@@ -30,6 +31,7 @@ MonoBehaviour:
     tags:
     - magic
     - projectile
+    - holy
     scalingStat: 3
     damage: 10
     range: 11
@@ -46,6 +48,7 @@ MonoBehaviour:
     tags:
     - magic
     - area
+    - holy
     scalingStat: 3
     damage: 20
     range: 2.5

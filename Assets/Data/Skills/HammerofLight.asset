@@ -20,6 +20,7 @@ MonoBehaviour:
   specialty: templar
   tags:
   - magic
+  - holy
   scalingStat: 3
   effect: 0
   damage: 60

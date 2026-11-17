@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GoblinKing
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.BossDefinitionAsset
   displayName: Goblin King
+  race: {fileID: 11400000, guid: c8370232652543b4a6fb687a5cfd59f6, type: 2}
   maxHealth: 2400
   moveSpeed: 2.4
   stopDistance: 2.2
