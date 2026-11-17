@@ -58,7 +58,10 @@ namespace HunterSystem.Simulation
                 return;
             }
 
-            if (distance <= enemy.Definition.AttackRange && tick >= enemy.AttackReadyAtTick)
+            var guard = enemy.Definition.Guard;
+            if (guard != null) TurnTowards(enemy, Flat(target.Position - enemy.Position), guard.TurnDegreesPerSecond); // slowly (ticket 66)
+
+            if (distance <= enemy.Definition.AttackRange && tick >= enemy.AttackReadyAtTick && (guard == null || InGuard(enemy, target.Position)))
             {
                 enemy.AttackTarget = target;
                 enemy.AttackLandsAtTick = tick + enemy.WindupTicks;
@@ -91,6 +94,7 @@ namespace HunterSystem.Simulation
             enemy.AttackReadyAtTick = tick + enemy.AttackCooldownTicks;
 
             if (!target.IsAlive || target.Away || Flat(target.Position - enemy.Position).Length > enemy.Definition.AttackRange) return; // whiff
+            if (enemy.Definition.Guard != null && !InGuard(enemy, target.Position)) return; // ticket 66: got round its gore
 
             if (target.IsInvulnerable(tick))
             {
@@ -106,6 +110,41 @@ namespace HunterSystem.Simulation
             Dismount(target, tick); // a hit knocks a rider off (ticket 42)
             _events.Add(new PlayerDamaged(tick, enemy.Id, target.Id, amount, target.Health));
             if (defeated) _events.Add(new PlayerDefeated(tick, target.Id, enemy.Id));
+        }
+
+        /// <summary>Whether <paramref name="point"/> is in front of <paramref name="enemy"/>, within its guard's arc (ticket 66).</summary>
+        private static bool InGuard(Enemy enemy, Vec3 point)
+        {
+            var offset = Flat(point - enemy.Position);
+            var distance = offset.Length;
+            if (distance < 1e-4f) return true;
+            var cos = (offset.X * enemy.Facing.X + offset.Z * enemy.Facing.Z) / distance;
+            return cos >= MathF.Cos(enemy.Definition.Guard.ArcDegrees * MathF.PI / 360f) - 1e-5f;
+        }
+
+        /// <summary>
+        /// A hit of <paramref name="damage"/> coming from <paramref name="from"/>, as <paramref name="enemy"/>'s guard lets it through
+        /// (ticket 66). From the side or back, or with the guard broken, all of it. Into the guard, only what it does not block,
+        /// except that heavy damage wears the guard down, and the heavy hit that breaks it lands in full.
+        /// </summary>
+        private int Guarded(Enemy enemy, int damage, Vec3 from, int tick, out bool blocked, out bool broke)
+        {
+            blocked = broke = false;
+            var guard = enemy.Definition.Guard;
+            if (guard == null || damage <= 0 || tick < enemy.GuardBrokenUntilTick || !InGuard(enemy, from)) return damage;
+            if (_heavySwing)
+            {
+                enemy.GuardWear += damage;
+                if (enemy.GuardWear >= guard.BreakDamage)
+                {
+                    enemy.GuardWear = 0;
+                    enemy.GuardBrokenUntilTick = tick + Math.Max(1, SecondsToTicks(guard.BrokenSeconds));
+                    broke = true;
+                    return damage;
+                }
+            }
+            blocked = true;
+            return (int)(((long)damage * (100 - guard.BlockPercent) + 50) / 100);
         }
 
         private Player NearestLivePlayer(Vec3 from, out float distance)

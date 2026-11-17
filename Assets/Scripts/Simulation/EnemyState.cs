@@ -34,11 +34,20 @@ namespace HunterSystem.Simulation
         /// <summary>How many ticks the current sweep's hit takes to cross its arc, from <see cref="AttackLandsAtTick"/>; 0 when it is not a travelling sweep.</summary>
         public readonly int SweepTicks;
 
-        public EnemyState(EnemyId id, EnemyDefinition definition, Vec3 position, int health, int maxHealth, Vec3 facing = default,
+        /// <summary>A guarded enemy (ticket 66): heavy damage its guard has soaked, and the tick a broken guard is whole again.</summary>
+        public readonly int GuardWear;
+        public readonly int GuardBrokenUntilTick;
+
+        /// <summary>Whether its guard is broken on <paramref name="tick"/> (always false with no guard).</summary>
+        public bool GuardBrokenAt(int tick) => Definition?.Guard != null && tick < GuardBrokenUntilTick;
+
+        public EnemyState(EnemyId id, EnemyDefinition definition, Vec3 position, int health, int maxHealth, int guardWear, int guardBrokenUntilTick, Vec3 facing = default,
             BossAttackDefinition currentBossAttack = null, Vec3 attackOrigin = default, Vec3 attackDirection = default,
             int attackLandsAtTick = 0, bool isCharging = false, bool isEnraged = false, float attackReach = 0f,
             bool isSweeping = false, int sweepTicks = 0)
         {
+            GuardWear = guardWear;
+            GuardBrokenUntilTick = guardBrokenUntilTick;
             IsSweeping = isSweeping;
             SweepTicks = sweepTicks;
             MaxHealth = maxHealth;

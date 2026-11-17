@@ -46,6 +46,31 @@ namespace HunterSystem.Simulation
         /// <see cref="AttackRange"/> is how close the lunge must pass to bite; its damage and windup are the attack's above.
         /// </summary>
         public SkirmisherDefinition Skirmisher { get; set; }
+
+        /// <summary>
+        /// Set for a shielded brute (ticket 66): an armoured front that blocks hits, a slow turn so flanking works, and a
+        /// gore that lands only on someone still in front of it. Heavy attacks into the guard wear it down until it breaks.
+        /// </summary>
+        public GuardDefinition Guard { get; set; }
+    }
+
+    /// <summary>An enemy's armoured front (ticket 66).</summary>
+    public sealed class GuardDefinition
+    {
+        /// <summary>The full width of the front it guards, centred on where it faces.</summary>
+        public float ArcDegrees { get; set; } = 140f;
+
+        /// <summary>The percentage of a hit into its front that the guard stops (100: all of it).</summary>
+        public int BlockPercent { get; set; } = 80;
+
+        /// <summary>Heavy-attack damage into its front (before blocking) that breaks the guard.</summary>
+        public int BreakDamage { get; set; } = 60;
+
+        /// <summary>How long a broken guard leaves it open to hits from every side.</summary>
+        public float BrokenSeconds { get; set; } = 4f;
+
+        /// <summary>How fast it turns to face its target: slow enough that getting round it works.</summary>
+        public float TurnDegreesPerSecond { get; set; } = 90f;
     }
 
     /// <summary>How a skirmisher circles, lunges and backs off (ticket 65).</summary>

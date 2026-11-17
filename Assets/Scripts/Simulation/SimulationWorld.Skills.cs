@@ -375,7 +375,7 @@ namespace HunterSystem.Simulation
                     while ((pierced = FirstEnemyAlong(from, p.Direction, step, p.Resolved.Radius, out _, p.Resolved.DirectlyHit)) != null)
                     {
                         p.Resolved.DirectlyHit.Add(pierced);
-                        DamageEnemy(p.Owner, pierced, p.Damage, tick, p.Skill);
+                        DamageEnemy(p.Owner, pierced, p.Damage, tick, p.Skill, from: from);
                         ExplodeIfModified(p.Owner, pierced, p.Damage, p.Resolved, tick);
                     }
                 }
@@ -386,7 +386,7 @@ namespace HunterSystem.Simulation
                 {
                     p.Position = from + p.Direction * along;
                     p.Resolved.DirectlyHit.Add(hit);
-                    DamageEnemy(p.Owner, hit, p.Damage, tick, p.Skill);
+                    DamageEnemy(p.Owner, hit, p.Damage, tick, p.Skill, from: from);
                     ExplodeIfModified(p.Owner, hit, p.Damage, p.Resolved, tick);
                     EndProjectile(i, p, tick, hitEnemy: true);
                     continue;

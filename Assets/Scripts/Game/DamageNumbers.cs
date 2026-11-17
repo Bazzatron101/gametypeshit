@@ -26,16 +26,26 @@ namespace HunterSystem.Game
             public readonly float BornAt;
             public readonly Vector3 Position; // where the enemy stood when hit; the number stays there
             public readonly bool Strong; // ticket 63: the hit was strong against the enemy's race
+            public readonly bool Blocked, BrokeGuard; // ticket 66: the enemy's guard took it, or this hit broke the guard
 
-            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position, bool strong = false)
+            public Popup(EnemyId enemy, int amount, bool mine, float bornAt, Vector3 position, bool strong = false, bool blocked = false, bool brokeGuard = false)
             {
-                Enemy = enemy; Amount = amount; Mine = mine; BornAt = bornAt; Position = position; Strong = strong;
+                Enemy = enemy; Amount = amount; Mine = mine; BornAt = bornAt; Position = position; Strong = strong; Blocked = blocked; BrokeGuard = brokeGuard;
             }
+
+            /// <summary>What it says: the damage, marked when strong; "Blocked" (with what got through) or "Guard broken!".</summary>
+            public string Text =>
+                BrokeGuard ? $"Guard broken! {Amount}"
+                : Blocked ? (Amount > 0 ? $"Blocked {Amount}" : "Blocked")
+                : Strong ? Amount + "!" : Amount.ToString();
         }
 
         private SimulationRunner _runner;
         private readonly List<Popup> _popups = new List<Popup>();
-        private GUIStyle _mine, _others, _shadowMine, _shadowOthers, _strongMine, _strongOthers, _shadowStrongMine, _shadowStrongOthers;
+        private GUIStyle _mine, _others, _shadowMine, _shadowOthers, _strongMine, _strongOthers, _shadowStrongMine, _shadowStrongOthers, _blockedMine, _blockedOthers;
+
+        /// <summary>A hit the enemy's guard took (ticket 66) shows grey, saying "Blocked".</summary>
+        public static readonly Color BlockedColor = new Color(0.62f, 0.66f, 0.72f);
 
         /// <summary>A hit strong against the enemy's race (ticket 63) shows larger, in this colour, with a "!".</summary>
         public static readonly Color StrongColor = new Color(1f, 0.45f, 0.15f);
@@ -57,14 +67,14 @@ namespace HunterSystem.Game
             var present = -1; // counted once a frame, only if needed
             foreach (var e in _runner.FrameEvents)
             {
-                if (e is not DamageDealt hit || hit.Amount <= 0 || !_runner.World.HasEnemy(hit.Target)) continue;
+                if (e is not DamageDealt hit || (hit.Amount <= 0 && !hit.Blocked) || !_runner.World.HasEnemy(hit.Target)) continue;
                 var mine = me.HasValue && hit.Attacker == me.Value;
                 if (!mine && present < 0) present = EffectCulling.PlayersPresent(_runner.World);
                 if (!EffectCulling.ShowDamageNumber(mine, present)) continue;
                 // Small random spread so several numbers on one enemy do not sit on top of each other.
                 var jitter = new Vector3(Random.Range(-0.35f, 0.35f), Random.Range(0f, 0.3f), Random.Range(-0.35f, 0.35f));
                 _popups.Add(new Popup(hit.Target, hit.Amount, mine, Time.time,
-                    _runner.GetRenderPosition(hit.Target) + jitter, hit.IsStrongAgainstRace));
+                    _runner.GetRenderPosition(hit.Target) + jitter, hit.IsStrongAgainstRace, hit.Blocked, hit.BrokeGuard));
             }
         }
 
@@ -83,9 +93,10 @@ namespace HunterSystem.Game
                 var screen = camera.WorldToScreenPoint(at);
                 if (screen.z <= 0f || screen.z > HiddenAfterMetres) continue;
 
-                var text = p.Strong ? p.Amount + "!" : p.Amount.ToString(); // ticket 63: strong against its race
-                var style = p.Strong ? (p.Mine ? _strongMine : _strongOthers) : p.Mine ? _mine : _others;
-                var shadow = p.Strong ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
+                var text = p.Text;
+                var loud = p.Strong || p.BrokeGuard; // ticket 63: strong against its race; ticket 66: the guard gave way
+                var style = p.Blocked ? (p.Mine ? _blockedMine : _blockedOthers) : loud ? (p.Mine ? _strongMine : _strongOthers) : p.Mine ? _mine : _others;
+                var shadow = p.Blocked ? (p.Mine ? _shadowMine : _shadowOthers) : loud ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
                 var pop = p.Mine ? 1f + 0.5f * Mathf.Clamp01(1f - t * 6f) : 1f; // your own numbers pop in big, then settle
                 var size = style.CalcSize(new GUIContent(text)) * pop;
                 var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y / 2f, size.x, size.y);
@@ -122,6 +133,10 @@ namespace HunterSystem.Game
             _shadowStrongMine.normal.textColor = Color.black;
             _shadowStrongOthers = new GUIStyle(_strongOthers);
             _shadowStrongOthers.normal.textColor = Color.black;
+            _blockedMine = new GUIStyle(_mine);
+            _blockedMine.normal.textColor = BlockedColor;
+            _blockedOthers = new GUIStyle(_others);
+            _blockedOthers.normal.textColor = BlockedColor;
         }
     }
 }

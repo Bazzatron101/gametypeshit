@@ -624,7 +624,7 @@ namespace HunterSystem.Editor
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
             var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateRaidCrystal() };
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateRaidCrystal() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -804,6 +804,20 @@ namespace HunterSystem.Editor
                 a.SetAttackAndReward(damage: 10, range: 1.1f, windupSeconds: 0.45f, cooldownSeconds: 1.5f, xpReward: 30);
                 a.SetSkirmisher(circle: 5f, lunge: 7f, speed: 12f, backOff: 3f, circleFor: 1.5f);
                 a.SetHeight(1f);
+                a.SetRace(GetOrCreateBeastRace());
+            }));
+
+        /// <summary>
+        /// Ticket 66: the second Beast, a shielded brute. Its armoured front (140 degrees) stops 80% of a hit; 60 heavy damage
+        /// into it breaks the guard for 4 s. It turns slowly (90 degrees a second) and gores, after a long windup, only what is still in front of it.
+        /// </summary>
+        private static EnemyDefinitionAsset GetOrCreateArmouredBoar() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Armoured Boar", a =>
+            {
+                a.SetStats("Armoured Boar", maxHealth: 140, moveSpeed: 2f, stopDistance: 1.6f);
+                a.SetAttackAndReward(damage: 24, range: 2f, windupSeconds: 1.2f, cooldownSeconds: 2.5f, xpReward: 70);
+                a.SetGuard(arcDegrees: 140f, block: 80, breakDamage: 60, brokenSeconds: 4f, turnDegreesPerSecond: 90f);
+                a.SetHeight(1.4f);
                 a.SetRace(GetOrCreateBeastRace());
             }));
 

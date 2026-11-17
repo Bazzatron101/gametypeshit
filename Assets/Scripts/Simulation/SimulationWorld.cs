@@ -217,6 +217,19 @@ namespace HunterSystem.Simulation
                     RequireSkirmisher(skirmisher.BackOffDistance >= 0f && skirmisher.CircleSeconds >= 0f, "it cannot back off or circle for less than nothing.");
                     RequireSkirmisher(enemy.Boss == null && enemy.Ranged == null, "an enemy fights one way: a skirmisher is not also a boss or ranged.");
                 }
+                var guard = enemy.Guard;
+                if (guard != null)
+                {
+                    void RequireGuard(bool ok, string problem)
+                    {
+                        if (!ok) throw new ArgumentException($"Guarded enemy '{enemy.Name}': {problem}", nameof(config));
+                    }
+                    RequireGuard(guard.ArcDegrees > 0f && guard.ArcDegrees < 360f, "its guard must cover some of it but not all round (flanking is the answer).");
+                    RequireGuard(guard.BlockPercent >= 0 && guard.BlockPercent <= 100, "it blocks from 0 to 100 percent.");
+                    RequireGuard(guard.BreakDamage > 0 && guard.BrokenSeconds >= 0f, "its guard must take some heavy damage to break.");
+                    RequireGuard(guard.TurnDegreesPerSecond > 0f, "it must turn to face its target.");
+                    RequireGuard(enemy.Boss == null && enemy.Ranged == null && enemy.Skirmisher == null, "a guard is for a plain melee brute.");
+                }
                 var race = enemy.Race;
                 if (race == null) return;
                 void Require(bool ok, string problem)
@@ -243,7 +256,7 @@ namespace HunterSystem.Simulation
         public EnemyState GetEnemy(EnemyId id)
         {
             if (!_enemiesById.TryGetValue(id, out var e)) throw new ArgumentException($"{id} is not in the simulation.", nameof(id));
-            return new EnemyState(e.Id, e.Definition, e.Position, e.Health, e.MaxHealth, e.Facing,
+            return new EnemyState(e.Id, e.Definition, e.Position, e.Health, e.MaxHealth, e.GuardWear, e.GuardBrokenUntilTick, e.Facing,
                 e.BossAttack >= 0 ? e.Definition.Boss.Attacks[e.BossAttack] : null, e.AttackOrigin, e.AttackDirection,
                 e.AttackLandsAtTick, e.Charging, e.Enraged, e.ChargeReach,
                 e.Sweeping, e.BossAttack >= 0 && e.Definition.Boss.Attacks[e.BossAttack].Travels ? SweepTicks(e.Definition.Boss.Attacks[e.BossAttack]) : 0);

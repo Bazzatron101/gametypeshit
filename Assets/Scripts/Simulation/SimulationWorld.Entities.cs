@@ -203,6 +203,9 @@ namespace HunterSystem.Simulation
             public bool Sweeping;
             /// <summary>A skirmisher backing off after its lunge (ticket 65); <see cref="ChargeTravelled"/> counts how far.</summary>
             public bool BackingOff;
+            /// <summary>A guarded enemy (ticket 66): heavy damage its guard has soaked since it last broke, and the tick a broken guard is whole again (0: never broken).</summary>
+            public int GuardWear;
+            public int GuardBrokenUntilTick;
             /// <summary>Summons already hit by the current travelling sweep, by id.</summary>
             public readonly List<int> SweepHitSummons = new List<int>();
             public bool Enraged;

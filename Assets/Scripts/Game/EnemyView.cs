@@ -26,6 +26,10 @@ namespace HunterSystem.Game
         private bool _bound;
         private bool _raceShown;
         private Transform _aimLine; // ticket 64: a ranged enemy's line of fire while it draws
+        private Renderer _plate; // ticket 66: a guarded enemy's armoured front, gone while the guard is broken
+        private float _plateFlashUntil;
+        private static readonly Color PlateColor = new Color(0.42f, 0.44f, 0.48f);
+        private static readonly Color PlateSparkColor = new Color(1f, 0.95f, 0.6f);
         private Color? _raceTint;
         private Vector3 _bodyScale;
         private float _poppedAt = -1f;
@@ -71,6 +75,9 @@ namespace HunterSystem.Game
             {
                 switch (e)
                 {
+                    case DamageDealt blocked when blocked.Target == Id && blocked.Blocked:
+                        _plateFlashUntil = Time.time + HitFlashSeconds; // the guard took it: the plate sparks, the body does not flinch
+                        break;
                     case DamageDealt hit when hit.Target == Id:
                         _tint.Flash(hitFlashColor, HitFlashSeconds);
                         _poppedAt = Time.time;
@@ -90,6 +97,7 @@ namespace HunterSystem.Game
             var state = _runner.World.GetEnemy(Id);
             if (!_raceShown) ShowRace(state.Definition.Race);
             ShowAim(state);
+            ShowGuard(state);
             if (!body.gameObject.activeSelf && _runner.World.GetEnemy(Id).Health > 0) body.gameObject.SetActive(true); // a raid crystal grown back (ticket 29)
             if (_poppedAt >= 0f)
             {
@@ -130,6 +138,30 @@ namespace HunterSystem.Game
             _aimLine.position = new Vector3(state.AttackOrigin.X, 0.05f, state.AttackOrigin.Z) + direction.normalized * (ranged.ShotRange / 2f);
             _aimLine.localScale = new Vector3(ranged.ShotRadius * 2f / transform.lossyScale.x, 0.02f, ranged.ShotRange / transform.lossyScale.z);
         }
+
+        /// <summary>Ticket 66: a guarded enemy wears a placeholder plate across its front, which sparks on a block and is gone while the guard is broken.</summary>
+        private void ShowGuard(EnemyState state)
+        {
+            if (state.Definition.Guard == null) return;
+            if (_plate == null)
+            {
+                var plate = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                plate.name = "Armour Plate (placeholder)";
+                Destroy(plate.GetComponent<Collider>());
+                plate.transform.SetParent(body.transform, false);
+                plate.transform.localPosition = new Vector3(0f, 0.05f, 0.55f);
+                plate.transform.localScale = new Vector3(1.15f, 0.8f, 0.12f);
+                _plate = plate.GetComponent<Renderer>();
+                _plate.sharedMaterial = body.sharedMaterial;
+            }
+            _plate.gameObject.SetActive(!state.GuardBrokenAt(_runner.World.Tick));
+            var props = new MaterialPropertyBlock();
+            props.SetColor(BaseColorId, Time.time < _plateFlashUntil ? PlateSparkColor : PlateColor);
+            _plate.SetPropertyBlock(props);
+        }
+
+        /// <summary>Whether its armoured plate is shown now (for tests): false with no guard, or a broken one.</summary>
+        public bool ShowsGuard => _plate != null && _plate.gameObject.activeSelf;
 
         /// <summary>A ranged enemy's placeholder bow: a thin dark bar held across its front.</summary>
         private void MakeBow()

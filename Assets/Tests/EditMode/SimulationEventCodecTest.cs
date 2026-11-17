@@ -34,6 +34,7 @@ namespace HunterSystem.Tests
             new AttackWindupStarted(12, P, AttackKind.Heavy, 30),
             new DamageDealt(13, P, E, 17, 83, Slam, isSecondary: true),
             new DamageDealt(13, P, E, 5, 78, racePercent: 150), // ticket 63: strong against its race
+            new DamageDealt(13, P, E, 0, 78, blocked: true, brokeGuard: true), // ticket 66: the guard
             new DodgePerformed(14, P),
             new EnemyAttackStarted(15, E, P, 45),
             new PlayerDamaged(16, E, P, 9, 91),

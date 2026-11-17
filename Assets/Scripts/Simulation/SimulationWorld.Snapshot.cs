@@ -89,6 +89,8 @@ namespace HunterSystem.Simulation
                 WriteIds(w, e.ChargeHit);
                 w.Write(e.Sweeping);
                 w.Write(e.BackingOff);
+                w.Write(e.GuardWear);
+                w.Write(e.GuardBrokenUntilTick);
                 WriteIds(w, e.SweepHitSummons);
                 w.Write(e.Enraged);
                 w.Write(e.EnragePending);
@@ -305,6 +307,15 @@ namespace HunterSystem.Simulation
                 w.Write(d.Skirmisher.BackOffDistance);
                 w.Write(d.Skirmisher.CircleSeconds);
             }
+            w.Write(d.Guard != null);
+            if (d.Guard != null)
+            {
+                w.Write(d.Guard.ArcDegrees);
+                w.Write(d.Guard.BlockPercent);
+                w.Write(d.Guard.BreakDamage);
+                w.Write(d.Guard.BrokenSeconds);
+                w.Write(d.Guard.TurnDegreesPerSecond);
+            }
             w.Write(d.Boss != null);
             if (d.Boss == null) return;
             w.Write(d.Boss.TurnDegreesPerSecond);
@@ -465,6 +476,8 @@ namespace HunterSystem.Simulation
                 e.ChargeHit.AddRange(ReadIds(r));
                 e.Sweeping = r.ReadBoolean();
                 e.BackingOff = r.ReadBoolean();
+                e.GuardWear = r.ReadInt32();
+                e.GuardBrokenUntilTick = r.ReadInt32();
                 e.SweepHitSummons.AddRange(ReadIds(r));
                 e.Enraged = r.ReadBoolean();
                 e.EnragePending = r.ReadBoolean();
@@ -673,6 +686,14 @@ namespace HunterSystem.Simulation
                 {
                     CircleDistance = r.ReadSingle(), LungeDistance = r.ReadSingle(), LungeSpeed = r.ReadSingle(),
                     BackOffDistance = r.ReadSingle(), CircleSeconds = r.ReadSingle(),
+                };
+            }
+            if (r.ReadBoolean())
+            {
+                d.Guard = new GuardDefinition
+                {
+                    ArcDegrees = r.ReadSingle(), BlockPercent = r.ReadInt32(), BreakDamage = r.ReadInt32(),
+                    BrokenSeconds = r.ReadSingle(), TurnDegreesPerSecond = r.ReadSingle(),
                 };
             }
             if (!r.ReadBoolean()) return d;

@@ -458,6 +458,8 @@ namespace HunterSystem.Netcode
             if (CompanionRoles.IsFrontLine(Role))
             {
                 if (Role == CompanionRole.Skirmisher && target.IsBoss && p >= 0.5f) return Flank(self, target);
+                // Ticket 66: an armoured front blocks hits, so everyone but the tank (who holds its attention) gets round it.
+                if (Role != CompanionRole.Tank && p >= 0.4f && target.Definition?.Guard != null && !target.GuardBrokenAt(_tick)) return Flank(self, target);
                 // The tank stands closer than anyone, so it is the one enemies go for.
                 var reach = Role == CompanionRole.Tank && p >= 0.4f ? TankReach : MeleeReach;
                 if (distance <= reach) return (Vec3.Zero, false);
@@ -482,7 +484,7 @@ namespace HunterSystem.Netcode
         }
 
         /// <summary>
-        /// Behind the boss, where its sweeps and charges cannot reach; a slam it walks out of
+        /// Behind the boss (or a guarded enemy), where its sweeps, charges and guard cannot reach; a slam it walks out of
         /// (<see cref="TryAvoidBoss"/>), then comes straight back.
         /// </summary>
         private static (Vec3 move, bool sprint) Flank(PlayerState self, EnemyState boss)

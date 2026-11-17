@@ -97,7 +97,7 @@ namespace HunterSystem.Simulation
                 {
                     if (tick < summon.AttackReadyAtTick) continue;
                     summon.AttackReadyAtTick = tick + Math.Max(1, SecondsToTicks(summon.Skill.SummonAttackSeconds));
-                    DamageEnemy(summon.Owner, target, summon.Damage, tick, summon.Skill);
+                    DamageEnemy(summon.Owner, target, summon.Damage, tick, summon.Skill, from: summon.Position);
                     continue;
                 }
                 MoveSummon(summon, target.Position, MathF.Min(summon.Skill.SummonMoveSpeed * TickDelta, distance - summon.Skill.SummonAttackRange * 0.8f));

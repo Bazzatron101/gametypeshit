@@ -69,10 +69,18 @@ namespace HunterSystem.Simulation
         /// <summary>The hit was strong against the target's race.</summary>
         public bool IsStrongAgainstRace => RacePercent > 100;
 
+        /// <summary>The hit went into the target's guard (ticket 66), which stopped most or all of it.</summary>
+        public bool Blocked { get; }
+
+        /// <summary>This hit broke the target's guard (ticket 66): it landed in full, and the target is open for a while.</summary>
+        public bool BrokeGuard { get; }
+
         public DamageDealt(int tick, PlayerId attacker, EnemyId target, int amount, int remainingHealth, SkillDefinition skill = null,
-            bool isSecondary = false, int racePercent = 100)
+            bool isSecondary = false, int racePercent = 100, bool blocked = false, bool brokeGuard = false)
             : base(tick)
         {
+            Blocked = blocked;
+            BrokeGuard = brokeGuard;
             RacePercent = racePercent;
             Skill = skill;
             IsSecondary = isSecondary;

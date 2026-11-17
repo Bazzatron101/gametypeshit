@@ -81,7 +81,7 @@ namespace HunterSystem.Simulation
                     break;
                 case DamageDealt d:
                     Head(w, Code.DamageDealt, e); w.Write(d.Attacker.Value); w.Write(d.Target.Value); w.Write(d.Amount);
-                    w.Write(d.RemainingHealth); SimulationWorld.WriteNullable(w, d.Skill?.Id); w.Write(d.IsSecondary); w.Write(d.RacePercent);
+                    w.Write(d.RemainingHealth); SimulationWorld.WriteNullable(w, d.Skill?.Id); w.Write(d.IsSecondary); w.Write(d.RacePercent); w.Write(d.Blocked); w.Write(d.BrokeGuard);
                     break;
                 case DodgePerformed d:
                     Head(w, Code.DodgePerformed, e); w.Write(d.Player.Value);
@@ -300,7 +300,9 @@ namespace HunterSystem.Simulation
                     var remaining = r.ReadInt32();
                     var skill = NullableSkill();
                     var secondary = r.ReadBoolean();
-                    return new DamageDealt(tick, attacker, target, amount, remaining, skill, secondary, r.ReadInt32());
+                    var racePercent = r.ReadInt32();
+                    var blocked = r.ReadBoolean();
+                    return new DamageDealt(tick, attacker, target, amount, remaining, skill, secondary, racePercent, blocked, r.ReadBoolean());
                 }
                 case Code.DodgePerformed: return new DodgePerformed(tick, Player());
                 case Code.EnemyAttackStarted: return new EnemyAttackStarted(tick, Enemy(), Player(), r.ReadInt32());

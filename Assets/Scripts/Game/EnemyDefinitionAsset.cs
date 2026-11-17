@@ -37,6 +37,14 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Skirmisher: how far it backs off after a lunge")] private float backOffDistance = 3f;
         [SerializeField, Min(0f), Tooltip("Skirmisher: seconds it circles before it can lunge again")] private float circleSeconds = 1.5f;
 
+        [Header("Guard (ticket 66)")]
+        [SerializeField, Tooltip("An armoured front that blocks hits; it turns slowly and gores only what is in front of it")] private bool guard;
+        [SerializeField, Range(10f, 350f), Tooltip("Guard: the full width of the front it guards")] private float guardArcDegrees = 140f;
+        [SerializeField, Range(0, 100), Tooltip("Guard: the percentage of a hit into its front that it stops")] private int blockPercent = 80;
+        [SerializeField, Min(1), Tooltip("Guard: heavy-attack damage into its front that breaks the guard")] private int guardBreakDamage = 60;
+        [SerializeField, Min(0f), Tooltip("Guard: seconds a broken guard leaves it open")] private float guardBrokenSeconds = 4f;
+        [SerializeField, Min(1f), Tooltip("Guard: how fast it turns to face its target, degrees per second")] private float guardTurnDegreesPerSecond = 90f;
+
         [Header("Reward")]
         [SerializeField, Min(0), Tooltip("XP every player gains when this enemy is defeated")] private int xpReward = 25;
 
@@ -50,6 +58,13 @@ namespace HunterSystem.Game
                 {
                     PreferredDistance = preferredDistance, RetreatDistance = retreatDistance, ShotSpeed = shotSpeed,
                     ShotRange = shotRange, ShotRadius = shotRadius, JumpClearance = jumpClearance,
+                }
+                : null,
+            Guard = guard
+                ? new GuardDefinition
+                {
+                    ArcDegrees = guardArcDegrees, BlockPercent = blockPercent, BreakDamage = guardBreakDamage,
+                    BrokenSeconds = guardBrokenSeconds, TurnDegreesPerSecond = guardTurnDegreesPerSecond,
                 }
                 : null,
             Skirmisher = skirmisher
@@ -84,6 +99,18 @@ namespace HunterSystem.Game
         public bool IsRanged => ranged;
 
         public bool IsSkirmisher => skirmisher;
+        public bool IsGuarded => guard;
+
+        /// <summary>For editor tooling: gives it an armoured front (ticket 66).</summary>
+        public void SetGuard(float arcDegrees, int block, int breakDamage, float brokenSeconds, float turnDegreesPerSecond)
+        {
+            guard = true;
+            guardArcDegrees = arcDegrees;
+            blockPercent = block;
+            guardBreakDamage = breakDamage;
+            guardBrokenSeconds = brokenSeconds;
+            guardTurnDegreesPerSecond = turnDegreesPerSecond;
+        }
 
         /// <summary>For editor tooling: makes it a skirmisher (ticket 65).</summary>
         public void SetSkirmisher(float circle, float lunge, float speed, float backOff, float circleFor)

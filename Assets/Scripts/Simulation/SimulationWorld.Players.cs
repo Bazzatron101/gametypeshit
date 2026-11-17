@@ -114,6 +114,16 @@ namespace HunterSystem.Simulation
         /// <summary>The attack's hit frame: the weapon's hit, as resolved for this player now, or the default swing.</summary>
         private void SwingAttack(Player player, AttackKind kind, int tick)
         {
+            _heavySwing = kind == AttackKind.Heavy; // ticket 66: a heavy swing wears a guard down
+            try { Swing(player, kind, tick); }
+            finally { _heavySwing = false; }
+        }
+
+        /// <summary>True only while a heavy attack's swing deals its damage.</summary>
+        private bool _heavySwing;
+
+        private void Swing(Player player, AttackKind kind, int tick)
+        {
             var weapon = WeaponAttackOf(player, kind);
             if (weapon != null)
             {
@@ -142,17 +152,24 @@ namespace HunterSystem.Simulation
         /// The one place enemy health goes down, from attacks, skills, projectiles and explosions alike.
         /// Returns the health actually removed.
         /// </summary>
-        private int DamageEnemy(Player attacker, Enemy enemy, int damage, int tick, SkillDefinition skill, bool secondary = false)
+        /// <param name="from">Where the hit comes from (a summon, a bolt); null for where the attacker stands.</param>
+        private int DamageEnemy(Player attacker, Enemy enemy, int damage, int tick, SkillDefinition skill, bool secondary = false, Vec3? from = null)
         {
             var racePercent = 100;
             if (enemy.Definition.Race != null) damage = enemy.Definition.Race.Apply(damage, skill?.Tags, out racePercent); // weaknesses (ticket 63)
+            damage = Guarded(enemy, damage, from ?? attacker.Position, tick, out var blocked, out var guardBroken); // an armoured front (ticket 66)
             damage = WithFinishingBlow(attacker, enemy, damage); // the Tasmanian devil's perk (ticket 81)
             var amount = Math.Min(Math.Max(0, damage), enemy.Health);
+            if (amount == 0 && blocked && !IsShielded(enemy))
+            {
+                _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, 0, enemy.Health, skill, secondary, racePercent, blocked: true)); // so "Blocked" shows
+                return 0;
+            }
             if (amount == 0 || IsShielded(enemy)) return 0; // a raid boss behind its crystals' shield takes nothing (ticket 29)
             enemy.Health -= amount;
             NoteFight(attacker, tick);
             if (!secondary) Knockback(attacker, enemy); // the kangaroo's perk (ticket 81)
-            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary, racePercent));
+            _events.Add(new DamageDealt(tick, attacker.Id, enemy.Id, amount, enemy.Health, skill, secondary, racePercent, blocked, guardBroken));
             if (!secondary && skill != null && skill.LifeStealPercent > 0) // drain life (ticket 58)
                 HealPlayer(attacker, PercentOf(amount, skill.LifeStealPercent), attacker, skill, tick);
             CheckEnrage(enemy);
