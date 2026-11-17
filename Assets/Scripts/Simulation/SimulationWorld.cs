@@ -203,6 +203,20 @@ namespace HunterSystem.Simulation
                         "it must shoot from where it likes to stand (preferred distance within attack range), and no further than its shot flies.");
                     RequireRanged(enemy.Boss == null, "a boss's attacks are its own.");
                 }
+                var skirmisher = enemy.Skirmisher;
+                if (skirmisher != null)
+                {
+                    void RequireSkirmisher(bool ok, string problem)
+                    {
+                        if (!ok) throw new ArgumentException($"Skirmisher '{enemy.Name}': {problem}", nameof(config));
+                    }
+                    RequireSkirmisher(skirmisher.LungeSpeed > 0f, "its lunge needs speed.");
+                    RequireSkirmisher(enemy.AttackRange > 0f, "it needs a bite (attack range above 0).");
+                    RequireSkirmisher(skirmisher.CircleDistance > 0f && skirmisher.LungeDistance > skirmisher.CircleDistance,
+                        "its lunge must carry it further than it circles, or it could never reach.");
+                    RequireSkirmisher(skirmisher.BackOffDistance >= 0f && skirmisher.CircleSeconds >= 0f, "it cannot back off or circle for less than nothing.");
+                    RequireSkirmisher(enemy.Boss == null && enemy.Ranged == null, "an enemy fights one way: a skirmisher is not also a boss or ranged.");
+                }
                 var race = enemy.Race;
                 if (race == null) return;
                 void Require(bool ok, string problem)

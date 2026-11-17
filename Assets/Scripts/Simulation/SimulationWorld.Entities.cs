@@ -201,6 +201,8 @@ namespace HunterSystem.Simulation
             public readonly List<int> ChargeHit = new List<int>();
             /// <summary>A sweep's hit is travelling round its arc (ticket 60). It started on <see cref="AttackLandsAtTick"/>, which stays set while it runs.</summary>
             public bool Sweeping;
+            /// <summary>A skirmisher backing off after its lunge (ticket 65); <see cref="ChargeTravelled"/> counts how far.</summary>
+            public bool BackingOff;
             /// <summary>Summons already hit by the current travelling sweep, by id.</summary>
             public readonly List<int> SweepHitSummons = new List<int>();
             public bool Enraged;

@@ -88,6 +88,7 @@ namespace HunterSystem.Simulation
                 w.Write(e.ChargeReach);
                 WriteIds(w, e.ChargeHit);
                 w.Write(e.Sweeping);
+                w.Write(e.BackingOff);
                 WriteIds(w, e.SweepHitSummons);
                 w.Write(e.Enraged);
                 w.Write(e.EnragePending);
@@ -295,6 +296,15 @@ namespace HunterSystem.Simulation
                 w.Write(d.Ranged.ShotRadius);
                 w.Write(d.Ranged.JumpClearance);
             }
+            w.Write(d.Skirmisher != null);
+            if (d.Skirmisher != null)
+            {
+                w.Write(d.Skirmisher.CircleDistance);
+                w.Write(d.Skirmisher.LungeDistance);
+                w.Write(d.Skirmisher.LungeSpeed);
+                w.Write(d.Skirmisher.BackOffDistance);
+                w.Write(d.Skirmisher.CircleSeconds);
+            }
             w.Write(d.Boss != null);
             if (d.Boss == null) return;
             w.Write(d.Boss.TurnDegreesPerSecond);
@@ -454,6 +464,7 @@ namespace HunterSystem.Simulation
                 e.ChargeReach = r.ReadSingle();
                 e.ChargeHit.AddRange(ReadIds(r));
                 e.Sweeping = r.ReadBoolean();
+                e.BackingOff = r.ReadBoolean();
                 e.SweepHitSummons.AddRange(ReadIds(r));
                 e.Enraged = r.ReadBoolean();
                 e.EnragePending = r.ReadBoolean();
@@ -654,6 +665,14 @@ namespace HunterSystem.Simulation
                 {
                     PreferredDistance = r.ReadSingle(), RetreatDistance = r.ReadSingle(), ShotSpeed = r.ReadSingle(),
                     ShotRange = r.ReadSingle(), ShotRadius = r.ReadSingle(), JumpClearance = r.ReadSingle(),
+                };
+            }
+            if (r.ReadBoolean())
+            {
+                d.Skirmisher = new SkirmisherDefinition
+                {
+                    CircleDistance = r.ReadSingle(), LungeDistance = r.ReadSingle(), LungeSpeed = r.ReadSingle(),
+                    BackOffDistance = r.ReadSingle(), CircleSeconds = r.ReadSingle(),
                 };
             }
             if (!r.ReadBoolean()) return d;

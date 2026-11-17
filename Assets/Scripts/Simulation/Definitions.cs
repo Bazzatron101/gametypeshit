@@ -40,6 +40,31 @@ namespace HunterSystem.Simulation
         /// target is within <see cref="AttackRange"/>; the windup, cooldown and damage are the attack's above.
         /// </summary>
         public RangedAttackDefinition Ranged { get; set; }
+
+        /// <summary>
+        /// Set for a skirmisher (ticket 65): it circles, crouches (its windup), lunges and bites, then backs off. Its
+        /// <see cref="AttackRange"/> is how close the lunge must pass to bite; its damage and windup are the attack's above.
+        /// </summary>
+        public SkirmisherDefinition Skirmisher { get; set; }
+    }
+
+    /// <summary>How a skirmisher circles, lunges and backs off (ticket 65).</summary>
+    public sealed class SkirmisherDefinition
+    {
+        /// <summary>It circles its target this far out between lunges.</summary>
+        public float CircleDistance { get; set; } = 5f;
+
+        /// <summary>How far one lunge carries it (it crouches once its target is within this, plus its bite).</summary>
+        public float LungeDistance { get; set; } = 7f;
+
+        /// <summary>The lunge's speed in metres per second.</summary>
+        public float LungeSpeed { get; set; } = 12f;
+
+        /// <summary>How far it backs off after a lunge.</summary>
+        public float BackOffDistance { get; set; } = 3f;
+
+        /// <summary>How long it circles after backing off before it can crouch again.</summary>
+        public float CircleSeconds { get; set; } = 1.5f;
     }
 
     /// <summary>How a ranged enemy keeps its distance and what its shot is like (ticket 64).</summary>

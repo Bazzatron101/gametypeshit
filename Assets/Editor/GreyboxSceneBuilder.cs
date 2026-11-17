@@ -624,7 +624,7 @@ namespace HunterSystem.Editor
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
             var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateRaidCrystal() };
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateRaidCrystal() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -791,6 +791,20 @@ namespace HunterSystem.Editor
                 a.SetAttackAndReward(damage: 12, range: 10f, windupSeconds: 0.8f, cooldownSeconds: 2.2f, xpReward: 35);
                 a.SetRanged(preferred: 7f, retreat: 4f, speed: 14f, range: 14f);
                 a.SetRace(GetOrCreateGoblinRace());
+            }));
+
+        /// <summary>
+        /// Ticket 65: the first Beast, a fast skirmisher. Dire, not an ordinary wolf (gate creatures read as monsters).
+        /// It circles at 5 m, crouches, lunges 7 m and bites, then backs off 3 m and circles again; a pack spreads round its prey.
+        /// </summary>
+        private static EnemyDefinitionAsset GetOrCreateDireWolf() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Dire Wolf", a =>
+            {
+                a.SetStats("Dire Wolf", maxHealth: 40, moveSpeed: 4.5f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 10, range: 1.1f, windupSeconds: 0.45f, cooldownSeconds: 1.5f, xpReward: 30);
+                a.SetSkirmisher(circle: 5f, lunge: 7f, speed: 12f, backOff: 3f, circleFor: 1.5f);
+                a.SetHeight(1f);
+                a.SetRace(GetOrCreateBeastRace());
             }));
 
         // --- The room kit and the first gate (ticket 17) -----------------------------------------

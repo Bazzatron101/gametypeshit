@@ -97,6 +97,9 @@ namespace HunterSystem.Game
                 body.transform.localScale = _bodyScale * (t >= 1f ? 1f : Mathf.Lerp(HitPopScale, 1f, t));
                 if (t >= 1f) _poppedAt = -1f;
             }
+            // Ticket 65: a skirmisher crouches low while it winds up to spring.
+            if (state.Definition.Skirmisher != null && _poppedAt < 0f)
+                body.transform.localScale = _runner.World.Tick < _windupLandsAtTick ? Vector3.Scale(_bodyScale, new Vector3(1.15f, 0.6f, 1.15f)) : _bodyScale;
             _tint.Apply(body, _runner.World.Tick < _windupLandsAtTick ? windupColor : SteadyTint ?? _raceTint);
         }
 

@@ -46,13 +46,20 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>
-        /// The tick an attack announced by <paramref name="started"/> reaches its target: when it lands for a swing, or for
-        /// a shot, once it has flown there from where the enemy stands. For bots timing their dodge.
+        /// The tick an attack announced by <paramref name="started"/> reaches its target: when it lands for a swing; for
+        /// a shot, once it has flown there from where the enemy stands; for a lunge, once it has closed in. For bots timing their dodge.
         /// </summary>
         public int HitArrivesAtTick(EnemyAttackStarted started)
         {
-            if (!_enemiesById.TryGetValue(started.Enemy, out var enemy) || enemy.Definition.Ranged == null || !_playersById.TryGetValue(started.Target, out var target))
+            if (!_enemiesById.TryGetValue(started.Enemy, out var enemy) || !_playersById.TryGetValue(started.Target, out var target))
                 return started.LandsAtTick;
+            var skirmisher = enemy.Definition.Skirmisher;
+            if (skirmisher != null) // ticket 65: a lunge bites once it has closed to its bite's reach
+            {
+                var closing = MathF.Max(0f, Flat(target.Position - enemy.Position).Length - enemy.Definition.AttackRange);
+                return started.LandsAtTick + (int)MathF.Ceiling(closing / (MathF.Max(0.1f, skirmisher.LungeSpeed) * TickDelta));
+            }
+            if (enemy.Definition.Ranged == null) return started.LandsAtTick;
             var ranged = enemy.Definition.Ranged;
             var gap = MathF.Max(0f, Flat(target.Position - enemy.Position).Length - ranged.ShotRadius); // it hits on touching
             var perTick = MathF.Max(0.1f, ranged.ShotSpeed) * TickDelta;

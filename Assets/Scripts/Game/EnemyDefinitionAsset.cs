@@ -29,6 +29,14 @@ namespace HunterSystem.Game
         [SerializeField, Min(0.05f), Tooltip("Ranged: how close to its line counts as a hit")] private float shotRadius = 0.4f;
         [SerializeField, Min(0.05f), Tooltip("Ranged: a jump this high or higher lets the shot pass under")] private float jumpClearance = 0.5f;
 
+        [Header("Skirmisher (ticket 65)")]
+        [SerializeField, Tooltip("Circles, crouches, lunges and bites, then backs off. Attack range is how close the lunge must pass to bite")] private bool skirmisher;
+        [SerializeField, Min(0.1f), Tooltip("Skirmisher: circles its target this far out")] private float circleDistance = 5f;
+        [SerializeField, Min(0.1f), Tooltip("Skirmisher: how far one lunge carries it (must be more than the circle)")] private float lungeDistance = 7f;
+        [SerializeField, Min(0.1f), Tooltip("Skirmisher: the lunge's speed, metres per second")] private float lungeSpeed = 12f;
+        [SerializeField, Min(0f), Tooltip("Skirmisher: how far it backs off after a lunge")] private float backOffDistance = 3f;
+        [SerializeField, Min(0f), Tooltip("Skirmisher: seconds it circles before it can lunge again")] private float circleSeconds = 1.5f;
+
         [Header("Reward")]
         [SerializeField, Min(0), Tooltip("XP every player gains when this enemy is defeated")] private int xpReward = 25;
 
@@ -42,6 +50,13 @@ namespace HunterSystem.Game
                 {
                     PreferredDistance = preferredDistance, RetreatDistance = retreatDistance, ShotSpeed = shotSpeed,
                     ShotRange = shotRange, ShotRadius = shotRadius, JumpClearance = jumpClearance,
+                }
+                : null,
+            Skirmisher = skirmisher
+                ? new SkirmisherDefinition
+                {
+                    CircleDistance = circleDistance, LungeDistance = lungeDistance, LungeSpeed = lungeSpeed,
+                    BackOffDistance = backOffDistance, CircleSeconds = circleSeconds,
                 }
                 : null,
             Name = displayName,
@@ -67,6 +82,22 @@ namespace HunterSystem.Game
         }
 
         public bool IsRanged => ranged;
+
+        public bool IsSkirmisher => skirmisher;
+
+        /// <summary>For editor tooling: makes it a skirmisher (ticket 65).</summary>
+        public void SetSkirmisher(float circle, float lunge, float speed, float backOff, float circleFor)
+        {
+            skirmisher = true;
+            circleDistance = circle;
+            lungeDistance = lunge;
+            lungeSpeed = speed;
+            backOffDistance = backOff;
+            circleSeconds = circleFor;
+        }
+
+        /// <summary>For editor tooling: how tall it stands.</summary>
+        public void SetHeight(float metres) => height = metres;
 
         /// <summary>For editor tooling: makes it shoot (ticket 64).</summary>
         public void SetRanged(float preferred, float retreat, float speed, float range, float radius = 0.4f, float clearance = 0.5f)
