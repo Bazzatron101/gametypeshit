@@ -15,3 +15,7 @@
 - [ ] Bot teammates walk round cover and avoid live traps
 - [ ] New looks are placeholders labelled "AI"
 - [ ] Tests cover each feature, its telegraph, and snapshots
+
+## Comments
+
+**2026-11-18 (agent, from ticket 74):** The gate layout window (Hunter System > Gate Layout) should draw room features too: add them to `GatePicture` and draw them in `GateLayoutWindow`.

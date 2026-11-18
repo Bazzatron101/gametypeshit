@@ -13,3 +13,7 @@
 - [ ] Each run gets a new layout (developer's default; change in triage if it should be daily or weekly)
 - [ ] Party scaling (ticket 27) and solo-completability still hold
 - [ ] Tests cover the same seed giving the same layout, many seeds all passing the check, and a guest joining mid-run
+
+## Comments
+
+**2026-11-18 (agent, from ticket 74):** Ticket 74 left this to you: for a shuffled gate, the gate layout window (Hunter System > Gate Layout) needs a button that rolls a new layout to preview. `GatePicture.Of` would take the roll.

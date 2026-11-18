@@ -74,3 +74,5 @@ Suggested split, in order, each as its own ticket:
 **2026-11-18 (agent):** 72 (encounters separate from rooms) is built and waiting for a look in the editor. Next in order: 73, gate layouts that turn, branch and loop.
 
 **2026-11-18 (agent):** 73 (turns, branches and loops, and the content check for broken gates) is built and waiting for a look in the editor. Next in order: 74, the top-down gate view in the editor.
+
+**2026-11-18 (agent):** 74 (the top-down gate view) is built and waiting for a look in the editor. Next in order: 75, new room shapes.

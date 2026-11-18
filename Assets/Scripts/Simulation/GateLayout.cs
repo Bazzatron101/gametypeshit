@@ -4,6 +4,50 @@ using System.Linq;
 
 namespace HunterSystem.Simulation
 {
+    /// <summary>Something wrong with a gate's shape (ticket 73), and the rooms it is about (by number; none for the whole gate).</summary>
+    public readonly struct GateProblem
+    {
+        public readonly string Message;
+        public readonly IReadOnlyList<int> Rooms;
+
+        public GateProblem(string message, params int[] rooms)
+        {
+            Message = message;
+            Rooms = rooms ?? new int[0];
+        }
+
+        public override string ToString() => Message;
+    }
+
+    /// <summary>
+    /// A gate laid out as far as it will go, for drawing it while it is being edited (ticket 74): the rooms that could be
+    /// placed, the doorways that line up, and every problem the content check finds. A broken gate still sketches.
+    /// </summary>
+    public sealed class GateSketch
+    {
+        private readonly GateDefinition _definition;
+
+        internal GateSketch(GateDefinition definition, RoomRect?[] rooms, List<GateDoorway> doorways, List<GateProblem> problems)
+        {
+            _definition = definition;
+            Rooms = rooms;
+            Doorways = doorways;
+            Problems = problems;
+        }
+
+        /// <summary>Per room, where it is; null for a room that could not be placed (not reached from the entrance).</summary>
+        public IReadOnlyList<RoomRect?> Rooms { get; }
+
+        public IReadOnlyList<GateDoorway> Doorways { get; }
+
+        /// <summary>Everything <see cref="GateCheck"/> finds.</summary>
+        public IReadOnlyList<GateProblem> Problems { get; }
+
+        /// <summary>Where a place given from a placed room's centre is, turned with the room (as <see cref="GateLayout.InRoom"/>, not kept on its floor).</summary>
+        public Vec3 InRoom(int room, Vec3 offsetFromCentre) =>
+            Rooms[room].Value.Centre + GateLayout.Turn(_definition.Rooms[room].Turned, offsetFromCentre);
+    }
+
     /// <summary>A way between two placed rooms: the floor that joins them, and where to aim to go through it.</summary>
     public readonly struct GateDoorway
     {
@@ -94,9 +138,9 @@ namespace HunterSystem.Simulation
         public GateLayout(GateDefinition definition)
         {
             _definition = definition ?? throw new ArgumentNullException(nameof(definition));
-            var problems = new List<string>();
+            var problems = new List<GateProblem>();
             var placed = Place(definition, problems, out var doorways);
-            if (problems.Count > 0) throw new ArgumentException($"Gate '{definition.Id}' cannot be laid out: {string.Join("; ", problems)}.", nameof(definition));
+            if (problems.Count > 0) throw new ArgumentException($"Gate '{definition.Id}' cannot be laid out: {string.Join("; ", problems.Select(p => p.Message))}.", nameof(definition));
 
             IsStraightLine = definition.Doorways.Count == 0;
             Rooms = placed.Select(r => r.Value).ToList();
@@ -127,12 +171,27 @@ namespace HunterSystem.Simulation
         /// without a doorway, doorways that lead nowhere or do not line up, rooms that cannot be reached. Empty when
         /// it can be.
         /// </summary>
-        public static IReadOnlyList<string> Problems(GateDefinition definition)
+        public static IReadOnlyList<string> Problems(GateDefinition definition) => Find(definition).Select(p => p.Message).ToList();
+
+        /// <summary>As <see cref="Problems"/>, with the rooms each is about.</summary>
+        public static List<GateProblem> Find(GateDefinition definition)
         {
-            var problems = new List<string>();
+            var problems = new List<GateProblem>();
             Place(definition, problems, out _);
             return problems;
         }
+
+        /// <summary>The gate laid out as far as it will go, with every content check problem (ticket 74). Never throws for a broken gate.</summary>
+        public static GateSketch Sketch(GateDefinition definition)
+        {
+            var problems = new List<GateProblem>();
+            var placed = Place(definition, problems, out var doorways);
+            GateCheck.AddRulesProblems(definition, problems);
+            return new GateSketch(definition, placed, doorways, problems);
+        }
+
+        /// <summary>A place given from a room's centre, turned with the room (a quarter turn clockwise seen from above).</summary>
+        internal static Vec3 Turn(bool turned, Vec3 offset) => turned ? new Vec3(offset.Z, offset.Y, -offset.X) : offset;
 
         /// <summary>
         /// A place given from <paramref name="room"/>'s centre (a spawn, a checkpoint, a raid's crystal), in the world: turned
@@ -141,8 +200,7 @@ namespace HunterSystem.Simulation
         public Vec3 InRoom(int room, Vec3 offsetFromCentre)
         {
             var rect = Rooms[room];
-            var offset = _definition.Rooms[room].Turned ? new Vec3(offsetFromCentre.Z, offsetFromCentre.Y, -offsetFromCentre.X) : offsetFromCentre;
-            return rect.Nearest(rect.Centre + offset);
+            return rect.Nearest(rect.Centre + Turn(_definition.Rooms[room].Turned, offsetFromCentre));
         }
 
         /// <summary>
@@ -242,21 +300,21 @@ namespace HunterSystem.Simulation
 
         // --- Placing --------------------------------------------------------------------------------
 
-        private static RoomRect?[] Place(GateDefinition definition, List<string> problems, out List<GateDoorway> doorways)
+        private static RoomRect?[] Place(GateDefinition definition, List<GateProblem> problems, out List<GateDoorway> doorways)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             doorways = new List<GateDoorway>();
             var rooms = definition.Rooms;
             if (rooms.Count == 0)
             {
-                problems.Add("it has no rooms");
+                problems.Add(new GateProblem("it has no rooms"));
                 return new RoomRect?[0];
             }
             string Name(int i) => i >= 0 && i < rooms.Count && !string.IsNullOrEmpty(rooms[i].Label) ? $"'{rooms[i].Label}'" : $"room {i + 1}";
 
             var placed = new RoomRect?[rooms.Count];
             for (var i = 0; i < rooms.Count; i++)
-                if (rooms[i].Width <= 0f || rooms[i].Length <= 0f) problems.Add($"{Name(i)} has no floor");
+                if (rooms[i].Width <= 0f || rooms[i].Length <= 0f) problems.Add(new GateProblem($"{Name(i)} has no floor", i));
             if (problems.Count > 0) return placed;
 
             if (definition.Doorways.Count == 0)
@@ -269,8 +327,8 @@ namespace HunterSystem.Simulation
             {
                 var door = definition.Doorways[d];
                 if (door.From < 0 || door.From >= rooms.Count || door.To < 0 || door.To >= rooms.Count)
-                    problems.Add($"a doorway on {Name(door.From)} leads nowhere");
-                else if (door.From == door.To) problems.Add($"a doorway on {Name(door.From)} leads back into it");
+                    problems.Add(new GateProblem($"a doorway on {Name(door.From)} leads nowhere", door.From));
+                else if (door.From == door.To) problems.Add(new GateProblem($"a doorway on {Name(door.From)} leads back into it", door.From));
             }
             bool Usable(DoorwayDefinition door) => door.From >= 0 && door.From < rooms.Count && door.To >= 0 && door.To < rooms.Count && door.From != door.To;
 
@@ -294,14 +352,14 @@ namespace HunterSystem.Simulation
                 }
             }
             for (var i = 0; i < rooms.Count; i++)
-                if (!placed[i].HasValue) problems.Add($"{Name(i)} cannot be reached from the entrance");
+                if (!placed[i].HasValue) problems.Add(new GateProblem($"{Name(i)} cannot be reached from the entrance", i));
 
             // Every doorway, the ones that closed a loop too, must join two rooms that face each other across one wall.
             foreach (var door in definition.Doorways)
             {
                 if (!Usable(door) || !placed[door.From].HasValue || !placed[door.To].HasValue) continue;
                 var floor = DoorwayFloor(placed[door.From].Value, door.Side, placed[door.To].Value, door.Width);
-                if (floor == null) problems.Add($"the doorway from {Name(door.From)} to {Name(door.To)} does not line up: they do not face each other across one wall with {MinDoorwayWidth} m of wall in common");
+                if (floor == null) problems.Add(new GateProblem($"the doorway from {Name(door.From)} to {Name(door.To)} does not line up: they do not face each other across one wall with {MinDoorwayWidth} m of wall in common", door.From, door.To));
                 else doorways.Add(new GateDoorway(door.From, door.To, door.Side, floor.Value));
             }
 
@@ -315,7 +373,7 @@ namespace HunterSystem.Simulation
                 var apartX = Math.Max(a.MinX - b.MaxX, b.MinX - a.MaxX);
                 var apartZ = Math.Max(a.MinZ - b.MaxZ, b.MinZ - a.MaxZ);
                 if (Math.Max(apartX, apartZ) < WallThickness - Tolerance)
-                    problems.Add(apartX < 0f && apartZ < 0f ? $"{Name(i)} and {Name(j)} overlap" : $"{Name(i)} and {Name(j)} are too close: they need a {WallThickness} m wall between them");
+                    problems.Add(new GateProblem(apartX < 0f && apartZ < 0f ? $"{Name(i)} and {Name(j)} overlap" : $"{Name(i)} and {Name(j)} are too close: they need a {WallThickness} m wall between them", i, j));
             }
             return placed;
         }
@@ -388,19 +446,28 @@ namespace HunterSystem.Simulation
     /// </summary>
     public static class GateCheck
     {
-        public static IReadOnlyList<string> Problems(GateDefinition gate)
+        public static IReadOnlyList<string> Problems(GateDefinition gate) => Find(gate).Select(p => p.Message).ToList();
+
+        /// <summary>As <see cref="Problems"/>, with the rooms each is about.</summary>
+        public static List<GateProblem> Find(GateDefinition gate)
         {
-            var problems = GateLayout.Problems(gate).ToList();
-            if (!gate.Rooms.Any(r => r.HasCheckpoint)) problems.Add("it has no checkpoint");
+            var problems = GateLayout.Find(gate);
+            AddRulesProblems(gate, problems);
+            return problems;
+        }
+
+        /// <summary>The checks that are not about placing rooms: a checkpoint somewhere, and each boss room at an end.</summary>
+        internal static void AddRulesProblems(GateDefinition gate, List<GateProblem> problems)
+        {
+            if (!gate.Rooms.Any(r => r.HasCheckpoint)) problems.Add(new GateProblem("it has no checkpoint"));
             for (var i = 0; i < gate.Rooms.Count; i++)
             {
                 if (!gate.Rooms[i].Spawns.Any(s => s.Enemy.Boss != null)) continue;
                 var name = string.IsNullOrEmpty(gate.Rooms[i].Label) ? $"room {i + 1}" : $"'{gate.Rooms[i].Label}'";
                 var doorways = gate.Doorways.Count(d => d.From == i || d.To == i);
                 var atAnEnd = gate.Doorways.Count == 0 ? i == gate.Rooms.Count - 1 : i != 0 && doorways == 1;
-                if (!atAnEnd) problems.Add($"the boss room {name} is not at an end: " + (gate.Doorways.Count == 0 ? "it must be the last room" : $"it has {doorways} doorways, and must have one"));
+                if (!atAnEnd) problems.Add(new GateProblem($"the boss room {name} is not at an end: " + (gate.Doorways.Count == 0 ? "it must be the last room" : $"it has {doorways} doorways, and must have one"), i));
             }
-            return problems;
         }
     }
 }
