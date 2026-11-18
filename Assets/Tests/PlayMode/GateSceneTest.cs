@@ -48,9 +48,9 @@ namespace HunterSystem.Tests
             Assert.That(view.IsBuilt, Is.True);
             Assert.That(view.CheckpointCount, Is.EqualTo(gate.Layout.Checkpoints.Count));
             Assert.That(GameObject.Find($"Room {gate.Layout.Rooms.Count - 1} floor"), Is.Not.Null, "a floor for every room");
-            Assert.That(GameObject.Find("Room 0 near wall"), Is.Not.Null, "the entrance is walled off behind");
-            Assert.That(GameObject.Find("Room 0 far wall"), Is.Null, "the way on from a wide room into a narrow one is partly open...");
-            Assert.That(GameObject.Find("Room 0 far wall (west part)"), Is.Not.Null, "...with wall either side of the opening");
+            Assert.That(GameObject.Find("Room 0 south wall"), Is.Not.Null, "the entrance is walled off behind");
+            Assert.That(GameObject.Find("Room 0 north wall"), Is.Null, "the way on from a wide room into a narrow one is partly open...");
+            Assert.That(GameObject.Find("Room 0 north wall (part 1)"), Is.Not.Null, "...with wall either side of the opening");
             yield break;
         }
 

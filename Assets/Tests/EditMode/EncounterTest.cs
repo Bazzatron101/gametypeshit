@@ -151,5 +151,57 @@ namespace HunterSystem.Tests
             Assert.That(chamber.PlacesOutside(22f, 26f), Is.Empty);
             Assert.That(chamber.PlacesOutside(10f, 10f).Single(), Does.StartWith("the boss (Warlord)"));
         }
+
+        // --- Doorways (ticket 73): rooms named by label in the asset, by number in the simulation ----------------
+
+        [Test]
+        public void DoorwaysNameRoomsByLabel()
+        {
+            var hall = Room("Hall", 10f, 10f);
+            var den = Room("Den", 12f, 12f, checkpoint: true);
+            var gate = Gate(
+                new GateDefinitionAsset.RoomEntry(hall, label: "hall", doorways: new[] { new GateDefinitionAsset.DoorwayEntry(RoomSide.East, "passage") }),
+                new GateDefinitionAsset.RoomEntry(den, label: "den", sideRoom: true),
+                new GateDefinitionAsset.RoomEntry(Room("Corridor", 4f, 8f), label: "passage", turned: true,
+                    doorways: new[] { new GateDefinitionAsset.DoorwayEntry(RoomSide.East, "den", shift: 1f, width: 2f) }));
+
+            var definition = Definition(gate);
+
+            Assert.That(definition.Doorways.Select(d => (d.From, d.Side, d.To, d.Shift, d.Width)), Is.EqualTo(new[]
+            {
+                (0, RoomSide.East, 2, 0f, GateLayout.DefaultDoorwayWidth), // no width given: the usual
+                (2, RoomSide.East, 1, 1f, 2f),
+            }));
+            Assert.That(definition.Rooms.Select(r => (r.Label, r.Turned, r.IsSideRoom)), Is.EqualTo(new[] { ("hall", false, false), ("den", false, true), ("passage", true, false) }));
+            Assert.That(gate.RoomProblems(), Is.Empty);
+            Assert.That(new GateLayout(definition).IsStraightLine, Is.False);
+        }
+
+        [Test]
+        public void TheContentCheckCatchesBadLabels()
+        {
+            var room = Room("Hall", 10f, 10f, checkpoint: true);
+            var gate = Gate(
+                new GateDefinitionAsset.RoomEntry(room, label: "hall", doorways: new[] { new GateDefinitionAsset.DoorwayEntry(RoomSide.North, "nowhere") }),
+                new GateDefinitionAsset.RoomEntry(room, label: "hall"));
+
+            var problems = gate.RoomProblems().ToList();
+
+            Assert.That(problems, Has.Member("two rooms are labelled 'hall'"));
+            Assert.That(problems, Has.Member("a doorway on 'hall' leads to 'nowhere', which this gate does not have"));
+        }
+
+        [Test]
+        public void AGateWithoutLabelsOrDoorwaysIsAStraightLine()
+        {
+            var gate = Gate(new GateDefinitionAsset.RoomEntry(Room("Hall", 10f, 10f)), new GateDefinitionAsset.RoomEntry(Room("Den", 14f, 18f, checkpoint: true)));
+
+            var definition = Definition(gate);
+
+            Assert.That(definition.Doorways, Is.Empty);
+            Assert.That(definition.Rooms.Select(r => r.Label), Is.EqualTo(new[] { "Hall, room 1", "Den, room 2" }), "named for the content check by piece and number");
+            Assert.That(new GateLayout(definition).IsStraightLine, Is.True);
+            Assert.That(gate.RoomProblems(), Is.Empty);
+        }
     }
 }

@@ -182,7 +182,8 @@ namespace HunterSystem.Tests
                 Assert.That(asset.Rooms.Select(r => r.room), Has.All.Not.Null, $"{asset.name}: a room entry with no room piece");
                 Assert.That(asset.LegacyRooms, Is.Empty, $"{asset.name}: rooms listed the pre-ticket-72 way (run Hunter System > Split Rooms Into Encounters)");
                 Assert.That(asset.Rooms[0].encounter, Is.Null, $"{asset.name}: the entrance room is safe to arrive in");
-                Assert.That(asset.EncounterProblems(), Is.Empty, $"{asset.name}: an encounter that does not fit its room");
+                // Ticket 73: labels, encounters that fit their rooms, and the gate's shape (overlaps, doorways, reach, checkpoints, the boss at an end).
+                Assert.That(asset.RoomProblems(), Is.Empty, $"{asset.name}: a broken gate");
                 foreach (var encounter in asset.Rooms.Select(r => r.encounter).Where(e => e != null))
                 {
                     foreach (var spawn in encounter.Spawns)
@@ -200,8 +201,7 @@ namespace HunterSystem.Tests
                     Assert.That(content.Bosses, Has.Member(encounter.Boss), $"{encounter.name}: a boss that is not in the content list");
 
                 var gate = config.Gates.Single(g => g.Id == asset.Id);
-                var layout = new GateLayout(gate); // throws on a room with no floor
-                Assert.That(layout.Checkpoints, Is.Not.Empty, $"{asset.name}: at least one checkpoint");
+                Assert.DoesNotThrow(() => new GateLayout(gate), $"{asset.name}: it lays out");
                 Assert.That(gate.SoloRevives, Is.EqualTo(3), $"{asset.name}: the spec's three solo revives");
                 Assert.That(gate.Rooms.SelectMany(r => r.Spawns).Select(sp => sp.Enemy).Distinct().Count(),
                     Is.EqualTo(Encounters(asset).SelectMany(e => e.Spawns).Select(sp => sp.enemy).Distinct().Count() +

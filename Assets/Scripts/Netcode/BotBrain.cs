@@ -101,7 +101,13 @@ namespace HunterSystem.Netcode
             var offset = world.GetEnemy(target.Value).Position - self.Position;
             offset = new Vec3(offset.X, 0f, offset.Z);
             var distance = offset.Length;
-            if (distance > _reach) return new PlayerCommand(offset.X / distance, offset.Z / distance, sprint: crystal.HasValue && distance > 6f);
+            if (distance > _reach)
+            {
+                // In a gate that turns (ticket 73), round the corner through the doorway on the way.
+                var way = world.HasGate ? Direction(self.Position, world.Gate.Layout.NextWaypoint(self.Position, world.GetEnemy(target.Value).Position)) : offset * (1f / distance);
+                if (way.Length < 1e-4f) way = offset * (1f / distance);
+                return new PlayerCommand(way.X, way.Z, sprint: crystal.HasValue && distance > 6f);
+            }
             if (hold) return PlayerCommand.None; // at its crystal, waiting for the other groups to be ready
 
             // In reach: attacks turn the player through soft lock-on, so it can stand still and swing.
@@ -202,10 +208,11 @@ namespace HunterSystem.Netcode
 
         /// <summary>
         /// Nothing to fight in a gate: head for the first room that is not cleared (its enemies appear
-        /// on arrival), stopping at a checkpoint not yet reached on the way.
+        /// on arrival), stopping at a checkpoint not yet reached on the way. Through the doorways (ticket 73).
         /// </summary>
         private static PlayerCommand WalkTheGate(GateState gate, Vec3 from)
         {
+            Vec3 Direction(Vec3 at, Vec3 to) => BotBrain.Direction(at, gate.Layout.NextWaypoint(at, to));
             var rooms = gate.Layout.Rooms;
             for (var room = 0; room < rooms.Count; room++)
             {
@@ -248,7 +255,7 @@ namespace HunterSystem.Netcode
                 if (other.IsDefeated) continue;
                 var offset = other.Position - from;
                 if (Flat(offset).Length <= FollowDistance) return PlayerCommand.None;
-                var toward = Direction(from, other.Position);
+                var toward = Direction(from, world.HasGate ? world.Gate.Layout.NextWaypoint(from, other.Position) : other.Position);
                 return new PlayerCommand(toward.X, toward.Z);
             }
             return PlayerCommand.None;

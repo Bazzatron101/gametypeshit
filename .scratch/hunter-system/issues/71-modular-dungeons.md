@@ -72,3 +72,5 @@ Suggested split, in order, each as its own ticket:
 8. Convert today's 19 gates to the new pieces
 
 **2026-11-18 (agent):** 72 (encounters separate from rooms) is built and waiting for a look in the editor. Next in order: 73, gate layouts that turn, branch and loop.
+
+**2026-11-18 (agent):** 73 (turns, branches and loops, and the content check for broken gates) is built and waiting for a look in the editor. Next in order: 74, the top-down gate view in the editor.

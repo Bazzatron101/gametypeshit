@@ -17,16 +17,31 @@ namespace HunterSystem.Simulation
     }
 
     /// <summary>
-    /// One piece of the room kit: a rectangular floor, the enemies that appear when the party
-    /// reaches it, and optionally a checkpoint. The same piece can be used in many gates.
+    /// One room of a gate: a rectangular floor, the enemies that appear when the party reaches it,
+    /// and optionally a checkpoint. Its doorways are the gate's (<see cref="GateDefinition.Doorways"/>).
     /// </summary>
     public sealed class RoomDefinition
     {
-        /// <summary>Across the gate's direction of travel, in metres.</summary>
+        /// <summary>Across the gate's direction of travel (along X, unless <see cref="Turned"/>), in metres.</summary>
         public float Width { get; set; } = 10f;
 
-        /// <summary>Along the gate's direction of travel, in metres.</summary>
+        /// <summary>Along the gate's direction of travel (along Z, unless <see cref="Turned"/>), in metres.</summary>
         public float Length { get; set; } = 10f;
+
+        /// <summary>
+        /// A quarter turn clockwise seen from above (ticket 73): the room lies with its length along X, and its
+        /// spawns, checkpoint and places turn with it. For a corridor that runs east-west.
+        /// </summary>
+        public bool Turned { get; set; }
+
+        /// <summary>A side room (ticket 73): it need not be cleared for a gate without a boss to be cleared.</summary>
+        public bool IsSideRoom { get; set; }
+
+        /// <summary>What the content check calls this room (its label in the gate); null for "room N".</summary>
+        public string Label { get; set; }
+
+        /// <summary>Its floor's size across X, then along Z, once turned.</summary>
+        public (float x, float z) Footprint => Turned ? (Length, Width) : (Width, Length);
 
         public List<RoomSpawn> Spawns { get; } = new List<RoomSpawn>();
 
@@ -36,16 +51,54 @@ namespace HunterSystem.Simulation
         public Vec3 CheckpointOffset { get; set; }
     }
 
+    /// <summary>The four sides of a room, seen from above: north is +Z, east is +X.</summary>
+    public enum RoomSide : byte
+    {
+        North,
+        East,
+        South,
+        West,
+    }
+
     /// <summary>
-    /// A gate: the way into a dungeon, as an ordered chain of rooms from the kit. Rooms run end to
-    /// end along +Z from the entrance, each centred on the same line, so a narrower room between two
-    /// wide ones reads as a corridor or a doorway. The way onward is never locked.
+    /// A way between two rooms of a gate (ticket 73): through a side of <see cref="From"/> into <see cref="To"/>.
+    /// It goes both ways; each is listed once.
+    /// </summary>
+    public sealed class DoorwayDefinition
+    {
+        /// <summary>The room it is listed on, by its number in the gate.</summary>
+        public int From { get; set; }
+
+        /// <summary>Which side of <see cref="From"/> it is in.</summary>
+        public RoomSide Side { get; set; }
+
+        /// <summary>The room it leads to, by its number in the gate (-1: one the gate does not have).</summary>
+        public int To { get; set; }
+
+        /// <summary>
+        /// How far <see cref="To"/>'s centre sits from <see cref="From"/>'s along that side, in metres: + is east (on
+        /// a north or south side) or north (on an east or west side). 0 lines their centres up.
+        /// </summary>
+        public float Shift { get; set; }
+
+        /// <summary>How wide the way through is, in metres (at most the shorter of the two walls).</summary>
+        public float Width { get; set; } = GateLayout.DefaultDoorwayWidth;
+    }
+
+    /// <summary>
+    /// A gate: the way into a dungeon, as rooms from the kit, entrance first. With no doorways, rooms run
+    /// end to end along +Z from the entrance, each centred on the same line, so a narrower room between two
+    /// wide ones reads as a corridor (ADR 0006). With doorways, a layout step places them on a grid and they
+    /// can turn, branch and loop (ticket 73). The way onward is never locked.
     /// </summary>
     public sealed class GateDefinition
     {
         public string Id { get; set; }
         public string Name { get; set; }
         public List<RoomDefinition> Rooms { get; } = new List<RoomDefinition>();
+
+        /// <summary>How the rooms join (ticket 73). Empty for the straight line of ADR 0006.</summary>
+        public List<DoorwayDefinition> Doorways { get; } = new List<DoorwayDefinition>();
 
         /// <summary>
         /// The guild rank this gate is licensed at (ticket 25): the board offers it once the host's world has
@@ -138,53 +191,6 @@ namespace HunterSystem.Simulation
             Room = room;
             Position = position;
         }
-    }
-
-    /// <summary>Where a gate's rooms, checkpoints and entrance are in the world: worked out once from its definition.</summary>
-    public sealed class GateLayout
-    {
-        /// <summary>How far inside the first room the party appears.</summary>
-        private const float EntranceInset = 2f;
-
-        public IReadOnlyList<RoomRect> Rooms { get; }
-
-        /// <summary>In order along the gate; a checkpoint's index here is its number everywhere else.</summary>
-        public IReadOnlyList<CheckpointPlace> Checkpoints { get; }
-
-        public Vec3 Entrance { get; }
-
-        public GateLayout(GateDefinition definition)
-        {
-            if (definition == null) throw new ArgumentNullException(nameof(definition));
-            if (definition.Rooms.Count == 0) throw new ArgumentException("A gate needs at least one room.", nameof(definition));
-
-            var rooms = new List<RoomRect>();
-            var checkpoints = new List<CheckpointPlace>();
-            var z = 0f;
-            for (var i = 0; i < definition.Rooms.Count; i++)
-            {
-                var room = definition.Rooms[i];
-                if (room.Width <= 0f || room.Length <= 0f) throw new ArgumentException($"Room {i} of gate '{definition.Id}' has no floor.", nameof(definition));
-                var rect = new RoomRect(-room.Width / 2f, room.Width / 2f, z, z + room.Length);
-                rooms.Add(rect);
-                if (room.HasCheckpoint) checkpoints.Add(new CheckpointPlace(i, rect.Nearest(rect.Centre + room.CheckpointOffset)));
-                z += room.Length;
-            }
-            Rooms = rooms;
-            Ground = new FloorGround(rooms);
-            Checkpoints = checkpoints;
-            Entrance = new Vec3(0f, 0f, Math.Min(EntranceInset, definition.Rooms[0].Length / 2f));
-        }
-
-        /// <summary>The rooms' floors as ground (ticket 37): flat, and walled round the outside.</summary>
-        public FloorGround Ground { get; }
-
-        /// <summary>
-        /// The nearest point that is on some room's floor: <paramref name="p"/> itself when it is on
-        /// one. Rooms share edges, so this is what makes the outer walls and keeps the ways between
-        /// rooms open.
-        /// </summary>
-        public Vec3 Confine(Vec3 p) => Ground.Nearest(p);
     }
 
     /// <summary>

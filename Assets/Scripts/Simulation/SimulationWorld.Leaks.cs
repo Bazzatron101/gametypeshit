@@ -127,9 +127,9 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>
-        /// One step towards <paramref name="goal"/>. In a gate or the hub, straight there (walls slide it). Out in the
-        /// overworld, round what it cannot cross: straight when the line is clear, else along a found way, worked out
-        /// again every few ticks or when the goal moves.
+        /// One step towards <paramref name="goal"/>. In the hub, straight there (walls slide it). In a gate, through its
+        /// doorways (ticket 73; straight in a straight-line gate). Out in the overworld, round what it cannot cross:
+        /// straight when the line is clear, else along a found way, worked out again every few ticks or when the goal moves.
         /// </summary>
         private void MoveEnemyToward(Enemy enemy, Vec3 goal, float step, int tick)
         {
@@ -145,6 +145,7 @@ namespace HunterSystem.Simulation
                 }
                 toward = enemy.Waypoint;
             }
+            else if (_gate != null) toward = _gate.Layout.NextWaypoint(enemy.Position, goal);
             var offset = Flat(toward - enemy.Position);
             var length = offset.Length;
             if (length < Epsilon) return;

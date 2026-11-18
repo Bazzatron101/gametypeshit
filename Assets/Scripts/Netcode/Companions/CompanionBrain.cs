@@ -235,6 +235,7 @@ namespace HunterSystem.Netcode
             var target = ChooseTarget(world, me, self, p);
             var aim = Yaw(self.Position, target.Position);
             var (move, sprint) = Position(self, target, p);
+            if (world.HasGate && move.Length > 1e-4f) move = Routed(world.Gate.Layout, self.Position, target.Position, move); // round a corner to it (ticket 73)
 
             if (_chargingSlot.HasValue) return ContinueCharge(self, move, aim, tick);
             if (TryChooseSkill(self, target, tick, p, out var slot, out var charge))
@@ -556,7 +557,8 @@ namespace HunterSystem.Netcode
                 if (!l.IsMounted && self.IsMounted && distance < 8f) return new PlayerCommand(0f, 0f, toggleMount: true);
             }
             if (distance <= Lerp(3f, 1f, p)) return PlayerCommand.None;
-            var toward = Flat((world.InOverworld ? Steer(world, self.Position, spot) : spot) - self.Position);
+            var way = world.InOverworld ? Steer(world, self.Position, spot) : world.HasGate ? world.Gate.Layout.NextWaypoint(self.Position, spot) : spot; // gates: through the doorways (ticket 73)
+            var toward = Flat(way - self.Position);
             toward = toward.Length > 1e-4f ? toward * (1f / toward.Length) : offset * (1f / distance);
             // A seasoned tank keeps its place in front at a run, so it is the first one a waking boss sees (ticket 92).
             var catchUp = Role == CompanionRole.Tank && p >= 0.5f && distance > 2f;
@@ -575,9 +577,22 @@ namespace HunterSystem.Netcode
             return _waypoint;
         }
 
-        /// <summary>No one to follow in a gate: on to the first room not cleared, a missed checkpoint first; when cleared, home.</summary>
+        /// <summary>
+        /// A fight's move, <paramref name="move"/>, is straight at <paramref name="target"/>; in another room of a gate that turns
+        /// (ticket 73), it is towards the doorway on the way instead.
+        /// </summary>
+        private static Vec3 Routed(GateLayout layout, Vec3 from, Vec3 target, Vec3 move)
+        {
+            var way = layout.NextWaypoint(from, target);
+            if (Flat(way - target).Length < 1e-3f) return move;
+            var d = Direction(from, way);
+            return d.Length > 1e-4f ? d : move;
+        }
+
+        /// <summary>No one to follow in a gate: on to the first room not cleared, a missed checkpoint first; when cleared, home. Through the doorways (ticket 73).</summary>
         private static PlayerCommand WalkTheGate(GateState gate, Vec3 from)
         {
+            PlayerCommand Toward(Vec3 at, Vec3 to) => CompanionBrain.Toward(at, gate.Layout.NextWaypoint(at, to));
             if (gate.ReturnPortal.HasValue) return Toward(from, gate.ReturnPortal.Value);
             var rooms = gate.Layout.Rooms;
             for (var room = 0; room < rooms.Count; room++)

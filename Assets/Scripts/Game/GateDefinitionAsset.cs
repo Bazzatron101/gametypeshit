@@ -1,29 +1,58 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HunterSystem.Simulation;
 using UnityEngine;
 
 namespace HunterSystem.Game
 {
     /// <summary>
-    /// A gate: the way into a dungeon, as an ordered chain of room pieces from the kit, entrance
-    /// first, each paired with the encounter that waits in it (ticket 72). The simulation only ever
-    /// sees the plain <see cref="GateDefinition"/>.
+    /// A gate: the way into a dungeon, as room pieces from the kit, entrance first, each paired with
+    /// the encounter that waits in it (ticket 72). With no doorways the rooms run in a straight line in
+    /// list order; with doorways they turn, branch and loop (ticket 73). The simulation only ever sees
+    /// the plain <see cref="GateDefinition"/>.
     /// </summary>
     [CreateAssetMenu(menuName = "Hunter System/Gate Definition", fileName = "NewGate")]
     public sealed class GateDefinitionAsset : ScriptableObject
     {
-        /// <summary>One room of a gate (ticket 72): a room piece and who waits in it.</summary>
+        /// <summary>One room of a gate (ticket 72): a room piece and who waits in it, and how it joins the others (ticket 73).</summary>
         [Serializable]
         public struct RoomEntry
         {
             [Tooltip("The room's shape and checkpoint")] public RoomPieceAsset room;
             [Tooltip("Who waits in it. Empty for an empty room.")] public EncounterAsset encounter;
+            [Tooltip("This room's name in the gate, for doorways to lead to (for example \"den\"). Unique in the gate.")] public string label;
+            [Tooltip("Ways out of this room. List each way once, on either room. A gate with no doorways at all is a straight line, in list order.")]
+            public DoorwayEntry[] doorways;
+            [Tooltip("A quarter turn clockwise seen from above: its length runs east-west, and its enemies and checkpoint turn with it")] public bool turned;
+            [Tooltip("A side room: a gate without a boss is cleared without it")] public bool sideRoom;
 
-            public RoomEntry(RoomPieceAsset room, EncounterAsset encounter = null)
+            public RoomEntry(RoomPieceAsset room, EncounterAsset encounter = null, string label = null, bool turned = false, bool sideRoom = false, params DoorwayEntry[] doorways)
             {
                 this.room = room;
                 this.encounter = encounter;
+                this.label = label;
+                this.turned = turned;
+                this.sideRoom = sideRoom;
+                this.doorways = doorways ?? new DoorwayEntry[0];
+            }
+        }
+
+        /// <summary>A way out of a room into another (ticket 73).</summary>
+        [Serializable]
+        public struct DoorwayEntry
+        {
+            [Tooltip("Which side of this room it is in: north is away from the entrance, east is to the right going in")] public RoomSide side;
+            [Tooltip("The label of the room it leads to")] public string to;
+            [Tooltip("How far the other room's centre sits from this one's along that side, in metres (+ is east, or north). 0 lines them up.")] public float shift;
+            [Min(0f), Tooltip("How wide the way through is, in metres. 0 for the usual 3 m.")] public float width;
+
+            public DoorwayEntry(RoomSide side, string to, float shift = 0f, float width = 0f)
+            {
+                this.side = side;
+                this.to = to;
+                this.shift = shift;
+                this.width = width;
             }
         }
 
@@ -102,10 +131,27 @@ namespace HunterSystem.Game
                     made = elite.ToDefinition(enemies, gear); // not in the content's list: the simulation will refuse it, by name
                 gate.Elites.Add(made);
             }
+            var indexOf = new Dictionary<string, int>();
+            var kept = new List<RoomEntry>(); // the entries with a piece, numbered as the simulation numbers its rooms
             foreach (var entry in Rooms)
             {
                 if (entry.room == null) { Debug.LogWarning($"{name}: a room entry with no room piece was skipped.", this); continue; }
-                gate.Rooms.Add(entry.room.ToDefinition(entry.encounter, enemies));
+                var room = entry.room.ToDefinition(entry.encounter, enemies);
+                room.Label = LabelOf(entry, gate.Rooms.Count);
+                room.Turned = entry.turned;
+                room.IsSideRoom = entry.sideRoom;
+                if (!string.IsNullOrEmpty(entry.label) && !indexOf.ContainsKey(entry.label)) indexOf[entry.label] = gate.Rooms.Count;
+                gate.Rooms.Add(room);
+                kept.Add(entry);
+            }
+            for (var from = 0; from < kept.Count; from++)
+            foreach (var door in kept[from].doorways ?? new DoorwayEntry[0])
+            {
+                gate.Doorways.Add(new DoorwayDefinition
+                {
+                    From = from, Side = door.side, To = door.to != null && indexOf.TryGetValue(door.to, out var to) ? to : -1, // -1: the content check names it
+                    Shift = door.shift, Width = door.width > 0f ? door.width : GateLayout.DefaultDoorwayWidth,
+                });
             }
             foreach (var modifier in rewardPool)
             {
@@ -149,10 +195,39 @@ namespace HunterSystem.Game
             }
         }
 
+        /// <summary>What the content check calls a room: its label, or its piece and number.</summary>
+        private static string LabelOf(RoomEntry entry, int index) =>
+            !string.IsNullOrEmpty(entry.label) ? entry.label : $"{(entry.room != null ? entry.room.name : "no piece")}, room {index + 1}";
+
+        /// <summary>
+        /// Labels that are not unique, and doorways to a label the gate does not have (ticket 73). The rest of a gate's
+        /// shape is checked on its simulation definition (<see cref="GateCheck"/>).
+        /// </summary>
+        public IEnumerable<string> LabelProblems()
+        {
+            var rooms = Rooms;
+            var labels = new HashSet<string>();
+            for (var i = 0; i < rooms.Count; i++)
+                if (!string.IsNullOrEmpty(rooms[i].label) && !labels.Add(rooms[i].label)) yield return $"two rooms are labelled '{rooms[i].label}'";
+            for (var i = 0; i < rooms.Count; i++)
+            foreach (var door in rooms[i].doorways ?? new DoorwayEntry[0])
+                if (string.IsNullOrEmpty(door.to) || !labels.Contains(door.to))
+                    yield return $"a doorway on '{LabelOf(rooms[i], i)}' leads to '{door.to}', which this gate does not have";
+        }
+
+        /// <summary>Everything wrong with this gate's rooms: labels, encounters that do not fit, and its shape (<see cref="GateCheck"/>).</summary>
+        public IEnumerable<string> RoomProblems()
+        {
+            foreach (var problem in LabelProblems()) yield return problem;
+            foreach (var problem in EncounterProblems()) yield return problem;
+            if (Rooms.Count == 0 || Rooms.Any(r => r.room == null)) yield break; // nothing to lay out yet
+            foreach (var problem in GateCheck.Problems(ToDefinition(new Dictionary<ScriptableObject, EnemyDefinition>()))) yield return problem;
+        }
+
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            foreach (var problem in EncounterProblems()) Debug.LogWarning($"{name}: {problem}", this);
+            foreach (var problem in RoomProblems()) Debug.LogWarning($"{name}: {problem}", this);
         }
 #endif
 

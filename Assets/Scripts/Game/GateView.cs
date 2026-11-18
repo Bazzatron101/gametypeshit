@@ -5,10 +5,11 @@ using UnityEngine;
 namespace HunterSystem.Game
 {
     /// <summary>
-    /// Draws the running gate in greybox: a floor for each room, walls around the outside (with
-    /// the ways between rooms left open), and a pillar at each checkpoint that lights up once the
-    /// party has reached it. Built from the gate's layout whenever a gate starts, so any chain of
-    /// kit pieces draws without a hand-made scene.
+    /// Draws the running gate in greybox: a floor for each room and doorway, walls around the
+    /// outside (with the ways between rooms left open), and a pillar at each checkpoint that lights
+    /// up once the party has reached it. Built from the gate's layout whenever a gate starts, so any
+    /// layout of kit pieces (a straight line, or turns, branches and loops: ticket 73) draws
+    /// without a hand-made scene.
     /// </summary>
     public sealed class GateView : MonoBehaviour
     {
@@ -82,20 +83,41 @@ namespace HunterSystem.Game
         private void Build(GateState gate)
         {
             _root = new GameObject($"Gate ({gate.Definition.Name})").transform;
-            var rooms = gate.Layout.Rooms;
+            var layout = gate.Layout;
+            var rooms = layout.Rooms;
             for (var i = 0; i < rooms.Count; i++)
             {
                 var room = rooms[i];
                 var centre = room.Centre;
                 Box($"Room {i} floor", new Vector3(centre.X, FloorLift - 0.05f, centre.Z), new Vector3(room.MaxX - room.MinX, 0.1f, room.MaxZ - room.MinZ), floorMaterial);
 
-                // Side walls run the room's whole length.
-                Wall($"Room {i} west wall", room.MinX, room.MinZ, room.MinX, room.MaxZ);
-                Wall($"Room {i} east wall", room.MaxX, room.MinZ, room.MaxX, room.MaxZ);
+                // Each side is walled except where a doorway opens it (in a straight-line gate: where the next room's width overlaps).
+                SideWall($"Room {i} north wall", layout, i, RoomSide.North, room.MinX, room.MaxX, x => new Vector2(x, room.MaxZ));
+                SideWall($"Room {i} south wall", layout, i, RoomSide.South, room.MinX, room.MaxX, x => new Vector2(x, room.MinZ));
+                SideWall($"Room {i} east wall", layout, i, RoomSide.East, room.MinZ, room.MaxZ, z => new Vector2(room.MaxX, z));
+                SideWall($"Room {i} west wall", layout, i, RoomSide.West, room.MinZ, room.MaxZ, z => new Vector2(room.MinX, z));
+            }
 
-                // End walls leave open whatever the neighbouring room's width overlaps: that is the way through.
-                EndWall($"Room {i} near wall", room, room.MinZ, i > 0 ? rooms[i - 1] : (RoomRect?)null);
-                EndWall($"Room {i} far wall", room, room.MaxZ, i < rooms.Count - 1 ? rooms[i + 1] : (RoomRect?)null);
+            // Ticket 73: a doorway across the wall between two rooms has its own floor, walled down both sides.
+            for (var d = 0; d < layout.Doorways.Count; d++)
+            {
+                var floor = layout.Doorways[d].Floor;
+                var width = floor.MaxX - floor.MinX;
+                var depth = floor.MaxZ - floor.MinZ;
+                if (width < 1e-3f || depth < 1e-3f) continue; // rooms that touch: nothing between them to draw
+                var c = floor.Centre;
+                Box($"Doorway {d} floor", new Vector3(c.X, FloorLift - 0.05f, c.Z), new Vector3(width, 0.1f, depth), floorMaterial);
+                var side = layout.Doorways[d].SideOfA;
+                if (side == RoomSide.North || side == RoomSide.South)
+                {
+                    Wall($"Doorway {d} west side", floor.MinX, floor.MinZ, floor.MinX, floor.MaxZ);
+                    Wall($"Doorway {d} east side", floor.MaxX, floor.MinZ, floor.MaxX, floor.MaxZ);
+                }
+                else
+                {
+                    Wall($"Doorway {d} south side", floor.MinX, floor.MinZ, floor.MaxX, floor.MinZ);
+                    Wall($"Doorway {d} north side", floor.MinX, floor.MaxZ, floor.MaxX, floor.MaxZ);
+                }
             }
 
             foreach (var checkpoint in gate.Layout.Checkpoints)
@@ -112,17 +134,36 @@ namespace HunterSystem.Game
             }
         }
 
-        private void EndWall(string wallName, RoomRect room, float z, RoomRect? neighbour)
+        /// <summary>
+        /// One side of a room, from <paramref name="from"/> to <paramref name="to"/> along it, with a gap for each doorway in
+        /// that side. <paramref name="at"/> turns a distance along the side into a point on the ground (X, Z).
+        /// </summary>
+        private void SideWall(string wallName, GateLayout layout, int room, RoomSide side, float from, float to, System.Func<float, Vector2> at)
         {
-            if (!neighbour.HasValue)
+            var openings = new List<(float from, float to)>();
+            foreach (var doorway in layout.Doorways)
             {
-                Wall(wallName, room.MinX, z, room.MaxX, z);
-                return;
+                if ((doorway.A != room && doorway.B != room) || doorway.SideOf(room) != side) continue;
+                var f = doorway.Floor;
+                openings.Add(side == RoomSide.North || side == RoomSide.South ? (f.MinX, f.MaxX) : (f.MinZ, f.MaxZ));
             }
-            var openFrom = Mathf.Max(room.MinX, neighbour.Value.MinX);
-            var openTo = Mathf.Min(room.MaxX, neighbour.Value.MaxX);
-            if (openFrom > room.MinX) Wall(wallName + " (west part)", room.MinX, z, openFrom, z);
-            if (openTo < room.MaxX) Wall(wallName + " (east part)", openTo, z, room.MaxX, z);
+            openings.Sort((a, b) => a.from.CompareTo(b.from));
+
+            var part = 0;
+            var start = from;
+            foreach (var (openFrom, openTo) in openings)
+            {
+                if (openFrom > start + 1e-3f) Segment(start, Mathf.Min(openFrom, to));
+                start = Mathf.Max(start, openTo);
+            }
+            if (to > start + 1e-3f) Segment(start, to);
+
+            void Segment(float a, float b)
+            {
+                var p = at(a);
+                var q = at(b);
+                Wall(openings.Count == 0 ? wallName : $"{wallName} (part {++part})", p.x, p.y, q.x, q.y); // a whole side keeps its plain name
+            }
         }
 
         private void Wall(string wallName, float fromX, float fromZ, float toX, float toZ)

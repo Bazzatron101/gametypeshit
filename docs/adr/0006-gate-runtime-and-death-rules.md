@@ -20,6 +20,8 @@ enough to simulate, and four points were not written anywhere. The developer dec
   encounter, which the gate pairs with each piece.*
 - Rooms run end to end in a straight line from the entrance, centred on one line. A narrow piece
   between two wide ones is a corridor. Turns and branches are not supported yet.
+  *Ticket 73 (2026-11-18): this is now the layout for a gate with no doorways. Gates with doorways turn,
+  branch and loop: see ADR 0025.*
 - The gate's floor is the union of its rooms. Players and enemies cannot leave it; that is all a wall
   is. **The way onward is never locked** (developer's decision): players may run past a fight.
 - A room's enemies appear when a living player first steps into it, and may chase anywhere in the

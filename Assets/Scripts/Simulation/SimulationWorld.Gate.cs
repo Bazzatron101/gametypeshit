@@ -148,10 +148,18 @@ namespace HunterSystem.Simulation
         internal int GateLatestCheckpoint() => Array.LastIndexOf(_gate.CheckpointActivated, true);
         internal bool GateIsCleared() => _gate.ClearAnnounced;
 
-        /// <summary>Whether the gate's goal is met now: its bosses defeated, or every room cleared when it has none.</summary>
+        /// <summary>
+        /// Whether the gate's goal is met now: its bosses defeated, or, when it has none, every room cleared but its side
+        /// rooms (ticket 73: a dead end off the way need not be fought through).
+        /// </summary>
         private bool GateGoalMet()
         {
-            if (!_gate.Definition.HasBoss) return _gate.Rooms.All(r => r == RoomState.Cleared);
+            if (!_gate.Definition.HasBoss)
+            {
+                for (var room = 0; room < _gate.Rooms.Length; room++)
+                    if (_gate.Rooms[room] != RoomState.Cleared && !_gate.Definition.Rooms[room].IsSideRoom) return false;
+                return true;
+            }
             for (var room = 0; room < _gate.Rooms.Length; room++)
             {
                 if (!RoomHasBoss(room)) continue;
@@ -450,15 +458,13 @@ namespace HunterSystem.Simulation
                 if (_gate.Rooms[room] == RoomState.NotEntered && AnyoneStandingIn(layout.Rooms[room]))
                 {
                     // Scaled for the party present now (ticket 27); a later join changes only later rooms.
-                    var centre = layout.Rooms[room].Centre;
                     var tier = CurrentPartyTier();
-                    var floor = layout.Rooms[room];
                     var index = 0;
                     foreach (var (spawn, offset) in Scaled(_gate.Definition.Rooms[room].Spawns, tier))
                     {
                         var elite = RollElite(spawn.Enemy, room, index++, tick); // ticket 68: now and then, the named version
                         if (elite != null) _gate.RoomElites[room]++;
-                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, floor.Nearest(centre + offset), tier)); // in this room, not the next
+                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, layout.InRoom(room, offset), tier)); // in this room, not the next
                     }
                     _gate.Rooms[room] = RoomState.Entered;
                     _events.Add(new RoomEntered(tick, room));

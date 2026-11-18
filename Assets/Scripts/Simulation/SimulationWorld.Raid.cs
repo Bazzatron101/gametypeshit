@@ -91,15 +91,13 @@ namespace HunterSystem.Simulation
         private void StartRaid(int tick, PartyTier tier)
         {
             var raid = _gate.Raid;
-            var floor = _gate.Layout.Rooms[raid.Room];
-            var centre = floor.Centre;
             var count = raid.Definition.CrystalsFor(PresentCount());
             raid.Reset();
             foreach (var id in _gate.RoomEnemies[raid.Room])
                 if (_enemiesById.TryGetValue(id, out var enemy) && enemy.Definition.Boss != null) raid.BossId = id.Value;
             for (var i = 0; i < count; i++)
             {
-                var crystal = SpawnEnemy(raid.Definition.Crystal, floor.Nearest(centre + raid.Definition.CrystalPlaces[i]), tier);
+                var crystal = SpawnEnemy(raid.Definition.Crystal, _gate.Layout.InRoom(raid.Room, raid.Definition.CrystalPlaces[i]), tier);
                 raid.Crystals.Add(crystal);
                 _gate.RoomEnemies[raid.Room].Add(crystal); // the room is not cleared without them, and a wipe takes them away
             }
@@ -184,10 +182,9 @@ namespace HunterSystem.Simulation
 
         private void MarkShelter(RaidRun raid, Enemy boss, int tick)
         {
-            var floor = _gate.Layout.Rooms[raid.Room];
             var places = raid.Definition.ShelterPlaces;
             var offset = places.Count == 0 ? Vec3.Zero : places[raid.Shelters % places.Count];
-            raid.ShelterAt = floor.Nearest(floor.Centre + offset);
+            raid.ShelterAt = _gate.Layout.InRoom(raid.Room, offset);
             raid.ShelterLandsAtTick = tick + Math.Max(1, SecondsToTicks(raid.Definition.ShelterWindupSeconds));
             raid.Shelters++;
             _events.Add(new RaidShelterMarked(tick, boss.Id, raid.ShelterAt, raid.Definition.ShelterRadius, raid.ShelterLandsAtTick));
