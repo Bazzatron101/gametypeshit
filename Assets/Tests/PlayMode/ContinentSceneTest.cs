@@ -36,6 +36,22 @@ namespace HunterSystem.Tests
             yield return null;
         }
 
+        /// <summary>
+        /// Waits for the tile under <paramref name="at"/> to stream in, then a few ticks for the player to settle on it.
+        /// A jump across the map asks for every tile in the load radius at once, decoded on worker threads and put in
+        /// two a frame in no set order, so how long it takes depends on the machine and what else is running
+        /// (ticket 93: a fixed one-second wait sometimes ran out first). How fast streaming is, is not what these check.
+        /// </summary>
+        private IEnumerator TileStreamsIn(OverworldScene scene, Vec3 at)
+        {
+            var tile = scene.Ground.TileAt(at);
+            var started = Time.realtimeSinceStartup;
+            while (!scene.Ground.IsLoaded(tile) && Time.realtimeSinceStartup - started < 30f) yield return null;
+            Debug.Log($"{tile} streamed in after {Time.realtimeSinceStartup - started:0.00} s (loaded: {scene.Ground.IsLoaded(tile)})");
+            var settledAt = _runner.World.Tick + 10;
+            while (_runner.World.Tick < settledAt && Time.realtimeSinceStartup - started < 30f) yield return null;
+        }
+
         [UnityTest]
         public IEnumerator ThePlayerStartsInTheGuildTownOnTheContinent()
         {
@@ -63,7 +79,7 @@ namespace HunterSystem.Tests
             var me = _runner.LocalPlayerId.Value;
 
             world.PlacePlayer(me, new Vec3(end.x, 0f, end.z));
-            yield return new WaitForSeconds(1f); // its tile streams in
+            yield return TileStreamsIn(scene, world.GetPlayer(me).Position);
             var at = world.GetPlayer(me).Position;
             Assert.That(at.X, Is.GreaterThan(3000f), "far east");
             Assert.That(scene.Ground.IsLoaded(scene.Ground.TileAt(at)), Is.True);
@@ -84,7 +100,7 @@ namespace HunterSystem.Tests
             var middle = bridge.points[bridge.points.Count / 2];
             var me = _runner.LocalPlayerId.Value;
             world.PlacePlayer(me, new Vec3(middle.x, 0f, middle.z));
-            yield return new WaitForSeconds(1f); // its tile streams in
+            yield return TileStreamsIn(scene, world.GetPlayer(me).Position);
 
             var at = world.GetPlayer(me).Position;
             Assert.That(world.Ground.KindAt(at), Is.EqualTo(GroundKind.Walkable), "the deck is walked on");
