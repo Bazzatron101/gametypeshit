@@ -8,17 +8,19 @@ ended with; this script compares them.
   powershell -File scripts/coop-gate-test.ps1                      # host + 1 client, Goblin Warren
   powershell -File scripts/coop-gate-test.ps1 -Clients 2 -Seconds 60
   powershell -File scripts/coop-gate-test.ps1 -Clients 9 -Gate goblin-king-raid -Seconds 240 -WindowedHost   # the ten-player raid (ticket 29)
+  powershell -File scripts/coop-gate-test.ps1 -Build OpenWorld -Seconds 150   # the open world build: from the guild town's board
 
 Passes when every client joined, the host cleared the gate, and every client's own world agrees:
 the same gate, cleared, with the same rooms and latest checkpoint, and it was shown the
 checkpoints being reached. No copy saves anything (-no-save).
 
 Build first with: Unity -batchmode -quit -projectPath . -executeMethod HunterSystem.Editor.CoopPlayerBuild.Build
+(or CoopPlayerBuild.BuildOpenWorld for -Build OpenWorld)
 #>
-param([int]$Seconds = 80, [int]$Clients = 1, [string]$Gate = 'goblin-warren', [switch]$WindowedHost)
+param([int]$Seconds = 80, [int]$Clients = 1, [string]$Gate = 'goblin-warren', [switch]$WindowedHost, [ValidateSet('Coop', 'OpenWorld')][string]$Build = 'Coop')
 $ErrorActionPreference = 'Stop'
 $project = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$exe = Join-Path $project 'Builds/Coop/HunterSystem.exe'
+$exe = Join-Path $project "Builds/$Build/HunterSystem.exe"
 if (-not (Test-Path $exe)) { throw "No co-op build at $exe. Build it first." }
 
 $out = Join-Path $project 'TestResults/gate'

@@ -164,7 +164,7 @@ namespace HunterSystem.Game
 
         private void LateUpdate()
         {
-            if (_environmentView == null) return;
+            if (_environmentView == null || !WorldShown) return; // no trees inside a gate
             var eye = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
             _environmentView.Draw(eye);
         }
@@ -198,8 +198,29 @@ namespace HunterSystem.Game
             if (_runner == null) _runner = FindAnyObjectByType<SimulationRunner>();
             var world = _runner != null ? _runner.World : null;
             if (world == null) return;
+            ShowWorld(!InsideAGate(world));
+            if (InsideAGate(world)) return; // the tiles round the entrance stay loaded for the way back out
             _streamer.Update(Centres(world));
             GiveMountForTesting(world);
+        }
+
+        /// <summary>
+        /// True while the party is inside a gate. A gate's rooms are laid out round the origin, in their own space, so
+        /// the overworld (ground, sea, buildings, nature) is hidden meanwhile: otherwise its hills would show through
+        /// the dungeon.
+        /// </summary>
+        public static bool InsideAGate(SimulationWorld world) => world.HasGate && !world.InOverworld;
+
+        /// <summary>Whether the overworld is drawn now (false while the party is inside a gate).</summary>
+        public bool WorldShown { get; private set; } = true;
+
+        private void ShowWorld(bool show)
+        {
+            if (show == WorldShown) return;
+            WorldShown = show;
+            // Everything this scene drew, and anything else placed under it to look at (the gate board); markers are data, not drawn.
+            foreach (Transform child in transform)
+                if (child.GetComponent<OverworldMarker>() == null) child.gameObject.SetActive(show);
         }
 
         /// <summary>

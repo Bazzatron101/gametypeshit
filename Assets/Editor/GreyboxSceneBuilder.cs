@@ -475,13 +475,6 @@ namespace HunterSystem.Editor
         [MenuItem("Hunter System/Rebuild Co-op Scene")]
         public static void BuildCoop() => BuildScene(CoopScenePath, simulation =>
         {
-            Wire(simulation.AddComponent<OnlineViews>(),
-                ("localPlayerMaterial", GetOrCreateMaterial("Greybox_Player", new Color(0.2f, 0.45f, 0.85f))),
-                ("remotePlayerMaterial", GetOrCreateMaterial("Greybox_Ally", new Color(0.25f, 0.75f, 0.4f))),
-                ("swingMaterial", GetOrCreateMaterial("Greybox_Swing", new Color(1f, 0.85f, 0.3f))),
-                ("enemyMaterial", GetOrCreateMaterial("Greybox_Goblin", GoblinColour)),
-                ("bossMaterial", GetOrCreateMaterial("Greybox_Boss", new Color(0.55f, 0.12f, 0.12f))));
-
             var runner = simulation.GetComponent<SimulationRunner>();
             var runnerSettings = new SerializedObject(runner);
             runnerSettings.FindProperty("useHub").boolValue = true; // the co-op scene gathers in the hub
@@ -492,14 +485,7 @@ namespace HunterSystem.Editor
                 ("boardMaterial", GetOrCreateMaterial("Greybox_GateBoard", new Color(0.25f, 0.4f, 0.75f))),
                 ("shopMaterial", GetOrCreateMaterial("Greybox_Shop", new Color(0.75f, 0.6f, 0.25f))));
             simulation.AddComponent<GateBoard>();
-            simulation.AddComponent<ShopPanel>();
             simulation.AddComponent<TextScenePlayer>();
-
-            Wire(simulation.AddComponent<BossTelegraphView>(),
-                ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
-                ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
-                ("edgeMaterial", GetOrCreateMaterial("Greybox_TelegraphEdge", new Color(1f, 0.85f, 0.25f))));
-            Wire(simulation.AddComponent<RaidView>(), ("markMaterial", GetOrCreateMaterial("Greybox_RaidMark", Color.white)));
             Wire(simulation.AddComponent<GateView>(),
                 ("floorMaterial", GetOrCreateMaterial("Greybox_GateFloor", new Color(0.42f, 0.44f, 0.5f))),
                 ("wallMaterial", GetOrCreateMaterial("Greybox_GateWall", new Color(0.3f, 0.3f, 0.34f))),
@@ -507,11 +493,32 @@ namespace HunterSystem.Editor
                 ("checkpointActiveMaterial", GetOrCreateMaterial("Greybox_CheckpointActive", new Color(0.3f, 0.9f, 1f))),
                 ("portalMaterial", GetOrCreateMaterial("Greybox_Portal", new Color(0.55f, 0.95f, 1f))));
             simulation.AddComponent<GateHud>();
+            AddCoopParts(simulation);
+        }, includePlayer: false);
 
+        /// <summary>
+        /// What a scene needs to be played together (the co-op scene, and the open world: tickets 13 and 45): player and
+        /// enemy views made as people join, the shop, boss telegraphs and raid marks, and the host-or-join menu with both
+        /// networks (local UDP and Steam). Players are made by the views, so such a scene has no "Player 1" of its own.
+        /// </summary>
+        private static void AddCoopParts(GameObject simulation)
+        {
+            Wire(simulation.AddComponent<OnlineViews>(),
+                ("localPlayerMaterial", GetOrCreateMaterial("Greybox_Player", new Color(0.2f, 0.45f, 0.85f))),
+                ("remotePlayerMaterial", GetOrCreateMaterial("Greybox_Ally", new Color(0.25f, 0.75f, 0.4f))),
+                ("swingMaterial", GetOrCreateMaterial("Greybox_Swing", new Color(1f, 0.85f, 0.3f))),
+                ("enemyMaterial", GetOrCreateMaterial("Greybox_Goblin", GoblinColour)),
+                ("bossMaterial", GetOrCreateMaterial("Greybox_Boss", new Color(0.55f, 0.12f, 0.12f))));
+            simulation.AddComponent<ShopPanel>();
+            Wire(simulation.AddComponent<BossTelegraphView>(),
+                ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
+                ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
+                ("edgeMaterial", GetOrCreateMaterial("Greybox_TelegraphEdge", new Color(1f, 0.85f, 0.25f))));
+            Wire(simulation.AddComponent<RaidView>(), ("markMaterial", GetOrCreateMaterial("Greybox_RaidMark", Color.white)));
             var local = CreateNetwork<Tugboat>("Network (Local UDP)");
             var steam = CreateNetwork<FishyFacepunch.FishyFacepunch>("Network (Steam)");
             Wire(simulation.AddComponent<CoopLauncher>(), ("localNetwork", local), ("steamNetwork", steam));
-        }, includePlayer: false);
+        }
 
         /// <summary>
         /// An inactive Fish-Net network manager with the given transport; the launcher activates the
@@ -601,7 +608,7 @@ namespace HunterSystem.Editor
         /// <summary>Greybox first (the default build scene), then the arena, then anything else.</summary>
         private static void RegisterScenes()
         {
-            var builtScenes = new[] { ScenePath, ArenaScenePath, CoopScenePath, OverworldPatchScenePath, ContinentScenePath };
+            var builtScenes = new[] { ScenePath, ArenaScenePath, CoopScenePath, OverworldPatchScenePath, ContinentScenePath, OpenWorldScenePath };
             var existing = builtScenes.Where(p => AssetDatabase.LoadAssetAtPath<SceneAsset>(p) != null).Select(p => new EditorBuildSettingsScene(p, true));
             var others = EditorBuildSettings.scenes.Where(s => !builtScenes.Contains(s.path));
             EditorBuildSettings.scenes = existing.Concat(others).ToArray();
