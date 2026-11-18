@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using HunterSystem.Game;
 using HunterSystem.Simulation;
@@ -155,6 +156,16 @@ namespace HunterSystem.Tests
             foreach (var skill in cleric) Assert.That(skill.Tags, Has.Member(SkillTags.Holy), skill.Id);
         }
 
+        private static IEnumerable<EncounterAsset> Encounters(GateDefinitionAsset gate) => gate.Rooms.Select(r => r.encounter).Where(e => e != null);
+
+        [Test]
+        public void NoRoomPieceStillHoldsItsOwnEnemies()
+        {
+            // Ticket 72: enemies live in encounters now; a piece still holding some was missed by the split.
+            foreach (var room in All<RoomPieceAsset>())
+                Assert.That(room.HasLegacyEnemies, Is.False, $"{room.name}: run Hunter System > Split Rooms Into Encounters");
+        }
+
         [Test]
         public void EveryGateIsACompleteChainOfRoomPieces()
         {
@@ -167,16 +178,17 @@ namespace HunterSystem.Tests
             foreach (var asset in content.Gates)
             {
                 Assert.That(asset.Id, Is.Not.Empty, asset.name);
-                Assert.That(asset.Rooms, Is.Not.Empty.And.All.Not.Null, $"{asset.name}: rooms");
-                Assert.That(asset.Rooms[0].Spawns, Is.Empty, $"{asset.name}: the entrance room is safe to arrive in");
-                foreach (var room in asset.Rooms)
+                Assert.That(asset.Rooms, Is.Not.Empty, $"{asset.name}: rooms");
+                Assert.That(asset.Rooms.Select(r => r.room), Has.All.Not.Null, $"{asset.name}: a room entry with no room piece");
+                Assert.That(asset.LegacyRooms, Is.Empty, $"{asset.name}: rooms listed the pre-ticket-72 way (run Hunter System > Split Rooms Into Encounters)");
+                Assert.That(asset.Rooms[0].encounter, Is.Null, $"{asset.name}: the entrance room is safe to arrive in");
+                Assert.That(asset.EncounterProblems(), Is.Empty, $"{asset.name}: an encounter that does not fit its room");
+                foreach (var encounter in asset.Rooms.Select(r => r.encounter).Where(e => e != null))
                 {
-                    foreach (var spawn in room.Spawns)
+                    foreach (var spawn in encounter.Spawns)
                     {
-                        Assert.That(spawn.enemy, Is.Not.Null, $"{room.name}: a spawn with no enemy");
-                        Assert.That(content.Enemies, Has.Member(spawn.enemy), $"{room.name}: an enemy that is not in the content list");
-                        Assert.That(Mathf.Abs(spawn.offset.x), Is.LessThanOrEqualTo(room.Width / 2f), $"{room.name}: a spawn outside the room");
-                        Assert.That(Mathf.Abs(spawn.offset.z), Is.LessThanOrEqualTo(room.Length / 2f), $"{room.name}: a spawn outside the room");
+                        Assert.That(spawn.enemy, Is.Not.Null, $"{encounter.name}: a spawn with no enemy");
+                        Assert.That(content.Enemies, Has.Member(spawn.enemy), $"{encounter.name}: an enemy that is not in the content list");
                     }
                 }
 
@@ -184,20 +196,16 @@ namespace HunterSystem.Tests
                     Assert.That(content.Modifiers, Has.Member(modifier), $"{asset.name}: a reward that is not in the content list");
                 foreach (var gear in asset.GearPool)
                     Assert.That(content.Gear, Has.Member(gear), $"{asset.name}: gear that is not in the content list");
-                foreach (var room in asset.Rooms.Where(r => r.Boss != null))
-                {
-                    Assert.That(content.Bosses, Has.Member(room.Boss), $"{room.name}: a boss that is not in the content list");
-                    Assert.That(Mathf.Abs(room.BossOffset.x) <= room.Width / 2f && Mathf.Abs(room.BossOffset.z) <= room.Length / 2f, Is.True,
-                        $"{room.name}: the boss waits outside the room");
-                }
+                foreach (var encounter in asset.Rooms.Select(r => r.encounter).Where(e => e != null && e.Boss != null))
+                    Assert.That(content.Bosses, Has.Member(encounter.Boss), $"{encounter.name}: a boss that is not in the content list");
 
                 var gate = config.Gates.Single(g => g.Id == asset.Id);
                 var layout = new GateLayout(gate); // throws on a room with no floor
                 Assert.That(layout.Checkpoints, Is.Not.Empty, $"{asset.name}: at least one checkpoint");
                 Assert.That(gate.SoloRevives, Is.EqualTo(3), $"{asset.name}: the spec's three solo revives");
                 Assert.That(gate.Rooms.SelectMany(r => r.Spawns).Select(sp => sp.Enemy).Distinct().Count(),
-                    Is.EqualTo(asset.Rooms.SelectMany(r => r.Spawns).Select(sp => sp.enemy).Distinct().Count() +
-                               asset.Rooms.Where(r => r.Boss != null).Select(r => r.Boss).Distinct().Count()),
+                    Is.EqualTo(Encounters(asset).SelectMany(e => e.Spawns).Select(sp => sp.enemy).Distinct().Count() +
+                               Encounters(asset).Where(e => e.Boss != null).Select(e => e.Boss).Distinct().Count()),
                     $"{asset.name}: each enemy type is one shared definition, so snapshots stay small");
             }
         }
@@ -373,7 +381,7 @@ namespace HunterSystem.Tests
         [Test]
         public void EveryGateWithABossHasARewardPool()
         {
-            foreach (var gate in Content().Gates.Where(g => g.Rooms.Any(r => r != null && r.Boss != null)))
+            foreach (var gate in Content().Gates.Where(g => Encounters(g).Any(e => e.Boss != null)))
                 Assert.That(gate.RewardPool, Is.Not.Empty.And.All.Not.Null, $"{gate.name}: a boss gate gives a guaranteed reward");
         }
 

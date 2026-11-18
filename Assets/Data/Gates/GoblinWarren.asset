@@ -16,16 +16,26 @@ MonoBehaviour:
   displayName: Goblin Warren
   rank: E
   intel: '[Guild notice: training mission for new adventurers, clear out the goblins: write me]'
-  rooms:
-  - {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: 62ca9fc920efb2a4bb78af1ee3480749, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: ad749811c934d0041adbd71fee0a3526, type: 2}
-  - {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
-  - {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
+  roomEntries:
+  - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
+    encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 62ca9fc920efb2a4bb78af1ee3480749, type: 2}
+    encounter: {fileID: 11400000, guid: a42b9b0f7f8fd7a4c8fb4eda7bf969d1, type: 2}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: ad749811c934d0041adbd71fee0a3526, type: 2}
+    encounter: {fileID: 11400000, guid: e465a82234ee8134596cf70b9a91d5cd, type: 2}
+  - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
+    encounter: {fileID: 11400000, guid: 05e0f366676849f438fc9537f60d47a7, type: 2}
+  rooms: []
   soloRevives: 3
   checkpointRadius: 2
   wipeDelaySeconds: 3
@@ -39,3 +49,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 26376b2753974eb89c18f8bfb7024074, type: 2}
   - {fileID: 11400000, guid: e6afbdf23c1b4f4bb8e8e2c3c0a0f5a3, type: 2}
   - {fileID: 11400000, guid: d9362d15aaa54687a832a6214a22bb14, type: 2}
+  raid:
+    isRaid: 0
+    crystal: {fileID: 0}
+    crystalPlaces: []
+    playersPerCrystal: 0
+    crystalRegrowSeconds: 0
+    shelterAtHealthPercent: 0
+    firstShelterAfterSeconds: 0
+    shelterEverySeconds: 0
+    shelterWindupSeconds: 0
+    shelterRadius: 0
+    shelterDamagePercent: 0
+    shelterPlaces: []
+  elites: []
+  eliteChancePercent: 0
+  maxElites: 1

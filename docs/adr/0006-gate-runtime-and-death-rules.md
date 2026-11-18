@@ -16,6 +16,8 @@ enough to simulate, and four points were not written anywhere. The developer dec
 - A gate is the entrance to a dungeon: an ordered list of room pieces from a kit. Each piece is a
   rectangle with the enemies that wait in it and, optionally, a checkpoint. Pieces are reused across
   gates and within one.
+  *Ticket 72 (2026-11-18): a piece is now only the room's shape and checkpoint; who waits in it is an
+  encounter, which the gate pairs with each piece.*
 - Rooms run end to end in a straight line from the entrance, centred on one line. A narrow piece
   between two wide ones is a corridor. Turns and branches are not supported yet.
 - The gate's floor is the union of its rooms. Players and enemies cannot leave it; that is all a wall

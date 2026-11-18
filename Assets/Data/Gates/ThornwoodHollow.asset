@@ -16,10 +16,14 @@ MonoBehaviour:
   displayName: Thornwood Hollow
   rank: E
   intel: '[Guild notice for this gate: write me]'
-  rooms:
-  - {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
+  roomEntries:
+  - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
+    encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
+  rooms: []
   soloRevives: 3
   checkpointRadius: 2
   wipeDelaySeconds: 3

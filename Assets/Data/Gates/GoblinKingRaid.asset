@@ -16,13 +16,20 @@ MonoBehaviour:
   displayName: The Goblin King's Throne
   rank: 
   intel: '[Guild notice: a raid gate for up to ten hunters. Split up to break the crystals together, then shelter from the King''s blast: write me]'
-  rooms:
-  - {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: e830a39b74e843e4ba14280295d42577, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
-  - {fileID: 11400000, guid: 44fc27ae78c1a34409f00680158a8eca, type: 2}
+  roomEntries:
+  - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: e830a39b74e843e4ba14280295d42577, type: 2}
+    encounter: {fileID: 11400000, guid: 257ae0d18d855604f84f22b53d7d1282, type: 2}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 44fc27ae78c1a34409f00680158a8eca, type: 2}
+    encounter: {fileID: 11400000, guid: 5041ba52d9838784383e4f4b431a7eb2, type: 2}
+  rooms: []
   soloRevives: 3
   checkpointRadius: 2
   wipeDelaySeconds: 3
@@ -69,3 +76,6 @@ MonoBehaviour:
     - {x: -10, y: 0, z: -9}
     - {x: -10, y: 0, z: 10}
     - {x: 10, y: 0, z: -10}
+  elites: []
+  eliteChancePercent: 0
+  maxElites: 1

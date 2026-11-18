@@ -70,3 +70,5 @@ Suggested split, in order, each as its own ticket:
 6. Theme kits (goblin warren look, beast cave look; pairs with tickets 63 and 69)
 7. Shuffled farming gates
 8. Convert today's 19 gates to the new pieces
+
+**2026-11-18 (agent):** 72 (encounters separate from rooms) is built and waiting for a look in the editor. Next in order: 73, gate layouts that turn, branch and loop.

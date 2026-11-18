@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.RoomPieceAsset
   width: 22
   length: 26
-  spawns: []
   hasCheckpoint: 0
   checkpointOffset: {x: 0, y: 0, z: 0}
-  boss: {fileID: 11400000, guid: 7f9a054aa1138ab43957f11c2db0c5d1, type: 2}
-  bossOffset: {x: 0, y: 0, z: 6}
+  spawns: []
+  boss: {fileID: 0}
+  bossOffset: {x: 0, y: 0, z: 0}

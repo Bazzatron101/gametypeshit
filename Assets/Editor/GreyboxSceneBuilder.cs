@@ -617,6 +617,7 @@ namespace HunterSystem.Editor
         /// </summary>
         private static GameContentAsset GetOrCreateContent()
         {
+            RoomEncounterSplit.Split(); // ticket 72: rooms made before encounters existed hand their enemies over first
             var tuning = GetOrCreateSingle<PlayerTuningAsset>(PlayerTuningPath);
             var progression = GetOrCreateSingle<ProgressionAsset>(ProgressionPath); // its defaults hold the default curve
             var classes = ClassData.Select(GetOrCreateClass).ToArray();
@@ -837,11 +838,32 @@ namespace HunterSystem.Editor
 
         // --- The room kit and the first gate (ticket 17) -----------------------------------------
 
-        private static RoomPieceAsset.Spawn At(EnemyDefinitionAsset enemy, float x, float z) =>
-            new RoomPieceAsset.Spawn { enemy = enemy, offset = new Vector3(x, 0f, z) };
+        private static EncounterAsset.Spawn At(EnemyDefinitionAsset enemy, float x, float z) =>
+            new EncounterAsset.Spawn { enemy = enemy, offset = new Vector3(x, 0f, z) };
 
-        private static RoomPieceAsset GetOrCreateRoom(string name, float width, float length, bool checkpoint, params RoomPieceAsset.Spawn[] spawns) =>
-            GetOrCreate<RoomPieceAsset>("Rooms", name, a => a.Set(width, length, spawns, checkpoint));
+        private static RoomPieceAsset GetOrCreateRoom(string name, float width, float length, bool checkpoint) =>
+            GetOrCreate<RoomPieceAsset>("Rooms", name, a => a.Set(width, length, checkpoint));
+
+        /// <summary>Who waits in a room (ticket 72), named after the room it was first made for.</summary>
+        private static EncounterAsset GetOrCreateEncounter(string name, params EncounterAsset.Spawn[] spawns) =>
+            GetOrCreate<EncounterAsset>("Encounters", name, a => a.Set(spawns));
+
+        private static EncounterAsset GetOrCreateBossEncounter(string name, BossDefinitionAsset boss, Vector3 at) =>
+            GetOrCreate<EncounterAsset>("Encounters", name, a => a.Set(new EncounterAsset.Spawn[0], boss, at));
+
+        /// <summary>One room of a gate: a piece, and who waits in it (none for an empty room).</summary>
+        private static GateDefinitionAsset.RoomEntry Room(RoomPieceAsset piece, EncounterAsset encounter = null) => new GateDefinitionAsset.RoomEntry(piece, encounter);
+
+        /// <summary>The Warlord's chamber and the Warlord waiting in it, shared by the warren and the class trials.</summary>
+        private static GateDefinitionAsset.RoomEntry WarlordChamber() => Room(GetOrCreateRoom("Warlord Chamber", 22f, 26f, checkpoint: false),
+            GetOrCreateBossEncounter("Warlord Chamber", GetOrCreateGoblinWarlord(), new Vector3(0f, 0f, 6f)));
+
+        /// <summary>Three goblins: the warren's first fight, Thornwood Hollow's only one and the D trials'.</summary>
+        private static EncounterAsset GoblinDenEncounter()
+        {
+            var goblin = GetOrCreateGoblinDefinition();
+            return GetOrCreateEncounter("Goblin Den", At(goblin, -4f, 4f), At(goblin, 4f, 4f), At(goblin, 0f, 7f));
+        }
 
         private static BossDefinitionAsset.Attack BossAttack(BossAttackKind kind, int damage, float windup, float cooldown,
             float range = 0f, float arc = 120f, float radius = 0f, float speed = 0f, float sweepSeconds = 0f, bool clockwise = true) => new BossDefinitionAsset.Attack
@@ -891,17 +913,14 @@ namespace HunterSystem.Editor
             var hobgoblin = GetOrCreateHobgoblinDefinition();
             var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
             var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
-            var den = GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true,
-                At(goblin, -4f, 4f), At(goblin, 4f, 4f), At(goblin, 0f, 7f));
-            var guardRoom = GetOrCreateRoom("Guard Room", 16f, 20f, checkpoint: true,
-                At(goblin, -5f, 3f), At(goblin, 5f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, 0f, 8f));
-            var hall = GetOrCreateRoom("Great Hall", 18f, 22f, checkpoint: false,
-                At(goblin, -6f, 2f), At(goblin, 6f, 2f), At(goblin, -3f, 6f), At(goblin, 3f, 6f), At(hobgoblin, -4f, 9f), At(hobgoblin, 4f, 9f));
-            var bossChamber = GetOrCreate<RoomPieceAsset>("Rooms", "Warlord Chamber",
-                a => a.Set(22f, 26f, new RoomPieceAsset.Spawn[0], checkpoint: false, roomBoss: GetOrCreateGoblinWarlord(), bossAt: new Vector3(0f, 0f, 6f)));
-            var antechamber = GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true); // a checkpoint just before the boss
+            var den = Room(GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true), GoblinDenEncounter());
+            var guardRoom = Room(GetOrCreateRoom("Guard Room", 16f, 20f, checkpoint: true), GetOrCreateEncounter("Guard Room",
+                At(goblin, -5f, 3f), At(goblin, 5f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, 0f, 8f)));
+            var hall = Room(GetOrCreateRoom("Great Hall", 18f, 22f, checkpoint: false), GetOrCreateEncounter("Great Hall",
+                At(goblin, -6f, 2f), At(goblin, 6f, 2f), At(goblin, -3f, 6f), At(goblin, 3f, 6f), At(hobgoblin, -4f, 9f), At(hobgoblin, 4f, 9f)));
+            var antechamber = Room(GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true)); // a checkpoint just before the boss
             return GetOrCreate<GateDefinitionAsset>("Gates", "Goblin Warren",
-                a => a.Set("goblin-warren", "Goblin Warren", new[] { entrance, corridor, den, corridor, guardRoom, corridor, hall, antechamber, bossChamber },
+                a => a.Set("goblin-warren", "Goblin Warren", new[] { Room(entrance), Room(corridor), den, Room(corridor), guardRoom, Room(corridor), hall, antechamber, WarlordChamber() },
                     rewardPool));
         }
 
@@ -946,14 +965,14 @@ namespace HunterSystem.Editor
             var hobgoblin = GetOrCreateHobgoblinDefinition();
             var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
             var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
-            var barracks = GetOrCreateRoom("Raid Barracks", 20f, 22f, checkpoint: true,
-                At(goblin, -6f, 3f), At(goblin, 6f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, -5f, 10f), At(hobgoblin, 5f, 10f));
-            var antechamber = GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true);
-            var throne = GetOrCreate<RoomPieceAsset>("Rooms", "Throne Hall",
-                a => a.Set(36f, 36f, new RoomPieceAsset.Spawn[0], checkpoint: false, roomBoss: GetOrCreateGoblinKing(), bossAt: new Vector3(0f, 0f, 2f)));
+            var barracks = Room(GetOrCreateRoom("Raid Barracks", 20f, 22f, checkpoint: true), GetOrCreateEncounter("Raid Barracks",
+                At(goblin, -6f, 3f), At(goblin, 6f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, -5f, 10f), At(hobgoblin, 5f, 10f)));
+            var antechamber = Room(GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true));
+            var throne = Room(GetOrCreateRoom("Throne Hall", 36f, 36f, checkpoint: false),
+                GetOrCreateBossEncounter("Throne Hall", GetOrCreateGoblinKing(), new Vector3(0f, 0f, 2f)));
             return GetOrCreate<GateDefinitionAsset>("Gates", "Goblin King Raid", a =>
             {
-                a.Set("goblin-king-raid", "The Goblin King's Throne", new[] { entrance, corridor, barracks, corridor, antechamber, throne }, rewardPool);
+                a.Set("goblin-king-raid", "The Goblin King's Throne", new[] { Room(entrance), Room(corridor), barracks, Room(corridor), antechamber, throne }, rewardPool);
                 a.SetRankAndIntel("", $"[Guild notice: a raid gate for up to ten hunters. Split up to break the crystals together, then shelter from the King's blast: {TextSceneAsset.Unwritten}]");
                 a.SetRaid(new GateDefinitionAsset.RaidSettings
                 {
@@ -1032,16 +1051,14 @@ namespace HunterSystem.Editor
             var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
             var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
             var fight = rank == "D"
-                ? GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true, At(goblin, -4f, 4f), At(goblin, 4f, 4f), At(goblin, 0f, 7f))
-                : GetOrCreateRoom("Proving Ground", 18f, 22f, checkpoint: true,
+                ? Room(GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true), GoblinDenEncounter())
+                : Room(GetOrCreateRoom("Proving Ground", 18f, 22f, checkpoint: true), GetOrCreateEncounter("Proving Ground",
                     At(hobgoblin, -5f, 4f), At(hobgoblin, 5f, 4f), At(hobgoblin, -3f, 9f), At(hobgoblin, 3f, 9f),
-                    At(goblin, -7f, 7f), At(goblin, 7f, 7f), At(goblin, 0f, 11f));
-            var antechamber = GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true);
-            var bossChamber = GetOrCreate<RoomPieceAsset>("Rooms", "Warlord Chamber",
-                a => a.Set(22f, 26f, new RoomPieceAsset.Spawn[0], checkpoint: false, roomBoss: GetOrCreateGoblinWarlord(), bossAt: new Vector3(0f, 0f, 6f)));
+                    At(goblin, -7f, 7f), At(goblin, 7f, 7f), At(goblin, 0f, 11f)));
+            var antechamber = Room(GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true));
             return GetOrCreate<GateDefinitionAsset>("Gates", $"{className} Trial {rank}", a =>
             {
-                a.Set($"{className.ToLowerInvariant()}-trial-{rank.ToLowerInvariant()}", $"{className}'s {rank}-rank Trial", new[] { entrance, corridor, fight, corridor, antechamber, bossChamber }, rewardPool);
+                a.Set($"{className.ToLowerInvariant()}-trial-{rank.ToLowerInvariant()}", $"{className}'s {rank}-rank Trial", new[] { Room(entrance), Room(corridor), fight, Room(corridor), antechamber, WarlordChamber() }, rewardPool);
                 a.SetRankAndIntel(rank, $"[Guild notice: the {className}'s {rank}-rank trial, for {rank}-rank {className}s: {TextSceneAsset.Unwritten}]");
             });
         }

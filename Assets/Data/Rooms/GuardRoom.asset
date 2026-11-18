@@ -14,16 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.RoomPieceAsset
   width: 16
   length: 20
-  spawns:
-  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
-    offset: {x: -5, y: 0, z: 3}
-  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
-    offset: {x: 5, y: 0, z: 3}
-  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
-    offset: {x: -3, y: 0, z: 7}
-  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
-    offset: {x: 3, y: 0, z: 7}
-  - enemy: {fileID: 11400000, guid: b8213ddf57ac7634ab101d13adabee64, type: 2}
-    offset: {x: 0, y: 0, z: 8}
   hasCheckpoint: 1
   checkpointOffset: {x: 0, y: 0, z: 0}
+  spawns: []
+  boss: {fileID: 0}
+  bossOffset: {x: 0, y: 0, z: 0}

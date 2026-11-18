@@ -158,12 +158,11 @@ namespace HunterSystem.Editor
         /// </summary>
         private static GateDefinitionAsset GetOrCreateThornwoodHollow()
         {
-            var goblin = GetOrCreateGoblinDefinition();
             var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
             var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
-            var den = GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true, At(goblin, -4f, 4f), At(goblin, 4f, 4f), At(goblin, 0f, 7f));
+            var den = GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true);
             return GetOrCreate<GateDefinitionAsset>("Gates", "Thornwood Hollow",
-                a => a.Set("thornwood-hollow", "Thornwood Hollow", new[] { entrance, corridor, den }));
+                a => a.Set("thornwood-hollow", "Thornwood Hollow", new[] { Room(entrance), Room(corridor), Room(den, GoblinDenEncounter()) }));
         }
     }
 }

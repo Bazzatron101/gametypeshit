@@ -92,7 +92,7 @@ namespace HunterSystem.Tests
             var layout = world.Gate.Layout;
 
             Assert.That(layout.Rooms.Count, Is.EqualTo(asset.Rooms.Count).And.GreaterThanOrEqualTo(4));
-            Assert.That(asset.Rooms.Distinct().Count(), Is.LessThan(asset.Rooms.Count), "at least one kit piece is used more than once");
+            Assert.That(asset.Rooms.Select(r => r.room).Distinct().Count(), Is.LessThan(asset.Rooms.Count), "at least one kit piece is used more than once");
             for (var i = 1; i < layout.Rooms.Count; i++)
                 Assert.That(layout.Rooms[i].MinZ, Is.EqualTo(layout.Rooms[i - 1].MaxZ), $"room {i} starts where room {i - 1} ends");
             Assert.That(layout.Checkpoints.Count, Is.GreaterThanOrEqualTo(1));

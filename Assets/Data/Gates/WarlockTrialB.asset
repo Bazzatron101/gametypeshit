@@ -16,13 +16,20 @@ MonoBehaviour:
   displayName: Warlock's B-rank Trial
   rank: B
   intel: '[Guild notice: the Warlock''s B-rank trial, for B-rank Warlocks: write me]'
-  rooms:
-  - {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: 363a93cf3196ee546aa74f442ef515e9, type: 2}
-  - {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
-  - {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
-  - {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
+  roomEntries:
+  - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 363a93cf3196ee546aa74f442ef515e9, type: 2}
+    encounter: {fileID: 11400000, guid: 184362ba9048922479adf821571f47da, type: 2}
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
+    encounter: {fileID: 0}
+  - room: {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
+    encounter: {fileID: 11400000, guid: 05e0f366676849f438fc9537f60d47a7, type: 2}
+  rooms: []
   soloRevives: 3
   checkpointRadius: 2
   wipeDelaySeconds: 3
@@ -43,3 +50,6 @@ MonoBehaviour:
     shelterRadius: 0
     shelterDamagePercent: 0
     shelterPlaces: []
+  elites: []
+  eliteChancePercent: 0
+  maxElites: 1

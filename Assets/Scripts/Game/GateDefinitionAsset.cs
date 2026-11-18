@@ -7,11 +7,26 @@ namespace HunterSystem.Game
 {
     /// <summary>
     /// A gate: the way into a dungeon, as an ordered chain of room pieces from the kit, entrance
-    /// first. The simulation only ever sees the plain <see cref="GateDefinition"/>.
+    /// first, each paired with the encounter that waits in it (ticket 72). The simulation only ever
+    /// sees the plain <see cref="GateDefinition"/>.
     /// </summary>
     [CreateAssetMenu(menuName = "Hunter System/Gate Definition", fileName = "NewGate")]
     public sealed class GateDefinitionAsset : ScriptableObject
     {
+        /// <summary>One room of a gate (ticket 72): a room piece and who waits in it.</summary>
+        [Serializable]
+        public struct RoomEntry
+        {
+            [Tooltip("The room's shape and checkpoint")] public RoomPieceAsset room;
+            [Tooltip("Who waits in it. Empty for an empty room.")] public EncounterAsset encounter;
+
+            public RoomEntry(RoomPieceAsset room, EncounterAsset encounter = null)
+            {
+                this.room = room;
+                this.encounter = encounter;
+            }
+        }
+
         /// <summary>A raid's boss fight (ticket 29, ADR 0023): crystals that shield the boss, then a final phase of blasts only a shelter is safe from.</summary>
         [Serializable]
         public struct RaidSettings
@@ -36,7 +51,11 @@ namespace HunterSystem.Game
         private string rank = "";
         [SerializeField, TextArea(2, 6), Tooltip("What the gate board says about this gate, written as the guild's notice (ticket 20)")]
         private string intel = "[Guild notice for this gate: " + TextSceneAsset.Unwritten + "]";
-        [SerializeField, Tooltip("In order from the entrance. The same piece may appear more than once.")] private RoomPieceAsset[] rooms = new RoomPieceAsset[0];
+        [SerializeField, Tooltip("In order from the entrance. The same piece or encounter may appear more than once.")] private RoomEntry[] roomEntries = new RoomEntry[0];
+
+        // Before ticket 72 a gate was a list of room pieces that held their own enemies. Only "Hunter System/Split
+        // Rooms Into Encounters" reads this, to turn it into room entries; the content check fails while any are left.
+        [SerializeField, HideInInspector] private RoomPieceAsset[] rooms = new RoomPieceAsset[0];
         [SerializeField, Min(0), Tooltip("Solo: revives at the latest checkpoint before the gate starts again")] private int soloRevives = 3;
         [SerializeField, Min(0.5f), Tooltip("How close a player must come to a checkpoint to reach it, in metres")] private float checkpointRadius = 2f;
         [SerializeField, Min(0f), Tooltip("Co-op: seconds after the whole party is down before everyone returns at the latest checkpoint")] private float wipeDelaySeconds = 3f;
@@ -54,7 +73,10 @@ namespace HunterSystem.Game
         public string DisplayName => displayName;
         public string Rank => rank;
         public string Intel => intel;
-        public IReadOnlyList<RoomPieceAsset> Rooms => rooms;
+        public IReadOnlyList<RoomEntry> Rooms => roomEntries ?? new RoomEntry[0];
+
+        /// <summary>Rooms still listed the pre-ticket-72 way, waiting to be split.</summary>
+        public IReadOnlyList<RoomPieceAsset> LegacyRooms => rooms ?? new RoomPieceAsset[0];
         public IReadOnlyList<ModifierDefinitionAsset> RewardPool => rewardPool;
         public IReadOnlyList<GearDefinitionAsset> GearPool => gearPool;
         public bool IsRaid => raid.isRaid;
@@ -80,10 +102,10 @@ namespace HunterSystem.Game
                     made = elite.ToDefinition(enemies, gear); // not in the content's list: the simulation will refuse it, by name
                 gate.Elites.Add(made);
             }
-            foreach (var room in rooms)
+            foreach (var entry in Rooms)
             {
-                if (room == null) { Debug.LogWarning($"{name}: an empty entry in the rooms list was skipped.", this); continue; }
-                gate.Rooms.Add(room.ToDefinition(enemies));
+                if (entry.room == null) { Debug.LogWarning($"{name}: a room entry with no room piece was skipped.", this); continue; }
+                gate.Rooms.Add(entry.room.ToDefinition(entry.encounter, enemies));
             }
             foreach (var modifier in rewardPool)
             {
@@ -103,7 +125,7 @@ namespace HunterSystem.Game
         {
             var definition = new RaidDefinition
             {
-                Crystal = raid.crystal != null ? RoomPieceAsset.Shared(enemies, raid.crystal) : null,
+                Crystal = raid.crystal != null ? EncounterAsset.Shared(enemies, raid.crystal) : null,
                 PlayersPerCrystal = raid.playersPerCrystal, CrystalRegrowSeconds = raid.crystalRegrowSeconds,
                 ShelterAtHealthPercent = raid.shelterAtHealthPercent, FirstShelterAfterSeconds = raid.firstShelterAfterSeconds,
                 ShelterEverySeconds = raid.shelterEverySeconds, ShelterWindupSeconds = raid.shelterWindupSeconds,
@@ -112,6 +134,33 @@ namespace HunterSystem.Game
             foreach (var p in raid.crystalPlaces ?? new Vector3[0]) definition.CrystalPlaces.Add(new Vec3(p.x, 0f, p.z));
             foreach (var p in raid.shelterPlaces ?? new Vector3[0]) definition.ShelterPlaces.Add(new Vec3(p.x, 0f, p.z));
             return definition;
+        }
+
+        /// <summary>Each encounter place that falls outside the room it is paired with, described for a warning (ticket 72).</summary>
+        public IEnumerable<string> EncounterProblems()
+        {
+            var rooms = Rooms;
+            for (var i = 0; i < rooms.Count; i++)
+            {
+                var entry = rooms[i];
+                if (entry.room == null || entry.encounter == null) continue;
+                foreach (var place in entry.encounter.PlacesOutside(entry.room.Width, entry.room.Length))
+                    yield return $"room {i + 1} ({entry.room.name}): {entry.encounter.name}'s {place} is outside the room ({entry.room.Width:0.#} by {entry.room.Length:0.#} m)";
+            }
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            foreach (var problem in EncounterProblems()) Debug.LogWarning($"{name}: {problem}", this);
+        }
+#endif
+
+        /// <summary>For the split step (ticket 72): the gate's rooms as entries, in place of the old list of pieces.</summary>
+        public void ReplaceLegacyRooms(RoomEntry[] entries)
+        {
+            roomEntries = entries ?? new RoomEntry[0];
+            rooms = new RoomPieceAsset[0];
         }
 
         /// <summary>For editor tooling: adds pieces to the gate's drop list (ticket 61), skipping any already in it.</summary>
@@ -142,12 +191,13 @@ namespace HunterSystem.Game
         }
 
         /// <summary>For editor tooling that creates gates in code.</summary>
-        public void Set(string gateId, string gateName, RoomPieceAsset[] gateRooms, ModifierDefinitionAsset[] reward = null)
+        public void Set(string gateId, string gateName, RoomEntry[] gateRooms, ModifierDefinitionAsset[] reward = null)
         {
             rewardPool = reward ?? new ModifierDefinitionAsset[0];
             id = gateId;
             displayName = gateName;
-            rooms = gateRooms ?? new RoomPieceAsset[0];
+            roomEntries = gateRooms ?? new RoomEntry[0];
+            rooms = new RoomPieceAsset[0];
         }
     }
 }

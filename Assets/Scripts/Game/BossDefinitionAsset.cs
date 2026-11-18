@@ -8,7 +8,7 @@ namespace HunterSystem.Game
     /// <summary>
     /// Authoring asset for a handcrafted boss (ticket 18): its body, its telegraphed attacks, and
     /// its enrage. The simulation sees a plain <see cref="EnemyDefinition"/> with
-    /// <see cref="EnemyDefinition.Boss"/> set. A boss is placed in a gate by a room piece.
+    /// <see cref="EnemyDefinition.Boss"/> set. A boss is placed in a gate by an encounter.
     /// </summary>
     [CreateAssetMenu(menuName = "Hunter System/Boss Definition", fileName = "NewBoss")]
     public sealed class BossDefinitionAsset : ScriptableObject
@@ -79,7 +79,7 @@ namespace HunterSystem.Game
             foreach (var add in enrageAdds)
             {
                 if (add.enemy == null) { Debug.LogWarning($"{name}: an add with no enemy was skipped.", this); continue; }
-                boss.EnrageAdds.Add(new RoomSpawn(RoomPieceAsset.Shared(enemies, add.enemy), new Vec3(add.offset.x, 0f, add.offset.z)));
+                boss.EnrageAdds.Add(new RoomSpawn(EncounterAsset.Shared(enemies, add.enemy), new Vec3(add.offset.x, 0f, add.offset.z)));
             }
             return new EnemyDefinition
             {

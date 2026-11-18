@@ -40,7 +40,7 @@ namespace HunterSystem.Game
             var elite = new EliteDefinition
             {
                 Id = id, Name = displayName,
-                BasedOn = basedOn != null ? RoomPieceAsset.Shared(enemies, basedOn) : null,
+                BasedOn = basedOn != null ? EncounterAsset.Shared(enemies, basedOn) : null,
                 HealthPercent = healthPercent, DamagePercent = damagePercent, SizePercent = sizePercent, BonusXp = bonusXp,
                 AuraR = auraColor.r, AuraG = auraColor.g, AuraB = auraColor.b,
             };
