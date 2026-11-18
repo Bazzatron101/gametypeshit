@@ -1,10 +1,10 @@
-# 70: Beast boss
+# 70: Thornwood hollow boss
 
-**What to build:** A boss for the Beasts race, like the Goblin Warlord is for goblins, at the end of a Beast gate. Suggested in triage: a great alpha wolf that calls in its pack. Split from ticket 62.
+**What to build:** Thornwood hollow's own boss, a Beast, like the Goblin Warlord is the Goblin Warren's. Each gate has its own boss (ticket 94); Herd grounds' Beast boss is ticket 105. Suggested in triage: a great alpha wolf that calls in its pack. Split from ticket 62.
 
 **Blocked by:** 69: Beast gates
 
-**Status:** needs-triage
+**Status:** needs-info (the developer designs this boss's move set)
 
 - [ ] The boss is data (`BossDefinition`), with telegraphed attacks and an enrage, like the Warlord (ticket 18)
 - [ ] It ends the Beast gate and gives the clear reward
@@ -15,3 +15,9 @@
 ## Notes
 
 **To settle in triage:** its name, its attacks (for example a pounce, a howl that calls wolves, a sweeping claw), and its enrage.
+
+## Comments
+
+**2026-11-18 (developer, recorded by agent):** **Each gate gets its own unique boss** (ticket 94). So this is the boss of one Beast gate, not of the whole race. Suggested: Thornwood hollow, the first one players meet; Herd grounds gets a different Beast boss later.
+
+**2026-11-18 (developer, triage):** - **The boss's move set is the developer's to design,** so that bosses don't all play the same. An agent drafted a roster from the existing sweep, slam and charge; the developer turned it down for that reason. Once the moves are written here, the ticket is ready for an agent. Moves the simulation can't do yet (it has sweep, slam and charge, plus an enrage with adds) need new attack kinds, which the ticket then builds.
