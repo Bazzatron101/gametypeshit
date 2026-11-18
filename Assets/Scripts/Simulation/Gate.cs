@@ -68,6 +68,19 @@ namespace HunterSystem.Simulation
         /// <summary>The clear reward: each player present draws one they do not have yet (spec: a fixed pool, random draw, no repeats until it is all owned).</summary>
         public List<LootDefinition> RewardPool { get; } = new List<LootDefinition>();
 
+        /// <summary>
+        /// The elites that may turn up here (ticket 68). When a room fills, each ordinary spawn of an enemy one of these
+        /// is based on has <see cref="EliteChancePercent"/> chance of being that elite instead, until
+        /// <see cref="MaxElites"/> have appeared in the attempt. Each must be in the game's elite list.
+        /// </summary>
+        public List<EliteDefinition> Elites { get; } = new List<EliteDefinition>();
+
+        /// <summary>The chance, 0 to 100, that a spawn with an elite version here is the elite.</summary>
+        public int EliteChancePercent { get; set; }
+
+        /// <summary>How many elites can appear in one attempt at the gate (rooms that start over give theirs back).</summary>
+        public int MaxElites { get; set; } = 1;
+
         /// <summary>True when some room holds a boss: then defeating the bosses is what clears the gate.</summary>
         public bool HasBoss
         {

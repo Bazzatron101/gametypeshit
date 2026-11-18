@@ -79,6 +79,15 @@ namespace HunterSystem.Game
                 _spawned.Add(_runner.SpawnEnemy(definition, point, enemyMaterial));
         }
 
+        /// <summary>Spawns one elite (ticket 68) from the game's content a few metres in front of the player.</summary>
+        public EnemyView SpawnElite(EliteDefinitionAsset elite)
+        {
+            var point = ArenaLayout.Ring(PlayerPosition(), 1, spawnRadius).First();
+            var view = _runner.SpawnElite(elite, point, enemyMaterial);
+            if (view != null) _spawned.Add(view);
+            return view;
+        }
+
         /// <summary>Removes every enemy in the arena, placed or spawned.</summary>
         public void ClearEnemies()
         {
@@ -179,6 +188,11 @@ namespace HunterSystem.Game
                 foreach (var count in SpawnCounts)
                     if (GUILayout.Button($"+{count}")) SpawnRing(enemy, count);
                 GUILayout.EndHorizontal();
+            }
+            foreach (var elite in Content.Elites) // ticket 68
+            {
+                if (elite == null) continue;
+                if (GUILayout.Button($"Elite: {elite.DisplayName}")) SpawnElite(elite);
             }
             if (GUILayout.Button("Clear all enemies")) ClearEnemies();
 

@@ -58,6 +58,12 @@ namespace HunterSystem.Simulation
         /// A hit while it casts interrupts the cast.
         /// </summary>
         public SupportDefinition Support { get; set; }
+
+        /// <summary>
+        /// Set when this is an elite (ticket 68): the named, tougher version of another enemy. Its numbers above are
+        /// already the elite's (see <see cref="EliteDefinition.Enemy"/>); this says which elite, for its look, name and loot.
+        /// </summary>
+        public EliteDefinition Elite { get; set; }
     }
 
     /// <summary>How a support enemy keeps back, and what its cast does (ticket 67).</summary>

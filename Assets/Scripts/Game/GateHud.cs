@@ -133,7 +133,12 @@ namespace HunterSystem.Game
                     case ReturnedToHub home:
                         if (!_rewardShown) Notify(home.Cleared ? "Back in the hub." : "You left the gate. Back in the hub.");
                         break;
-                    case GateRewardGranted r when r.Player == me:
+                    case GateRewardGranted spoils when spoils.Player == me && spoils.Source.HasValue && spoils.Reward != null: // an elite's loot (ticket 68)
+                        Notify(spoils.IsDuplicate ? $"Elite's spoils: a duplicate {spoils.Reward.Name}, to sell at a store."
+                            : spoils.Gear != null ? $"Elite's spoils: {spoils.Gear.Name} ({spoils.Gear.Rarity} {GearPanel.SlotName(spoils.Gear.Slot)}). Press I to see your gear."
+                            : $"Elite's spoils: {spoils.Reward.Name}, kept on your hunter.");
+                        break;
+                    case GateRewardGranted r when r.Player == me && !r.Source.HasValue:
                         Notify(r.Reward == null ? $"{_gateName} cleared."
                             : r.IsDuplicate ? $"{_gateName} cleared.  A duplicate {r.Reward.Name}: sell it at a store, such as the {CheapestStoreName()} in the hub."
                             : r.Gear != null ? $"{_gateName} cleared.  Reward: {r.Gear.Name} ({r.Gear.Rarity} {GearPanel.SlotName(r.Gear.Slot)}). Press I to see your gear."

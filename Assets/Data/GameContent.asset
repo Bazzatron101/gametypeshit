@@ -306,6 +306,10 @@ MonoBehaviour:
   races:
   - {fileID: 11400000, guid: c8370232652543b4a6fb687a5cfd59f6, type: 2}
   - {fileID: 11400000, guid: c05299387e8846eaa1f378243bdb9454, type: 2}
+  elites:
+  - {fileID: 11400000, guid: 9a07e00cbdcb4425ac2c739962e5787b, type: 2}
+  - {fileID: 11400000, guid: 723b5f3235264976b49f3af82f904dce, type: 2}
+  - {fileID: 11400000, guid: 7fa6a195fe75467184ceea9196b57bb2, type: 2}
   gates:
   - {fileID: 11400000, guid: d5eca38938261a44dbd68e555dfdd752, type: 2}
   - {fileID: 11400000, guid: 80328a60c46581d44968c1af6689f3ef, type: 2}

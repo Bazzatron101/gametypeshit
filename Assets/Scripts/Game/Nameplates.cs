@@ -18,6 +18,10 @@ namespace HunterSystem.Game
         private SimulationRunner _runner;
         private GUIStyle _style, _shadow;
         private readonly List<(PlayerId id, string name)> _shown = new List<(PlayerId, string)>();
+        private readonly List<(EnemyId id, string name)> _elites = new List<(EnemyId, string)>();
+
+        /// <summary>The elites' names drawn last frame (ticket 68, for tests).</summary>
+        public IReadOnlyList<(EnemyId id, string name)> ShownElites => _elites;
 
         /// <summary>The names drawn last frame, by player (for tests).</summary>
         public IReadOnlyList<(PlayerId id, string name)> Shown => _shown;
@@ -41,16 +45,29 @@ namespace HunterSystem.Game
             }
         }
 
+        /// <summary>Ticket 68: every elite still standing shows its name, such as "Grimfang, Pack Leader". Ordinary enemies show none.</summary>
+        public static IEnumerable<(EnemyId id, string name)> Elites(SimulationWorld world)
+        {
+            if (world == null) yield break;
+            foreach (var id in world.EnemyIds)
+            {
+                var enemy = world.GetEnemy(id);
+                if (enemy.IsElite && !enemy.IsDefeated) yield return (id, enemy.Definition.Name);
+            }
+        }
+
         private void LateUpdate()
         {
             _shown.Clear();
+            _elites.Clear();
             if (_runner == null || _runner.World == null) return;
             _shown.AddRange(Whose(_runner.World, _runner.MyPlayerId));
+            _elites.AddRange(Elites(_runner.World));
         }
 
         private void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || _shown.Count == 0) return;
+            if (Event.current.type != EventType.Repaint || (_shown.Count == 0 && _elites.Count == 0)) return;
             var camera = Camera.main;
             if (camera == null) return;
             EnsureStyles();
@@ -72,6 +89,22 @@ namespace HunterSystem.Game
                 GUI.Label(new Rect(rect.x + 1, rect.y + 1, rect.width, rect.height), name, _shadow);
                 var colour = CharacterLooks.Colour(state.Look);
                 GUI.color = new Color(Mathf.Lerp(colour.r, 1f, 0.6f), Mathf.Lerp(colour.g, 1f, 0.6f), Mathf.Lerp(colour.b, 1f, 0.6f), alpha);
+                GUI.Label(rect, name, _style);
+            }
+            foreach (var (id, name) in _elites)
+            {
+                if (!_runner.World.HasEnemy(id)) continue;
+                var enemy = _runner.World.GetEnemy(id);
+                var head = _runner.GetRenderPosition(id) + Vector3.up * (enemy.Definition.Height + 0.9f);
+                var screen = camera.WorldToScreenPoint(head);
+                if (screen.z <= 0f || screen.z > HiddenAfterMetres) continue;
+                var alpha = Mathf.Clamp01(1f - (screen.z - FullUntilMetres) / (HiddenAfterMetres - FullUntilMetres));
+                var size = _style.CalcSize(new GUIContent(name));
+                var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y, size.x, size.y);
+                GUI.color = new Color(0f, 0f, 0f, alpha * 0.8f);
+                GUI.Label(new Rect(rect.x + 1, rect.y + 1, rect.width, rect.height), name, _shadow);
+                var colour = EliteDefinitionAsset.AuraColorOf(enemy.Definition.Elite);
+                GUI.color = new Color(colour.r, colour.g, colour.b, alpha);
                 GUI.Label(rect, name, _style);
             }
             GUI.color = previous;

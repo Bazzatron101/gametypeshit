@@ -25,6 +25,9 @@ namespace HunterSystem.Game
         private int _windupLandsAtTick;
         private bool _bound;
         private bool _raceShown;
+        private bool _eliteShown;
+        private Renderer _aura; // ticket 68: an elite's ring of colour round its feet
+        private Color _auraColor;
         private Transform _aimLine; // ticket 64: a ranged enemy's line of fire while it draws
         private Renderer _plate; // ticket 66: a guarded enemy's armoured front, gone while the guard is broken
         [SerializeField, Tooltip("Ticket 67: a support enemy glows this colour while it casts")] private Color castColor = new Color(0.45f, 1f, 0.55f);
@@ -98,6 +101,14 @@ namespace HunterSystem.Game
             if (body == null) return;
             var state = _runner.World.GetEnemy(Id);
             if (!_raceShown) ShowRace(state.Definition.Race);
+            if (!_eliteShown) ShowElite(state.Definition.Elite);
+            if (_aura != null)
+            {
+                _aura.gameObject.SetActive(body.gameObject.activeSelf);
+                var glow = new MaterialPropertyBlock();
+                glow.SetColor(BaseColorId, Color.Lerp(_auraColor, Color.white, 0.25f + 0.25f * Mathf.Sin(Time.time * 4f)));
+                _aura.SetPropertyBlock(glow);
+            }
             ShowAim(state);
             ShowGuard(state);
             if (!body.gameObject.activeSelf && _runner.World.GetEnemy(Id).Health > 0) body.gameObject.SetActive(true); // a raid crystal grown back (ticket 29)
@@ -200,6 +211,36 @@ namespace HunterSystem.Game
             _bodyScale = Vector3.Scale(_bodyScale, new Vector3(race.BodyWidth, race.BodyHeight, race.BodyLength));
             body.transform.localScale = _bodyScale;
         }
+
+        /// <summary>
+        /// Ticket 68: an elite is drawn bigger (its body grows from the feet up) and stands in a pulsing ring of its aura
+        /// colour. Placeholder look, made from primitives. Its name is drawn by <see cref="Nameplates"/>. Once, when first drawn.
+        /// </summary>
+        private void ShowElite(EliteDefinition elite)
+        {
+            _eliteShown = true;
+            if (elite == null) return;
+            var size = elite.SizePercent / 100f;
+            _bodyScale *= size;
+            body.transform.localScale = _bodyScale;
+            body.transform.localPosition = new Vector3(body.transform.localPosition.x, body.transform.localPosition.y * size, body.transform.localPosition.z);
+            _auraColor = EliteDefinitionAsset.AuraColorOf(elite);
+            var ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            ring.name = "Elite Aura (placeholder)";
+            Destroy(ring.GetComponent<Collider>());
+            ring.transform.SetParent(transform, false);
+            ring.transform.localPosition = new Vector3(0f, 0.03f, 0f);
+            var across = 2f * Mathf.Max(_bodyScale.x, _bodyScale.z); // a little wider than the (race-shaped, grown) body
+            ring.transform.localScale = new Vector3(across, 0.02f, across);
+            _aura = ring.GetComponent<Renderer>();
+            _aura.sharedMaterial = body.sharedMaterial;
+        }
+
+        /// <summary>Whether its elite aura is drawn now (for tests): false for an ordinary enemy, or a defeated elite.</summary>
+        public bool ShowsEliteAura => _aura != null && _aura.gameObject.activeSelf;
+
+        /// <summary>Its body's drawn size (for tests).</summary>
+        public Vector3 BodyScale => _bodyScale;
 
         /// <summary>The colour its race gives it, once drawn; null for no race (for tests).</summary>
         public Color? RaceTint => _raceTint;

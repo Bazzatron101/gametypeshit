@@ -292,6 +292,7 @@ namespace HunterSystem.Simulation
             w.Write(d.XpReward);
             w.Write(d.Height);
             WriteRace(w, d.Race);
+            WriteNullable(w, d.Elite?.Id); // ticket 68: which elite, by id; its numbers are the ones above
             w.Write(d.Ranged != null);
             if (d.Ranged != null)
             {
@@ -676,7 +677,7 @@ namespace HunterSystem.Simulation
         }
 
         /// <param name="addsToResolve">A boss's adds name entries of the definitions table, which may come later; they are filled in once the table is read.</param>
-        private static EnemyDefinition ReadEnemyDefinition(BinaryReader r, List<(BossDefinition, int, Vec3)> addsToResolve)
+        private EnemyDefinition ReadEnemyDefinition(BinaryReader r, List<(BossDefinition, int, Vec3)> addsToResolve)
         {
             var d = new EnemyDefinition
             {
@@ -692,6 +693,9 @@ namespace HunterSystem.Simulation
                 Height = r.ReadSingle(),
                 Race = ReadRace(r),
             };
+            var eliteId = ReadNullable(r);
+            if (eliteId != null)
+                d.Elite = EliteById(eliteId) ?? throw new FormatException($"The snapshot names elite '{eliteId}', which this world does not have.");
             if (r.ReadBoolean())
             {
                 d.Ranged = new RangedAttackDefinition

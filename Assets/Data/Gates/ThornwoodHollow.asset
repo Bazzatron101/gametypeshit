@@ -46,3 +46,8 @@ MonoBehaviour:
     shelterRadius: 0
     shelterDamagePercent: 0
     shelterPlaces: []
+  elites:
+  - {fileID: 11400000, guid: 723b5f3235264976b49f3af82f904dce, type: 2}
+  - {fileID: 11400000, guid: 7fa6a195fe75467184ceea9196b57bb2, type: 2}
+  eliteChancePercent: 15
+  maxElites: 1

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace HunterSystem.Simulation
 {
@@ -68,14 +69,16 @@ namespace HunterSystem.Simulation
         private void IndexLootAndValidateShops()
         {
             _lootById = new Dictionary<string, LootDefinition>(StringComparer.Ordinal);
-            foreach (var gate in _config.Gates ?? Array.Empty<GateDefinition>())
-            foreach (var item in gate.RewardPool)
+            var pools = (_config.Gates ?? Array.Empty<GateDefinition>()).Select(g => (IEnumerable<LootDefinition>)g.RewardPool)
+                .Concat((_config.Elites ?? Array.Empty<EliteDefinition>()).Where(e => e != null).Select(e => (IEnumerable<LootDefinition>)e.Loot)); // and elites' drops (ticket 68)
+            foreach (var pool in pools)
+            foreach (var item in pool)
             {
                 if (item == null || string.IsNullOrEmpty(item.Id)) continue; // the gate checks its own pool
                 if (item.SellValue < 1) throw new ArgumentException($"Item '{item.Id}': SellValue must be at least 1.", nameof(_config));
                 // Saves and snapshots name a duplicate by id, so one id must mean one item everywhere.
                 if (_lootById.TryGetValue(item.Id, out var seen) && (seen.SellValue != item.SellValue || seen.Name != item.Name))
-                    throw new ArgumentException($"Item '{item.Id}' is in two gates' pools with different names or sell values.", nameof(_config));
+                    throw new ArgumentException($"Item '{item.Id}' is in two pools (gates' or elites') with different names or sell values.", nameof(_config));
                 if (seen == null) _lootById[item.Id] = item;
             }
 

@@ -73,6 +73,10 @@ namespace HunterSystem.Simulation
             foreach (var gear in gate.RewardPool.OfType<GearDefinition>())
                 if (!_gearById.TryGetValue(gear.Id ?? "", out var known) || known != gear)
                     throw new ArgumentException($"Gate '{gate.Id}' drops gear '{gear.Id}', which is not in the game's gear list.", nameof(_config));
+            foreach (var elite in _config.Elites ?? Array.Empty<EliteDefinition>())
+            foreach (var gear in elite?.Loot.OfType<GearDefinition>() ?? Enumerable.Empty<GearDefinition>())
+                if (!_gearById.TryGetValue(gear.Id ?? "", out var known) || known != gear)
+                    throw new ArgumentException($"Elite '{elite.Id}' drops gear '{gear.Id}', which is not in the game's gear list.", nameof(_config));
         }
 
         /// <summary>A piece of gear by id, or null if the game has none by that id.</summary>

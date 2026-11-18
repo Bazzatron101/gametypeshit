@@ -121,5 +121,27 @@ namespace HunterSystem.Tests
 
             Assert.That(_runner.World.Projectiles.Count, Is.EqualTo(3), "Fire Bolt from slot 6, split three ways");
         }
+
+        [UnityTest]
+        public IEnumerator AnEliteIsBiggerWithAnAuraAndItsNameOverItsHead()
+        {
+            var wolfAsset = _runner.Content.Enemies.Single(e => e.name == "DireWolf");
+            var grimfang = _runner.Content.Elites.Single(e => e.Id == "grimfang");
+            var p = Player.Position;
+            var wolf = _runner.SpawnEnemy(wolfAsset, new Vector3(p.X - 6f, 0f, p.Z + 8f), null);
+            var elite = _panel.SpawnElite(grimfang);
+            Assert.That(elite, Is.Not.Null, "the arena can spawn every elite in the content");
+            var plates = _runner.GetComponent<Nameplates>();
+            yield return Until(() => elite.ShowsEliteAura && plates.ShownElites.Count > 0);
+
+            Assert.That(elite.ShowsEliteAura, Is.True, "an elite stands in its aura");
+            Assert.That(wolf.ShowsEliteAura, Is.False, "an ordinary wolf has none");
+            Assert.That(elite.BodyScale.y, Is.EqualTo(wolf.BodyScale.y * 1.4f).Within(1e-3f), "140% of the wolf");
+            Assert.That(plates.ShownElites.Select(n => n.name), Is.EqualTo(new[] { "Grimfang, Pack Leader" }), "only the elite has a nameplate");
+
+            _runner.World.DespawnEnemy(elite.Id);
+            yield return Until(() => plates.ShownElites.Count == 0);
+            Assert.That(plates.ShownElites, Is.Empty);
+        }
     }
 }

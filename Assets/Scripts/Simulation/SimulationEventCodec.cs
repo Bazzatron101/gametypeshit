@@ -194,6 +194,8 @@ namespace HunterSystem.Simulation
                         default: throw new NotSupportedException($"No encoding for a {g.Reward.GetType().Name} reward.");
                     }
                     w.Write(g.IsDuplicate);
+                    w.Write(g.Source.HasValue);
+                    if (g.Source.HasValue) w.Write(g.Source.Value.Value);
                     break;
                 case ItemSold x:
                     Head(w, Code.ItemSold, e); w.Write(x.Player.Value); SimulationWorld.WriteNullable(w, x.ItemId);
@@ -381,7 +383,8 @@ namespace HunterSystem.Simulation
                         GearReward => GearById(config, r.ReadString()),
                         _ => throw new FormatException("Unknown kind of reward."),
                     };
-                    return new GateRewardGranted(tick, player, reward, r.ReadBoolean());
+                    var duplicate = r.ReadBoolean();
+                    return new GateRewardGranted(tick, player, reward, duplicate, r.ReadBoolean() ? Enemy() : (EnemyId?)null);
                 }
                 case Code.ItemSold:
                 {

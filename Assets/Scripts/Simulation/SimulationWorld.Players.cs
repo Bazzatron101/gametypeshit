@@ -179,6 +179,7 @@ namespace HunterSystem.Simulation
                 if (enemy.Definition.Boss != null) StopBoss(enemy);
                 _events.Add(new EnemyDefeated(tick, enemy.Id, attacker.Id));
                 AwardXp(enemy, tick);
+                DropEliteLoot(enemy, tick); // ticket 68
             }
             return amount;
         }

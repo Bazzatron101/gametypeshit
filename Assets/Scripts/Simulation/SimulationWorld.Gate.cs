@@ -37,6 +37,9 @@ namespace HunterSystem.Simulation
             public RoomState[] Rooms;
             public List<EnemyId>[] RoomEnemies;
 
+            /// <summary>Per room: how many elites it brought out (ticket 68). Zeroed when the room starts over.</summary>
+            public int[] RoomElites;
+
             /// <summary>Per room: the tick its defeated enemies are removed from the world (0: nothing to remove).</summary>
             public int[] RoomTidyAtTick;
             public bool[] CheckpointActivated;
@@ -99,6 +102,7 @@ namespace HunterSystem.Simulation
                 Layout = layout,
                 Rooms = new RoomState[definition.Rooms.Count],
                 RoomEnemies = definition.Rooms.Select(_ => new List<EnemyId>()).ToArray(),
+                RoomElites = new int[definition.Rooms.Count],
                 RoomTidyAtTick = new int[definition.Rooms.Count],
                 CheckpointActivated = new bool[layout.Checkpoints.Count],
             };
@@ -207,30 +211,38 @@ namespace HunterSystem.Simulation
             foreach (var player in _players)
             {
                 if (player.Away) continue;
-                var usable = pool.Where(item => !(item is GearDefinition g) || g.UsableBy(player.Class?.Id)).ToList();
-                var nothingForThem = usable.Count == 0; // only other classes' weapons: one of them, to sell
-                if (nothingForThem) usable = pool.ToList();
-                var candidates = nothingForThem ? new List<LootDefinition>() : usable.Where(item => !Owns(player, item)).ToList();
-                var duplicate = candidates.Count == 0;
-                if (duplicate) candidates = usable;
-                var luck = DropLuck(player);
-                var reward = WeightedPick(candidates, item => _config.RarityOdds.WeightOf(item is GearDefinition g ? g.Rarity : Rarity.Common, rankSteps, luck),
-                    Mix((uint)tick, (uint)player.Id.Value, (uint)_gate.Attempt));
-                if (duplicate)
-                {
-                    player.Duplicates.Add(reward);
-                }
-                else if (reward is GearDefinition gear)
-                {
-                    GainGear(player, gear, tick);
-                }
-                else if (reward is ModifierDefinition modifier)
-                {
-                    player.Modifiers.Add(modifier);
-                    _events.Add(new ModifierGranted(tick, player.Id, modifier));
-                }
-                _events.Add(new GateRewardGranted(tick, player.Id, reward, duplicate));
+                GrantDraw(player, pool, rankSteps, Mix((uint)tick, (uint)player.Id.Value, (uint)_gate.Attempt), tick, null);
             }
+        }
+
+        /// <summary>
+        /// One draw from <paramref name="pool"/> for <paramref name="player"/>, by the rules of the clear reward above, from the
+        /// fixed number <paramref name="roll"/>. <paramref name="source"/> is the elite that dropped it (ticket 68), or null for the clear.
+        /// </summary>
+        private void GrantDraw(Player player, IReadOnlyList<LootDefinition> pool, int rankSteps, uint roll, int tick, EnemyId? source)
+        {
+            var usable = pool.Where(item => !(item is GearDefinition g) || g.UsableBy(player.Class?.Id)).ToList();
+            var nothingForThem = usable.Count == 0; // only other classes' weapons: one of them, to sell
+            if (nothingForThem) usable = pool.ToList();
+            var candidates = nothingForThem ? new List<LootDefinition>() : usable.Where(item => !Owns(player, item)).ToList();
+            var duplicate = candidates.Count == 0;
+            if (duplicate) candidates = usable;
+            var luck = DropLuck(player);
+            var reward = WeightedPick(candidates, item => _config.RarityOdds.WeightOf(item is GearDefinition g ? g.Rarity : Rarity.Common, rankSteps, luck), roll);
+            if (duplicate)
+            {
+                player.Duplicates.Add(reward);
+            }
+            else if (reward is GearDefinition gear)
+            {
+                GainGear(player, gear, tick);
+            }
+            else if (reward is ModifierDefinition modifier)
+            {
+                player.Modifiers.Add(modifier);
+                _events.Add(new ModifierGranted(tick, player.Id, modifier));
+            }
+            _events.Add(new GateRewardGranted(tick, player.Id, reward, duplicate, source));
         }
 
         /// <summary>
@@ -380,6 +392,7 @@ namespace HunterSystem.Simulation
                 foreach (var enemy in run.RoomEnemies[room])
                     if (HasEnemy(enemy)) DespawnEnemy(enemy);
                 run.RoomEnemies[room].Clear();
+                run.RoomElites[room] = 0; // its elites (ticket 68) may come again, or not
                 run.RoomTidyAtTick[room] = 0;
                 run.Rooms[room] = run.Definition.Rooms[room].Spawns.Count == 0 ? RoomState.Cleared : RoomState.NotEntered;
                 if (run.Raid != null && run.Raid.Room == room) run.Raid.Reset(); // the raid starts over with its room
@@ -440,8 +453,13 @@ namespace HunterSystem.Simulation
                     var centre = layout.Rooms[room].Centre;
                     var tier = CurrentPartyTier();
                     var floor = layout.Rooms[room];
+                    var index = 0;
                     foreach (var (spawn, offset) in Scaled(_gate.Definition.Rooms[room].Spawns, tier))
-                        _gate.RoomEnemies[room].Add(SpawnEnemy(spawn.Enemy, floor.Nearest(centre + offset), tier)); // in this room, not the next
+                    {
+                        var elite = RollElite(spawn.Enemy, room, index++, tick); // ticket 68: now and then, the named version
+                        if (elite != null) _gate.RoomElites[room]++;
+                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, floor.Nearest(centre + offset), tier)); // in this room, not the next
+                    }
                     _gate.Rooms[room] = RoomState.Entered;
                     _events.Add(new RoomEntered(tick, room));
                     if (_gate.Raid != null && _gate.Raid.Room == room) StartRaid(tick, tier);
@@ -573,6 +591,7 @@ namespace HunterSystem.Simulation
             {
                 w.Write((byte)_gate.Rooms[room]);
                 w.Write(_gate.RoomTidyAtTick[room]);
+                w.Write(_gate.RoomElites[room]);
                 WriteIds(w, _gate.RoomEnemies[room].Select(e => e.Value));
             }
             w.Write(_gate.CheckpointActivated.Length);
@@ -617,12 +636,14 @@ namespace HunterSystem.Simulation
             run.Rooms = new RoomState[rooms];
             run.RoomEnemies = new List<EnemyId>[rooms];
             run.RoomTidyAtTick = new int[rooms];
+            run.RoomElites = new int[rooms];
             for (var room = 0; room < rooms; room++)
             {
                 var state = r.ReadByte();
                 if (state > (byte)RoomState.Cleared) throw new FormatException("Unknown room state.");
                 run.Rooms[room] = (RoomState)state;
                 run.RoomTidyAtTick[room] = r.ReadInt32();
+                run.RoomElites[room] = r.ReadInt32();
                 run.RoomEnemies[room] = ReadIds(r).Select(e => new EnemyId(e)).ToList();
             }
             var checkpoints = ReadCount(r);

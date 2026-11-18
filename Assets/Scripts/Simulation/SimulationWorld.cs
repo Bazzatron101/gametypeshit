@@ -69,6 +69,7 @@ namespace HunterSystem.Simulation
             ValidateSpecialties();
             IndexLootAndValidateShops();
             IndexAndValidateGear();
+            ValidateElites(config); // first: the enemy checks below build each elite's enemy
             ValidateEnemies(config);
             TickDelta = 1f / config.TickRate;
             _attacks = new ResolvedAttack[AttackKindCount];
@@ -264,6 +265,8 @@ namespace HunterSystem.Simulation
                 foreach (var room in gate.Rooms)
                     foreach (var spawn in room.Spawns)
                         Check(spawn.Enemy);
+            foreach (var elite in config.Elites ?? Array.Empty<EliteDefinition>())
+                if (elite?.BasedOn != null && elite.BasedOn.Boss == null) Check(elite.Enemy); // ticket 68: it fights as its base does
         }
 
         public EnemyState GetEnemy(EnemyId id)

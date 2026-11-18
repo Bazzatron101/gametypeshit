@@ -96,6 +96,46 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void EveryEliteIsListedBasedOnAListedEnemyAndLabelledAI()
+        {
+            var content = Content();
+
+            Assert.That(All<EliteDefinitionAsset>(), Is.SubsetOf(content.Elites), "ticket 68: every elite is in the content list");
+            Assert.That(content.Elites, Is.Unique.And.All.Not.Null);
+            Assert.That(content.Elites.Select(e => e.Id), Is.Unique.And.All.Not.Empty);
+            Assert.That(content.Elites.Select(e => e.Id), Is.SupersetOf(new[] { "grimfang", "bonecruncher", "snagtooth" }));
+            foreach (var elite in content.Elites)
+            {
+                Assert.That(content.Enemies, Has.Member(elite.BasedOn), $"{elite.name}: based on an enemy in the content list");
+                Assert.That(elite.DisplayName, Is.Not.Empty, elite.name);
+                Assert.That(AssetDatabase.GetLabels(elite), Has.Member("AI"), $"{elite.name}: its look is a placeholder (label it AI)");
+            }
+            foreach (var gate in content.Gates)
+            foreach (var elite in gate.Elites)
+                Assert.That(content.Elites, Has.Member(elite), $"{gate.name} names an elite missing from the content list");
+
+            var world = WorldFromContent(content);
+            foreach (var elite in content.Elites)
+            {
+                var definition = world.EliteById(elite.Id);
+                Assert.That(definition, Is.Not.Null, elite.name);
+                Assert.DoesNotThrow(() => world.SpawnEnemy(definition.Enemy, Vec3.Zero), elite.name);
+                foreach (var item in definition.Loot)
+                    Assert.That(world.LootById(item.Id), Is.Not.Null, $"{elite.name}: {item.Id} sells like any drop");
+            }
+        }
+
+        [Test]
+        public void ThornwoodHollowHasGoblinElitesNowAndThen()
+        {
+            var thornwood = Content().Gates.Single(g => g.Id == "thornwood-hollow");
+
+            Assert.That(thornwood.Elites.Select(e => e.Id), Is.EquivalentTo(new[] { "bonecruncher", "snagtooth" }));
+            Assert.That(thornwood.EliteChancePercent, Is.InRange(1, 50));
+            Assert.That(thornwood.MaxElites, Is.EqualTo(1));
+        }
+
+        [Test]
         public void GoblinsTakeExtraHolyAndBeastsExtraFire()
         {
             var races = Content().Races.ToDictionary(r => r.Id, r => r.ToDefinition());

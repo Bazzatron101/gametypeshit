@@ -117,6 +117,12 @@ namespace HunterSystem.Simulation
             return null;
         }
 
+        /// <summary>
+        /// Every elite in the game (ticket 68). Snapshots name elites by id, so host and clients must hold the same list;
+        /// gates name theirs from it.
+        /// </summary>
+        public IReadOnlyList<EliteDefinition> Elites { get; set; } = Array.Empty<EliteDefinition>();
+
         /// <summary>Every gate in the game. Like skills, gates are named by id in snapshots, so host and clients must hold the same list.</summary>
         public IReadOnlyList<GateDefinition> Gates { get; set; } = Array.Empty<GateDefinition>();
 

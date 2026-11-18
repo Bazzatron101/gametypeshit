@@ -21,6 +21,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
         [SerializeField] private EnemyDefinitionAsset[] enemies = new EnemyDefinitionAsset[0];
         [SerializeField, Tooltip("Every enemy race (ticket 63); enemy and boss assets name theirs")] private RaceAsset[] races = new RaceAsset[0];
+        [SerializeField, Tooltip("Every elite (ticket 68): named, tougher versions of enemies; gates name theirs from here")] private EliteDefinitionAsset[] elites = new EliteDefinitionAsset[0];
         [SerializeField, Tooltip("Every gate, each a chain of room pieces from the kit")] private GateDefinitionAsset[] gates = new GateDefinitionAsset[0];
         [SerializeField, Tooltip("Every boss; room pieces place them in gates")] private BossDefinitionAsset[] bosses = new BossDefinitionAsset[0];
         [SerializeField, Tooltip("The hub the party gathers in between gates (used by scenes that ask for it)")] private HubAsset hub;
@@ -94,6 +95,7 @@ namespace HunterSystem.Game
         public IReadOnlyList<EnemyDefinitionAsset> Enemies => enemies;
         public IReadOnlyList<RaceAsset> Races => races ?? new RaceAsset[0];
         public IReadOnlyList<GateDefinitionAsset> Gates => gates;
+        public IReadOnlyList<EliteDefinitionAsset> Elites => elites ?? new EliteDefinitionAsset[0];
         public IReadOnlyList<BossDefinitionAsset> Bosses => bosses;
         public HubAsset Hub => hub;
         public IReadOnlyList<TextSceneAsset> Scenes => scenes;
@@ -141,11 +143,22 @@ namespace HunterSystem.Game
 
             // One simulation definition per enemy asset across all gates, so snapshots write each once.
             var enemyDefinitions = new Dictionary<ScriptableObject, EnemyDefinition>();
+
+            // Elites (ticket 68) share those enemy definitions, so a gate's goblin and an elite's base goblin are one enemy.
+            var eliteDefinitions = new Dictionary<EliteDefinitionAsset, EliteDefinition>();
+            var eliteList = new List<EliteDefinition>();
+            foreach (var asset in elites ?? new EliteDefinitionAsset[0])
+            {
+                if (asset == null) { Debug.LogWarning($"{name}: an empty entry in the elites list was skipped.", this); continue; }
+                eliteList.Add(eliteDefinitions[asset] = asset.ToDefinition(enemyDefinitions, gearDefinitions));
+            }
+            config.Elites = eliteList.ToArray();
+
             var gateList = new List<GateDefinition>();
             foreach (var asset in gates)
             {
                 if (asset == null) { Debug.LogWarning($"{name}: an empty entry in the gates list was skipped.", this); continue; }
-                gateList.Add(asset.ToDefinition(enemyDefinitions, gearDefinitions));
+                gateList.Add(asset.ToDefinition(enemyDefinitions, gearDefinitions, eliteDefinitions));
             }
             config.Gates = gateList.ToArray();
             config.Hub = hub != null ? hub.ToDefinition() : null;
@@ -167,6 +180,9 @@ namespace HunterSystem.Game
             }
             config.Shops = shopList.ToArray();
         }
+
+        /// <summary>For editor tooling: the elite list (ticket 68).</summary>
+        public void SetElites(EliteDefinitionAsset[] eliteAssets) => elites = eliteAssets ?? new EliteDefinitionAsset[0];
 
         /// <summary>For editor tooling: the race list (ticket 63).</summary>
         public void SetRaces(RaceAsset[] raceAssets) => races = raceAssets ?? new RaceAsset[0];

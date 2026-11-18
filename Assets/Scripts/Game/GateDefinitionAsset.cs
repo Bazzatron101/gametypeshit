@@ -44,6 +44,12 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Gear in the same reward pool (ticket 23). Each piece must also be in the game content's gear list.")] private GearDefinitionAsset[] gearPool = new GearDefinitionAsset[0];
         [SerializeField, Tooltip("Leave off for a normal gate")] private RaidSettings raid;
 
+        [Header("Elites (ticket 68)")]
+        [SerializeField, Tooltip("Elites that may turn up here, each in place of a spawn of the enemy it is based on. Each must be in the game content's elites")]
+        private EliteDefinitionAsset[] elites = new EliteDefinitionAsset[0];
+        [SerializeField, Range(0, 100), Tooltip("The chance that a spawn with an elite version here is the elite")] private int eliteChancePercent;
+        [SerializeField, Min(0), Tooltip("How many elites can appear in one attempt")] private int maxElites = 1;
+
         public string Id => id;
         public string DisplayName => displayName;
         public string Rank => rank;
@@ -53,14 +59,27 @@ namespace HunterSystem.Game
         public IReadOnlyList<GearDefinitionAsset> GearPool => gearPool;
         public bool IsRaid => raid.isRaid;
         public RaidSettings Raid => raid;
+        public IReadOnlyList<EliteDefinitionAsset> Elites => elites ?? new EliteDefinitionAsset[0];
+        public int EliteChancePercent => eliteChancePercent;
+        public int MaxElites => maxElites;
 
         /// <param name="gear">Gear already made for this config, so the pool and the gear list share definitions.</param>
-        public GateDefinition ToDefinition(Dictionary<ScriptableObject, EnemyDefinition> enemies, Dictionary<GearDefinitionAsset, GearDefinition> gear = null)
+        /// <param name="eliteDefinitions">The content's elites (ticket 68), so the gate names the same ones as the elite list.</param>
+        public GateDefinition ToDefinition(Dictionary<ScriptableObject, EnemyDefinition> enemies, Dictionary<GearDefinitionAsset, GearDefinition> gear = null,
+            Dictionary<EliteDefinitionAsset, EliteDefinition> eliteDefinitions = null)
         {
             var gate = new GateDefinition
             {
                 Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
+                EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
+            foreach (var elite in elites ?? new EliteDefinitionAsset[0])
+            {
+                if (elite == null) { Debug.LogWarning($"{name}: an empty entry in the elites list was skipped.", this); continue; }
+                if (eliteDefinitions == null || !eliteDefinitions.TryGetValue(elite, out var made))
+                    made = elite.ToDefinition(enemies, gear); // not in the content's list: the simulation will refuse it, by name
+                gate.Elites.Add(made);
+            }
             foreach (var room in rooms)
             {
                 if (room == null) { Debug.LogWarning($"{name}: an empty entry in the rooms list was skipped.", this); continue; }
@@ -102,6 +121,14 @@ namespace HunterSystem.Game
             foreach (var piece in pieces)
                 if (piece != null && !list.Contains(piece)) list.Add(piece);
             gearPool = list.ToArray();
+        }
+
+        /// <summary>For editor tooling: the elites that may turn up here (ticket 68).</summary>
+        public void SetElites(EliteDefinitionAsset[] gateElites, int chancePercent, int max)
+        {
+            elites = gateElites ?? new EliteDefinitionAsset[0];
+            eliteChancePercent = chancePercent;
+            maxElites = max;
         }
 
         /// <summary>For editor tooling: makes this gate a raid.</summary>

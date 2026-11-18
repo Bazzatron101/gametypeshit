@@ -81,6 +81,9 @@ namespace HunterSystem.Simulation
 
         public bool IsBoss => Definition?.Boss != null;
 
+        /// <summary>An elite (ticket 68): bigger, with an aura and its name over its head.</summary>
+        public bool IsElite => Definition?.Elite != null;
+
         /// <summary>How far round its arc (0 to 1) a travelling sweep's hit is on <paramref name="tick"/>: 0 during the windup.</summary>
         public float SweepProgress(int tick) =>
             SweepTicks <= 0 || AttackLandsAtTick == 0 ? 0f : System.Math.Clamp((float)(tick - AttackLandsAtTick) / SweepTicks, 0f, 1f);

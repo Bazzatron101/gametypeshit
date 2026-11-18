@@ -552,11 +552,15 @@ namespace HunterSystem.Simulation
         /// <summary>True when the player already owned the whole pool: a duplicate, kept to sell (ticket 22).</summary>
         public bool IsDuplicate { get; }
 
-        public GateRewardGranted(int tick, PlayerId player, LootDefinition reward, bool isDuplicate = false) : base(tick)
+        /// <summary>The elite whose loot this is (ticket 68), or null for the gate's clear reward.</summary>
+        public EnemyId? Source { get; }
+
+        public GateRewardGranted(int tick, PlayerId player, LootDefinition reward, bool isDuplicate = false, EnemyId? source = null) : base(tick)
         {
             Player = player;
             Reward = reward;
             IsDuplicate = isDuplicate;
+            Source = source;
         }
     }
 

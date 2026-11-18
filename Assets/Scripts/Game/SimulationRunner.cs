@@ -441,6 +441,22 @@ namespace HunterSystem.Game
             return view;
         }
 
+        /// <summary>
+        /// Spawns an elite (ticket 68) mid-run with its greybox visual (the test arena). The elite is the world's own, from
+        /// the game content, so its loot and snapshots match a gate's. Null if the world has no elite by that id.
+        /// </summary>
+        public EnemyView SpawnElite(EliteDefinitionAsset elite, Vector3 position, Material bodyMaterial)
+        {
+            var definition = elite != null ? World.EliteById(elite.Id) : null;
+            if (definition == null) return null;
+            var view = GreyboxVisuals.CreateEnemy(elite.DisplayName, position, elite.BasedOn, bodyMaterial);
+            var spawn = ToVec3(position);
+            var id = World.SpawnEnemy(definition.Enemy, spawn);
+            _previousEnemyPositions[id] = spawn;
+            view.Bind(id);
+            return view;
+        }
+
         /// <summary>Removes an enemy and its visual outright (no defeat, no XP).</summary>
         public void DespawnEnemy(EnemyView view)
         {
