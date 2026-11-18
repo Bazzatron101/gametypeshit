@@ -40,6 +40,15 @@ namespace HunterSystem.Netcode
         /// <summary>The light attack's reach is 2.5 m; it closes to this before swinging.</summary>
         private const float MeleeReach = 1.5f;
         private const float TankReach = 0.8f;
+
+        /// <summary>
+        /// The tank stands this close to a boss: closer than the Rogue's flank (<see cref="FlankDistance"/>) and the
+        /// leader's swing, so the boss's nearest target is the tank (ticket 92).
+        /// </summary>
+        private const float TankBossReach = 0.4f;
+
+        /// <summary>How far behind a boss a seasoned Rogue stands: inside its swing, outside the tank's spot (ticket 92).</summary>
+        private const float FlankDistance = 1.8f;
         private const float LightAttackRange = 2.4f;
 
         /// <summary>A ranged teammate backs away from anything closer than this.</summary>
@@ -318,7 +327,10 @@ namespace HunterSystem.Netcode
                 }
                 if (!noticed) continue;
 
-                var escape = Escape(boss, attack, self.Position);
+                // A seasoned tank dodges a slam or a sweep through the boss rather than away: it comes out of the
+                // roll beside the boss, not three metres off with the boss turning on someone else (ticket 92).
+                var through = Role == CompanionRole.Tank && p >= 0.5f && attack.Kind != BossAttackKind.Charge;
+                var escape = through ? Through(boss, self) : Escape(boss, attack, self.Position);
                 var dueIn = boss.HitsAtTick(self.Position) - tick; // a travelling sweep reaches the far end later (ticket 60)
                 if (boss.IsSweeping && dueIn < 0) continue; // it has already gone past
                 var closeEnough = boss.IsCharging ? Flat(boss.Position - self.Position).Length <= attack.Radius + 2.5f : dueIn <= DodgeLeadTicks;
@@ -353,6 +365,14 @@ namespace HunterSystem.Netcode
             }
             var away = Direction(boss.AttackOrigin, at);
             return away.Length < 0.5f ? new Vec3(-boss.AttackDirection.X, 0f, -boss.AttackDirection.Z) : away;
+        }
+
+        /// <summary>Towards the boss, to roll through it; straight on past it when standing on top of it.</summary>
+        private static Vec3 Through(EnemyState boss, PlayerState self)
+        {
+            var toward = Direction(self.Position, boss.Position);
+            if (toward.Length > 0.5f) return toward;
+            return boss.Facing.Length > 1e-4f ? new Vec3(-boss.Facing.X, 0f, -boss.Facing.Z) : new Vec3(0f, 0f, 1f);
         }
 
         /// <summary>A hit it noticed lands within the dodge's invulnerability: dodge away from the nearest enemy.</summary>
@@ -466,9 +486,12 @@ namespace HunterSystem.Netcode
                 // Ticket 66: an armoured front blocks hits, so everyone but the tank (who holds its attention) gets round it.
                 if (Role != CompanionRole.Tank && p >= 0.4f && target.Definition?.Guard != null && !target.GuardBrokenAt(_tick)) return Flank(self, target);
                 // The tank stands closer than anyone, so it is the one enemies go for.
-                var reach = Role == CompanionRole.Tank && p >= 0.4f ? TankReach : MeleeReach;
+                var tank = Role == CompanionRole.Tank && p >= 0.4f;
+                var reach = tank ? (target.IsBoss ? TankBossReach : TankReach) : MeleeReach;
                 if (distance <= reach) return (Vec3.Zero, false);
-                return (offset * (1f / distance), distance > 6f);
+                // A seasoned tank knocked or dodged off a boss sprints straight back: every step away hands the boss to someone else (ticket 92).
+                var hurry = tank && target.IsBoss && p >= 0.5f && distance > reach + 1f;
+                return (offset * (1f / distance), distance > 6f || hurry);
             }
 
             // Ranged: first, nothing in its face.
@@ -495,7 +518,7 @@ namespace HunterSystem.Netcode
         private static (Vec3 move, bool sprint) Flank(PlayerState self, EnemyState boss)
         {
             var back = boss.Facing.Length > 1e-4f ? boss.Facing : new Vec3(0f, 0f, 1f);
-            var spot = boss.Position - back * 1.2f;
+            var spot = boss.Position - back * FlankDistance;
             var offset = Flat(spot - self.Position);
             if (offset.Length < 0.4f) return (Vec3.Zero, false);
             return (offset * (1f / offset.Length), offset.Length > 4f);
@@ -535,7 +558,9 @@ namespace HunterSystem.Netcode
             if (distance <= Lerp(3f, 1f, p)) return PlayerCommand.None;
             var toward = Flat((world.InOverworld ? Steer(world, self.Position, spot) : spot) - self.Position);
             toward = toward.Length > 1e-4f ? toward * (1f / toward.Length) : offset * (1f / distance);
-            return new PlayerCommand(toward.X, toward.Z, sprint: distance > 6f && !self.IsMounted);
+            // A seasoned tank keeps its place in front at a run, so it is the first one a waking boss sees (ticket 92).
+            var catchUp = Role == CompanionRole.Tank && p >= 0.5f && distance > 2f;
+            return new PlayerCommand(toward.X, toward.Z, sprint: (distance > 6f || catchUp) && !self.IsMounted);
         }
 
         /// <summary>Where to head for <paramref name="goal"/> across the overworld: straight, or round what is in the way (ticket 43).</summary>
