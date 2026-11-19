@@ -101,7 +101,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 50. As a player, I want storage in the hub, so that I can manage items between runs.
 51. As a player, I want a minimal shop in the hub, so that I can sell duplicate items. **[assumption]**
 52. As a host, I want the hub to be a shared space where up to 10 players can gather, so that it doubles as the lobby.
-53. As a player, I want crafting and any blacksmith function to be deferred, so that the first release stays focused. A blacksmith class is a possible later idea.
+53. As a player, I want to gather materials, craft my own gear at the blacksmith, and fuse scrolls into stronger ones, so that I can work toward the gear and skills I want. (ADR 0029; it was deferred. A blacksmith class is still only a possible later idea.)
 
 ### Death and stakes
 
@@ -187,7 +187,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 - Personal loot. Every gate has a static, designer-defined pool. Clears give a guaranteed reward, with the specific item drawn at random from the pool.
 - **Bad-luck protection:** items are drawn without replacement until the whole pool is owned. After that, duplicates can be sold. Using duplicates as upgrades is a possible later addition.
 - Broken builds come from tag-based item synergies and skill modifiers, not raw stat inflation.
-- No crafting in the first release.
+- Crafting (ADR 0029): materials are gathered at overworld spots, and ore and special materials come from dungeons. At a town's blacksmith a hunter crafts gear themselves at a random rarity (Legendary possible, likelier with crafting experience) or pays the smith for a set rarity up to Epic. Chosen pairs of scrolls fuse into a scroll for a stronger skill.
 
 ### Gates and world
 
@@ -195,7 +195,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 - Gates have floors joined by stairs. At the stairs the party camps (spending shared food and wearing camping gear, to heal and refill mana) or pushes on. A poor camp (short of food, worn gear) heals only part way and leaves a penalty, with a warning first; staying awake too long without camping brings a worse fatigue penalty. (ADR 0027)
 - Story gates are fixed layouts built from a modular room kit. Repeatable farming gates become procedurally shuffled later.
 - The first gates should be kept short to speed up testing and content throughput.
-- The hub is small, shared, and host-owned. It contains a gate board with mission intel, storage, and a minimal shop. The hub is the guild town on the west edge of a walkable overworld (about an hour across on foot). Gates stand in the world; the board sends the party into gates already found and licensed for. Regions have no walls: they open (the guild gives work there) by rank promotions and story beats. (ADR 0015)
+- The hub is small, shared, and host-owned. It contains a gate board with mission intel, storage, and a minimal shop. The hub is the guild town on the west edge of a walkable overworld. The overworld is Sicily with the Egadi and Aeolian islands, scaled down 1:15 (about 21 × 16 km) from real elevation and map data, with heights stretched and real place names (ADR 0028; it was a drawn continent of about 10.5 × 7.5 km). About 70 minutes across on foot. Gates stand in the world; the board sends the party into gates already found and licensed for. Regions have no walls: they open (the guild gives work there) by rank promotions and story beats. (ADR 0015)
 
 ### Deaths, scaling, and rewards
 
@@ -233,7 +233,7 @@ In the developer's words (2026-11-14, ticket 21): "we will keep on adding things
 |---|---|
 | Story premise: drama about the people, or about the world and why it is the way it is. (No System: removed 2026-11-15, ticket 16.) | Before M3 |
 | Mid-gate joining: gates lock, or join at checkpoints | Decided 2026-11-13: join and rejoin at checkpoints (ADR 0003) |
-| Blacksmith class and crafting | M4 or later |
+| Blacksmith class | M4 or later (crafting itself is in, ADR 0029) |
 | Hidden class details | After the main game exists |
 | SS-rank DLC | After the main game exists |
 | "Roles by build" raid design | When a good design emerges |
@@ -281,7 +281,6 @@ Feel and enjoyment, which are checked by hand with the milestone feel tests belo
 ## Out of Scope
 
 - Licensed or existing IP. The game is original and borrows only genre tropes.
-- Crafting and blacksmith systems in the first release.
 - True PvP, global leaderboards, and any online backend.
 - Trading between players, shared loot pools, and a player economy beyond selling duplicates.
 - Dedicated servers and anti-cheat, since sessions are host-run among friends.

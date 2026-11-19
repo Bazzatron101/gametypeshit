@@ -573,3 +573,5 @@ Still to settle: which crossed swords are which gate (the region table predates 
 - **Which remade gates keep their boss and which get a new one is decided in playtests,** once the bosses exist and have been played. Nothing to choose until then.
 - **A remade gate keeps its races.** Its stronger enemies are the same races' tougher kinds, not new races.
 - Still to settle: the clear objective for each of the ten remade gates.
+
+**2026-11-19 (developer, recorded by agent):** **The map becomes Sicily,** scaled down 1:15 with the Egadi and Aeolian islands, heights stretched, and real Sicilian names (ADR 0028). Every rule above stays; where things stand moves. Re-placing regions and towns is ticket 123, gates ticket 124, the islands ticket 125.
