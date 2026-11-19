@@ -65,3 +65,5 @@ Agent's suggested split of types between races (change it if it doesn't feel rig
 - **Beast boss:** for example a great alpha wolf that calls in its pack; its design is its own ticket.
 
 Suggested order, each as its own ticket: (1) races as data plus weaknesses, (2) one ticket per behaviour (archer, skirmisher, brute, healer), (3) elites, (4) Beast gates, (5) the Beast boss.
+
+**2026-11-18 (developer, recorded by agent):** **Each gate gets its own unique boss,** replacing "each race gets its own boss" above. See ticket 94.

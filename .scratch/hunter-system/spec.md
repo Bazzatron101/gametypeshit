@@ -62,11 +62,11 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 21. As a player, I want a free camera with soft lock-on, so that I can fight groups while still targeting precisely.
 22. As a player, I want light and heavy attacks on the mouse buttons, so that basic combat is immediate.
 23. As a player, I want six skill slots on keys one through six, so that my build is expressed in my hotbar.
-24. As a player, I want skills governed only by cooldowns, with no mana or stamina, so that using skills feels easy and rewarding.
+24. As a player, I want skills governed by cooldowns and a mana pool, with free weapon attacks, so that using skills feels rewarding and spending mana is a choice. (Changed by ADR 0027; it was cooldowns only, with no mana or stamina.)
 25. As a player, I want a dodge with brief invulnerability frames, so that timing is rewarded.
 26. As a player, I want most encounters to feature a small number of smart enemies with elites and bosses, so that fights are readable even with ten players on screen.
 27. As a player, I want occasional scripted swarm moments, so that I get the feeling of mowing through hordes.
-28. As a player, I want new skills and bigger skill effects as I level, so that my power increase is felt in combat and not only in numbers.
+28. As a player, I want new skills from scrolls I find and earn, and bigger effects as I grow, so that my power increase is felt in combat and not only in numbers. (Skills come from scrolls, not levels: ADR 0026.)
 29. As a player, I want skills and items to interact through shared tags, so that combinations produce surprising results.
 30. As a player, I want signature skills to have hand-authored modifiers, so that the best skills have memorable upgrades.
 31. As a player, I want keyboard and mouse to be the primary input scheme, so that the game is tuned for how I play.
@@ -92,6 +92,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 45. As a player, I want the world map to open up as my rank and the story progress, so that the world grows as I do.
 46. As a player, I want to start in a small hub and see the world expand over time, so that I feel the scale of my growth.
 47. As a developer, I want gates assembled from a reusable modular room kit, so that I can build 40 to 60 gates within my available hours.
+47a. As a player, I want gates with several floors where the party camps on food between them, so that I manage my mana, health and supplies across the whole gate. (ADR 0027)
 
 ### Hub
 
@@ -168,15 +169,16 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 
 ### Progression model
 
-- **Ranks:** E, D, C, B, A (main game), then S (end story). SS is a possible future DLC. Ranks are tied to level bands, with some promotions gated by quests.
-- **Provisional level bands:** E 1 to 15, D 16 to 35, C 36 to 55, B 56 to 75, A 76 to 95, S 96 to 100. Main-game cap 95, raised to 100 by the S story. **[assumption, tunable]**
+- **Ranks:** E, D, C, B, A (main game), then S (end story). SS is a possible future DLC. Promotions come only from rank-up quests (ticket 109); each rank's level band says what its gates are tuned for.
+- **Level bands:** E 1 to 4, D 5 to 8, C 9 to 12, B 13 to 16, A 17 to 19, S 20. The cap is 20, like D&D, so each gate has one level and a fair difficulty is easy to work out (ADR 0026; it was a cap of 95, with E 1 to 15 and so on). The cap stays a configuration value.
 - **Stats:** Strength, Agility, Vitality, Intelligence, Sense, Luck. Allocation is hybrid (a few free points per level plus class bonuses). Luck can nudge drop odds.
 - **Classes:** eight base classes (Warrior, Rogue, Archer, Wizard, Monk, Cleric, Warlock, Summoner), chosen when the character is made (changed by the developer, ADR 0012 and tickets 55 to 58; it was classless through E with three base classes at D). The Cleric heals allies, the Warlock drains life, and the Summoner calls creatures. Specialties are a tree per class: two at D, and two at B under each D one, 48 in total. Each tier is unlocked by the class's trial gate at that rank and picked for good (ADR 0022; it was two per class at B, six in total). A hidden class at the end of S, played on a fresh slot. Classes share one base animation set. **Start with the recommended tree and extend later.**
-- **Post-cap progression** is gear and skill modifiers.
+- **Skills come from scrolls** in gates' drop lists and as quest rewards. Reading a scroll learns its skill for good. Most scrolls are locked to a list of classes, and quests give class-specific scrolls. A new character has only its weapon's attacks (ADR 0026).
+- **Post-cap progression** is gear, scrolls and skill modifiers.
 
 ### Combat
 
-- Third-person, keyboard and mouse first. Free camera with soft lock-on. Light and heavy attacks, a six-slot skill bar, a dodge with brief invulnerability frames. Cooldowns only, with no mana or stamina.
+- Third-person, keyboard and mouse first. Free camera with soft lock-on. Light and heavy attacks, a six-slot skill bar, a dodge with brief invulnerability frames. Skills have cooldowns and cost mana; weapon attacks are free (ADR 0027; it was cooldowns only).
 - Hack-and-slash plus skills. Progression expresses itself through new abilities and larger effects rather than new animation sets.
 - Encounters mix a few smart enemies (including elites and bosses) with occasional scripted swarm moments. Large networked swarms are out of the first release.
 
@@ -190,6 +192,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 ### Gates and world
 
 - Gates run 30 minutes or longer, with checkpoints and a handcrafted boss.
+- Gates have floors joined by stairs. At the stairs the party camps (spending shared food and wearing camping gear, to heal and refill mana) or pushes on. A poor camp (short of food, worn gear) heals only part way and leaves a penalty, with a warning first; staying awake too long without camping brings a worse fatigue penalty. (ADR 0027)
 - Story gates are fixed layouts built from a modular room kit. Repeatable farming gates become procedurally shuffled later.
 - The first gates should be kept short to speed up testing and content throughput.
 - The hub is small, shared, and host-owned. It contains a gate board with mission intel, storage, and a minimal shop. The hub is the guild town on the west edge of a walkable overworld (about an hour across on foot). Gates stand in the world; the board sends the party into gates already found and licensed for. Regions have no walls: they open (the guild gives work there) by rank promotions and story beats. (ADR 0015)

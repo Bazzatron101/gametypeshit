@@ -15,3 +15,7 @@
 ## Comments
 
 **2026-11-17 (developer, recorded by agent):** From ticket 81's triage: hunters are now Australian animal-folk, so gate creatures should read clearly as monsters (for example dire, corrupted or crystal-grown), not ordinary animals.
+
+**2026-11-18 (developer, recorded by agent):** Thornwood hollow is **rank E**, and Herd grounds (ticket 105) **rank B**.
+
+**2026-11-18 (developer, recorded by agent):** Thornwood hollow carries the **E to D rank-up quest** (ticket 109): cleared through that quest, it promotes the host's world to D straight away; cleared too early, it gives only the items.

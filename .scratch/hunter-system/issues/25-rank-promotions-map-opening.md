@@ -37,3 +37,9 @@ Not done here:
 - Quest-gated promotions (spec: "some promotions gated by quests") are ticket 26's.
 
 **2026-11-17 (developer):** Decision: the host's own level promotes the host's world; a guest's level never does. Kept as built. What is left is writing the four promotion scenes.
+
+**2026-11-18 (developer, recorded by agent):** From ticket 36: the investigation gates (Thornwood hollow, Old well, Peat camp, Causeway gate, Barrow, Deep mine) have special quests attached that change the gate. Clearing one through its quest gives the rank-up; clearing it too early gives only the items. So promotions are no longer the host's level alone. How the two fit together is still to settle (ticket 36).
+
+**2026-11-18 (developer, recorded by agent):** That rank-up is **a promotion straight away**. How it sits with level-band promotions is still to settle (ticket 36).
+
+**2026-11-18 (developer, recorded by agent):** **Only quests promote now;** level bands no longer do. This replaces the level-band trigger built here. The change is ticket 109.

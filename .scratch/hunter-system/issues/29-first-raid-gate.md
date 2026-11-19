@@ -64,3 +64,6 @@ Not done:
 - **The earlier windowed quits are explained:** the developer closed the game window by mistake. That quits the copy cleanly before it writes a result, so it was not a fault in the game.
 - **Still open:** the p99 frame time is high with ten copies on one laptop. A host with nine remote clients would be the fair measure.
 
+**2026-11-18 (developer, recorded by agent):** The game's 10-player raid is now the **A to S promotion at Snow pass** (ticket 106), with a dragon kin boss. The Battlefield is no longer the raid site (ticket 111). What becomes of the Goblin King's raid is to settle there.
+
+**2026-11-18 (developer, recorded by agent):** The Goblin King becomes the **Battlefield's boss** (ticket 111), sized for a normal party. His raid leaves the guild board; the 10-player raid rules go on at Snow pass (ticket 106).

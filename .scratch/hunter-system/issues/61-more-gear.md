@@ -70,3 +70,7 @@ Not done here:
 - **The numbers are starting values.** Nobody has played with the new gear yet.
 - **The Rogue still starts with no weapon;** its first comes from its D trial.
 - **The Legendary glow is not checked by eye:** tests run without graphics.
+
+**2026-11-18 (developer, recorded by agent):** After the Watchtower event the E, D and C gates are remade at A and B (ticket 36), and ~~their old drops are sold in shops~~ (changed the same day) **their old drops are lost for good**; pieces already owned are kept.
+
+**2026-11-18 (developer, recorded by agent):** The remade gates **drop new gear of their own** at their new rank: ten new drop lists (five at A, five at B), for the Goblin Warren, Thornwood hollow, Old well, Barrow, Deep mine (A) and the Lighthouse, Great quarry, Peat camp, Causeway gate, Battlefield (B).

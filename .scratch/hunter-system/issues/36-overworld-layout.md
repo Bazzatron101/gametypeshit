@@ -408,3 +408,168 @@ Still to settle: which crossed swords are which gate (the region table predates 
 - The player gets gold.
 - The town whose guild posted the bounty, and where it is claimed, develops.
 - **New:** towns can develop (ticket 91, needs triage). Settlements today (tickets 82-89) are generated with no growth. Still to settle: what development changes in a town (more buildings, more trades, better shops, a bigger reach), whether it belongs to the host's world like other progress, and whether bounties are the only thing that develops a town.
+
+**2026-11-18 (developer, recorded by agent):** **The gates open at the start,** and the race each one spawns. This settles which sites are story-spawned: every gate not on this list appears later through a story event.
+
+| Gate (site) | Region | Races |
+| --- | --- | --- |
+| Goblin Warren (Mill cellar, 13): the tutorial gate | greenmarch | Goblins |
+| Old well (7) | greenmarch | Skeletons and zombies |
+| Thornwood hollow (2) | greenmarch | Beasts |
+| Peat camp (16) | fenward | Fish creatures |
+| Drowned chapel (25) | fenward | Mermaids |
+| Great quarry (12) | brokenstone | Skeletons and zombies |
+| Lighthouse (4) | saltreach | Mermaids and fish creatures |
+| Battlefield (9) | ashen | Goblins and skeletons |
+| Herd grounds (15) | ashen | Beasts |
+| Snow pass (17) | riftlands | Dragon kin |
+| Riverbed gate (18) | brokenstone | Mermaids |
+| South gate (24) | riftlands | Skeletons and zombies |
+
+- **Story-spawned (not on the list):** Barrow, Bridge gate, Causeway gate, Heron isle, Deep mine, Watchtower, Cairns, Stone ring, Wreck cove, the four class quest gates, and the Rift. Which event spawns each is still listed with the story beats (ticket 16).
+- "Open" means the gate exists and leaks from the start; it does not change known or hidden. Old well, Thornwood hollow, Peat camp, Herd grounds, Riverbed gate and South gate stay hidden until found.
+- **Five new races** come with this: skeletons, zombies (two races, settled in ticket 94), fish creatures, mermaids and dragon kin. Only Goblins and Beasts exist today (tickets 62-70). The races and the gates' race lists are ticket 94.
+- Still to settle:
+  - Barrow and Stone ring were their regions' "known, story" / "first, known" gates, and Bridge gate was the first cart-attack leak. Now they appear later; the region's first gate is the one open at the start.
+  - Snow pass and South gate are open at the start but sit in the Riftlands, which the guild gives no work in until the S story. Suggested: they leak from the start (danger on the far side of the map), and the board offers them only once the Riftlands open.
+
+**2026-11-18 (developer, recorded by agent):** **Each gate's rank.**
+
+| Rank | Gates |
+| --- | --- |
+| E | Goblin Warren (Mill cellar), Thornwood hollow |
+| D | Old well, North coast (class quest site), Deep mine, Barrow |
+| C | Lighthouse, Great quarry, Peat camp, Causeway gate, Battlefield (its clear unlocks the Watchtower) |
+| B | Watchtower (a big story event; it unlocks the other gates), Riverbed gate, Drowned chapel, Herd grounds, Bridge gate, Stone ring |
+| A | North-east coast (class quest site), Wreck cove, South island north (class quest site), Cairns, South gate, Heron isle, North coast |
+| S | The Rift |
+
+- **Unlocks:** clearing the Battlefield (C) unlocks the Watchtower. The Watchtower (B) is a big story event, and clearing it unlocks the other gates.
+- Still to settle:
+  - **North coast is listed twice,** at D and at A. One may be a different site (for example South island south, which is not listed).
+  - **Not listed:** Snow pass (a starting gate, dragon kin) and Class quest: south island south.
+  - **The class quest sites now have ranks (D and A),** where they were the B-rank specialty quest gates. Are they still class quests, or ordinary gates?
+  - **Ranks and region openings disagree in places,** for example the Drowned chapel (B) is the Fenward mire's first gate, and that region opens at D. Suggested: a region opening lets players travel and find gates there, and each gate's own rank decides when the board offers it.
+  - "Unlocks the other gates": which ones? Suggested: the story-spawned gates not yet open (Bridge gate, Stone ring, Cairns, Wreck cove, Heron isle and the class quest sites).
+
+**2026-11-18 (developer, recorded by agent):** **North coast is rank S, and Snow pass is rank A.**
+- D now has three gates (Old well, Deep mine, Barrow); A has seven, with Snow pass.
+- **South island south is rank S** (developer, 2026-11-18). Every gate site now has a rank: S has three (the Rift, North coast, South island south).
+
+**2026-11-18 (developer, recorded by agent):** **Investigations and the Watchtower event.** The developer: "all gates c rank and below the are not already known are done via investigation and the other gates are open after the watchtower event". "Not already known" means **hidden** (not known to the guild), confirmed by the developer.
+- **Hidden gates at rank C and below are found by investigation:** Thornwood hollow (E), Old well (D), Peat camp (C) and Causeway gate (C).
+- **The Watchtower (B)** appears when the Battlefield is cleared, as before.
+- **Every other gate not open at the start opens after the Watchtower event:** Bridge gate and Stone ring (B); North-east coast, Wreck cove, South island north, Cairns and Heron isle (A); North coast, South island south and the Rift (S).
+- This settles which gates the Watchtower unlocks.
+- Still to settle:
+  - **What an investigation is.** Suggested: a guild or town quest (for example strange tracks, missing villagers) that leads the player to the gate; it could reuse the cart protections' narrowing search area. Is it the only way to find these four, or does walking up to one still find it?
+  - **Causeway gate** is not open at the start. Does the investigation make it appear, or does it appear some other way and the investigation finds it?
+  - Hidden gates above C (Riverbed gate, Herd grounds, Bridge gate, Wreck cove, Cairns, South gate) are still found by walking to them or from carts.
+
+**2026-11-18 (developer, recorded by agent):** **Barrow and Deep mine (D) come earlier, by investigation,** not after the Watchtower event. So the investigation gates are Thornwood hollow, Old well, Peat camp and Causeway gate (hidden, C and below) plus Barrow and Deep mine (known, D). The Watchtower event opens the B, A and S gates that are not open at the start.
+
+**2026-11-18 (developer, recorded by agent):** **What an investigation is.**
+- **Walking up still finds a gate.** An investigation is not the only way in.
+- **An investigation is doing quests that give intel,** like protecting carts. Each quest narrows where the gate is (the cart protections' search area above), until it is found.
+- **Investigation gates have special quests attached that change the gate.** If the player clears the gate too early, before its quest, they get only the items, not the rank-up.
+  - So the rank-up from these gates comes through their quest, not a plain clear. Promotions today come from the host's level alone (ticket 25); this adds a gate-and-quest part to them.
+- Still to settle:
+  - **After an early clear:** the gate goes quiet as usual (no timer). Does its special quest still work later, for example by the guild or the story reopening the gate in its changed form, or is that gate's rank-up then lost and earned elsewhere?
+  - **How the quest changes the gate:** a different layout, a different boss, extra rooms, a story scene?
+
+**2026-11-18 (developer, recorded by agent):** **The rank-up is a promotion straight away.** Clearing an investigation gate through its special quest promotes the host's world to the next rank on the spot.
+- Suggested reading, to confirm: it promotes only from the rank below the gate's next one (an E world clearing Thornwood hollow's quest goes to D; a world already at D or above gets nothing more from it), so the six gates give at most one promotion per rank they sit at: E (Thornwood hollow), D (Old well, Barrow, Deep mine), C (Peat camp, Causeway gate).
+- Still to settle:
+  - **B and above:** no investigation gates sit there, so the B to A and A to S promotions need quests of their own.
+
+**2026-11-18 (developer, recorded by agent):** **Only quests promote.** Reaching a level band no longer promotes the host's world. This changes what ticket 25 built; the change is ticket 109.
+
+**2026-11-18 (developer, recorded by agent):** **Each promotion is one specific rank-up quest.** The developer: "itll be a specific rank up quest". Not any investigation gate at a rank, and not a share from each: one named quest per promotion, on one gate.
+- Suggested, to confirm: every promotion works this way (E to D, D to C, C to B, B to A, A to S), so B and above get their own rank-up quests too.
+- Still to settle: which gate carries each rank-up quest. Suggested: E to D on Thornwood hollow (the only E investigation gate); D to C and C to B on one of the D and C investigation gates each (Old well, Barrow or Deep mine; Peat camp or Causeway gate). The other investigation gates keep their special quests, which change the gate but do not promote.
+
+**2026-11-18 (developer, recorded by agent):** **The D to C rank-up quest is on Deep mine.** Old well and Barrow keep special quests that change the gate but do not promote.
+- Still to settle: E to D (suggested: Thornwood hollow), C to B (Peat camp or Causeway gate), and the B to A and A to S quests.
+
+**2026-11-18 (developer, recorded by agent):** **The C to B rank-up quest is on the Battlefield,** the C-rank raid gate whose clear also unlocks the Watchtower. So rank-up quests are not only on investigation gates: Peat camp and Causeway gate keep special quests that change the gate but do not promote.
+- Still to settle: E to D (suggested: Thornwood hollow), B to A and A to S. Does the Battlefield's rank-up need its quest, like the others (a raid cleared too early gives only the items)?
+
+**2026-11-18 (developer, recorded by agent):** **The E to D rank-up quest is on Thornwood hollow.** Rank-up quests so far: E to D Thornwood hollow, D to C Deep mine, C to B the Battlefield. Still to settle: B to A and A to S.
+
+**2026-11-18 (developer, recorded by agent):** **The B to A rank-up quest is on the Drowned chapel** (rank B, mermaids, open at the start). Rank-up quests so far: E to D Thornwood hollow, D to C Deep mine, C to B the Battlefield, B to A the Drowned chapel. Still to settle: A to S.
+
+**2026-11-18 (developer, recorded by agent):** **The A to S rank-up quest is on Snow pass** (rank A, dragon kin, open at the start). Every promotion now has its gate:
+
+| Promotion | Gate (its rank) |
+| --- | --- |
+| E to D | Thornwood hollow (E) |
+| D to C | Deep mine (D) |
+| C to B | Battlefield (C) |
+| B to A | Drowned chapel (B) |
+| A to S | Snow pass (A) |
+
+- Each gate's own rank is the rank it promotes from.
+- Ticket 36 earlier kept the snowy mountains for the S story and suggested the Riftlands' gates go on the board only once the Riftlands open. Snow pass is now how S is reached, so it must be offered at A.
+
+**2026-11-18 (agent):** Build tickets for the two rank-up gates that had none: 110 (Deep mine and its boss, D to C) and 111 (the Battlefield, C to B, unlocking the Watchtower). Both needs-triage.
+
+**2026-11-18 (developer, recorded by agent):** **The 10-player raid is the A to S promotion,** not the C to B one. Snow pass (rank A, dragon kin) carries the A to S rank-up quest, so **Snow pass becomes the raid gate**: up to ten players, split objectives (ADR 0023), its own dragon kin raid boss.
+- **The Battlefield is no longer a raid.** It stays a rank C gate with goblins and skeletons, carries the C to B rank-up quest, and still unlocks the Watchtower.
+- This replaces "the first raid gate is the battlefield in the Ashen steppe" (confirmed 2026-11-15, above).
+- Still to settle:
+  - **The Goblin King** and his raid (ticket 29) were the Battlefield's boss. Suggested: the Battlefield keeps a goblin boss sized for a normal party (the Goblin King without his crystal phase, or a new one), and the crystal-split raid rules move to Snow pass's dragon kin boss. Or the Goblin King's raid stays as it is, as a board-only raid.
+  - **Solo:** the spec wants every gate solo-completable. Does the A to S raid scale down to one player (party scaling, ticket 27), or is it the one gate that needs a party?
+
+**2026-11-18 (developer, recorded by agent):** **The Goblin King is the Battlefield's boss.** Since each boss belongs to one gate, his board-only raid (ticket 29) gives way: the raid gate becomes the Battlefield, reworked for a normal party.
+- Still to settle: his crystal-split phase (ADR 0023) was built for up to ten players in groups. Keep it scaled to the party (fewer crystals for fewer players, as party scaling does), or drop it here and save the split rules for Snow pass's raid?
+
+**2026-11-18 (developer, recorded by agent):** **The Goblin King keeps his crystal phase at the Battlefield, scaled to the party:** fewer crystals for fewer players (party scaling, ticket 27), down to one player alone. The shelter from his blast stays.
+- Suggested, to confirm: the number of crystals follows the party size (for example one per two players, at least one), so a solo player breaks one crystal and then shelters.
+
+**2026-11-18 (developer, recorded by agent):** **The Watchtower clear remakes the weaker gates.** The developer: "when the watchtower gate is cleared we will upgrade and remake all of the weaker gates to be B and A rank".
+- When the Watchtower is cleared, every gate below B (the E, D and C gates: Goblin Warren, Thornwood hollow, Old well, Barrow, Deep mine, Lighthouse, Great quarry, Peat camp, Causeway gate, Battlefield) is **remade at rank B or A**, as well as the B, A and S gates opening.
+- "Remade", not only harder: this fits the earlier rule that a reopened gate leaks again at its new strength, so the early roads turn dangerous again after the big event.
+- This is how the guild's "reopened as a harder challenge" happens for these gates (it replaces the guild offering them one by one).
+- Still to settle:
+  - **Which become B and which A.** Suggested: E and D gates become B, C gates become A.
+  - **What "remake" changes:** the same layout with stronger enemies, or new rooms, new enemies or new bosses? Each gate's boss is unique, so a remade gate keeps its boss (stronger) unless it gets a new one.
+  - **Cleared or not:** are gates the player never cleared remade too, and are their old items still available?
+  - **Rank-up quests on them** (Thornwood hollow, Deep mine, the Battlefield): by the Watchtower the world is already B, so those quests are done. Is a gate whose quest was never done (for example an early clear) still a way to promote?
+
+**2026-11-18 (developer, recorded by agent):** **After the Watchtower, E and D gates are remade at A, and C gates at B** (the other way round from the agent's suggestion).
+
+| Remade at | Gates (their rank before) |
+| --- | --- |
+| A | Goblin Warren (E), Thornwood hollow (E), Old well (D), Barrow (D), Deep mine (D) |
+| B | Lighthouse, Great quarry, Peat camp, Causeway gate, Battlefield (all C) |
+
+- So the gates players met first come back as the hardest of the remade ones: the guild town's own doorstep turns most dangerous.
+
+**2026-11-18 (developer, recorded by agent):** **Every weaker gate is remade, cleared or not.** The developer: "even if the gate is not cleared itll be changed to the new one".
+- A gate the player never cleared (or never found) is replaced by its remade A or B version all the same; the old E, D or C version is gone.
+- Still to settle:
+  - **The old items:** the early gates' drop lists go with them. Do the remade gates drop new gear, and can the old pieces still be had anywhere (shops, other gates), or are they missed for good?
+  - **Unused rank-up quests:** if Thornwood hollow or Deep mine was never cleared through its quest, its old version is gone. Since the world must already be B to clear the Watchtower, those promotions are already behind it, so nothing is lost. (The Battlefield's C to B quest is needed to reach the Watchtower at all.)
+  - **Hidden gates never found:** a remade hidden gate stays hidden until found, as before?
+
+**2026-11-18 (developer, recorded by agent):** ~~The early gates' old items are sold in shops~~ Changed the same day: **the early gates' old items are lost for good** once their gates are remade. A player who never got a piece from an early gate cannot get it after the Watchtower; items already owned are kept.
+- Settled below: the remade gates drop new gear of their own.
+
+**2026-11-18 (developer, recorded by agent):** **No warning.** The guild does not tell the player before the Watchtower that the early gates will change and their items be lost; the player finds out when it happens.
+
+**2026-11-18 (developer, recorded by agent):** **The remade gates drop new gear of their own,** at their new rank (A or B), replacing their old drop lists. Each remade gate needs its own drop list (ticket 61).
+
+**2026-11-18 (developer, recorded by agent):** **What a remake changes.** The developer: "the remake changes the layout and adds more enemies and also a new thing that needs to be done to clear the dungeon".
+- **A new layout:** new rooms in a new order, not the old gate with stronger numbers (the modular dungeon kit, tickets 71-79, makes this cheap).
+- **More enemies, and stronger ones** (developer, same day): more of them, and tougher, at the new rank (A or B). Suggested: stronger kinds as well as higher numbers, for example more elites (ticket 68) and the races' tougher types.
+- **A new clear objective:** something besides beating the boss that must be done to clear the gate. Suggested examples, one per gate: break seals or crystals before the boss can be hurt, rescue captives, hold a point against waves, light braziers in order, escort someone out, find a key in a side branch.
+- Still to settle:
+  - **Which objective** for each of the ten remade gates.
+
+**2026-11-18 (developer, recorded by agent):** **Remade bosses: some the same but stronger, some new.** Each of the ten remade gates either keeps its boss, made stronger (and with new moves fitting its rank), or gets a new boss of its own. A new boss is still used by no other gate.
+- Still to settle: which gates keep their boss and which get a new one. Suggested: the bosses players are most likely to remember come back stronger (the Goblin Warlord at the Goblin Warren, the Goblin King at the Battlefield), and the rest get new bosses.
+
+**2026-11-18 (developer, recorded by agent):**
+- **Which remade gates keep their boss and which get a new one is decided in playtests,** once the bosses exist and have been played. Nothing to choose until then.
+- **A remade gate keeps its races.** Its stronger enemies are the same races' tougher kinds, not new races.
+- Still to settle: the clear objective for each of the ten remade gates.
