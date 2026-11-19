@@ -89,7 +89,7 @@ A premium PC game with a finite main campaign and an endgame built around delibe
 42. As a player, I want story gates to have fixed layouts, so that authored story beats and bosses land as designed.
 43. As a player, I want repeatable farming gates to be procedurally shuffled later, so that farming stays fresh.
 44. As a player, I want each gate to end in a handcrafted boss, so that clears have a climax.
-45. As a player, I want the world map to open up as my rank and the story progress, so that the world grows as I do.
+45. As a player, I want the world map to open up as my rank and the story progress, so that the world grows as I do. The map itself is revealed by exploring: walking uncovers the ground round each player, and finding a town or castle uncovers a wider area (ADR 0031).
 46. As a player, I want to start in a small hub and see the world expand over time, so that I feel the scale of my growth.
 47. As a developer, I want gates assembled from a reusable modular room kit, so that I can build 40 to 60 gates within my available hours.
 47a. As a player, I want gates with several floors where the party camps on food between them, so that I manage my mana, health and supplies across the whole gate. (ADR 0027)
