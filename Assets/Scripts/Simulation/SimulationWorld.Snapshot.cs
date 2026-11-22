@@ -99,6 +99,8 @@ namespace HunterSystem.Simulation
                 w.Write(e.Enraged);
                 w.Write(e.EnragePending);
                 w.Write(e.AttackSummonId);
+                w.Write(e.Breathing);
+                w.Write(e.BreathReadyAtTick);
             }
 
             w.Write(resolvedSkills.Count);
@@ -347,6 +349,16 @@ namespace HunterSystem.Simulation
                 w.Write(d.Skirmisher.LungeSpeed);
                 w.Write(d.Skirmisher.BackOffDistance);
                 w.Write(d.Skirmisher.CircleSeconds);
+                w.Write(d.Skirmisher.DiveHeight);
+            }
+            w.Write(d.Breath != null);
+            if (d.Breath != null)
+            {
+                w.Write(d.Breath.Range);
+                w.Write(d.Breath.ArcDegrees);
+                w.Write(d.Breath.Damage);
+                w.Write(d.Breath.WindupSeconds);
+                w.Write(d.Breath.CooldownSeconds);
             }
             w.Write(d.Burst != null);
             if (d.Burst != null)
@@ -563,6 +575,8 @@ namespace HunterSystem.Simulation
                 e.Enraged = r.ReadBoolean();
                 e.EnragePending = r.ReadBoolean();
                 e.AttackSummonId = r.ReadInt32();
+                e.Breathing = r.ReadBoolean();
+                e.BreathReadyAtTick = r.ReadInt32();
                 parsed.Enemies.Add(e);
                 enemiesById.Add(e.Id.Value, e);
             }
@@ -818,8 +832,12 @@ namespace HunterSystem.Simulation
                 d.Skirmisher = new SkirmisherDefinition
                 {
                     CircleDistance = r.ReadSingle(), LungeDistance = r.ReadSingle(), LungeSpeed = r.ReadSingle(),
-                    BackOffDistance = r.ReadSingle(), CircleSeconds = r.ReadSingle(),
+                    BackOffDistance = r.ReadSingle(), CircleSeconds = r.ReadSingle(), DiveHeight = r.ReadSingle(),
                 };
+            }
+            if (r.ReadBoolean())
+            {
+                d.Breath = new BreathDefinition { Range = r.ReadSingle(), ArcDegrees = r.ReadSingle(), Damage = r.ReadInt32(), WindupSeconds = r.ReadSingle(), CooldownSeconds = r.ReadSingle() };
             }
             if (r.ReadBoolean())
             {

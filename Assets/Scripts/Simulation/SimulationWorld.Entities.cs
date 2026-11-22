@@ -219,6 +219,10 @@ namespace HunterSystem.Simulation
             /// <summary>The summon a wind-up is aimed at (ticket 57), by id; 0 when it is aimed at a player or at nothing.</summary>
             public int AttackSummonId;
 
+            /// <summary>The attack winding up is a fire breath, not a bite (ticket 99), and the first tick the next breath may begin.</summary>
+            public bool Breathing;
+            public int BreathReadyAtTick;
+
             /// <summary>Which way it faces on the floor (unit length). Bosses turn slowly, so getting behind them works.</summary>
             public Vec3 Facing = new Vec3(0f, 0f, -1f);
 

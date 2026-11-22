@@ -347,6 +347,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68c61a9b49dac0641a772d9327b1aad0, type: 2}
   - {fileID: 11400000, guid: 25b6ea8dd765da540b15356ec3f7ea3c, type: 2}
   - {fileID: 11400000, guid: d5a543ca9cdfd3b4483e4589f283ebb9, type: 2}
+  - {fileID: 11400000, guid: 5c8176f6e9ac858418c2180eaad29cae, type: 2}
+  - {fileID: 11400000, guid: 4580d0fb7a66bfa46b41db5f8efd8a66, type: 2}
+  - {fileID: 11400000, guid: 72e95103657712c43b9a607f8aab07ad, type: 2}
   races:
   - {fileID: 11400000, guid: c8370232652543b4a6fb687a5cfd59f6, type: 2}
   - {fileID: 11400000, guid: c05299387e8846eaa1f378243bdb9454, type: 2}
@@ -354,6 +357,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 58ce2dd5fe014764696e43dba769109f, type: 2}
   - {fileID: 11400000, guid: bc099b3522d84b34ebcb4d4aa2448b00, type: 2}
   - {fileID: 11400000, guid: d4ecf2f8a97724b42a9cd9bd536ccb2b, type: 2}
+  - {fileID: 11400000, guid: 4b80b3700b077cf4ea96807e27106e9a, type: 2}
   elites:
   - {fileID: 11400000, guid: 9a07e00cbdcb4425ac2c739962e5787b, type: 2}
   - {fileID: 11400000, guid: 723b5f3235264976b49f3af82f904dce, type: 2}

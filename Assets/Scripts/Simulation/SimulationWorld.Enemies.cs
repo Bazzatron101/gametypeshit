@@ -71,6 +71,19 @@ namespace HunterSystem.Simulation
             var guard = enemy.Definition.Guard;
             if (guard != null) TurnTowards(enemy, Flat(target.Position - enemy.Position), guard.TurnDegreesPerSecond); // slowly (ticket 66)
 
+            var breath = enemy.Definition.Breath;
+            if (breath != null && tick >= enemy.BreathReadyAtTick && tick >= enemy.AttackReadyAtTick && distance <= breath.Range && distance > enemy.Definition.AttackRange)
+            {
+                // Ticket 99: rears back and breathes. The windup is the telegraph, aimed where the target stands now.
+                enemy.Breathing = true;
+                enemy.AttackTarget = target;
+                enemy.AttackOrigin = enemy.Position;
+                enemy.AttackDirection = distance > Epsilon ? Flat(target.Position - enemy.Position) * (1f / distance) : enemy.Facing;
+                enemy.AttackLandsAtTick = tick + Math.Max(1, SecondsToTicks(breath.WindupSeconds));
+                _events.Add(new EnemyAttackStarted(tick, enemy.Id, target.Id, enemy.AttackLandsAtTick));
+                return;
+            }
+
             if (distance <= enemy.Definition.AttackRange && tick >= enemy.AttackReadyAtTick && (guard == null || InGuard(enemy, target.Position)))
             {
                 enemy.AttackTarget = target;
@@ -85,8 +98,44 @@ namespace HunterSystem.Simulation
             MoveEnemyToward(enemy, target.Position, step, tick);
         }
 
+        /// <summary>The breath lands (ticket 99): everyone in the cone who is not dodging is burned.</summary>
+        private void Breathe(Enemy enemy, int tick)
+        {
+            var breath = enemy.Definition.Breath;
+            enemy.Breathing = false;
+            enemy.AttackLandsAtTick = 0;
+            enemy.AttackTarget = null;
+            enemy.AttackReadyAtTick = tick + enemy.AttackCooldownTicks;
+            enemy.BreathReadyAtTick = tick + Math.Max(1, SecondsToTicks(breath.CooldownSeconds));
+            var minCos = HalfAngleCos(breath.ArcDegrees);
+            foreach (var player in _players)
+            {
+                if (!player.IsAlive || player.Away) continue;
+                var offset = Flat(player.Position - enemy.Position);
+                var distance = offset.Length;
+                if (distance > breath.Range || (distance > Epsilon && !WithinCone(enemy.AttackDirection, offset, distance, minCos))) continue;
+                if (player.IsInvulnerable(tick))
+                {
+                    _events.Add(new AttackDodged(tick, enemy.Id, player.Id));
+                    if (player.IsCharging) CounterWithCharge(player, enemy, tick);
+                    continue;
+                }
+                NoteFight(player, tick);
+                var amount = player.TakeDamage(WithThickHide(player, enemy.Position, PartyScalingDefinition.Scale(breath.Damage, HitPercent(enemy))), out var defeated);
+                if (amount <= 0) continue;
+                Dismount(player, tick);
+                _events.Add(new PlayerDamaged(tick, enemy.Id, player.Id, amount, player.Health));
+                if (defeated) _events.Add(new PlayerDefeated(tick, player.Id, enemy.Id));
+            }
+        }
+
         private void ResolveEnemyAttack(Enemy enemy, int tick)
         {
+            if (enemy.Breathing)
+            {
+                Breathe(enemy, tick);
+                return;
+            }
             if (enemy.AttackSummonId != 0)
             {
                 var summon = _summons.FirstOrDefault(s => s.Id == enemy.AttackSummonId);

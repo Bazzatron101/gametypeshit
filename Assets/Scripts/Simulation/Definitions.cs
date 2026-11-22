@@ -53,6 +53,9 @@ namespace HunterSystem.Simulation
         /// <summary>Set for a bloater (ticket 96): when it dies it bursts into a sickness cloud. Null for most enemies.</summary>
         public BurstDefinition Burst { get; set; }
 
+        /// <summary>Set for an enemy that breathes fire (ticket 99): a telegraphed cone, from further off than its bite. Null for most.</summary>
+        public BreathDefinition Breath { get; set; }
+
         /// <summary>
         /// Set for a shielded brute (ticket 66): an armoured front that blocks hits, a slow turn so flanking works, and a
         /// gore that lands only on someone still in front of it. Heavy attacks into the guard wear it down until it breaks.
@@ -143,6 +146,20 @@ namespace HunterSystem.Simulation
     }
 
     /// <summary>
+    /// A dragon-kin brute's fire breath (ticket 99): when its target is past its bite but within <see cref="Range"/>, it rears for the enemy's
+    /// windup (the telegraph), then everyone in the cone takes <see cref="Damage"/>. A dodge as it lands avoids it, and stepping out of the cone
+    /// during the windup does too.
+    /// </summary>
+    public sealed class BreathDefinition
+    {
+        public float Range { get; set; } = 7f;
+        public float ArcDegrees { get; set; } = 60f;
+        public int Damage { get; set; } = 20;
+        public float WindupSeconds { get; set; } = 1.2f;
+        public float CooldownSeconds { get; set; } = 6f;
+    }
+
+    /// <summary>
     /// A bloater's burst (ticket 96): where it falls a cloud is marked (the telegraph, harmless), and after <see cref="WarnSeconds"/> it turns
     /// to sickness that hurts everyone standing in it, <see cref="DamagePerSecond"/>, for <see cref="CloudSeconds"/>.
     /// </summary>
@@ -171,6 +188,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>How long it circles after backing off before it can crouch again.</summary>
         public float CircleSeconds { get; set; } = 1.5f;
+
+        /// <summary>A winged skirmisher (ticket 99) hovers this high (metres) while it circles and winds up, and dives to the ground in its lunge. 0 for a ground one. Looks only.</summary>
+        public float DiveHeight { get; set; }
     }
 
     /// <summary>How a ranged enemy keeps its distance and what its shot is like (ticket 64).</summary>

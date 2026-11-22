@@ -367,6 +367,27 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void TheDragonKinHaveAWardenAWyvernAndADrake()
+        {
+            // Ticket 99: fire 25 %, projectile 150 %; a guarded fire-breather, a diving skirmisher, a strengthening caster that does not heal.
+            var content = Content();
+            EnemyDefinition Enemy(string name) => content.Enemies.Single(e => e != null && e.name == name).ToDefinition();
+            var warden = Enemy("DragonWarden");
+            var wyvern = Enemy("Wyvern");
+            var drake = Enemy("Drake");
+            Assert.That(new[] { warden, wyvern, drake }.Select(e => e.Race.Id).Distinct(), Is.EqualTo(new[] { "dragon-kin" }));
+            Assert.That(warden.Race.DamagePercentFor(new[] { "fire" }), Is.EqualTo(25));
+            Assert.That(warden.Race.DamagePercentFor(new[] { "projectile" }), Is.EqualTo(150));
+            Assert.That(warden.Guard, Is.Not.Null);
+            Assert.That(warden.Breath, Is.Not.Null);
+            Assert.That(warden.Breath.Range, Is.GreaterThan(warden.AttackRange));
+            Assert.That(wyvern.Skirmisher, Is.Not.Null);
+            Assert.That(wyvern.Skirmisher.DiveHeight, Is.GreaterThan(0f));
+            Assert.That(drake.Support, Is.Not.Null);
+            Assert.That(drake.Support.HealPercent, Is.Zero, "it strengthens but does not heal");
+        }
+
+        [Test]
         public void TheZombiesHaveAShamblerABloaterAndASpitter()
         {
             // Ticket 96: fire 150 %; the bloater bursts into a telegraphed cloud; the spitter's shot leaves a puddle.

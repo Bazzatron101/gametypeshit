@@ -37,6 +37,7 @@ namespace HunterSystem.Game
         private static readonly Color PlateSparkColor = new Color(1f, 0.95f, 0.6f);
         private Color? _raceTint;
         private Vector3 _bodyScale;
+        private Vector3 _bodyPosition;
         private float _poppedAt = -1f;
 
         public EnemyId Id { get; private set; }
@@ -69,7 +70,7 @@ namespace HunterSystem.Game
         private void Start()
         {
             _runner = FindAnyObjectByType<SimulationRunner>();
-            if (body != null) _bodyScale = body.transform.localScale;
+            if (body != null) { _bodyScale = body.transform.localScale; _bodyPosition = body.transform.localPosition; }
         }
 
         private void LateUpdate()
@@ -121,6 +122,11 @@ namespace HunterSystem.Game
             // Ticket 65: a skirmisher crouches low while it winds up to spring.
             if (state.Definition.Skirmisher != null && _poppedAt < 0f)
                 body.transform.localScale = _runner.World.Tick < _windupLandsAtTick ? Vector3.Scale(_bodyScale, new Vector3(1.15f, 0.6f, 1.15f)) : _bodyScale;
+            if (state.Definition.Skirmisher != null && state.Definition.Skirmisher.DiveHeight > 0f) // ticket 99: a winged one hovers, then dives in its lunge
+            {
+                var hover = state.Definition.Skirmisher.DiveHeight * (state.IsCharging ? 0.15f : 1f);
+                body.transform.localPosition = _bodyPosition + Vector3.up * hover;
+            }
             var now = _runner.World.Tick;
             Color? steady = SteadyTint ?? _raceTint;
             if (state.BuffedAt(now) && _raceTint.HasValue && SteadyTint == null) // ticket 67: strengthened, it pulses

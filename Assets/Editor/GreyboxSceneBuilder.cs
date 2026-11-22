@@ -471,7 +471,7 @@ namespace HunterSystem.Editor
             foreach (var race in races)
             {
                 if (!string.IsNullOrEmpty(race.SpecialMaterialId)) continue;
-                race.SetSpecialMaterial(race.Id == "goblins" ? "goblin-trinket" : race.Id == "beasts" ? "wolf-pelt" : race.Id == "skeletons" ? "bone-dust" : race.Id == "fish-creatures" ? "fish-scale" : race.Id == "mermaids" ? "mermaid-pearl" : race.Id == "zombies" ? "rotten-ichor" : "");
+                race.SetSpecialMaterial(race.Id == "goblins" ? "goblin-trinket" : race.Id == "beasts" ? "wolf-pelt" : race.Id == "skeletons" ? "bone-dust" : race.Id == "fish-creatures" ? "fish-scale" : race.Id == "mermaids" ? "mermaid-pearl" : race.Id == "zombies" ? "rotten-ichor" : race.Id == "dragon-kin" ? "dragon-scale" : "");
                 EditorUtility.SetDirty(race);
             }
             var veinRooms = new Dictionary<string, Vector3> { ["EntranceHall"] = new Vector3(-3.5f, 0f, 3f), ["GoblinDen"] = new Vector3(5f, 0f, -6f),
@@ -678,8 +678,8 @@ namespace HunterSystem.Editor
             var skills = SkillData.Concat(SpecialtyTreeSkills).Select(data => GetOrCreateSkill(data, classes)).ToArray();
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
-            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace(), GetOrCreateZombieRace() }; // tickets 63 and 95
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal(), GetOrCreateSkeletonArcher(), GetOrCreateSkeletonSwordsman(), GetOrCreateFishLunger(), GetOrCreateFishSpitter(), GetOrCreateMermaidSinger(), GetOrCreateMermaidSpearThrower(), GetOrCreateMermaidSiren(), GetOrCreateShambler(), GetOrCreateBloater(), GetOrCreateZombieSpitter() };
+            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace(), GetOrCreateZombieRace(), GetOrCreateDragonKinRace() }; // tickets 63 and 95
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal(), GetOrCreateSkeletonArcher(), GetOrCreateSkeletonSwordsman(), GetOrCreateFishLunger(), GetOrCreateFishSpitter(), GetOrCreateMermaidSinger(), GetOrCreateMermaidSpearThrower(), GetOrCreateMermaidSiren(), GetOrCreateShambler(), GetOrCreateBloater(), GetOrCreateZombieSpitter(), GetOrCreateDragonWarden(), GetOrCreateWyvern(), GetOrCreateDrake() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -902,6 +902,46 @@ namespace HunterSystem.Editor
         private static RaceAsset GetOrCreateFishRace() =>
             LabelledAI(GetOrCreate<RaceAsset>("Races", "Fish Creatures", a => a.Set("fish-creatures", "Fish creatures", new Color(0.25f, 0.55f, 0.55f), new Vector3(1f, 0.95f, 1.2f),
                 new[] { new RaceAsset.TagDamage { tag = SkillTags.Lightning, percent = 150 } })));
+
+        /// <summary>Ticket 99: dragon kin: scaled, horned, part dragon. They resist fire (25 %); arrows find the gaps in their scales (150 %).</summary>
+        private static RaceAsset GetOrCreateDragonKinRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Dragon Kin", a => a.Set("dragon-kin", "Dragon kin", new Color(0.65f, 0.25f, 0.2f), new Vector3(1.1f, 1.1f, 1.2f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Fire, percent = 25 }, new RaceAsset.TagDamage { tag = SkillTags.Projectile, percent = 150 } })));
+
+        /// <summary>Ticket 99: a shielded brute (the brute behaviour, ticket 66) with a telegraphed cone of fire breath from past its bite.</summary>
+        private static EnemyDefinitionAsset GetOrCreateDragonWarden() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Dragon Warden", a =>
+            {
+                a.SetStats("Dragon Warden", maxHealth: 160, moveSpeed: 2f, stopDistance: 1.7f);
+                a.SetAttackAndReward(damage: 26, range: 2.1f, windupSeconds: 1.2f, cooldownSeconds: 2.6f, xpReward: 90);
+                a.SetGuard(arcDegrees: 140f, block: 75, breakDamage: 70, brokenSeconds: 4f, turnDegreesPerSecond: 90f);
+                a.SetBreath(range: 7f, arcDegrees: 60f, damage: 22, windup: 1.3f, cooldown: 7f);
+                a.SetHeight(2f);
+                a.SetRace(GetOrCreateDragonKinRace());
+            }));
+
+        /// <summary>Ticket 99: a winged skirmisher (the skirmisher behaviour): it hovers and dives from above as its lunge.</summary>
+        private static EnemyDefinitionAsset GetOrCreateWyvern() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Wyvern", a =>
+            {
+                a.SetStats("Wyvern", maxHealth: 48, moveSpeed: 4.4f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 14, range: 1.4f, windupSeconds: 0.55f, cooldownSeconds: 1.8f, xpReward: 55);
+                a.SetSkirmisher(circle: 5.5f, lunge: 8f, speed: 14f, backOff: 3.5f, circleFor: 1.6f);
+                a.SetDive(2.5f);
+                a.SetHeight(1.6f);
+                a.SetRace(GetOrCreateDragonKinRace());
+            }));
+
+        /// <summary>Ticket 99: a drake caster that strengthens the others (the shaman's strengthen, ticket 67; it does not heal).</summary>
+        private static EnemyDefinitionAsset GetOrCreateDrake() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Drake", a =>
+            {
+                a.SetStats("Drake", maxHealth: 52, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 0, range: 0f, windupSeconds: 0.5f, cooldownSeconds: 1.5f, xpReward: 70);
+                a.SetSupport(keep: 6f, range: 8f, castFor: 1.2f, cooldown: 4f, heal: 0, buffDamage: 35, buffSpeed: 20, buffFor: 7f);
+                a.SetHeight(1.8f);
+                a.SetRace(GetOrCreateDragonKinRace());
+            }));
 
         /// <summary>Ticket 96: the zombies: rotting, slow and many, sickly green-grey. Fire does half as much again.</summary>
         private static RaceAsset GetOrCreateZombieRace() =>

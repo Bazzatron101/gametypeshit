@@ -29,6 +29,15 @@ namespace HunterSystem.Game
         [SerializeField, Min(0.05f), Tooltip("Ranged: how close to its line counts as a hit")] private float shotRadius = 0.4f;
         [SerializeField, Min(0.05f), Tooltip("Ranged: a jump this high or higher lets the shot pass under")] private float jumpClearance = 0.5f;
 
+        [Header("Fire breath (ticket 99)")]
+        [SerializeField, Tooltip("Breathes fire: a telegraphed cone from past its bite")] private bool breathes;
+        [SerializeField, Min(0.1f)] private float breathRange = 7f;
+        [SerializeField, Range(1f, 360f)] private float breathArcDegrees = 60f;
+        [SerializeField, Min(1)] private int breathDamage = 20;
+        [SerializeField, Min(0.1f), Tooltip("Seconds it rears before the breath lands: the telegraph")] private float breathWindupSeconds = 1.2f;
+        [SerializeField, Min(0.1f)] private float breathCooldownSeconds = 6f;
+        [SerializeField, Min(0f), Tooltip("Skirmisher: hovers this high while it circles, and dives in its lunge. Looks only (ticket 99)")] private float diveHeight;
+
         [Header("Sickness (ticket 96)")]
         [SerializeField, Tooltip("Bloater: bursts into a sickness cloud when it dies")] private bool bursts;
         [SerializeField, Min(0.1f), Tooltip("Bloater: the cloud's radius")] private float burstRadius = 3.5f;
@@ -104,6 +113,9 @@ namespace HunterSystem.Game
                     BrokenSeconds = guardBrokenSeconds, TurnDegreesPerSecond = guardTurnDegreesPerSecond,
                 }
                 : null,
+            Breath = breathes
+                ? new BreathDefinition { Range = breathRange, ArcDegrees = breathArcDegrees, Damage = breathDamage, WindupSeconds = breathWindupSeconds, CooldownSeconds = breathCooldownSeconds }
+                : null,
             Burst = bursts
                 ? new BurstDefinition { Radius = burstRadius, WarnSeconds = burstWarnSeconds, CloudSeconds = burstCloudSeconds, DamagePerSecond = burstDamagePerSecond }
                 : null,
@@ -114,7 +126,7 @@ namespace HunterSystem.Game
                 ? new SkirmisherDefinition
                 {
                     CircleDistance = circleDistance, LungeDistance = lungeDistance, LungeSpeed = lungeSpeed,
-                    BackOffDistance = backOffDistance, CircleSeconds = circleSeconds,
+                    BackOffDistance = backOffDistance, CircleSeconds = circleSeconds, DiveHeight = diveHeight,
                 }
                 : null,
             Name = displayName,
@@ -169,6 +181,20 @@ namespace HunterSystem.Game
             guardBrokenSeconds = brokenSeconds;
             guardTurnDegreesPerSecond = turnDegreesPerSecond;
         }
+
+        /// <summary>For editor tooling: makes it breathe fire (ticket 99).</summary>
+        public void SetBreath(float range, float arcDegrees, int damage, float windup, float cooldown)
+        {
+            breathes = true;
+            breathRange = range;
+            breathArcDegrees = arcDegrees;
+            breathDamage = damage;
+            breathWindupSeconds = windup;
+            breathCooldownSeconds = cooldown;
+        }
+
+        /// <summary>For editor tooling: a winged skirmisher hovers this high and dives (ticket 99).</summary>
+        public void SetDive(float height) => diveHeight = height;
 
         /// <summary>For editor tooling: makes it a bloater (ticket 96).</summary>
         public void SetBurst(float radius, float warn, float cloud, int perSecond)

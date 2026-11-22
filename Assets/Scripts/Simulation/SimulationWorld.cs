@@ -209,6 +209,9 @@ namespace HunterSystem.Simulation
                         "it must shoot from where it likes to stand (preferred distance within attack range), and no further than its shot flies.");
                     RequireRanged(enemy.Boss == null, "a boss's attacks are its own.");
                 }
+                var breath = enemy.Breath;
+                if (breath != null && !(breath.Range > enemy.AttackRange && breath.ArcDegrees > 0f && breath.ArcDegrees <= 360f && breath.Damage > 0 && breath.WindupSeconds > 0f && breath.CooldownSeconds > 0f))
+                    throw new ArgumentException($"Fire breather '{enemy.Name}': its breath must reach past its bite, have a cone, damage, a windup (the telegraph) and a cooldown.", nameof(config));
                 var burst = enemy.Burst;
                 if (burst != null && !(burst.Radius > 0f && burst.WarnSeconds > 0f && burst.CloudSeconds > 0f && burst.DamagePerSecond > 0))
                     throw new ArgumentException($"Bloater '{enemy.Name}': its cloud needs a radius, a warning (the telegraph), a time and damage.", nameof(config));
