@@ -15,7 +15,7 @@ MonoBehaviour:
   id: fan-of-blades
   displayName: Fan of Blades
   cooldownSeconds: 6
-  unlockLevel: 16
+  unlockLevel: 5
   characterClass: {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
   specialty: trickster
   tags:
@@ -29,7 +29,16 @@ MonoBehaviour:
   radius: 0.4
   projectileSpeed: 18
   pierces: 1
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 30
   chargeUnlockLevel: 1

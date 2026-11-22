@@ -216,6 +216,7 @@ namespace HunterSystem.Game
             if (GetComponent<DamageNumbers>() == null) gameObject.AddComponent<DamageNumbers>(); // a landed hit shows its number (ticket 47)
             if (GetComponent<SpeciesPicker>() == null) gameObject.AddComponent<SpeciesPicker>(); // a hunter's species, before the class (ticket 81)
             if (GetComponent<SpecialtyPicker>() == null) gameObject.AddComponent<SpecialtyPicker>(); // the pick after a class's trial (ticket 26)
+            if (GetComponent<CampPanel>() == null) gameObject.AddComponent<CampPanel>(); // the camp vote at stairs (ticket 120)
             if (GetComponent<SummonView>() == null) gameObject.AddComponent<SummonView>(); // summons drawn where they stand (ticket 57)
             if (FindAnyObjectByType<OnlineViews>() == null) gameObject.AddComponent<OnlineViews>(); // offline, it draws the overworld's roaming monsters (ticket 43)
             _config = new SimulationConfig(); // defaults apply when a bare test scene has no content
@@ -275,9 +276,12 @@ namespace HunterSystem.Game
             Host.AddLocalPlayer(Character);
             HostWorld = _savesDisabled ? new WorldRecord() : new WorldSaves(_saveRoot).LoadOrNew();
             Host.World.SetClearedGates(HostWorld.ClearedGates); // so the board, and guests, see them
+            Host.World.SetClearCounts(HostWorld.ClearCounts); // and the guild knows how often (ticket 143)
             Host.World.SetSeenStoryScenes(HostWorld.SeenStoryScenes); // so a scene plays once per world
             Host.World.SetFoundGates(HostWorld.FoundGates); // the overworld's found gates and open regions are the host's world's (ticket 38)
             Host.World.SetOpenRegions(HostWorld.OpenRegions);
+            Host.World.SetMap(HostWorld.MapBits, HostWorld.FoundPlaces); // the revealed map (ticket 136); an old world has only its start
+            if (HostWorld.Day > 0) Host.World.SetWorldTime(HostWorld.Day, HostWorld.TickOfDay); // the clock carries on (ticket 141)
             Host.World.SetWorldRank(HostWorld.Rank); // a host already past it is promoted again on the first tick, one rank at a time
             AddCompanions(Math.Clamp(companions, 0, CompanionParty.Size));
             StartLocalInput();
@@ -418,6 +422,7 @@ namespace HunterSystem.Game
             if (_savedOnExit) return;
             _savedOnExit = true;
             SaveProgress();
+            if (HostWorld != null) SaveHostWorld(); // and the day clock (ticket 141)
         }
 
         private void StartLocalInput()
@@ -610,8 +615,9 @@ namespace HunterSystem.Game
                 }
                 var id = (e as GateCleared)?.GateId;
                 if (id != null) SaveCompanions(); // a clear is what they learn most from
-                if (id == null || HostWorld.ClearedGates.Contains(id)) continue;
-                HostWorld.ClearedGates.Add(id);
+                if (id == null) continue;
+                HostWorld.ClearCounts[id] = (HostWorld.ClearCounts.TryGetValue(id, out var cleared) ? cleared : 0) + 1;
+                if (!HostWorld.ClearedGates.Contains(id)) HostWorld.ClearedGates.Add(id);
                 SaveHostWorld();
             }
         }
@@ -621,6 +627,13 @@ namespace HunterSystem.Game
             if (_savesDisabled) return;
             try
             {
+                if (Host != null)
+                {
+                    HostWorld.Day = Host.World.Day;
+                    HostWorld.TickOfDay = Host.World.TickOfDay;
+                    HostWorld.MapBits = Host.World.RevealedBits();
+                    HostWorld.FoundPlaces = Host.World.FoundPlaces.ToList();
+                }
                 new WorldSaves(_saveRoot).Save(HostWorld);
             }
             catch (Exception error)

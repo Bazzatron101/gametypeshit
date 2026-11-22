@@ -17,3 +17,14 @@ MonoBehaviour:
   position: {x: -7, y: 0, z: -55}
   radius: 2.5
   sellPercent: 50
+  stock:
+  - {fileID: 11400000, guid: 9a67e6a19e32e794db31b28c36d9497c, type: 2}
+  foodStock:
+  - {fileID: 11400000, guid: effc4425842fd694cb6ee30d0ee920dd, type: 2}
+  - {fileID: 11400000, guid: 3cebac3b03d406441b7739a03fc9a8c3, type: 2}
+  - {fileID: 11400000, guid: 3bb5b6811b5273f41964e143f707becb, type: 2}
+  gearStock:
+  - {fileID: 11400000, guid: e0ade935a43ecc6469639fdac82e8da2, type: 2}
+  - {fileID: 11400000, guid: c2f1fa5a94a316d45a66eefcbf12568a, type: 2}
+  - {fileID: 11400000, guid: 382a952e8a54b44468c5d3b5cd251622, type: 2}
+  repairs: 1

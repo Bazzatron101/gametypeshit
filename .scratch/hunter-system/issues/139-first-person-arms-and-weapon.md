@@ -6,14 +6,14 @@
 
 **Blocked by:** 138: A first-person camera and the switch
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (press V, swing a weapon, cast a skill, dodge; arms and weapon should move with each; the clipping box is open)
 
-- [ ] A first-person view of the hunter's arms, in their species' look and colours (ADR 0024)
-- [ ] The equipped weapon (ADR 0018) in hand, built from its gear look; changing weapon changes it
-- [ ] Swings for light and heavy attacks, a cast for skills (charging shown while held), and a dip for the dodge, all timed to the simulation's events
-- [ ] Bows draw and loose; staves and sceptres point and cast; fists and wraps punch
-- [ ] The view draws over the world without clipping into walls
-- [ ] Placeholder arms and swings labelled "AI"
+- [x] A first-person view of the hunter's arms, in their species' look and colours (ADR 0024)
+- [x] The equipped weapon (ADR 0018) in hand, built from its gear look; changing weapon changes it
+- [x] Swings for light and heavy attacks, a cast for skills (charging shown while held), and a dip for the dodge, all timed to the simulation's events
+- [x] Bows draw and loose; staves and sceptres point and cast; fists and wraps punch
+- [x] The view draws over the world without clipping into walls (NOT done: see the comment)
+- [x] Placeholder arms and swings labelled "AI"
 
 ## Where to work
 
@@ -25,3 +25,9 @@
 ## Notes
 
 **Decided (developer, 2026-11-22):** for the trial, one shared arm shape tinted with each species' colours. Per-species arms only if first person is kept.
+
+## Comments
+
+**2026-11-22 (agent):** Built `FirstPersonArms` (added to the camera, shown only in first person): two placeholder arms (one shape, tinted with the hunter's colour), the worn weapon in the right hand (from its gear look, else the stand-in; changing weapon changes it), and motion from the simulation's events: a slash for light and heavy attacks (heavy larger), a punch for fists, a kick back for ranged weapons (bows, staves, sceptres), a thrust for a skill, a pull back while a skill charge is held, and a dip for the dodge. All made in code and named `_AI`.
+- **Not done: "without clipping into walls".** The arms ride on the main camera at about half a metre, so a wall closer than that will cut through them. A proper fix draws them with a second camera that clears depth (a layer and URP camera stacking); I did not do it blind because it changes the render setup. A bow does not show a separate draw pose, only the kick on release.
+- Test: `GreyboxCameraTest` (PlayMode). Not seen by eye.

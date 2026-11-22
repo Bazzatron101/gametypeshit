@@ -104,7 +104,7 @@ namespace HunterSystem.Game
             var classes = _runner != null ? _runner.Classes : null;
             var rows = _showClasses && classes != null ? classes.Count : 0;
             var width = Mathf.Min(420f, Screen.width - 40f);
-            var height = 250f + rows * 40f;
+            var height = 296f + rows * 40f;
             var area = new Rect((Screen.width - width) / 2f, Mathf.Max(20f, (Screen.height - height) / 2f), width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin
@@ -118,6 +118,8 @@ namespace HunterSystem.Game
                 _showClasses = !_showClasses;
             if (_showClasses) DrawClasses(classes);
 
+            if (_camera != null && GUILayout.Button(_camera.IsFirstPerson ? "Camera: first person (click for third)" : "Camera: third person (click for first)", _button, GUILayout.Height(40)))
+                _camera.SetFirstPerson(!_camera.IsFirstPerson); // ticket 138; V does the same in play
             GUILayout.Space(6);
             if (!_confirmExit)
             {

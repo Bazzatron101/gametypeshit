@@ -27,6 +27,9 @@ namespace HunterSystem.Simulation
 
         public string Name { get; set; }
 
+        /// <summary>The material its enemies drop (ticket 129): about one kill in four, every elite, three to five from a boss. Null for none.</summary>
+        public string SpecialMaterialId { get; set; }
+
         /// <summary>The tags this race takes more or less damage from. Tags it does not list do the usual damage.</summary>
         public List<RaceTagDamage> TagDamage { get; } = new List<RaceTagDamage>();
 

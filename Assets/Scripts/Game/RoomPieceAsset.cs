@@ -16,6 +16,12 @@ namespace HunterSystem.Game
         [SerializeField, Min(1f), Tooltip("Along the gate's direction of travel, in metres")] private float length = 10f;
         [SerializeField] private bool hasCheckpoint;
         [SerializeField, Tooltip("From the room's centre, in metres")] private Vector3 checkpointOffset;
+        [SerializeField, Tooltip("Ore veins in this room (ticket 129), from the room's centre, in metres")] private Vector3[] veins = new Vector3[0];
+
+        public System.Collections.Generic.IReadOnlyList<Vector3> Veins => veins ?? new Vector3[0];
+
+        /// <summary>For editor tooling (ticket 129).</summary>
+        public void SetVeins(Vector3[] places) => veins = places ?? new Vector3[0];
 
         // Before ticket 72 a room piece held its own enemies. Only "Hunter System/Split Rooms Into Encounters" reads
         // these, to move them into an encounter; the content check fails while any are left.
@@ -44,6 +50,7 @@ namespace HunterSystem.Game
                 HasCheckpoint = hasCheckpoint,
                 CheckpointOffset = new Vec3(checkpointOffset.x, 0f, checkpointOffset.z),
             };
+            foreach (var vein in veins ?? new Vector3[0]) room.Veins.Add(new Vec3(vein.x, 0f, vein.z));
             if (encounter != null) encounter.AddTo(room, enemies);
             return room;
         }

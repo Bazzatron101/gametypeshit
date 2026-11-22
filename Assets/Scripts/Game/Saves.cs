@@ -395,6 +395,9 @@ namespace HunterSystem.Game
     {
         public List<string> ClearedGates = new List<string>();
 
+        /// <summary>How many times each gate has been cleared (ticket 143).</summary>
+        public Dictionary<string, int> ClearCounts = new Dictionary<string, int>();
+
         /// <summary>Story scenes this world has played (ticket 20), so each plays once.</summary>
         public List<string> SeenStoryScenes = new List<string>();
 
@@ -406,6 +409,14 @@ namespace HunterSystem.Game
 
         /// <summary>The guild rank this world has been promoted to (ticket 25): null for a new world, at the first rank.</summary>
         public string Rank;
+
+        /// <summary>The world's clock (ticket 141): the day from 1, and the tick into it. 0 when never saved (a new world starts in the morning).</summary>
+        public int Day;
+        public int TickOfDay;
+
+        /// <summary>The revealed map (ticket 136): its bits as the simulation packs them, and the places found.</summary>
+        public byte[] MapBits;
+        public List<string> FoundPlaces = new List<string>();
     }
 
     /// <summary>The host's bot teammates (ADR 0014), beside the world they play in: characters and experience.</summary>
@@ -443,8 +454,8 @@ namespace HunterSystem.Game
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSWD");
 
-        /// <summary>1: cleared gates. 2: and the story scenes seen. 3: and found gates and open regions. 4: and the world's rank.</summary>
-        private const byte Version = 4;
+        /// <summary>1: cleared gates. 2: and the story scenes seen. 3: and found gates and open regions. 4: and the world's rank. 5: and each gate's clear count. 6: and the day clock. 7: and the revealed map.</summary>
+        private const byte Version = 7;
 
         private readonly RecordFile<WorldRecord> _file;
 
@@ -470,6 +481,25 @@ namespace HunterSystem.Game
             if (_file.Save(world) != null) LastProblem = null;
         }
 
+        /// <summary>The map's bits, compressed: a world explored in patches is mostly empty runs.</summary>
+        private static byte[] Pack(byte[] bits)
+        {
+            if (bits == null || bits.Length == 0) return Array.Empty<byte>();
+            using var output = new MemoryStream();
+            using (var zip = new System.IO.Compression.GZipStream(output, System.IO.Compression.CompressionLevel.Optimal, true)) zip.Write(bits, 0, bits.Length);
+            return output.ToArray();
+        }
+
+        private static byte[] Unpack(byte[] packed)
+        {
+            if (packed == null || packed.Length == 0) return null;
+            using var input = new MemoryStream(packed);
+            using var zip = new System.IO.Compression.GZipStream(input, System.IO.Compression.CompressionMode.Decompress);
+            using var output = new MemoryStream();
+            zip.CopyTo(output);
+            return output.ToArray();
+        }
+
         private static byte[] Encode(WorldRecord world)
         {
             using var stream = new MemoryStream();
@@ -486,6 +516,15 @@ namespace HunterSystem.Game
             foreach (var region in world.OpenRegions) w.Write(region);
             w.Write(world.Rank != null);
             if (world.Rank != null) w.Write(world.Rank);
+            w.Write(world.ClearCounts.Count);
+            foreach (var pair in world.ClearCounts) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(world.Day);
+            w.Write(world.TickOfDay);
+            w.Write(world.FoundPlaces.Count);
+            foreach (var place in world.FoundPlaces) w.Write(place);
+            var packed = Pack(world.MapBits);
+            w.Write(packed.Length);
+            w.Write(packed);
             w.Flush();
             return stream.ToArray();
         }
@@ -516,6 +555,22 @@ namespace HunterSystem.Game
                     for (int i = 0, n = Count(); i < n; i++) world.OpenRegions.Add(r.ReadString());
                 }
                 if (version >= 4 && r.ReadBoolean()) world.Rank = r.ReadString();
+                if (version >= 5)
+                    for (int i = 0, n = Count(); i < n; i++) world.ClearCounts[r.ReadString()] = r.ReadInt32();
+                else
+                    foreach (var gate in world.ClearedGates) world.ClearCounts[gate] = 1;
+                if (version >= 6)
+                {
+                    world.Day = r.ReadInt32();
+                    world.TickOfDay = r.ReadInt32();
+                }
+                if (version >= 7)
+                {
+                    for (int i = 0, n = Count(); i < n; i++) world.FoundPlaces.Add(r.ReadString());
+                    var length = r.ReadInt32();
+                    if (length < 0 || length > bytes.Length) throw new FormatException("Impossible map size.");
+                    world.MapBits = Unpack(r.ReadBytes(length));
+                } // an older world: one clear each, at least
                 return world;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

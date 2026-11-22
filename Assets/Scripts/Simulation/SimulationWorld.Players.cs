@@ -34,7 +34,7 @@ namespace HunterSystem.Simulation
             player.Facing = player.DodgeDirection;
             player.DodgeEndsAtTick = tick + _dodgeTicks;
             player.InvulnerableUntilTick = tick + _dodgeInvulnerableTicks;
-            player.DodgeReadyAtTick = tick + _dodgeCooldownTicks;
+            player.DodgeReadyAtTick = tick + (IsFatigued() ? (int)((long)_dodgeCooldownTicks * Math.Max(100, _config.FatigueDodgeRecoveryPercent) / 100) : _dodgeCooldownTicks);
             player.PendingAttackLandsAtTick = 0; // a dodge cancels any attack windup
             _events.Add(new DodgePerformed(tick, player.Id));
         }
@@ -180,6 +180,7 @@ namespace HunterSystem.Simulation
                 _events.Add(new EnemyDefeated(tick, enemy.Id, attacker.Id));
                 AwardXp(enemy, tick);
                 DropEliteLoot(enemy, tick); // ticket 68
+                DropRaceMaterial(enemy, tick); // ticket 129
             }
             return amount;
         }

@@ -134,6 +134,8 @@ namespace HunterSystem.Simulation
             WriteGate(w);
             w.Write(_clearedGates.Count);
             foreach (var id in _clearedGates) w.Write(id);
+            w.Write(_clearCounts.Count);
+            foreach (var pair in _clearCounts.OrderBy(p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(_seenStoryScenes.Count);
             foreach (var id in _seenStoryScenes) w.Write(id);
             w.Write(_foundGates.Count);
@@ -141,9 +143,12 @@ namespace HunterSystem.Simulation
             w.Write(_openRegions.Count);
             foreach (var id in _openRegions) w.Write(id);
             w.Write(_worldRank);
+            w.Write(_day);
+            w.Write(TickOfDay);
             w.Write(_worldOwner.HasValue);
             if (_worldOwner.HasValue) w.Write(_worldOwner.Value.Value);
             WriteLeaks(w);
+            WriteMap(w);
             WriteSummons(w);
             WriteEnemyShots(w); // ticket 64
 
@@ -195,6 +200,8 @@ namespace HunterSystem.Simulation
             _gate = parsed.Gate;
             _clearedGates.Clear();
             _clearedGates.AddRange(parsed.ClearedGates);
+            _clearCounts.Clear();
+            foreach (var pair in parsed.ClearCounts) _clearCounts[pair.Key] = pair.Value;
             _seenStoryScenes.Clear();
             _seenStoryScenes.AddRange(parsed.SeenStoryScenes);
             _foundGates.Clear();
@@ -202,8 +209,11 @@ namespace HunterSystem.Simulation
             _openRegions.Clear();
             _openRegions.AddRange(parsed.OpenRegions);
             _worldRank = parsed.WorldRank;
+            _day = parsed.Day;
+            _tickOfDay = parsed.TickOfDay;
             _worldOwner = parsed.WorldOwner;
             RestoreLeaks(parsed.Leaks);
+            ApplyMap(parsed.Map);
             _summons.Clear();
             _summons.AddRange(parsed.Summons);
             _nextSummonId = parsed.NextSummonId;
@@ -216,13 +226,14 @@ namespace HunterSystem.Simulation
 
         // --- Writing ---------------------------------------------------------------------
 
-        private static void WritePlayer(BinaryWriter w, Player p)
+        private void WritePlayer(BinaryWriter w, Player p)
         {
             w.Write(p.Id.Value);
             WriteVec(w, p.Position);
             WriteVec(w, p.Facing);
             w.Write(p.Health);
             w.Write(p.MaxHealth);
+            w.Write(ManaOf(p));
             w.Write((int)p.LifeState);
             w.Write(p.Level);
             w.Write(p.Xp);
@@ -264,6 +275,24 @@ namespace HunterSystem.Simulation
             w.Write(p.Gold);
             w.Write(p.Duplicates.Count);
             foreach (var d in p.Duplicates) w.Write(d.Id);
+            w.Write(p.Materials.Count);
+            foreach (var pair in p.Materials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(p.CampDamagePercent);
+            w.Write(p.PulledBy);
+            w.Write(p.PulledUntilTick);
+            w.Write(p.FoodStacks.Count);
+            foreach (var pair in p.FoodStacks.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(p.CampKits.Count);
+            foreach (var kit in p.CampKits) { w.Write(kit.Id); w.Write(kit.Condition); }
+            w.Write(p.PotionReadyAtTick);
+            w.Write(p.PotionStacks.Count);
+            foreach (var pair in p.PotionStacks.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(p.GatheredAt.Count);
+            foreach (var pair in p.GatheredAt.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(p.StoredMaterials.Count);
+            foreach (var pair in p.StoredMaterials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(p.StoredGear.Count);
+            foreach (var g in p.StoredGear) w.Write(g.Id);
             w.Write(p.Bag.Count);
             foreach (var g in p.Bag) w.Write(g.Id);
             foreach (var g in p.Worn) WriteNullable(w, g?.Id);
@@ -311,6 +340,15 @@ namespace HunterSystem.Simulation
                 w.Write(d.Skirmisher.LungeSpeed);
                 w.Write(d.Skirmisher.BackOffDistance);
                 w.Write(d.Skirmisher.CircleSeconds);
+            }
+            w.Write(d.Siren != null);
+            if (d.Siren != null)
+            {
+                w.Write(d.Siren.Range);
+                w.Write(d.Siren.ArcDegrees);
+                w.Write(d.Siren.PullSeconds);
+                w.Write(d.Siren.PullSpeed);
+                w.Write(d.Siren.KeepDistance);
             }
             w.Write(d.Guard != null);
             if (d.Guard != null)
@@ -371,6 +409,7 @@ namespace HunterSystem.Simulation
             WriteNullable(w, m.AppliesToSkillId);
             w.Write(m.DamagePercent);
             w.Write(m.CooldownPercent);
+            w.Write(m.ManaCostPercent);
             w.Write(m.RangeAdd);
             w.Write(m.RadiusAdd);
             w.Write(m.ExtraProjectiles);
@@ -428,10 +467,14 @@ namespace HunterSystem.Simulation
             public readonly List<Projectile> Projectiles = new List<Projectile>();
             public GateRun Gate;
             public readonly List<string> ClearedGates = new List<string>();
+            public readonly Dictionary<string, int> ClearCounts = new Dictionary<string, int>();
             public readonly List<string> SeenStoryScenes = new List<string>();
             public readonly List<string> FoundGates = new List<string>();
             public readonly List<string> OpenRegions = new List<string>();
+            public ParsedMap Map;
             public int WorldRank;
+            public int Day;
+            public int TickOfDay;
             public PlayerId? WorldOwner;
             public readonly List<(string gate, bool filled, int nextTick)> Leaks = new List<(string, bool, int)>();
             public int NextSummonId = 1;
@@ -546,13 +589,18 @@ namespace HunterSystem.Simulation
 
             parsed.Gate = ReadGate(r);
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.ClearedGates.Add(r.ReadString());
+            for (int i = 0, n = ReadCount(r); i < n; i++) parsed.ClearCounts[r.ReadString()] = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.SeenStoryScenes.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.FoundGates.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.OpenRegions.Add(r.ReadString());
             parsed.WorldRank = r.ReadInt32();
             if (parsed.WorldRank < 0) throw new FormatException("Impossible world rank.");
+            parsed.Day = r.ReadInt32();
+            parsed.TickOfDay = r.ReadInt32();
+            if (parsed.Day < 1 || parsed.TickOfDay < 0) throw new FormatException("Impossible time of day.");
             parsed.WorldOwner = r.ReadBoolean() ? new PlayerId(r.ReadInt32()) : (PlayerId?)null;
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.Leaks.Add((r.ReadString(), r.ReadBoolean(), r.ReadInt32()));
+            parsed.Map = ReadMap(r);
             (parsed.NextSummonId, parsed.Summons) = ReadSummons(r, playersById);
             (parsed.NextEnemyShotId, parsed.EnemyShots) = ReadEnemyShots(r);
 
@@ -569,6 +617,7 @@ namespace HunterSystem.Simulation
                 Facing = ReadVec(r),
                 Health = r.ReadInt32(),
                 MaxHealth = r.ReadInt32(),
+                Mana = r.ReadInt32(),
                 LifeState = (PlayerLifeState)r.ReadInt32(),
                 Level = r.ReadInt32(),
                 Xp = r.ReadInt32(),
@@ -618,6 +667,47 @@ namespace HunterSystem.Simulation
                 var id = r.ReadString();
                 p.Duplicates.Add(LootById(id) ?? throw new FormatException($"The snapshot names item '{id}', which no gate in this world drops."));
             }
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var materialId = r.ReadString();
+                var count = r.ReadInt32();
+                if (MaterialById(materialId) == null || count <= 0) throw new FormatException($"The snapshot names material '{materialId}', which this world does not have.");
+                p.Materials[materialId] = count;
+            }
+            p.CampDamagePercent = r.ReadInt32();
+            p.PulledBy = r.ReadInt32();
+            p.PulledUntilTick = r.ReadInt32();
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var foodId = r.ReadString();
+                var count = r.ReadInt32();
+                if (FoodById(foodId) == null || count <= 0) throw new FormatException($"The snapshot names food '{foodId}', which this world does not have.");
+                p.FoodStacks[foodId] = count;
+            }
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var kitId = r.ReadString();
+                var condition = r.ReadInt32();
+                if (CampingGearById(kitId) == null || condition < 0 || condition > NewKitCondition) throw new FormatException($"The snapshot names camping gear '{kitId}' it cannot use.");
+                p.CampKits.Add(new CampKit { Id = kitId, Condition = condition });
+            }
+            p.PotionReadyAtTick = r.ReadInt32();
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var potionId = r.ReadString();
+                var count = r.ReadInt32();
+                if (PotionById(potionId) == null || count <= 0) throw new FormatException($"The snapshot names potion '{potionId}', which this world does not have.");
+                p.PotionStacks[potionId] = count;
+            }
+            for (int i = 0, n = ReadCount(r); i < n; i++) p.GatheredAt[r.ReadString()] = r.ReadInt32();
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var materialId = r.ReadString();
+                var count = r.ReadInt32();
+                if (MaterialById(materialId) == null || count <= 0) throw new FormatException($"The snapshot names stored material '{materialId}', which this world does not have.");
+                p.StoredMaterials[materialId] = count;
+            }
+            for (int i = 0, n = ReadCount(r); i < n; i++) p.StoredGear.Add(SnapshotGear(r.ReadString()));
             for (int i = 0, n = ReadCount(r); i < n; i++) p.Bag.Add(SnapshotGear(r.ReadString()));
             for (var slot = 0; slot < GearDefinition.SlotCount; slot++)
             {
@@ -714,6 +804,13 @@ namespace HunterSystem.Simulation
             }
             if (r.ReadBoolean())
             {
+                d.Siren = new SirenDefinition
+                {
+                    Range = r.ReadSingle(), ArcDegrees = r.ReadSingle(), PullSeconds = r.ReadSingle(), PullSpeed = r.ReadSingle(), KeepDistance = r.ReadSingle(),
+                };
+            }
+            if (r.ReadBoolean())
+            {
                 d.Guard = new GuardDefinition
                 {
                     ArcDegrees = r.ReadSingle(), BlockPercent = r.ReadInt32(), BreakDamage = r.ReadInt32(),
@@ -770,6 +867,7 @@ namespace HunterSystem.Simulation
             AppliesToSkillId = ReadNullable(r),
             DamagePercent = r.ReadInt32(),
             CooldownPercent = r.ReadInt32(),
+            ManaCostPercent = r.ReadInt32(),
             RangeAdd = r.ReadSingle(),
             RadiusAdd = r.ReadSingle(),
             ExtraProjectiles = r.ReadInt32(),

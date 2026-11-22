@@ -149,11 +149,56 @@ namespace HunterSystem.Tests
             var player = world.GetPlayer(P);
             Assert.That(player.Level, Is.EqualTo(10), "at most the cap");
             Assert.That(player.Xp, Is.Zero);
-            Assert.That(player.UnspentStatPoints, Is.Zero);
+            Assert.That(player.UnspentStatPoints, Is.EqualTo(27), "a save above the cap gets the cap's whole total to spend: 9 levels of 3 points (ticket 112)");
             Assert.That(Enumerable.Range(0, PlayerStats.Count).Select(i => player.Stats[(Stat)i]), Has.All.GreaterThanOrEqualTo(10),
                 "missing or low stats start at the starting value");
             Assert.That(player.KnownSkills.Count(s => s.Id == "slam"), Is.EqualTo(1));
             Assert.That(player.SkillSlots.Count(s => s.Skill?.Id == "slam"), Is.EqualTo(1), "a skill sits in one slot only");
+        }
+
+        [Test]
+        public void ASaveAboveTheCapLoadsAtTheCapWithEverySpentPointRefunded()
+        {
+            // Ticket 112: cap 20, 15 free points a level, a class bonus of 5 Strength a level.
+            var config = Config();
+            config.Progression = new ProgressionDefinition
+            {
+                LevelCap = 20, XpToNextLevel = ProgressionDefinition.GameCurve(), FreePointsPerLevel = 15, StartingStatValue = 10,
+            };
+            config.Classes = new[] { new ClassDefinition { Id = "brawler", Name = "Brawler", StatsPerLevel = new[] { 5, 0, 0, 0, 0, 0 } } };
+            var saved = new CharacterRecord
+            {
+                ClassId = "brawler", Level = 60, Xp = 1234, UnspentStatPoints = 7,
+                Stats = new[] { 400, 90, 80, 70, 60, 50 }, // everything spent, and then some
+            };
+
+            var world = new SimulationWorld(config);
+            world.AddPlayer(P, Vec3.Zero, saved);
+
+            var player = world.GetPlayer(P);
+            Assert.That(player.Level, Is.EqualTo(20));
+            Assert.That(player.Xp, Is.Zero);
+            Assert.That(player.UnspentStatPoints, Is.EqualTo(285), "19 levels of 15 points, all to spend again");
+            Assert.That(player.Stats[Stat.Strength], Is.EqualTo(10 + 5 * 19), "the base value plus the class's bonus for 19 levels");
+            Assert.That(player.Stats[Stat.Agility], Is.EqualTo(10), "spent points are gone");
+        }
+
+        [Test]
+        public void ASaveAtOrUnderTheCapKeepsItsLevelAndPoints()
+        {
+            var config = Config();
+            config.Progression = new ProgressionDefinition
+            {
+                LevelCap = 20, XpToNextLevel = ProgressionDefinition.GameCurve(), FreePointsPerLevel = 15, StartingStatValue = 10,
+            };
+            var saved = new CharacterRecord { Level = 12, Xp = 100, UnspentStatPoints = 33, Stats = new[] { 30, 20, 10, 12, 10, 10 } };
+
+            var world = new SimulationWorld(config);
+            world.AddPlayer(P, Vec3.Zero, saved);
+
+            var player = world.GetPlayer(P);
+            Assert.That((player.Level, player.Xp, player.UnspentStatPoints), Is.EqualTo((12, 100, 33)));
+            Assert.That(player.Stats[Stat.Strength], Is.EqualTo(30));
         }
 
         [Test]

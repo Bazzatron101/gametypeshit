@@ -17,9 +17,11 @@ MonoBehaviour:
   cooldownSeconds: 6
   unlockLevel: 8
   characterClass: {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
+  specialty: 
   tags:
   - projectile
   - magic
+  - lightning
   scalingStat: 3
   effect: 2
   damage: 45
@@ -27,7 +29,17 @@ MonoBehaviour:
   arcDegrees: 120
   radius: 1.2
   projectileSpeed: 9
+  pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1
   chargedSizePercent: 0
   chargedDamagePercent: 80
-  chargeUnlockLevel: 11
+  manaCost: 30
+  chargeUnlockLevel: 1

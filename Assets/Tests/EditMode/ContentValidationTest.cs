@@ -257,11 +257,171 @@ namespace HunterSystem.Tests
                 Assert.That(scene.Id, Is.Not.Empty, scene.name);
                 Assert.That(scene.Lines, Is.Not.Empty, $"{scene.name}: lines");
                 Assert.That(scene.Lines.Select(l => l.text), Has.All.Not.Empty, $"{scene.name}: an empty line");
-                if (scene.Trigger == StoryTrigger.GateCleared)
+                if (scene.Trigger == StoryTrigger.GateCleared || scene.Trigger == StoryTrigger.RankUpQuestTaken)
                     Assert.That(content.Gates, Has.Member(scene.Gate), $"{scene.name}: plays after a gate that is not in the content");
                 if (scene.Trigger == StoryTrigger.RankPromotion)
                     Assert.That(RankIds(content), Has.Member(scene.Rank).And.Not.EqualTo(RankIds(content).FirstOrDefault()),
                         $"{scene.name}: plays on a promotion to a rank the progression does not have");
+            }
+        }
+
+        [Test]
+        public void TheFirstCraftingMaterialsExistAtRealTiers()
+        {
+            // Ticket 127: 10 overworld materials (5 kinds, 2 tiers), 3 ores and 8 special materials.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            Assert.That(config.Materials.Count, Is.EqualTo(21));
+            Assert.That(config.Materials.Select(m => m.Id), Is.Unique);
+            var ranks = config.Progression.Ranks.Select(r => r.Id).ToArray();
+            foreach (var m in config.Materials)
+            {
+                Assert.That(ranks, Has.Member(m.Tier), $"{m.Name}: its tier is a real rank");
+                Assert.That(m.SellValue, Is.GreaterThanOrEqualTo(1), m.Name);
+            }
+        }
+
+        [Test]
+        public void EveryGateHasOreVeinsAndEveryRaceNamesARealMaterial()
+        {
+            // Ticket 129: two or three veins in each gate, and a race's special material is one of the game's.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            foreach (var gate in config.Gates.Where(g => g.Rooms.Count > 0))
+                Assert.That(gate.Rooms.Sum(r => r.Veins.Count), Is.InRange(2, 3), $"{gate.Name}: ore veins");
+            var materials = config.Materials.Select(m => m.Id).ToArray();
+            var races = config.Gates.SelectMany(g => g.Rooms).SelectMany(r => r.Spawns).Select(s => s.Enemy.Race).Where(r => r != null).Distinct();
+            foreach (var race in races) Assert.That(materials, Has.Member(race.SpecialMaterialId), $"{race.Name}'s special material");
+        }
+
+        [Test]
+        public void TheFirstFoodsAndCampingKitsAreSoldAndBetterKitsWearSlower()
+        {
+            // Ticket 119: three foods and three kits; the exchange sells and repairs them.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            Assert.That(config.Foods.Select(f => f.Id), Is.EquivalentTo(new[] { "plain-rations", "hearty-meal", "travel-rations" }));
+            var kits = config.CampingGear.OrderByDescending(k => k.Price).ToList();
+            Assert.That(kits.Count, Is.EqualTo(3));
+            Assert.That(kits.Select(k => k.WearPerCamp), Is.Ordered.Ascending.And.Unique.Or.Ordered.Ascending, "dearer kits wear no faster");
+            var exchange = config.Shops.Single(s => s.Id == "guild-exchange");
+            Assert.That(exchange.Repairs, Is.True);
+            Assert.That(exchange.Stock, Is.SupersetOf(config.Foods.Select(f => f.Id).Concat(config.CampingGear.Select(k => k.Id))));
+        }
+
+        [Test]
+        public void TheCellarWarrenIsATwoFloorGateWithItsBossOnTheLast()
+        {
+            // Ticket 117: the test gate. Each floor's layout is valid, and stairs lie inside their rooms.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var gate = config.Gates.Single(g => g.Id == "cellar-warren");
+            Assert.That(gate.FloorCount, Is.EqualTo(2));
+            for (var f = 0; f < gate.FloorCount; f++)
+            {
+                var floor = gate.FloorAt(f);
+                Assert.That(GateLayout.Sketch(floor).Problems, Is.Empty, $"floor {f + 1}'s layout");
+            }
+            Assert.That(gate.FloorAt(0).HasBoss, Is.False);
+            Assert.That(gate.FloorAt(1).HasBoss, Is.True, "the boss is on the last floor");
+            var layout = new GateLayout(gate.FloorAt(0));
+            var stairs = layout.InRoom(gate.StairsRoom < 0 ? gate.Rooms.Count - 1 : gate.StairsRoom, gate.StairsOffset);
+            Assert.That(layout.Rooms.Any(r => r.Contains(stairs)), Is.True, "the first floor's stairs are on its floor");
+        }
+
+        [Test]
+        public void TheFishCreaturesTakeLightningAndFourSpellsCarryIt()
+        {
+            // Ticket 97: lightning is a standard tag; two Wizard spells and two Warlock skills carry it; the race takes 150 % from it.
+            Assert.That(SkillTags.Standard, Has.Member(SkillTags.Lightning));
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var lightning = config.Skills.Where(s => s.Tags.Contains("lightning")).ToList();
+            Assert.That(lightning.Count(s => s.ClassId == "wizard"), Is.GreaterThanOrEqualTo(2));
+            Assert.That(lightning.Count(s => s.ClassId == "warlock"), Is.GreaterThanOrEqualTo(2));
+            var effects = lightning.Select(s => s.Effect).ToList();
+            Assert.That(effects.Contains(SkillEffectKind.Projectile) && effects.Contains(SkillEffectKind.Area), Is.True, "a bolt and an area spell");
+            var lunger = Content().Enemies.Single(e => e != null && e.name == "FishLunger").ToDefinition();
+            var spitter = Content().Enemies.Single(e => e != null && e.name == "FishSpitter").ToDefinition();
+            Assert.That(lunger.Race.DamagePercentFor(new[] { "lightning" }), Is.EqualTo(150));
+            Assert.That(lunger.Skirmisher, Is.Not.Null);
+            Assert.That(spitter.Ranged, Is.Not.Null);
+            Assert.That(spitter.Race.Id, Is.EqualTo("fish-creatures"));
+        }
+
+        [Test]
+        public void TheMermaidsHaveASingerASpearThrowerAndASiren()
+        {
+            // Ticket 98: lightning 150 %; support, ranged and siren behaviours.
+            var content = Content();
+            EnemyDefinition Enemy(string name) => content.Enemies.Single(e => e != null && e.name == name).ToDefinition();
+            var singer = Enemy("MermaidSinger");
+            var thrower = Enemy("MermaidSpearThrower");
+            var siren = Enemy("MermaidSiren");
+            Assert.That(new[] { singer, thrower, siren }.Select(e => e.Race.Id).Distinct(), Is.EqualTo(new[] { "mermaids" }));
+            Assert.That(siren.Race.DamagePercentFor(new[] { "lightning" }), Is.EqualTo(150));
+            Assert.That(singer.Support, Is.Not.Null);
+            Assert.That(thrower.Ranged, Is.Not.Null);
+            Assert.That(siren.Siren, Is.Not.Null);
+            Assert.That(siren.AttackWindupSeconds, Is.GreaterThan(0.5f), "the song is telegraphed");
+        }
+
+        [Test]
+        public void TheSkeletonsAreARaceWithAnArcherAndASwordsman()
+        {
+            // Ticket 95: holy takes 150 %, projectiles 75 %; an archer and a skirmisher built on the existing behaviours.
+            var content = Content();
+            var archer = content.Enemies.Single(e => e != null && e.name == "SkeletonArcher").ToDefinition();
+            var sword = content.Enemies.Single(e => e != null && e.name == "SkeletonSwordsman").ToDefinition();
+            Assert.That(archer.Race.Id, Is.EqualTo(sword.Race.Id));
+            Assert.That(archer.Race.Id, Is.EqualTo("skeletons"));
+            Assert.That(archer.Race.DamagePercentFor(new[] { "holy" }), Is.EqualTo(150));
+            Assert.That(archer.Race.DamagePercentFor(new[] { "projectile" }), Is.EqualTo(75));
+            Assert.That(archer.Race.DamagePercentFor(new[] { "fire" }), Is.EqualTo(100));
+            Assert.That(archer.Ranged, Is.Not.Null, "it shoots");
+            Assert.That(sword.Skirmisher, Is.Not.Null, "it darts in and out");
+            Assert.That(content.Races.Single(r => r.Id == "skeletons").SpecialMaterialId, Is.EqualTo("bone-dust"));
+        }
+
+        [Test]
+        public void EverySkillCostsMana()
+        {
+            // Ticket 118: skills spend mana on top of their cooldown; only weapon attacks are free.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            foreach (var skill in config.Skills) Assert.That(skill.ManaCost, Is.GreaterThan(0), $"{skill.Name}: a skill has a mana cost");
+            Assert.That(config.PlayerMaxMana, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void TheGameLevelCapIs20WithItsCurveAndBands()
+        {
+            // Ticket 112.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var p = config.Progression;
+            Assert.That(p.LevelCap, Is.EqualTo(20));
+            Assert.That(p.XpToNextLevel.Length, Is.EqualTo(19));
+            Assert.That(p.FreePointsPerLevel, Is.EqualTo(15));
+            Assert.That(p.Ranks.Select(r => r.FirstLevel), Is.EqualTo(new[] { 1, 5, 9, 13, 17, 20 }));
+            Assert.That(config.Classes, Has.All.Matches<ClassDefinition>(c => c.StatsPerLevel.Max() == 5), "class bonuses are 5 a level");
+        }
+
+        [Test]
+        public void ARankUpQuestGateHasARankBelowTheLastAndABoss()
+        {
+            // Ticket 109: a quest promotes from its gate's rank to the next, and makes the boss harder, so it needs both.
+            var content = Content();
+            var config = new SimulationConfig();
+            content.ApplyTo(config);
+            var ranks = RankIds(content);
+            foreach (var gate in config.Gates.Where(g => g.RankUpQuest != null))
+            {
+                Assert.That(ranks, Has.Member(gate.Rank), $"{gate.Name}: a rank-up quest needs the gate's rank");
+                Assert.That(System.Array.IndexOf(ranks, gate.Rank), Is.LessThan(ranks.Length - 1), $"{gate.Name}: there is no rank above to promote to");
+                Assert.That(gate.HasBoss, Is.True, $"{gate.Name}: the quest makes the boss harder");
+                Assert.That(gate.RankUpQuest.BossHealthPercent, Is.GreaterThanOrEqualTo(100));
+                Assert.That(gate.RankUpQuest.BossDamagePercent, Is.GreaterThanOrEqualTo(100));
             }
         }
 

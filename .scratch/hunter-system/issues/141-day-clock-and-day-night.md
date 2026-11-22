@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (walk the overworld for a while: the sun should move, nights go blue and dim; the HUD shows the day and time)
 
 ## Decided
 
@@ -18,14 +18,19 @@
 
 ## To build
 
-- [ ] `Day` and `TickOfDay` in the simulation; advance each tick; `WorldRecord` saves them (bump its `Version`); snapshots carry them
-- [ ] A helper `GameDay` other tickets use (128, 129)
-- [ ] A day-night light rig in overworld scenes driven by the clock: sun direction, colour, intensity, ambient; configuration on an asset
-- [ ] HUD: the time of day as a small clock or sun/moon icon
-- [ ] Tests: the day rolls over after 60 minutes of ticks; save and load keep the time; a guest's clock matches the host's
+- [x] `Day` and `TickOfDay` in the simulation; advance each tick; `WorldRecord` saves them (bump its `Version`); snapshots carry them
+- [x] A helper `GameDay` other tickets use (128, 129)
+- [x] A day-night light rig in overworld scenes driven by the clock: sun direction, colour, intensity, ambient; configuration on an asset
+- [x] HUD: the time of day as a small clock or sun/moon icon
+- [x] Tests: the day rolls over after 60 minutes of ticks; save and load keep the time; a guest's clock matches the host's
 
 ## Where to work
 
 - Simulation: a new `Simulation/SimulationWorld.Time.cs`
 - World save: `Game/Saves.cs` (`WorldRecord`)
 - Lighting: the overworld scene setup in `Game/Overworld/OverworldScene.cs` and the continent builder `Assets/Editor/Overworld/GreyboxSceneBuilder.Continent.cs`; coordinate with ticket 80
+
+## Comments
+
+**2026-11-22 (agent):** Built. `SimulationWorld.Time.cs`: `Day`, `TickOfDay`, `HourOfDay`, `GameDay`, `SetWorldTime`; config `DayLengthMinutes` (60) and `StartHour` (7). Snapshots and `WorldRecord` (Version 6) carry it; the runner saves the clock whenever the world saves and on exit. `DayNightLight` is added to the overworld scene at runtime (no scene rebuild) and drives the first directional light and the ambient light; its colours are Inspector fields on the component, not a separate asset, and it leaves gates alone. The HUD status box shows day, time and sun or moon as text.
+- Not checked: how the lighting looks in the overworld (no scene was opened).

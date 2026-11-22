@@ -28,6 +28,12 @@ namespace HunterSystem.Tests
         {
             var config = new SimulationConfig();
             Content().ApplyTo(config);
+            // The game's XP curve (ticket 112) is too long for a short test fight to level anyone: these tests use the quick default one.
+            config.Progression.XpToNextLevel = ProgressionDefinition.DefaultCurve(config.Progression.LevelCap);
+            // And the first gate is balanced for the old power per level (ticket 116 retunes it): 3 free points, class bonuses a fifth the size.
+            config.Progression.FreePointsPerLevel = 3;
+            config.PlayerMaxMana = 100000; // and the bots never run dry (mana, ticket 118, has no way back in a gate until camping, ticket 120)
+            foreach (var c in config.Classes) for (var i = 0; i < c.StatsPerLevel.Length; i++) c.StatsPerLevel[i] /= 5;
             return config;
         }
 
@@ -133,7 +139,7 @@ namespace HunterSystem.Tests
             world.AddPlayer(new PlayerId(1), Vec3.Zero, caughtUp);
             var wizard = world.GetPlayer(new PlayerId(1));
             Assert.That(wizard.Level, Is.EqualTo(8));
-            Assert.That(wizard.Stats[Stat.Intelligence], Is.EqualTo(config.Progression.StartingStatValue + 7), "the class's Intelligence for seven levels");
+            Assert.That(wizard.Stats[Stat.Intelligence], Is.EqualTo(config.Progression.StartingStatValue + config.ClassById("wizard").StatPerLevel((int)Stat.Intelligence) * 7), "the class's Intelligence for seven levels");
             Assert.That(wizard.UnspentStatPoints, Is.EqualTo(config.Progression.FreePointsPerLevel * 7), "and the free points, for its role to place");
             Assert.That(wizard.KnownSkills.Select(s => s.Id), Has.Member("arcane-orb"), "the level-8 spell");
         }

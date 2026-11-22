@@ -83,6 +83,12 @@ namespace HunterSystem.Game
         public GearDefinitionAsset StartingWeapon => startingWeapon;
 
         /// <summary>For editor tooling: the weapon a character of this class is issued.</summary>
+        /// <summary>For editor tooling (ticket 112): multiplies each stat's bonus per level.</summary>
+        public void MultiplyStatsPerLevel(int factor)
+        {
+            strength *= factor; agility *= factor; vitality *= factor; intelligence *= factor; sense *= factor; luck *= factor;
+        }
+
         public void SetStartingWeapon(GearDefinitionAsset weapon) => startingWeapon = weapon;
 
         /// <summary>For editor tooling: fills a stub (a specialty with no passives) with its description and passives. True if it did.</summary>

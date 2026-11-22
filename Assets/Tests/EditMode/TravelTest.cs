@@ -211,6 +211,7 @@ namespace HunterSystem.Tests
             var network = new SimulatedNetwork(latency);
             var host = new HostSession(Config(), network.HostEndpoint, _ => Start, 3);
             host.AddLocalPlayer();
+            host.World.SetWorldRank("C"); // a flyer's ceiling is the world's rank's (ticket 109), and level 36 is where C starts
             var guest = new ClientSession(Config(), network.Connect(), "flyer", Hunter("cockatoo", 36));
 
             void Tick(PlayerCommand command, int times = 1)

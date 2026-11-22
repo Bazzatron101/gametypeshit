@@ -24,6 +24,7 @@ namespace HunterSystem.Game
         [Header("Numbers")]
         [SerializeField, Tooltip("+50 = 50% more base damage")] private int damagePercent;
         [SerializeField, Tooltip("-25 = 25% shorter cooldown")] private int cooldownPercent;
+        [SerializeField, Tooltip("-20 = skills cost 20% less mana (ticket 118)")] private int manaCostPercent;
         [SerializeField, Tooltip("Metres added to cone reach and projectile range")] private float rangeAdd;
         [SerializeField, Tooltip("Metres added to area radius and projectile hit radius")] private float radiusAdd;
 
@@ -51,6 +52,7 @@ namespace HunterSystem.Game
             AppliesToSkillId = appliesTo == TargetKind.Skill ? target : null,
             DamagePercent = damagePercent,
             CooldownPercent = cooldownPercent,
+            ManaCostPercent = manaCostPercent,
             RangeAdd = rangeAdd,
             RadiusAdd = radiusAdd,
             ExtraProjectiles = extraProjectiles,
@@ -71,6 +73,7 @@ namespace HunterSystem.Game
             target = d.AppliesToSkillId ?? d.AppliesToTag ?? "";
             damagePercent = d.DamagePercent;
             cooldownPercent = d.CooldownPercent;
+            manaCostPercent = d.ManaCostPercent;
             rangeAdd = d.RangeAdd;
             radiusAdd = d.RadiusAdd;
             extraProjectiles = d.ExtraProjectiles;

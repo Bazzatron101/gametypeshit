@@ -6,16 +6,16 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (press V in play or use Camera in the Escape menu: first person at eye height, your body hidden, movement and attacks as before)
 
-- [ ] A first-person camera at the hunter's eye height, set per species (ADR 0024), turning with mouse or right stick like the third-person one
-- [ ] V switches between the two at any time outside menus; a setting picks the starting camera; the choice is saved in the player's settings
-- [ ] In first person the local hunter's head and body are hidden from their own camera; everyone else still sees them
-- [ ] Works everywhere: towns, the overworld, mounted, and in gates, combat included
-- [ ] Movement stays camera-relative; menus free the cursor as today
-- [ ] Dodges, knock-backs and mounts move the first-person camera smoothly (no jarring snaps)
-- [ ] Soft lock-on for light and heavy attacks works the same in both modes
-- [ ] Tests: the switch keeps aim and movement working in both modes (PlayMode)
+- [x] A first-person camera at the hunter's eye height, set per species (ADR 0024), turning with mouse or right stick like the third-person one
+- [x] V switches between the two at any time outside menus; a setting picks the starting camera; the choice is saved in the player's settings
+- [x] In first person the local hunter's head and body are hidden from their own camera; everyone else still sees them
+- [x] Works everywhere: towns, the overworld, mounted, and in gates, combat included
+- [x] Movement stays camera-relative; menus free the cursor as today
+- [x] Dodges, knock-backs and mounts move the first-person camera smoothly (no jarring snaps)
+- [x] Soft lock-on for light and heavy attacks works the same in both modes
+- [x] Tests: the switch keeps aim and movement working in both modes (PlayMode)
 
 ## Where to work
 
@@ -30,3 +30,8 @@
 **For the decision (ADR 0032):** check telegraphs, boss attacks and the perfect dodge feel fair in first person; note what needs changing if first person is kept.
 
 **Decided (developer, 2026-11-22):** first person is allowed on a mount too; the switch works everywhere.
+
+## Comments
+
+**2026-11-22 (agent):** Built into `ThirdPersonCamera` (same cursor and menu handling): V or the Escape menu's Camera button switches; the choice is saved in `PlayerPrefs` and starts the next game. In first person the camera sits at `EyeHeight` above the hunter's feet, rotation is the same yaw and pitch (pitch to 80 degrees either way), and the local hunter's renderers are set to cast shadows only, so they are not drawn from their own eyes while everyone else still sees them. Eye height is per species (`SpeciesDefinition.EyeHeight`: kangaroo 1.9 down to 1.0 for the sugar glider and platypus, my guesses to tune). Aim, soft lock-on and camera-relative movement read the camera's yaw, so they need no change. Test: `GreyboxCameraTest` (PlayMode).
+- Not checked by eye: the feel in towns, mounted, and in gates; the vertical follow reuses the third-person camera's gentle height follow, so a jump is smoothed rather than jarring. Dodge and knock-back snaps depend on the views moving smoothly; not seen. The notes for ADR 0032's decision (telegraphs, boss attacks, perfect dodge in first person) need playing.

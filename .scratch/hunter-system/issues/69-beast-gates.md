@@ -6,7 +6,7 @@
 
 **Blocked by:** 65: Wolf, 66: Armoured boar (and 68: Elites, if it is done first)
 
-**Status:** ready-for-agent
+**Status:** needs-info (is Thornwood Hollow the beast gate, or a new gate? see the 2026-11-22 comment)
 
 - [ ] A gate names the race(s) it spawns; existing goblin gates keep working unchanged
 - [ ] At least one Beast gate placed in the overworld, with rooms of wolves and boars
@@ -28,3 +28,9 @@
 **2026-11-18 (developer, recorded by agent):** Thornwood hollow is **rank E**, and Herd grounds (ticket 105) **rank B**.
 
 **2026-11-18 (developer, recorded by agent):** Thornwood hollow carries the **E to D rank-up quest** (ticket 109): cleared through that quest, it promotes the host's world to D straight away; cleared too early, it gives only the items.
+
+**2026-11-22 (agent):** Stopped before building. Thornwood Hollow exists today as a placeholder goblin den (entrance, corridor, one goblin room) with goblin elites (Bonecruncher and Snagtooth, ticket 68, tested in `ContentValidationTest`), and it is the placed overworld gate. The comments above make it the beast gate and the E to D rank-up gate, but the ticket also says existing goblin gates keep working unchanged. Which do you want?
+1. **Turn Thornwood Hollow into the beast gate (my pick):** rooms of dire wolves and armoured boars; its goblin elites move to the Goblin Warren or are replaced by beast elites (new ones need names and numbers from you); the gate's drop list stays. No new overworld placement is needed.
+2. **Keep Thornwood Hollow goblin and add a new "Beast Den" gate:** it needs a new gate site in `ContinentLayout` and a continent rebuild, and then Thornwood is not the E to D quest gate unless 109's note is changed.
+3. **Both:** Thornwood becomes beasts and the goblins get a new E-rank gate. The most work.
+Ticket 70 (its boss) is already waiting on your design, so ticket 62 stays open until both are settled.

@@ -370,5 +370,17 @@ namespace HunterSystem.Tests
 
             Assert.That(new WorldSaves(_root).LoadOrNew().Rank, Is.EqualTo("D"));
         }
+
+        [Test]
+        public void TheWorldKeepsEachGatesClearCount()
+        {
+            var saves = new WorldSaves(_root);
+            var world = saves.LoadOrNew();
+            world.ClearedGates.Add("den");
+            world.ClearCounts["den"] = 4;
+            saves.Save(world);
+
+            Assert.That(new WorldSaves(_root).LoadOrNew().ClearCounts, Is.EqualTo(new Dictionary<string, int> { ["den"] = 4 }));
+        }
     }
 }

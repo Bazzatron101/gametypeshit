@@ -14,6 +14,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>The host's world's promotion to <see cref="StorySceneDefinition.RankId"/> (ticket 25), once the party is back in the hub.</summary>
         RankPromotion,
+
+        /// <summary>Taking <see cref="StorySceneDefinition.GateId"/>'s rank-up quest (ticket 109): plays on entering the gate.</summary>
+        RankUpQuestTaken,
     }
 
     /// <summary>
@@ -73,6 +76,8 @@ namespace HunterSystem.Simulation
                     return InHub;
                 case StoryTrigger.GateCleared:
                     return InHub && scene.GateId != null && _clearedGates.Contains(scene.GateId); // told at home, not mid-gate
+                case StoryTrigger.RankUpQuestTaken:
+                    return _gate != null && _gate.TakingQuest && scene.GateId != null && _gate.Definition.Id == scene.GateId;
                 case StoryTrigger.RankPromotion:
                     return InHub && scene.RankId != null && _config.Progression.RankIndexOf(scene.RankId) > 0 && HasReachedRank(scene.RankId);
                 default:

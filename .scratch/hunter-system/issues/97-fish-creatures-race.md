@@ -1,19 +1,19 @@
-# 97: Fish creatures race
+﻿# 97: Fish creatures race
 
 **What to build:** The Fish creatures as an enemy race, for the starting gates that spawn them: Peat camp, and the Lighthouse (with mermaids). Split from ticket 94.
 
-**Read first:** tickets 63–67 (races and enemy behaviours), ADR 0002. `docs/agents/working-a-ticket.md`.
+**Read first:** tickets 63â€“67 (races and enemy behaviours), ADR 0002. `docs/agents/working-a-ticket.md`.
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (test arena: spawn Fish Lunger and Fish Spitter; hit them with Arcane Orb or Soul Siphon for big numbers)
 
-- [ ] The race is data (a race asset, ticket 63), with its weakness by tag
-- [ ] Its own signature types, built on the existing behaviours (archer, skirmisher, brute, healer/buffer) or new ones
-- [ ] Every attack is telegraphed and dodgeable (ticket 04)
-- [ ] Placeholder looks labelled "AI" (memory rule), reading as monsters, not ordinary creatures (ticket 69)
-- [ ] Party scaling, snapshots, co-op and bot teammates work with its types
-- [ ] Tests cover each new behaviour, its telegraph and dodge, and snapshots mid-attack
+- [x] The race is data (a race asset, ticket 63), with its weakness by tag
+- [x] Its own signature types, built on the existing behaviours (archer, skirmisher, brute, healer/buffer) or new ones
+- [x] Every attack is telegraphed and dodgeable (ticket 04)
+- [x] Placeholder looks labelled "AI" (memory rule), reading as monsters, not ordinary creatures (ticket 69)
+- [x] Party scaling, snapshots, co-op and bot teammates work with its types
+- [x] Tests cover each new behaviour, its telegraph and dodge, and snapshots mid-attack
 
 ## Where to work
 
@@ -33,3 +33,9 @@
 - **Types:** a lunging skirmisher (the skirmisher behaviour, ticket 65) and a ranged spitter (the archer behaviour, ticket 64).
 - **Weakness:** a new standard tag, **lightning**, at 150%. This ticket adds it to `SkillTags.Standard` and re-tags a couple of existing Wizard spells and a couple of Warlock skills as lightning (for example one single-target bolt and one area spell each), in the assets and the scene builder. The content test checks those skills carry it.
 - **Look:** scaled, finned, from bog and sea. Placeholder, labelled AI.
+
+## Comments
+
+**2026-11-22 (agent):** Built from the settled triage. New standard tag **lightning** (`SkillTags.Lightning`, in `Standard`). Four skills carry it: Wizard's Arcane Orb (bolt) and Monarch's Decree (area), Warlock's Soul Siphon (bolt) and Void Rupture (area); the builder data has it and `RefreshContent` adds it to existing skill assets once. Race `fish-creatures` (teal placeholder, lightning 150 %, drops fish scales, ticket 129) with two enemies on existing behaviours: **Fish Lunger** (skirmisher, 38 health, 12 damage, 6.5 m lunge) and **Fish Spitter** (archer behaviour, 28 health, 11 damage, keeps 7 m). Telegraphs, scaling and snapshots are those behaviours' own. Content test checks the tag, the four skills, the weakness and the behaviours.
+- The mermaids (98) can now use the tag. Numbers are first guesses; neither enemy is in a gate yet. Not seen in play.
+

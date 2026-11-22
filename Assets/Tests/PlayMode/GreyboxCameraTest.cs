@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections;
 using HunterSystem.Game;
 using HunterSystem.Simulation;
@@ -30,6 +31,58 @@ namespace HunterSystem.Tests
             _camera = Object.FindAnyObjectByType<ThirdPersonCamera>();
             Assert.That(_camera, Is.Not.Null, "Greybox scene needs a ThirdPersonCamera");
             Assert.That(_camera.Target, Is.EqualTo(_player.transform), "camera follows the player");
+        }
+
+        [UnityTest]
+        public IEnumerator FirstPersonSitsAtTheEyesHidesTheBodyAndKeepsMovementCameraRelative()
+        {
+            _camera.SetFirstPerson(true);
+            yield return null;
+            yield return null;
+
+            var eye = _player.transform.position + Vector3.up * _camera.EyeHeight;
+            Assert.That(Vector3.Distance(_camera.transform.position, eye), Is.LessThan(0.6f), "at the hunter's eyes");
+            var bodies = _player.GetComponentsInChildren<Renderer>(true);
+            Assert.That(bodies, Is.Not.Empty);
+            Assert.That(bodies, Has.All.Matches<Renderer>(r => r.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly), "not drawn from the hunter's own eyes");
+
+            // The aim the input reads is the camera's yaw, the same in both modes.
+            var yaw = _camera.transform.eulerAngles.y;
+            Assert.That(yaw, Is.EqualTo(_camera.Yaw).Within(0.5f));
+
+            _camera.SetFirstPerson(false);
+            yield return null;
+            Assert.That(_player.GetComponentsInChildren<Renderer>(true), Has.All.Matches<Renderer>(r => r.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.On), "shown again");
+            var focus = _player.transform.position + Vector3.up * _camera.TargetHeight;
+            Assert.That(Vector3.Distance(_camera.transform.position, focus), Is.EqualTo(_camera.Distance).Within(0.1f));
+            UnityEngine.PlayerPrefs.DeleteKey(ThirdPersonCamera.FirstPersonKey);
+        }
+
+        [UnityTest]
+        public IEnumerator FirstPersonShowsTheArmsAndTheWornWeaponAndOnlyThen()
+        {
+            var arms = _camera.GetComponent<FirstPersonArms>();
+            Assert.That(arms, Is.Not.Null);
+            yield return null;
+            Assert.That(arms.Root == null || !arms.Root.gameObject.activeSelf, Is.True, "not in third person");
+
+            _camera.SetFirstPerson(true);
+            yield return null;
+            yield return null;
+            Assert.That(arms.Root, Is.Not.Null);
+            Assert.That(arms.Root.gameObject.activeSelf, Is.True);
+            Assert.That(arms.Root.GetComponentsInChildren<Renderer>().Select(r => r.name), Does.Contain("Right arm_AI").And.Contain("Left arm_AI"));
+            var weapon = _runner.World.GetPlayer(LocalPlayer).Worn[(int)GearSlot.Weapon];
+            if (weapon != null) Assert.That(arms.WeaponLook, Is.Not.Null, "the worn weapon is in hand");
+
+            _runner.SetCommandSource(LocalPlayer, new ConstantCommandSource(new PlayerCommand(0f, 0f, lightAttack: true)));
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(arms.Root.gameObject.activeSelf, Is.True, "still there through a swing");
+
+            _camera.SetFirstPerson(false);
+            yield return null;
+            Assert.That(arms.Root.gameObject.activeSelf, Is.False);
+            UnityEngine.PlayerPrefs.DeleteKey(ThirdPersonCamera.FirstPersonKey);
         }
 
         [UnityTest]

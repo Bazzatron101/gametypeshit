@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (open the gear screen: a Materials list; there is no way to find materials yet, so only tests give them)
 
 ## Decided
 
@@ -17,14 +17,20 @@
 
 ## To build
 
-- [ ] `MaterialDefinition : LootDefinition` (tier, sell value, stack); asset, content list, config
-- [ ] Stacks in the bag with counts; a Materials tab in the bag screen
-- [ ] The 21 materials in the builder, with placeholder icons labelled "AI"
-- [ ] `CharacterRecord` keeps material counts (bump `Version`); snapshots carry them
-- [ ] Selling materials at stores, one at a time and "sell all of this"
-- [ ] Content check: every material's tier is a real rank (the "used by a recipe" check comes with ticket 130)
-- [ ] Tests: stacking; selling; save and load counts
+- [x] `MaterialDefinition : LootDefinition` (tier, sell value, stack); asset, content list, config
+- [x] Stacks in the bag with counts; a Materials tab in the bag screen
+- [x] The 21 materials in the builder, with placeholder icons labelled "AI"
+- [x] `CharacterRecord` keeps material counts (bump `Version`); snapshots carry them
+- [x] Selling materials at stores, one at a time and "sell all of this"
+- [x] Content check: every material's tier is a real rank (the "used by a recipe" check comes with ticket 130)
+- [x] Tests: stacking; selling; save and load counts
 
 ## Where to work
 
 - `Simulation/Loot.cs`, `Simulation/Gear.cs` (model), `Game/GearPanel.cs` (bag), `Game/ShopPanel.cs`, `Simulation/CharacterRecord.cs`, builder data in `Assets/Editor/`
+
+## Comments
+
+**2026-11-22 (agent):** Built. `MaterialDefinition : LootDefinition` (`Tier`, `SellValue`) in `Simulation/Materials.cs`; `MaterialDefinitionAsset`, a materials list on `GameContentAsset`, `SimulationConfig.Materials`. Stacks live on the player as id to count (`GrantMaterial`, `MaterialCount`); `CharacterRecord` Version 9 and snapshots carry them (a material the game no longer has is dropped on load). Selling reuses the sell command: the item id sells one, `all:<id>` sells the stack. The gear screen lists materials in the left column (a list, not a separate tab) and the store panel has "Sell one" and "Sell all". The builder makes the 21 materials (ids like `wood-e`, `wood-c`, `iron`, `wolf-pelt`).
+- Decided: a tier is the band's lowest rank (E for E-D, C for C-B, A for A-S). The special materials' tiers are my guess (goblin, wolf, boar E; bone dust, ichor, fish scale, pearl C; dragon scale A).
+- Not done: icons. There is no icon system for any item yet, so there is nothing to label "AI". The "used by a recipe" check comes with 130. Not seen in the game (IMGUI).

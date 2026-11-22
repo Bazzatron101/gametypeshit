@@ -15,7 +15,7 @@ MonoBehaviour:
   id: harvest-souls
   displayName: Harvest Souls
   cooldownSeconds: 14
-  unlockLevel: 62
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
   specialty: soul-reaper
   tags:
@@ -31,7 +31,14 @@ MonoBehaviour:
   pierces: 0
   healing: 0
   lifeStealPercent: 25
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1.2
   chargedSizePercent: 60
   chargedDamagePercent: 80
+  manaCost: 70
   chargeUnlockLevel: 1

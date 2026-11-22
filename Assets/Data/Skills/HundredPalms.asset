@@ -29,7 +29,16 @@ MonoBehaviour:
   radius: 3
   projectileSpeed: 15
   pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1
   chargedSizePercent: 0
   chargedDamagePercent: 80
-  chargeUnlockLevel: 12
+  manaCost: 45
+  chargeUnlockLevel: 1

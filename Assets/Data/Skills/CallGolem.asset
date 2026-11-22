@@ -39,4 +39,5 @@ MonoBehaviour:
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 110
   chargeUnlockLevel: 1

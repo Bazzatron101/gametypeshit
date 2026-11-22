@@ -88,15 +88,19 @@ namespace HunterSystem.Game
             if (me.HasValue) _runner.RequestReady(me.Value, ready);
         }
 
+        /// <summary>The gate whose rank-up quest the host has ticked (ticket 109).</summary>
+        private string _questGateId;
+
         /// <summary>The host takes the party into <paramref name="gateId"/>; false (with a message) if someone is not ready.</summary>
         public bool StartGate(string gateId)
         {
+            var takeQuest = _questGateId == gateId && _runner.World.IsRankUpQuestOffered(gateId);
             if (_runner.Host == null) return false;
             var me = _runner.LocalPlayerId;
             string reason = null;
             var started = _site != null
-                ? me.HasValue && _runner.World.TryStartGateAtEntrance(me.Value, out reason)
-                : _runner.World.TryStartGateFromHub(gateId, out reason);
+                ? me.HasValue && _runner.World.TryStartGateAtEntrance(me.Value, out reason, takeQuest)
+                : _runner.World.TryStartGateFromHub(gateId, out reason, takeQuest);
             if (started)
             {
                 SetOpen(false);
@@ -155,7 +159,22 @@ namespace HunterSystem.Game
                     GUI.enabled = true;
                 }
                 GUILayout.EndHorizontal();
+                if (_runner.Host != null && world.IsRankUpQuestOffered(gate.Id))
+                {
+                    var take = GUILayout.Toggle(_questGateId == gate.Id, "   Take the rank-up quest: clearing it promotes the party's rank; the boss is harder", _label);
+                    _questGateId = take ? gate.Id : (_questGateId == gate.Id ? null : _questGateId);
+                }
                 if (!string.IsNullOrEmpty(gate.Intel)) GUILayout.Label("      " + gate.Intel, _intel);
+                if (world.AreRewardsRevealed(gate.Id) && me.HasValue)
+                {
+                    GUILayout.Label("      Rewards:", _intel);
+                    foreach (var item in world.GateRewardList(gate.Id))
+                    {
+                        var rarity = item is HunterSystem.Simulation.GearDefinition g ? g.Rarity.ToString() : "Modifier";
+                        GUILayout.Label($"         {item.Name}  ({rarity}){(world.OwnsLoot(me.Value, item) ? "  - owned" : "")}", _intel);
+                    }
+                }
+                else GUILayout.Label($"      Rewards: cleared {world.ClearCountOf(gate.Id)} of {world.RewardRevealClears} times to learn them", _intel);
                 if (_site != null && !world.IsGateLicensed(gate.Id))
                     GUILayout.Label($"      The guild gives no work here yet: XP inside is {world.Overworld.UnopenedRegionXpPercent} %.", _intel);
             }

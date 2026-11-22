@@ -6,7 +6,7 @@
 
 **Blocked by:** none (works with today's drop lists; scrolls join when 114 lands)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (clear a gate five times and read its entry on the gate board)
 
 ## Decided
 
@@ -16,10 +16,14 @@
 
 ## To build
 
-- [ ] A clear count per gate in the world; `WorldRecord` saves it (bump `Version`); snapshots carry it
-- [ ] Gate board: the reward list at 5+, the progress line before
-- [ ] Tests: the count rises on a clear; the list appears at the fifth; a guest sees the host's count
+- [x] A clear count per gate in the world; `WorldRecord` saves it (bump `Version`); snapshots carry it
+- [x] Gate board: the reward list at 5+, the progress line before
+- [x] Tests: the count rises on a clear; the list appears at the fifth; a guest sees the host's count
 
 ## Where to work
 
 - Clears: `Simulation/SimulationWorld.Gate.cs`; world save `Game/Saves.cs`; board `Game/GateBoard.cs`
+
+## Comments
+
+**2026-11-22 (agent):** Built. `SimulationWorld.ClearCountOf/AreRewardsRevealed/GateRewardList/OwnsLoot`; the threshold is `SimulationConfig.RewardRevealClears` (5). Counts are in snapshots and `WorldRecord` (Version 5; an older world counts one clear per cleared gate). The board shows rarity for gear and "Modifier" for modifiers, and "- owned". Not seen in the game (IMGUI board); EditMode tests pass. Scrolls will appear in the list once 114 adds them to drop lists.

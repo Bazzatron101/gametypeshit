@@ -40,6 +40,10 @@ namespace HunterSystem.Tests
             gate = content.Gates[0];
             var config = new SimulationConfig();
             content.ApplyTo(config);
+            // Until ticket 116 retunes enemy XP for the game's long curve (ticket 112), a hunter would not level in one gate: these
+            // bots play it with the quick curve, so the first gate stays as winnable as it was balanced to be.
+            config.Progression.XpToNextLevel = ProgressionDefinition.DefaultCurve(config.Progression.LevelCap);
+            config.PlayerMaxMana = 100000; // mana (ticket 118) does not come back inside a gate until camping (ticket 120): the bots never run dry
             var world = new SimulationWorld(config);
             for (var i = 0; i < classes.Length; i++) world.AddPlayer(new PlayerId(i + 1), Vec3.Zero, new CharacterRecord { IsNew = true, ClassId = classes[i] });
             world.StartGate(gate.Id);

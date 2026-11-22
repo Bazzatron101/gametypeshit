@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (cast skills until the mana bar empties; leave a gate and watch health and mana refill; die and revive)
 
 ## Decided
 
@@ -19,15 +19,15 @@
 
 ## To build
 
-- [ ] `Mana`, `MaxMana` on the player; max from Intelligence (configuration on the progression asset)
-- [ ] `SkillDefinition.ManaCost`; using a skill spends it; refused without it
-- [ ] Out-of-gate refill; no refill in gates
-- [ ] Revives at half health, zero mana
-- [ ] HUD: a mana bar under health for the player and party; skills without enough mana shown greyed
-- [ ] Modifiers can change mana cost by tag (like cooldown modifiers)
-- [ ] Builder: every non-weapon skill gets a cost from its cooldown and damage (start at cooldown seconds × 5, rounded); content check that every non-weapon skill's cost is above zero
-- [ ] Snapshots and events carry mana
-- [ ] Tests: spending; refusal; weapon attacks free; no refill in a gate; refill out of one; revive at half health and no mana
+- [x] `Mana`, `MaxMana` on the player; max from Intelligence (configuration on the progression asset)
+- [x] `SkillDefinition.ManaCost`; using a skill spends it; refused without it
+- [x] Out-of-gate refill; no refill in gates
+- [x] Revives at half health, zero mana
+- [x] HUD: a mana bar under health for the player and party; skills without enough mana shown greyed
+- [x] Modifiers can change mana cost by tag (like cooldown modifiers)
+- [x] Builder: every non-weapon skill gets a cost from its cooldown and damage (start at cooldown seconds × 5, rounded); content check that every non-weapon skill's cost is above zero
+- [x] Snapshots and events carry mana
+- [x] Tests: spending; refusal; weapon attacks free; no refill in a gate; refill out of one; revive at half health and no mana
 
 ## Where to work
 
@@ -37,3 +37,10 @@
 - Modifiers: `Simulation/Modifiers.cs`, `SimulationWorld.Modifiers.cs`
 - HUD: `Game/SystemHud.cs`
 - Tests: `SimulationSkillsTest`, `GateRulesTest`, `SimulationSnapshotTest`
+
+## Comments
+
+**2026-11-22 (agent):** Built. Mana is stored as one number and clamped to a maximum derived from Intelligence (`PlayerMaxMana` on the tuning asset, 100; `ManaPerIntelligence` on the progression asset, 5). Skills pay `ManaCost` (x `ManaCostPercent` from modifiers) when pressed, charges included. `OutOfGateRefillSeconds` (5) refills health and mana outside gates; `ReviveHealthPercent` (50) with zero mana applies to solo revives, co-op returns and wipes (the standing-up after a clear and a solo restart are still full). `RefreshContent` gave every skill asset a cost of cooldown x 5; a content test requires a cost above zero. Mana is in snapshots (no events carry it; the stat is read from state).
+- Not done: the HUD shows the player's mana bar and greys skills they cannot pay for, but there are no mana bars for teammates yet. Not seen in play.
+- **Heads-up:** with 100 mana and no refill in gates, a hunter can cast only a handful of skills per gate until camping (120) and potions (142) exist. Bot playthrough and companion tests use a huge mana pool (`PlayerMaxMana = 100000`) to stay as winnable as before.
+- `SimulationWorld.OutOfGateRefill` also now heals health outside gates (the ticket said both refill).

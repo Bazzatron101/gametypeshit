@@ -6,6 +6,12 @@ namespace HunterSystem.Simulation
     /// <summary>Internal mutable state records. Callers only ever see the read-only snapshots.</summary>
     public sealed partial class SimulationWorld
     {
+        private sealed class CampKit
+        {
+            public string Id;
+            public int Condition;
+        }
+
         private sealed class Player
         {
             public PlayerId Id;
@@ -28,6 +34,9 @@ namespace HunterSystem.Simulation
             public float FlightHeight;
             public int Health;
             public int MaxHealth;
+
+            /// <summary>Mana (ticket 118). Starts "full": clamped to the maximum wherever it is read, so it never needs the maximum to be set first.</summary>
+            public int Mana = int.MaxValue;
             public PlayerLifeState LifeState;
 
             /// <summary>Their connection dropped: still in the run, but no teammate for the gate's rules and ignored by enemies.</summary>
@@ -56,6 +65,31 @@ namespace HunterSystem.Simulation
 
             /// <summary>Rewards drawn again once the pool was owned, one entry per copy, to sell.</summary>
             public readonly List<LootDefinition> Duplicates = new List<LootDefinition>();
+
+            /// <summary>Crafting materials by id with how many (ticket 127).</summary>
+            public readonly Dictionary<string, int> Materials = new Dictionary<string, int>();
+
+            /// <summary>What the character keeps in a town chest (ticket 144): gear pieces and stacks of materials.</summary>
+            /// <summary>When (in ticks into the world) each gathering spot was last gathered by this hunter (ticket 128).</summary>
+            /// <summary>Potions held by id with how many, and the first tick the next may be drunk (ticket 142).</summary>
+            /// <summary>Food held by id with how many (ticket 119), and the camping kits carried, each with its own condition.</summary>
+            /// <summary>What the last camp left this hunter's damage at, as a percentage (ticket 120); 100 for none.</summary>
+            public int CampDamagePercent = 100;
+
+            /// <summary>Caught by a siren's song (ticket 98): the enemy that sings, and the tick the pull ends. 0 for none.</summary>
+            public int PulledBy;
+            public int PulledUntilTick;
+
+            public readonly Dictionary<string, int> FoodStacks = new Dictionary<string, int>();
+            public readonly List<CampKit> CampKits = new List<CampKit>();
+
+            public readonly Dictionary<string, int> PotionStacks = new Dictionary<string, int>();
+            public int PotionReadyAtTick;
+
+            public readonly Dictionary<string, int> GatheredAt = new Dictionary<string, int>();
+
+            public readonly List<GearDefinition> StoredGear = new List<GearDefinition>();
+            public readonly Dictionary<string, int> StoredMaterials = new Dictionary<string, int>();
 
             /// <summary>Every piece of gear the character has, worn or not, in the order found (ticket 23).</summary>
             public readonly List<GearDefinition> Bag = new List<GearDefinition>();

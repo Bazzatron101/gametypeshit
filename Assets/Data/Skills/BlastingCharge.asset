@@ -15,7 +15,7 @@ MonoBehaviour:
   id: blasting-charge
   displayName: Blasting Charge
   cooldownSeconds: 12
-  unlockLevel: 62
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
   specialty: saboteur
   tags:
@@ -30,7 +30,16 @@ MonoBehaviour:
   radius: 1.5
   projectileSpeed: 18
   pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1.2
   chargedSizePercent: 60
   chargedDamagePercent: 80
+  manaCost: 60
   chargeUnlockLevel: 1

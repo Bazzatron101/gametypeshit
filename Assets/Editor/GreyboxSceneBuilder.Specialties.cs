@@ -22,7 +22,7 @@ namespace HunterSystem.Editor
         }
 
         /// <summary>The level a specialty's skills come at: D's at the start of D, B's at the start of B and a little after.</summary>
-        private const int DSkillLevel = 16, BSkillLevel = 56, BSecondSkillLevel = 62;
+        private const int DSkillLevel = 5, BSkillLevel = 13, BSecondSkillLevel = 13;
 
         private static ModifierDefinition OnTag(string id, string name, string tag, int damage = 0, int cooldown = 0, float range = 0f, float radius = 0f,
             int extraProjectiles = 0, float burstRadius = 0f, int burstPercent = 0) => new ModifierDefinition

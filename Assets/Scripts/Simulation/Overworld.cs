@@ -11,6 +11,30 @@ namespace HunterSystem.Simulation
     /// </summary>
     public sealed class OverworldDefinition
     {
+        /// <summary>Gathering spots (ticket 128), when placed by hand. Empty with <see cref="PlanGatherSpots"/> set uses the planner's.</summary>
+        public List<GatherSpot> GatherSpots { get; } = new List<GatherSpot>();
+
+        /// <summary>Let <see cref="GatherSpotPlanner"/> place the gathering spots from the gate sites (ticket 128).</summary>
+        public bool PlanGatherSpots { get; set; }
+
+        /// <summary>The map's south-west corner and size in metres, for the revealed grid (ticket 136). A width of 0 means no map.</summary>
+        public float MapOriginX { get; set; }
+        public float MapOriginZ { get; set; }
+        public float MapWidth { get; set; }
+        public float MapDepth { get; set; }
+
+        /// <summary>Settlements to find (ticket 136).</summary>
+        public List<PlaceSite> Places { get; } = new List<PlaceSite>();
+
+        /// <summary>Revealed-grid cell size, and the radii a reveal uncovers, in metres (ticket 136).</summary>
+        public float RevealCellSize { get; set; } = 32f;
+        public float WalkReveal { get; set; } = 100f;
+        public float VillageReveal { get; set; } = 300f;
+        public float TownReveal { get; set; } = 500f;
+        public float CastleReveal { get; set; } = 800f;
+        public float GuildTownReveal { get; set; } = 500f;
+        public float KnownGateReveal { get; set; } = 100f;
+
         /// <summary>Every gate placed in the world. A gate with no site here is not on the map, and the board offers it as before.</summary>
         public List<GateSite> Gates { get; } = new List<GateSite>();
 

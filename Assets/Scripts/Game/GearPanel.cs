@@ -101,6 +101,18 @@ namespace HunterSystem.Game
                     foreach (var line in GearText.Effects(worn, SkillName)) GUILayout.Label("  " + line, _small);
                 GUILayout.EndVertical();
             }
+            GUILayout.Space(6);
+            GUILayout.Label("Camp supplies", _heading); // ticket 119: rations and kit condition
+            var rations = state.Food.Sum(f => f.Value * (world.FoodById(f.Key)?.Rations ?? 0));
+            GUILayout.Label($"Rations: {rations}", _small);
+            foreach (var kit in state.CampKits) GUILayout.Label($"{world.CampingGearById(kit.Id)?.Name ?? kit.Id}: {kit.Condition}%", _small);
+            GUILayout.Label("Materials", _heading); // ticket 127: stacks, with how many
+            if (state.Materials.Count == 0) GUILayout.Label("None yet.", _small);
+            foreach (var pair in state.Materials.OrderBy(m => m.Key))
+            {
+                var material = world.MaterialById(pair.Key);
+                if (material != null) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
+            }
             GUILayout.EndVertical();
 
             GUILayout.Space(12);

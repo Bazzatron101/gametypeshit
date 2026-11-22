@@ -12,11 +12,11 @@ namespace HunterSystem.Game
     [CreateAssetMenu(menuName = "Hunter System/Progression", fileName = "Progression")]
     public sealed class ProgressionAsset : ScriptableObject
     {
-        [SerializeField, Min(1), Tooltip("95 for the main game; raised for the S-rank story and DLC")] private int levelCap = 95;
-        [SerializeField, Min(0)] private int freePointsPerLevel = 3;
+        [SerializeField, Min(1), Tooltip("20 for the game (ticket 112)")] private int levelCap = ProgressionDefinition.GameLevelCap;
+        [SerializeField, Min(0)] private int freePointsPerLevel = ProgressionDefinition.GameFreePointsPerLevel;
         [SerializeField, Min(0)] private int startingStatValue = 10;
         [SerializeField, Tooltip("XP to go from each level to the next: element 0 is level 1 to 2. Needs levelCap - 1 entries.")]
-        private int[] xpToNextLevel = ProgressionDefinition.DefaultCurve(95);
+        private int[] xpToNextLevel = ProgressionDefinition.GameCurve();
 
         [Serializable]
         public struct Rank
@@ -29,7 +29,7 @@ namespace HunterSystem.Game
         }
 
         [SerializeField, Tooltip("The guild's ranks, lowest first: each band starts at its first level (ticket 25). The first rank is every new hunter's.")]
-        private Rank[] ranks = ProgressionDefinition.DefaultRanks().Select(r => new Rank
+        private Rank[] ranks = ProgressionDefinition.GameRanks().Select(r => new Rank
         {
             id = r.Id, firstLevel = r.FirstLevel, opensRegions = r.OpensRegions.ToArray(), grantsMount = r.GrantsMount, flightCeiling = r.FlightCeiling,
         }).ToArray();
@@ -40,7 +40,22 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("0.05 = +5% damage per Agility point (Agility skills and the bow)")] private float damagePerAgility = 0.05f;
         [SerializeField, Tooltip("0.05 = +5% damage or healing per Sense point (Sense skills: the Cleric's heals)")] private float damagePerSense = 0.05f;
         [SerializeField, Tooltip("Max health per Vitality point")] private int healthPerVitality = 10;
+        [SerializeField, Tooltip("Max mana per Intelligence point (ticket 118)")] private int manaPerIntelligence = 5;
         [SerializeField, Tooltip("0.02 = +2% move speed per Agility point")] private float moveSpeedPerAgility = 0.02f;
+
+        public int LevelCap => levelCap;
+
+        /// <summary>For editor tooling (ticket 112): puts the game's cap, free points, curve and bands in this asset.</summary>
+        public void SetToGameLevelCap()
+        {
+            levelCap = ProgressionDefinition.GameLevelCap;
+            freePointsPerLevel = ProgressionDefinition.GameFreePointsPerLevel;
+            xpToNextLevel = ProgressionDefinition.GameCurve();
+            ranks = ProgressionDefinition.GameRanks().Select(r => new Rank
+            {
+                id = r.Id, firstLevel = r.FirstLevel, opensRegions = r.OpensRegions.ToArray(), grantsMount = r.GrantsMount, flightCeiling = r.FlightCeiling,
+            }).ToArray();
+        }
 
         public ProgressionDefinition ToProgression() => new ProgressionDefinition
         {
@@ -61,6 +76,7 @@ namespace HunterSystem.Game
             DamagePerAgility = damagePerAgility,
             DamagePerSense = damagePerSense,
             HealthPerVitality = healthPerVitality,
+            ManaPerIntelligence = manaPerIntelligence,
             MoveSpeedPerAgility = moveSpeedPerAgility,
         };
     }

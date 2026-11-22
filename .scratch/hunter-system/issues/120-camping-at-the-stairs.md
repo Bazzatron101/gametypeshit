@@ -6,7 +6,7 @@
 
 **Blocked by:** 117: Gates have floors; 118: Mana; 119: Food and camping gear
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (in Cellar Warren, clear the den and stand everyone on the stairs: the camp screen opens; buy food and a kit first to see a good camp, go without to see the warning)
 
 ## Decided
 
@@ -24,13 +24,13 @@
 
 ## To build
 
-- [ ] Reaching stairs with everyone present opens the camp screen for everyone: food in the supply, gear condition, the warning if any, Camp / Push on vote buttons, and each player's vote
-- [ ] Vote resolution (tie → host) as a simulation operation, so host and guests agree
-- [ ] Good camp, short food and gear penalties as above; penalty as a status on each hunter until the next camp
-- [ ] Rest fade, then the stairs move (ticket 117)
-- [ ] Penalties and thresholds in configuration
-- [ ] Snapshots carry votes and penalties; guests see the screen and warning
-- [ ] Tests: good camp restores fully; 3 rations for 4 restores 75%; worn gear gives −15% damage; no gear −30% and half healing; tie goes to host; push on spends nothing
+- [x] Reaching stairs with everyone present opens the camp screen for everyone: food in the supply, gear condition, the warning if any, Camp / Push on vote buttons, and each player's vote
+- [x] Vote resolution (tie → host) as a simulation operation, so host and guests agree
+- [x] Good camp, short food and gear penalties as above; penalty as a status on each hunter until the next camp
+- [x] Rest fade, then the stairs move (ticket 117)
+- [x] Penalties and thresholds in configuration
+- [x] Snapshots carry votes and penalties; guests see the screen and warning
+- [x] Tests: good camp restores fully; 3 rations for 4 restores 75%; worn gear gives −15% damage; no gear −30% and half healing; tie goes to host; push on spends nothing
 
 ## Where to work
 
@@ -38,3 +38,9 @@
 - Votes: model on the ready check in `Simulation/SimulationWorld.Hub.cs` (`TrySetReady`)
 - Damage changes: `Simulation/SimulationWorld.Modifiers.cs`
 - Screen: a new IMGUI panel in `Game/`, like `GateBoard.cs`
+
+## Comments
+
+**2026-11-22 (agent):** Built on 117, 118 and 119. When every living present hunter stands on a staircase, a vote opens (`GateRun.Camp`): Camp or Push on, sent as the command text `camp:yes` or `camp:no`; it closes when everyone present has voted, the majority wins and a tie goes to the host (the world's owner). `ForecastCamp()` gives the warning (rations against hunters, best kit's condition, restore share, damage left). A camp takes one ration per hunter (or all there are), wears the best kit, and heals and refills mana by the restore share; short of food is the proportion, no kit halves it, and a worn kit (under 30%) or none leaves 85% or 70% damage (`CampDamagePercent`, applied in `ScaledDamage`) until the next camp or a new gate run. Then the party takes the stairs (117's move). Stepping off the stairs cancels the vote. Thresholds and penalties are on the tuning asset. `CampMade` event, snapshots carry the vote and each hunter's penalty. `CampPanel` shows the screen and a 2.5 s fade on a camp.
+- Decided: "healing halved" (no kit) is applied to the camp's restore, not to healing skills. The awake timer (121) has no hook yet: it will reset where `MakeCamp` runs. Votes are open to the living only; Away hunters need not vote.
+- Not seen in play (IMGUI screen and fade).

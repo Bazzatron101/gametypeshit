@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace HunterSystem.Simulation
 {
     /// <summary>
@@ -30,8 +32,15 @@ namespace HunterSystem.Simulation
         /// </summary>
         public void SetWorldRank(string rankId) => _worldRank = System.Math.Max(0, _config.Progression.RankIndexOf(rankId));
 
-        /// <summary>The rank <paramref name="id"/>'s character holds: its level's band.</summary>
-        public string RankOf(PlayerId id) => RankIdAt(_config.Progression.RankIndexAt(FindPlayer(id).Level));
+        /// <summary>
+        /// The rank <paramref name="id"/>'s character holds (ticket 109): a character has no rank of its own, it uses the
+        /// rank of the world it is in, the host's. In a world with no host (the arena, tests) there is no world rank to
+        /// borrow, so it is the character's level's band, as before.
+        /// </summary>
+        public string RankOf(PlayerId id) => RankIdAt(CharacterRankIndex(FindPlayer(id)));
+
+        private int CharacterRankIndex(Player player) =>
+            _worldOwner.HasValue ? _worldRank : _config.Progression.RankIndexAt(player.Level);
 
         private string RankIdAt(int index)
         {
@@ -46,34 +55,55 @@ namespace HunterSystem.Simulation
             return index < 0 || _worldRank >= index;
         }
 
+        /// <summary>The rank a gate's rank-up quest promotes to, or -1 when it has no quest or no rank above.</summary>
+        private int QuestTargetRank(GateDefinition gate)
+        {
+            if (gate?.RankUpQuest == null || gate.Rank == null) return -1;
+            var from = _config.Progression.RankIndexOf(gate.Rank);
+            var ranks = _config.Progression.Ranks;
+            return from >= 0 && ranks != null && from + 1 < ranks.Length ? from + 1 : -1;
+        }
+
         /// <summary>
-        /// Each tick: the world follows its owner's band up one rank at a time, opening each rank's regions;
-        /// and anyone who has reached a rank that grants a mount has one.
+        /// Whether the gate's rank-up quest (ticket 109) is on offer: the gate carries one, and the host's world is still at the
+        /// rank it promotes from. Early clears never lose it: it stays on offer until the world is promoted.
         /// </summary>
+        public bool IsRankUpQuestOffered(string gateId)
+        {
+            var gate = _config.Gates.FirstOrDefault(g => g.Id == gateId);
+            var target = QuestTargetRank(gate);
+            return target >= 0 && _worldOwner.HasValue && _worldRank == target - 1;
+        }
+
+        /// <summary>
+        /// A gate was just cleared: if the party took its rank-up quest, the host is here and the world is at the rank the quest
+        /// promotes from, the world is promoted straight away. A guest's clear alone never promotes the host's world.
+        /// </summary>
+        private void PromoteByQuest(int tick)
+        {
+            if (!_gate.TakingQuest || !_worldOwner.HasValue) return;
+            if (!_playersById.TryGetValue(_worldOwner.Value, out var owner) || owner.Away) return;
+            var target = QuestTargetRank(_gate.Definition);
+            if (target < 0 || _worldRank != target - 1) return;
+            _worldRank = target;
+            var rank = _config.Progression.Ranks[target];
+            foreach (var region in rank?.OpensRegions ?? System.Array.Empty<string>())
+                if (region != null && !_openRegions.Contains(region)) _openRegions.Add(region);
+            _events.Add(new RankPromoted(tick, rank?.Id, owner.Id));
+        }
+
+        /// <summary>Each tick: everyone in a world that has reached the rank that grants a mount has one (a mount comes with the world's rank).</summary>
         private void UpdateRanks(int tick)
         {
             var progression = _config.Progression;
             var ranks = progression.Ranks;
-            if (ranks == null || ranks.Length == 0) return;
-
-            if (_worldOwner.HasValue && _playersById.TryGetValue(_worldOwner.Value, out var owner))
-            {
-                var band = progression.RankIndexAt(owner.Level);
-                while (_worldRank < band)
-                {
-                    _worldRank++;
-                    var rank = ranks[_worldRank];
-                    foreach (var region in rank?.OpensRegions ?? System.Array.Empty<string>())
-                        if (region != null && !_openRegions.Contains(region)) _openRegions.Add(region);
-                    _events.Add(new RankPromoted(tick, rank?.Id, owner.Id));
-                }
-            }
+            if (ranks == null || ranks.Length == 0 || !_worldOwner.HasValue) return;
 
             var mountRank = FirstMountRank(ranks);
-            if (mountRank < 0) return;
+            if (mountRank < 0 || _worldRank < mountRank) return;
             foreach (var player in _players)
             {
-                if (player.HasMount || progression.RankIndexAt(player.Level) < mountRank) continue;
+                if (player.HasMount) continue;
                 player.HasMount = true;
                 _events.Add(new MountGranted(tick, player.Id));
             }

@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Monk
   description: 'Fights with bare hands: fast strikes, kicks, and a wave of force. +1 Agility, +1 Vitality each level.'
   strength: 0
-  agility: 1
-  vitality: 1
+  agility: 5
+  vitality: 5
   intelligence: 0
   sense: 0
   luck: 0

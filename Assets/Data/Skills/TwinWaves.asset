@@ -15,7 +15,7 @@ MonoBehaviour:
   id: twin-waves
   displayName: Twin Waves
   cooldownSeconds: 6
-  unlockLevel: 56
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
   specialty: shadow-palm
   tags:
@@ -29,7 +29,16 @@ MonoBehaviour:
   radius: 0.7
   projectileSpeed: 18
   pierces: 1
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 30
   chargeUnlockLevel: 1

@@ -74,7 +74,7 @@ namespace HunterSystem.Simulation
             foreach (var player in _players)
             {
                 if (player.Away || player.Class == null || !player.Class.TrialGateIds.Contains(gate.Id)) continue;
-                if (_config.Progression.RankIndexAt(player.Level) < rank) continue; // the trial is for hunters of its rank
+                if (CharacterRankIndex(player) < rank) continue; // the trial is for hunters of its rank
                 PassTrial(player, gate.Rank, tick);
             }
         }

@@ -34,6 +34,9 @@ namespace HunterSystem.Simulation
         /// </summary>
         public bool Turned { get; set; }
 
+        /// <summary>Ore veins in this room (ticket 129), from the room's centre: press E to mine 2 to 4 ore of the gate's rank, once per game day per hunter.</summary>
+        public List<Vec3> Veins { get; } = new List<Vec3>();
+
         /// <summary>A side room (ticket 73): it need not be cleared for a gate without a boss to be cleared.</summary>
         public bool IsSideRoom { get; set; }
 
@@ -91,6 +94,16 @@ namespace HunterSystem.Simulation
     /// wide ones reads as a corridor (ADR 0006). With doorways, a layout step places them on a grid and they
     /// can turn, branch and loop (ticket 73). The way onward is never locked.
     /// </summary>
+    /// <summary>What taking a gate's rank-up quest changes (ticket 109): a scene on entering and a harder boss.</summary>
+    public sealed class RankUpQuestDefinition
+    {
+        /// <summary>The boss's health while the quest is taken, as a percentage of its normal health (each gate ticket sets its own change).</summary>
+        public int BossHealthPercent { get; set; } = 100;
+
+        /// <summary>The boss's damage while the quest is taken, as a percentage.</summary>
+        public int BossDamagePercent { get; set; } = 100;
+    }
+
     public sealed class GateDefinition
     {
         public string Id { get; set; }
@@ -105,6 +118,12 @@ namespace HunterSystem.Simulation
         /// that rank. Null for a gate licensed at any rank. A gate above the world's rank can still be walked into (ADR 0015).
         /// </summary>
         public string Rank { get; set; }
+
+        /// <summary>
+        /// The rank-up quest this gate carries (ticket 109), or null. Clearing the gate through it promotes the host's world
+        /// from this gate's <see cref="Rank"/> to the next. Only offered while the world is at this gate's rank.
+        /// </summary>
+        public RankUpQuestDefinition RankUpQuest { get; set; }
 
         /// <summary>Solo: how many times a fallen player may revive at the latest checkpoint before the gate starts again.</summary>
         public int SoloRevives { get; set; } = 3;
@@ -133,6 +152,52 @@ namespace HunterSystem.Simulation
 
         /// <summary>How many elites can appear in one attempt at the gate (rooms that start over give theirs back).</summary>
         public int MaxElites { get; set; } = 1;
+
+        /// <summary>
+        /// The floors below this one (ticket 117): each is a gate-shaped definition holding only its own rooms and doorways. This definition's
+        /// own rooms are the first floor, so a gate with no <see cref="Floors"/> is one floor and plays exactly as before. The boss is on the last.
+        /// </summary>
+        public List<GateDefinition> Floors { get; } = new List<GateDefinition>();
+
+        /// <summary>Where the stairs down are on this floor, if it is not the last: a room of the floor, and an offset from its centre.</summary>
+        public int StairsRoom { get; set; } = -1;
+
+        public Vec3 StairsOffset { get; set; }
+
+        /// <summary>How close a hunter must stand to count as in a stairs area.</summary>
+        public float StairsRadius { get; set; } = 3f;
+
+        /// <summary>How many floors the gate has.</summary>
+        public int FloorCount => 1 + Floors.Count;
+
+        private List<GateDefinition> _floorViews;
+
+        /// <summary>
+        /// Floor <paramref name="index"/> as a gate in its own right: this gate's rank, rewards, revives and elites with that floor's
+        /// rooms. Floor 0 is this definition. Made once and kept, so every machine runs the same objects.
+        /// </summary>
+        public GateDefinition FloorAt(int index)
+        {
+            if (index < 0 || index >= FloorCount) throw new ArgumentOutOfRangeException(nameof(index));
+            if (index == 0) return this;
+            if (_floorViews == null) _floorViews = new List<GateDefinition>();
+            while (_floorViews.Count < Floors.Count)
+            {
+                var floor = Floors[_floorViews.Count];
+                var view = new GateDefinition
+                {
+                    Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
+                    WipeDelaySeconds = WipeDelaySeconds, EliteChancePercent = EliteChancePercent, MaxElites = MaxElites,
+                    StairsRoom = floor.StairsRoom, StairsOffset = floor.StairsOffset, StairsRadius = StairsRadius,
+                };
+                view.Rooms.AddRange(floor.Rooms);
+                view.Doorways.AddRange(floor.Doorways);
+                view.RewardPool.AddRange(RewardPool);
+                view.Elites.AddRange(Elites);
+                _floorViews.Add(view);
+            }
+            return _floorViews[index - 1];
+        }
 
         /// <summary>True when some room holds a boss: then defeating the bosses is what clears the gate.</summary>
         public bool HasBoss
@@ -210,6 +275,26 @@ namespace HunterSystem.Simulation
 
         public GateDefinition Definition { get; }
         public GateLayout Layout { get; }
+
+        /// <summary>This run takes the gate's rank-up quest (ticket 109).</summary>
+        public bool TakingRankUpQuest => _world.GateTakingQuest();
+
+        /// <summary>The floor the party is on, from 0, and how many there are (ticket 117).</summary>
+        public int Floor => _world.GateFloor();
+        public int FloorCount => _world.GateFloorCount();
+
+        /// <summary>How long the party has been awake in the gate, in seconds (ticket 121), the limit before fatigue, and whether it has set in.</summary>
+        public float AwakeSeconds => _world.GateAwakeTicks() * _world.TickDelta;
+        public float AwakeLimitSeconds => _world.AwakeLimitSeconds;
+        public bool IsFatigued => _world.GateFatigued();
+
+        /// <summary>A camp vote is open at the stairs the party stands on, and which way the stairs lead: +1 down, -1 up (ticket 120).</summary>
+        public bool CampVoteOpen => _world.GateCampOpen();
+        public int CampDirection => _world.GateCampDelta();
+
+        /// <summary>Where the stairs down and up are on this floor, or null when it has none (the last floor has no way down, the first no way up).</summary>
+        public Vec3? StairsDown => _world.GateStairsDown();
+        public Vec3? StairsUp => _world.GateStairsUp();
 
         public RoomState RoomState(int room) => _world.GateRoomState(room);
 

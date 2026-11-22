@@ -15,7 +15,7 @@ MonoBehaviour:
   id: call-dire-wolves
   displayName: Call Dire Wolves
   cooldownSeconds: 16
-  unlockLevel: 56
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialty: packmaster
   tags:
@@ -39,4 +39,5 @@ MonoBehaviour:
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 80
   chargeUnlockLevel: 1

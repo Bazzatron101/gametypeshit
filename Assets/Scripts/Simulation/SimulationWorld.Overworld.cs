@@ -64,7 +64,14 @@ namespace HunterSystem.Simulation
         public bool IsGateLicensed(string gateId) =>
             IsRegionOpen(_config.Overworld?.SiteOf(gateId)?.Region) && HasReachedRank(GateRankOf(gateId));
 
-        private string GateRankOf(string gateId)
+        /// <summary>The place with this id, or null (ticket 136).</summary>
+        public PlaceSite PlaceById(string id) => _config.Overworld?.Places.FirstOrDefault(p => p != null && p.Id == id);
+
+        /// <summary>A gate's name, for the map (ticket 137).</summary>
+        public string GateNameOf(string gateId) => (_config.Gates ?? Array.Empty<GateDefinition>()).FirstOrDefault(g => g != null && g.Id == gateId)?.Name ?? gateId;
+
+        /// <summary>A gate's guild rank ("E" to "S"), or null for any (ticket 25).</summary>
+        public string GateRankOf(string gateId)
         {
             foreach (var gate in _config.Gates ?? Array.Empty<GateDefinition>())
                 if (gate != null && gate.Id == gateId) return gate.Rank;
@@ -97,7 +104,10 @@ namespace HunterSystem.Simulation
         /// <paramref name="starter"/> (the host) stands at, if everyone present is ready, wherever they
         /// stand. Any gate may be entered this way, licensed or not, at the party's own risk. Host only; immediate.
         /// </summary>
-        public bool TryStartGateAtEntrance(PlayerId starter, out string reason)
+        public bool TryStartGateAtEntrance(PlayerId starter, out string reason) => TryStartGateAtEntrance(starter, out reason, false);
+
+        /// <summary>As above, taking the gate's rank-up quest (ticket 109) when it is on offer.</summary>
+        public bool TryStartGateAtEntrance(PlayerId starter, out string reason, bool takeRankUpQuest)
         {
             var site = GateEntranceNear(starter);
             if (site == null)
@@ -106,7 +116,7 @@ namespace HunterSystem.Simulation
                 return false;
             }
             if (!CanStartGate(out reason)) return false;
-            StartGate(site.GateId);
+            StartGate(site.GateId, takeRankUpQuest);
             return true;
         }
 

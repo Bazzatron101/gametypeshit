@@ -430,6 +430,33 @@ namespace HunterSystem.Simulation
         public GateRestarted(int tick, int attempt) : base(tick) => Attempt = attempt;
     }
 
+    /// <summary>The party took stairs to another floor (ticket 117): <see cref="Floor"/> is the one they are on now, from 0.</summary>
+    public sealed class FloorChanged : SimulationEvent
+    {
+        public int Floor { get; }
+
+        public FloorChanged(int tick, int floor) : base(tick) => Floor = floor;
+    }
+
+    /// <summary>The party camped (ticket 120): rations used of those needed, the kit's condition before (-1 for none), how much it restored, and the damage it left.</summary>
+    public sealed class CampMade : SimulationEvent
+    {
+        public int RationsUsed { get; }
+        public int RationsNeeded { get; }
+        public int KitCondition { get; }
+        public int RestorePercent { get; }
+        public int DamagePercent { get; }
+
+        public CampMade(int tick, int rationsUsed, int rationsNeeded, int kitCondition, int restorePercent, int damagePercent) : base(tick)
+        {
+            RationsUsed = rationsUsed;
+            RationsNeeded = rationsNeeded;
+            KitCondition = kitCondition;
+            RestorePercent = restorePercent;
+            DamagePercent = damagePercent;
+        }
+    }
+
     /// <summary>The gate is cleared: its boss defeated, or every room cleared in a gate without one.</summary>
     public sealed class GateCleared : SimulationEvent
     {

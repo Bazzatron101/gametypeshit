@@ -29,6 +29,14 @@ namespace HunterSystem.Game
         [SerializeField, Min(0.05f), Tooltip("Ranged: how close to its line counts as a hit")] private float shotRadius = 0.4f;
         [SerializeField, Min(0.05f), Tooltip("Ranged: a jump this high or higher lets the shot pass under")] private float jumpClearance = 0.5f;
 
+        [Header("Siren (ticket 98)")]
+        [SerializeField, Tooltip("A siren: her telegraphed song pulls hunters in her cone toward her")] private bool siren;
+        [SerializeField, Min(0.1f), Tooltip("Siren: how far the song reaches")] private float sirenRange = 9f;
+        [SerializeField, Range(1f, 360f), Tooltip("Siren: the cone's full angle")] private float sirenArcDegrees = 70f;
+        [SerializeField, Min(0.1f), Tooltip("Siren: how long a caught hunter is pulled")] private float pullSeconds = 1.2f;
+        [SerializeField, Min(0.1f), Tooltip("Siren: the pull's speed, metres per second")] private float pullSpeed = 4f;
+        [SerializeField, Min(0.1f), Tooltip("Siren: she keeps this far from her target")] private float sirenKeepDistance = 7f;
+
         [Header("Skirmisher (ticket 65)")]
         [SerializeField, Tooltip("Circles, crouches, lunges and bites, then backs off. Attack range is how close the lunge must pass to bite")] private bool skirmisher;
         [SerializeField, Min(0.1f), Tooltip("Skirmisher: circles its target this far out")] private float circleDistance = 5f;
@@ -84,6 +92,9 @@ namespace HunterSystem.Game
                     ArcDegrees = guardArcDegrees, BlockPercent = blockPercent, BreakDamage = guardBreakDamage,
                     BrokenSeconds = guardBrokenSeconds, TurnDegreesPerSecond = guardTurnDegreesPerSecond,
                 }
+                : null,
+            Siren = siren
+                ? new SirenDefinition { Range = sirenRange, ArcDegrees = sirenArcDegrees, PullSeconds = pullSeconds, PullSpeed = pullSpeed, KeepDistance = sirenKeepDistance }
                 : null,
             Skirmisher = skirmisher
                 ? new SkirmisherDefinition
@@ -143,6 +154,17 @@ namespace HunterSystem.Game
             guardBreakDamage = breakDamage;
             guardBrokenSeconds = brokenSeconds;
             guardTurnDegreesPerSecond = turnDegreesPerSecond;
+        }
+
+        /// <summary>For editor tooling: makes it a siren (ticket 98).</summary>
+        public void SetSiren(float range, float arcDegrees, float pullFor, float speed, float keep)
+        {
+            siren = true;
+            sirenRange = range;
+            sirenArcDegrees = arcDegrees;
+            pullSeconds = pullFor;
+            pullSpeed = speed;
+            sirenKeepDistance = keep;
         }
 
         /// <summary>For editor tooling: makes it a skirmisher (ticket 65).</summary>

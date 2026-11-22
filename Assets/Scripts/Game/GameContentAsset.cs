@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using HunterSystem.Simulation;
 using UnityEngine;
@@ -18,6 +19,11 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("The classes a new character picks from, in the order shown")] private ClassDefinitionAsset[] classes = new ClassDefinitionAsset[0];
         [SerializeField, Tooltip("Starters (unlock level 1) fill the bar in this order")] private SkillDefinitionAsset[] skills = new SkillDefinitionAsset[0];
         [SerializeField] private ModifierDefinitionAsset[] modifiers = new ModifierDefinitionAsset[0];
+        [SerializeField, Tooltip("Food (ticket 119)")] private FoodAsset[] foods = new FoodAsset[0];
+        [SerializeField, Tooltip("Camping gear (ticket 119)")] private CampingGearAsset[] campingGear = new CampingGearAsset[0];
+        [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
+        [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
+        [SerializeField, Tooltip("Every crafting material (ticket 127)")] private MaterialDefinitionAsset[] materials = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
         [SerializeField] private EnemyDefinitionAsset[] enemies = new EnemyDefinitionAsset[0];
         [SerializeField, Tooltip("Every enemy race (ticket 63); enemy and boss assets name theirs")] private RaceAsset[] races = new RaceAsset[0];
@@ -92,6 +98,27 @@ namespace HunterSystem.Game
         public IReadOnlyList<SkillDefinitionAsset> Skills => skills;
         public IReadOnlyList<ModifierDefinitionAsset> Modifiers => modifiers;
         public IReadOnlyList<GearDefinitionAsset> Gear => gear;
+        public IReadOnlyList<MaterialDefinitionAsset> Materials => materials;
+        public IReadOnlyList<StorageAsset> Storages => storages;
+        public IReadOnlyList<PotionAsset> Potions => potions;
+        public IReadOnlyList<FoodAsset> Foods => foods;
+        public IReadOnlyList<CampingGearAsset> CampingGear => campingGear;
+
+        /// <summary>For editor tooling: food and camping gear (ticket 119).</summary>
+        public void SetOutfitting(FoodAsset[] foodAssets, CampingGearAsset[] gearAssets)
+        {
+            foods = foodAssets ?? new FoodAsset[0];
+            campingGear = gearAssets ?? new CampingGearAsset[0];
+        }
+
+        /// <summary>For editor tooling: the potions (ticket 142).</summary>
+        public void SetPotions(PotionAsset[] assets) => potions = assets ?? new PotionAsset[0];
+
+        /// <summary>For editor tooling: the chests (ticket 144).</summary>
+        public void SetStorages(StorageAsset[] assets) => storages = assets ?? new StorageAsset[0];
+
+        /// <summary>For editor tooling: the materials list (ticket 127).</summary>
+        public void SetMaterials(MaterialDefinitionAsset[] assets) => materials = assets ?? new MaterialDefinitionAsset[0];
         public IReadOnlyList<EnemyDefinitionAsset> Enemies => enemies;
         public IReadOnlyList<RaceAsset> Races => races ?? new RaceAsset[0];
         public IReadOnlyList<GateDefinitionAsset> Gates => gates;
@@ -139,6 +166,7 @@ namespace HunterSystem.Game
                 gearList.Add(asset.ToDefinition(gearDefinitions));
             }
             config.Gear = gearList.ToArray();
+            config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();
             config.RarityOdds = rarityOdds.ToDefinition();
 
             // One simulation definition per enemy asset across all gates, so snapshots write each once.
@@ -179,6 +207,10 @@ namespace HunterSystem.Game
                 shopList.Add(shop.ToDefinition());
             }
             config.Shops = shopList.ToArray();
+            config.Foods = (foods ?? new FoodAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
+            config.CampingGear = (campingGear ?? new CampingGearAsset[0]).Where(k => k != null).Select(k => k.ToDefinition()).ToArray();
+            config.Potions = (potions ?? new PotionAsset[0]).Where(p => p != null).Select(p => p.ToDefinition()).ToArray();
+            config.Storages = (storages ?? new StorageAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
         }
 
         /// <summary>For editor tooling: the elite list (ticket 68).</summary>

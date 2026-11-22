@@ -29,6 +29,56 @@ namespace HunterSystem.Game
         [SerializeField] private float pitch = DefaultPitch;
 
         private InputAction _look;
+        private SimulationRunner _runner;
+
+        // First person (ticket 138): the same camera, at the hunter's eyes, with the hunter's own body hidden from it.
+        public const string FirstPersonKey = "hs-first-person";
+        public const float DefaultEyeHeight = 1.6f;
+        private const float FirstPersonMaxPitch = 80f;
+        private bool _firstPerson;
+        private float _eyeHeight = DefaultEyeHeight;
+        private readonly System.Collections.Generic.List<Renderer> _hiddenBody = new System.Collections.Generic.List<Renderer>();
+        private Transform _hiddenFor;
+        private int _bodyRefreshIn;
+
+        /// <summary>True while the camera is at the hunter's eyes.</summary>
+        public bool IsFirstPerson => _firstPerson;
+
+        /// <summary>How high the eyes are above the hunter's feet (a species' own, ticket 138).</summary>
+        public float EyeHeight
+        {
+            get => _eyeHeight;
+            set => _eyeHeight = Mathf.Max(0.3f, value);
+        }
+
+        /// <summary>The current look direction's yaw and pitch in degrees (for tests).</summary>
+        public float Yaw => yaw;
+        public float Pitch => pitch;
+
+        /// <summary>Switches between first and third person. The choice is the player's setting: it is saved and starts the next game.</summary>
+        public void SetFirstPerson(bool on)
+        {
+            if (on == _firstPerson) return;
+            _firstPerson = on;
+            pitch = on ? Mathf.Clamp(pitch, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch, minPitch, maxPitch);
+            ShowBody(!on);
+            try { PlayerPrefs.SetInt(FirstPersonKey, on ? 1 : 0); }
+            catch { /* preferences unavailable: the choice lasts this session */ }
+        }
+
+        /// <summary>The hunter's body shows in third person; in first person it only casts a shadow, so it is not seen from the eyes.</summary>
+        private void ShowBody(bool shown)
+        {
+            if (!shown && target != null)
+            {
+                if (_hiddenFor != target) { _hiddenBody.Clear(); _hiddenFor = target; }
+                foreach (var r in target.GetComponentsInChildren<Renderer>(true))
+                    if (r != null && !_hiddenBody.Contains(r)) _hiddenBody.Add(r);
+            }
+            foreach (var r in _hiddenBody)
+                if (r != null) r.shadowCastingMode = shown ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+            if (shown) { _hiddenBody.Clear(); _hiddenFor = null; }
+        }
 
         public Transform Target => target;
 
@@ -66,12 +116,17 @@ namespace HunterSystem.Game
         {
             _look = InputSystem.actions != null ? InputSystem.actions.FindAction("Player/Look") : null;
             _look?.Enable();
+            if (GetComponent<FirstPersonArms>() == null) gameObject.AddComponent<FirstPersonArms>(); // arms and weapon in first person (ticket 139)
+            try { _firstPerson = PlayerPrefs.GetInt(FirstPersonKey, 0) == 1; }
+            catch { _firstPerson = false; }
             if (Application.isFocused && !InMenu) LockCursor(true); // a menu opened first keeps the cursor free
         }
 
         private void LateUpdate()
         {
             HandleCursorLock();
+            var keys = Keyboard.current;
+            if (!InMenu && keys != null && keys.vKey.wasPressedThisFrame) SetFirstPerson(!_firstPerson); // V switches (ticket 138)
 
             if (_look != null && Cursor.lockState == CursorLockMode.Locked)
             {
@@ -80,12 +135,25 @@ namespace HunterSystem.Game
                 var isMouse = _look.activeControl != null && _look.activeControl.device is Pointer;
                 var scale = isMouse ? mouseSensitivity : stickSensitivity * Time.deltaTime;
                 yaw += delta.x * scale;
-                pitch = Mathf.Clamp(pitch - delta.y * scale, minPitch, maxPitch);
+                pitch = _firstPerson ? Mathf.Clamp(pitch - delta.y * scale, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch - delta.y * scale, minPitch, maxPitch);
             }
 
             if (target == null) return;
             // Height (a jump) is followed gently, so the view doesn't bob a full jump every hop.
             _followHeight = Mathf.Lerp(_followHeight, target.position.y, 1f - Mathf.Exp(-JumpFollowRate * Time.deltaTime));
+            if (_firstPerson)
+            {
+                _runner ??= FindAnyObjectByType<SimulationRunner>();
+                var me = _runner != null && _runner.World != null ? _runner.LocalPlayerId : null;
+                if (me.HasValue && _runner.World.HasPlayer(me.Value) && _runner.World.GetPlayer(me.Value).Species != null)
+                    _eyeHeight = _runner.World.GetPlayer(me.Value).Species.EyeHeight; // set per species (ADR 0024)
+                if (_hiddenFor != target || --_bodyRefreshIn < 0) { _bodyRefreshIn = 60; ShowBody(false); } // a new target or new parts: hide again
+                var eye = new Vector3(target.position.x, _followHeight, target.position.z) + Vector3.up * _eyeHeight;
+                transform.position = eye;
+                transform.rotation = Quaternion.Euler(pitch, yaw, 0f); // positive pitch looks down, as the orbit's does
+                return;
+            }
+            if (_hiddenFor != null) ShowBody(true);
             var focus = new Vector3(target.position.x, _followHeight, target.position.z) + Vector3.up * targetHeight;
             transform.position = CameraMath.OrbitPosition(focus, yaw, pitch, distance);
             transform.rotation = Quaternion.LookRotation(focus - transform.position, Vector3.up);

@@ -1,3 +1,4 @@
+using System.Linq;
 using HunterSystem.Simulation;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -58,6 +59,7 @@ namespace HunterSystem.Game
         {
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
+            if (keyboard.qKey.wasPressedThisFrame && _runner != null && _runner.World != null && _runner.World.HasPlayer(PlayerId)) _runner.RequestSale(PlayerId, "drink"); // a mana potion (ticket 142)
             if (keyboard.tabKey.wasPressedThisFrame) SetStatScreenOpen(!StatScreenOpen);
             else if (StatScreenOpen && keyboard.escapeKey.wasPressedThisFrame) SetStatScreenOpen(false);
         }
@@ -127,7 +129,7 @@ namespace HunterSystem.Game
 
         private void DrawStatus(PlayerState state)
         {
-            var box = new Rect(16, 16, 300, state.UnspentStatPoints > 0 ? 112 : 92);
+            var box = new Rect(16, 16, 300, state.UnspentStatPoints > 0 ? 118 : 98);
             Fill(box, PanelColor);
             Outline(box, SystemBlue);
 
@@ -144,9 +146,37 @@ namespace HunterSystem.Game
                 Bar(new Rect(box.x + 12, box.y + 36, 276, 16), state.Health, state.MaxHealth, HealthColor, $"HP {state.Health} / {state.MaxHealth}");
             }
 
+            if (state.MaxMana > 0) Bar(new Rect(box.x + 12, box.y + 54, 276, 8), state.Mana, state.MaxMana, new Color(0.3f, 0.5f, 1f), "");
+            if (state.Potions.Count > 0) // mana potions (ticket 142)
+            {
+                var cooldown = state.PotionCooldownTicks / (1f / _runner.World.TickDelta);
+                _label.normal.textColor = cooldown > 0f ? Color.gray : SystemBlue;
+                GUI.Label(new Rect(box.xMax - 150, box.y + 34, 140, 20), $"[Q] potions x{state.Potions.Values.Sum()}{(cooldown > 0f ? $" {cooldown:0}s" : "")}", _label);
+            }
+            if (_runner.World.HasGate && _runner.World.Gate.AwakeLimitSeconds > 0f) // the awake timer (ticket 121)
+            {
+                var gate = _runner.World.Gate;
+                var left = gate.AwakeLimitSeconds - gate.AwakeSeconds;
+                if (gate.IsFatigued)
+                {
+                    _label.normal.textColor = new Color(1f, 0.5f, 0.3f);
+                    GUI.Label(new Rect(box.xMax - 150, box.y + 50, 140, 20), "FATIGUED", _label);
+                }
+                else if (left <= 300f)
+                {
+                    _label.normal.textColor = Color.white;
+                    GUI.Label(new Rect(box.xMax - 150, box.y + 50, 140, 20), $"Awake: {(int)left / 60}:{(int)left % 60:00} left", _label);
+                }
+            }
             var xpText = state.IsAtLevelCap ? "MAX LEVEL" : $"XP {state.Xp} / {state.XpToNextLevel}";
-            Bar(new Rect(box.x + 12, box.y + 60, 276, 16), state.IsAtLevelCap ? 1 : state.Xp, state.IsAtLevelCap ? 1 : state.XpToNextLevel, SystemBlue, xpText);
+            Bar(new Rect(box.x + 12, box.y + 66, 276, 16), state.IsAtLevelCap ? 1 : state.Xp, state.IsAtLevelCap ? 1 : state.XpToNextLevel, SystemBlue, xpText);
 
+            {
+                var hour = _runner.World.HourOfDay; // the time of day (ticket 141)
+                var clock = $"Day {_runner.World.Day}  {(int)hour:00}:{(int)((hour - (int)hour) * 60f):00}  {(hour >= 6f && hour < 18f ? "sun" : "moon")}";
+                _label.normal.textColor = Color.white;
+                GUI.Label(new Rect(box.xMax - 150, box.y + 6, 140, 20), clock, _label);
+            }
             if (state.UnspentStatPoints > 0)
             {
                 _label.normal.textColor = SystemBlue;
@@ -260,7 +290,10 @@ namespace HunterSystem.Game
                     Fill(new Rect(box.x, box.yMax - box.height * fraction, box.width, box.height * fraction), new Color(0f, 0f, 0f, 0.6f));
                 }
 
-                _skillName.normal.textColor = remaining > 0f ? Color.gray : Color.white;
+                var cost = _runner.World.ManaCostOf(PlayerId, slot.Skill);
+                var short_ = cost > state.Mana;
+                if (short_) Fill(box, new Color(0f, 0f, 0.2f, 0.55f)); // not enough mana: greyed (ticket 118)
+                _skillName.normal.textColor = remaining > 0f || short_ ? Color.gray : Color.white;
                 GUI.Label(new Rect(box.x + 4, box.y + 22, box.width - 8, 34), slot.Skill.Name, _skillName);
                 if (slot.ChargeUnlocked)
                 {

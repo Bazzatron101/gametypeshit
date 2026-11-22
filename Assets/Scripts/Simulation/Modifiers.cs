@@ -17,7 +17,10 @@ namespace HunterSystem.Simulation
         /// <summary>The Cleric's light (ticket 63): Goblins take extra damage from it.</summary>
         public const string Holy = "holy";
 
-        public static readonly IReadOnlyList<string> Standard = new[] { Melee, Physical, Area, Fire, Projectile, Magic, Summon, Holy };
+        /// <summary>Lightning (ticket 97): the fish creatures and mermaids take extra damage from it.</summary>
+        public const string Lightning = "lightning";
+
+        public static readonly IReadOnlyList<string> Standard = new[] { Melee, Physical, Area, Fire, Projectile, Magic, Summon, Holy, Lightning };
     }
 
     /// <summary>
@@ -40,6 +43,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>-25 means a 25% shorter cooldown. Cooldowns never drop below 10% of the original.</summary>
         public int CooldownPercent { get; set; }
+
+        /// <summary>-20 means skills cost 20% less mana (ticket 118). Never below nothing.</summary>
+        public int ManaCostPercent { get; set; }
 
         /// <summary>Metres added to cone reach and projectile range.</summary>
         public float RangeAdd { get; set; }

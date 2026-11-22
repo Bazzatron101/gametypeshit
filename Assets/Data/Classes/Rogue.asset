@@ -16,11 +16,11 @@ MonoBehaviour:
   displayName: Rogue
   description: Quick knives up close, and a leap that clears an enemy's charge. +1 Agility, +1 Luck each level.
   strength: 0
-  agility: 1
+  agility: 5
   vitality: 0
   intelligence: 0
   sense: 0
-  luck: 1
+  luck: 5
   startingWeapon: {fileID: 0}
   jumpHeightPercent: 450
   trialGates:

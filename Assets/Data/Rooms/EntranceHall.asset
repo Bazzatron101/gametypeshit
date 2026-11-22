@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.RoomPieceAsset
   width: 10
   length: 10
-  spawns: []
   hasCheckpoint: 0
   checkpointOffset: {x: 0, y: 0, z: 0}
+  veins:
+  - {x: -3.5, y: 0, z: 3}
+  spawns: []
+  boss: {fileID: 0}
+  bossOffset: {x: 0, y: 0, z: 0}

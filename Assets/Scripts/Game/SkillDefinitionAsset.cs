@@ -39,6 +39,7 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Seconds of holding for a full charge; 0 = this skill cannot be charged")] private float chargeSeconds;
         [SerializeField, Min(0), Tooltip("At full charge: +100 doubles the radius, cone reach or projectile hit radius")] private int chargedSizePercent;
         [SerializeField, Min(0), Tooltip("At full charge: +100 doubles the damage")] private int chargedDamagePercent;
+        [SerializeField, Min(0), Tooltip("Mana spent each time the skill is used (ticket 118)")] private int manaCost;
         [SerializeField, Min(1), Tooltip("Level at which the charge unlocks (never before the skill itself)")] private int chargeUnlockLevel = 1;
 
         public string Id => id;
@@ -75,9 +76,36 @@ namespace HunterSystem.Game
             ChargedSizePercent = chargedSizePercent,
             ChargedDamagePercent = chargedDamagePercent,
             ChargeUnlockLevel = chargeUnlockLevel,
+            ManaCost = manaCost,
         };
 
         /// <summary>For editor tooling: the class that learns this skill.</summary>
+        public int UnlockLevel => unlockLevel;
+        public int ChargeUnlockLevel => chargeUnlockLevel;
+        public int ManaCost => manaCost;
+        public float CooldownSeconds => cooldownSeconds;
+
+        /// <summary>For editor tooling (ticket 118).</summary>
+        public void SetManaCost(int cost) => manaCost = cost;
+
+        /// <summary>For editor tooling (ticket 112): puts the unlock and charge levels where the lower level cap needs them.</summary>
+        public void SetUnlockLevels(int unlock, int chargeUnlock)
+        {
+            unlockLevel = unlock;
+            chargeUnlockLevel = chargeUnlock;
+        }
+
+        /// <summary>For editor tooling (ticket 97): adds a tag the skill does not have yet. Returns whether it was added.</summary>
+        public bool AddTag(string tag)
+        {
+            if (tags != null && System.Array.IndexOf(tags, tag) >= 0) return false;
+            var list = new System.Collections.Generic.List<string>(tags ?? new string[0]) { tag };
+            tags = list.ToArray();
+            return true;
+        }
+
+        public System.Collections.Generic.IReadOnlyList<string> TagList => tags ?? new string[0];
+
         public void SetClass(ClassDefinitionAsset value) => characterClass = value;
 
         /// <summary>For editor tooling: moving an existing skill when classes arrived (ticket 24).</summary>
@@ -118,6 +146,7 @@ namespace HunterSystem.Game
             chargedSizePercent = d.ChargedSizePercent;
             chargedDamagePercent = d.ChargedDamagePercent;
             chargeUnlockLevel = d.ChargeUnlockLevel;
+            manaCost = d.ManaCost;
         }
     }
 }

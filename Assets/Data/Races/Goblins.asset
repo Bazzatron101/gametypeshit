@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Goblins
   bodyColor: {r: 0.36, g: 0.58, b: 0.24, a: 1}
   bodyShape: {x: 1, y: 0.9, z: 1}
+  specialMaterialId: goblin-trinket
   tagDamage:
   - tag: holy
     percent: 150

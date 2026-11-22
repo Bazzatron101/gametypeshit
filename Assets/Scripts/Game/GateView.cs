@@ -38,12 +38,14 @@ namespace HunterSystem.Game
         /// <summary>True while a gate's rooms are drawn.</summary>
         public bool IsBuilt => _root != null;
 
+        private int _builtFloor = -1;
+
         private void Start() => _runner = FindAnyObjectByType<SimulationRunner>();
 
         private void LateUpdate()
         {
             var gate = _runner != null && _runner.World != null ? _runner.World.Gate : null;
-            if (gate != _builtFor && (gate == null || _builtFor == null || gate.Definition.Id != _builtFor.Definition.Id))
+            if (gate != _builtFor && (gate == null || _builtFor == null || gate.Definition.Id != _builtFor.Definition.Id || gate.Floor != _builtFloor))
             {
                 Clear();
                 if (gate != null) Build(gate);
@@ -83,6 +85,7 @@ namespace HunterSystem.Game
         private void Build(GateState gate)
         {
             _root = new GameObject($"Gate ({gate.Definition.Name})").transform;
+            _builtFloor = gate.Floor; // a new floor is a new picture (ticket 117)
             var layout = gate.Layout;
             var rooms = layout.Rooms;
             for (var i = 0; i < rooms.Count; i++)
@@ -131,6 +134,18 @@ namespace HunterSystem.Game
                 var renderer = pillar.GetComponent<Renderer>();
                 renderer.sharedMaterial = checkpointMaterial;
                 _checkpoints.Add(renderer);
+            }
+
+            foreach (var (label, where) in new[] { ("Stairs down", gate.StairsDown), ("Stairs up", gate.StairsUp) }) // ticket 117: flat discs, placeholder shapes
+            {
+                if (!where.HasValue) continue;
+                var disc = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                disc.name = $"{label}_AI";
+                Destroy(disc.GetComponent<Collider>());
+                disc.transform.SetParent(_root, worldPositionStays: false);
+                disc.transform.position = new Vector3(where.Value.X, 0.05f, where.Value.Z);
+                disc.transform.localScale = new Vector3(gate.Definition.StairsRadius * 2f, 0.05f, gate.Definition.StairsRadius * 2f);
+                disc.GetComponent<Renderer>().sharedMaterial = checkpointMaterial;
             }
         }
 

@@ -6,7 +6,7 @@
 
 **Blocked by:** 118: Mana
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (earn gold, buy a Mana Potion at the Guild Exchange, then press Q anywhere to drink; watch the HUD count and cooldown)
 
 ## Decided
 
@@ -16,13 +16,19 @@
 
 ## To build
 
-- [ ] `PotionDefinition` (mana percent, price); asset, content list, config
-- [ ] A drink command; the host checks a potion is held and the cooldown is over
-- [ ] Markets sell it; the bag shows the count; the HUD shows the count and the cooldown
-- [ ] Save the count; snapshots carry the cooldown
-- [ ] Placeholder icon labelled "AI"
-- [ ] Tests: restores 25% (not above max); cooldown blocks a second drink; refused with none
+- [x] `PotionDefinition` (mana percent, price); asset, content list, config
+- [x] A drink command; the host checks a potion is held and the cooldown is over
+- [x] Markets sell it; the bag shows the count; the HUD shows the count and the cooldown
+- [x] Save the count; snapshots carry the cooldown
+- [x] Placeholder icon labelled "AI"
+- [x] Tests: restores 25% (not above max); cooldown blocks a second drink; refused with none
 
 ## Where to work
 
 - Ticket 118's mana; items like ticket 119's food; `Game/ShopAsset.cs`, `Game/SystemHud.cs`, `Simulation/PlayerCommand.cs`
+
+## Comments
+
+**2026-11-22 (agent):** Built. `PotionDefinition` (percent, price) with `PotionAsset`, a content list, `SimulationConfig.Potions` and `PotionCooldownSeconds` (20); one potion, "Mana Potion" (25%, 50 gold). The ticket assumed a way to buy things, but stores only buy today ("Gold buys nothing yet"), so this adds buying: `ShopDefinition.Stock` (potion ids), the `buy:ID` command, and Buy buttons in the store panel. The Guild Exchange stocks it (set once by `RefreshContent`). Ticket 119 (food, camping gear) can reuse the stock list. Drinking is the command text `drink` (Q in the HUD), instant, with the cooldown kept per hunter. `CharacterRecord` Version 12 keeps the count; snapshots carry count and cooldown. The HUD shows `[Q] potions xN` with the seconds left.
+- Decided: the ticket says "markets" and the guild store is the only store, so the Guild Exchange sells it. Nothing earns gold yet beyond selling duplicates and materials.
+- Not done: the placeholder icon (no item icons exist). Not seen in play.

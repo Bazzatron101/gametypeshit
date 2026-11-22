@@ -26,6 +26,11 @@ namespace HunterSystem.Simulation
                 UpdateSkirmisher(enemy, tick); // ticket 65
                 return;
             }
+            if (enemy.Definition.Siren != null)
+            {
+                UpdateSiren(enemy, tick); // ticket 98
+                return;
+            }
             if (enemy.Definition.Ranged != null)
             {
                 UpdateArcher(enemy, tick); // ticket 64

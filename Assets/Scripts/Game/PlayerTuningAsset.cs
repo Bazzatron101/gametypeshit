@@ -17,6 +17,22 @@ namespace HunterSystem.Game
         [SerializeField, Range(0, 100), Tooltip("Move speed while charging a skill, as a percentage of normal")] private int chargeMoveSpeedPercent = 40;
         [SerializeField, Min(0f), Tooltip("A hold shorter than this is a tap: the charge only builds after it")] private float chargeTapGraceSeconds = 0.15f;
 
+        [Header("Mana and recovery (ticket 118)")]
+        [SerializeField, Min(0), Tooltip("Mana with no Intelligence above the start")] private int playerMaxMana = 100;
+        [SerializeField, Min(0f), Tooltip("Out of a gate, health and mana refill fully over this many seconds. 0 turns it off.")] private float outOfGateRefillSeconds = 5f;
+        [SerializeField, Range(1, 100), Tooltip("A revive brings a hunter back at this percentage of their health, and with no mana")] private int reviveHealthPercent = 50;
+
+        [Header("Camping (ticket 120)")]
+        [SerializeField, Range(0, 100), Tooltip("A kit at or above this condition makes a good camp")] private int goodGearPercent = 30;
+        [SerializeField, Range(1, 100), Tooltip("Damage a hunter keeps after a camp with a worn kit, until the next camp")] private int wornGearDamagePercent = 85;
+        [SerializeField, Range(1, 100), Tooltip("Damage a hunter keeps after a camp with no kit at all")] private int noGearDamagePercent = 70;
+        [SerializeField, Range(0, 100), Tooltip("With no kit, the share of the heal and mana refill they get (after the food share)")] private int noGearHealingPercent = 50;
+
+        [Header("Fatigue (ticket 121)")]
+        [SerializeField, Min(0f), Tooltip("Minutes a party can be awake in a gate before fatigue. 0 turns it off")] private float awakeLimitMinutes = 20f;
+        [SerializeField, Range(1, 100), Tooltip("Damage a fatigued hunter keeps")] private int fatigueDamagePercent = 70;
+        [SerializeField, Range(100, 400), Tooltip("A fatigued hunter's dodge recovery as a percentage of the usual time (150 is half as long again)")] private int fatigueDodgeRecoveryPercent = 150;
+
         [Header("Sprint and jump")]
         [SerializeField, Range(100, 300), Tooltip("Holding sprint: move speed as a percentage of walking")] private int sprintSpeedPercent = 160;
         [SerializeField, Min(0.1f), Tooltip("A base jump's peak, in metres: keep it below every enemy's height (classes raise it)")] private float jumpHeight = 0.9f;
@@ -53,6 +69,16 @@ namespace HunterSystem.Game
             config.TickRate = tickRate;
             config.PlayerMoveSpeed = playerMoveSpeed;
             config.PlayerMaxHealth = playerMaxHealth;
+            config.PlayerMaxMana = playerMaxMana;
+            config.AwakeLimitMinutes = awakeLimitMinutes;
+            config.FatigueDamagePercent = fatigueDamagePercent;
+            config.FatigueDodgeRecoveryPercent = fatigueDodgeRecoveryPercent;
+            config.GoodGearPercent = goodGearPercent;
+            config.WornGearDamagePercent = wornGearDamagePercent;
+            config.NoGearDamagePercent = noGearDamagePercent;
+            config.NoGearHealingPercent = noGearHealingPercent;
+            config.OutOfGateRefillSeconds = outOfGateRefillSeconds;
+            config.ReviveHealthPercent = reviveHealthPercent;
             config.ChargeMoveSpeedPercent = chargeMoveSpeedPercent;
             config.ChargeTapGraceSeconds = chargeTapGraceSeconds;
             config.SprintSpeedPercent = sprintSpeedPercent;

@@ -26,10 +26,17 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Its enemies' body colour")] private Color bodyColor = Color.white;
         [SerializeField, Tooltip("Stretches the usual body: x across, y up, z along. 1 each is the usual shape")] private Vector3 bodyShape = Vector3.one;
 
+        [Header("Drops (ticket 129)")]
+        [SerializeField, Tooltip("The material id its enemies drop: about 1 kill in 4, every elite, 3 to 5 from a boss. Empty for none")] private string specialMaterialId = "";
+
         [Header("Weaknesses")]
         [SerializeField, Tooltip("Tags it takes more (or less) damage from. Unlisted tags do the usual damage")] private TagDamage[] tagDamage = new TagDamage[0];
 
         public string Id => id;
+        public string SpecialMaterialId => specialMaterialId;
+
+        /// <summary>For editor tooling (ticket 129).</summary>
+        public void SetSpecialMaterial(string materialId) => specialMaterialId = materialId ?? "";
         public string DisplayName => displayName;
         public Color BodyColor => bodyColor;
         public Vector3 BodyShape => bodyShape;
@@ -38,7 +45,7 @@ namespace HunterSystem.Game
         {
             var race = new RaceDefinition
             {
-                Id = id, Name = displayName,
+                Id = id, Name = displayName, SpecialMaterialId = string.IsNullOrEmpty(specialMaterialId) ? null : specialMaterialId,
                 ColorR = bodyColor.r, ColorG = bodyColor.g, ColorB = bodyColor.b,
                 BodyWidth = bodyShape.x, BodyHeight = bodyShape.y, BodyLength = bodyShape.z,
             };

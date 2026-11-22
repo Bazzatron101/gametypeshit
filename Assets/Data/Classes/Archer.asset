@@ -16,10 +16,10 @@ MonoBehaviour:
   displayName: Archer
   description: 'Keeps its distance: arrows, javelins and volleys. +1 Agility, +1 Sense each level.'
   strength: 0
-  agility: 1
+  agility: 5
   vitality: 0
   intelligence: 0
-  sense: 1
+  sense: 5
   luck: 0
   startingWeapon: {fileID: 11400000, guid: 849530eb8d3944f19f7cae89134f31e0, type: 2}
   jumpHeightPercent: 100

@@ -38,6 +38,9 @@ namespace HunterSystem.Simulation
         public string Name { get; set; } = "";
         public float CooldownSeconds { get; set; } = 5f;
 
+        /// <summary>Mana spent each time the skill is used (ticket 118), before modifiers. Weapon attacks cost nothing.</summary>
+        public int ManaCost { get; set; }
+
         /// <summary>The level at which the skill is learned. 1 means a starter skill.</summary>
         public int UnlockLevel { get; set; } = 1;
 
@@ -171,6 +174,9 @@ namespace HunterSystem.Simulation
             CooldownTicks = cooldownTicks;
             ChargeUnlocked = chargeUnlocked;
         }
+
+        /// <summary>The skill's base mana cost (ticket 118), for greying the slot out when the player has less.</summary>
+        public int ManaCost => Skill?.ManaCost ?? 0;
 
         public bool IsEmpty => Skill == null;
 

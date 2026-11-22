@@ -18,9 +18,9 @@ MonoBehaviour:
   strength: 0
   agility: 0
   vitality: 0
-  intelligence: 1
+  intelligence: 5
   sense: 0
-  luck: 1
+  luck: 5
   startingWeapon: {fileID: 11400000, guid: f3631a4eb0bb4bc989a02b820bcd67ac, type: 2}
   jumpHeightPercent: 100
   trialGates:

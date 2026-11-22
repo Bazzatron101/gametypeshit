@@ -15,7 +15,7 @@ MonoBehaviour:
   id: greater-mending
   displayName: Greater Mending
   cooldownSeconds: 8
-  unlockLevel: 16
+  unlockLevel: 5
   characterClass: {fileID: 11400000, guid: a57a4d668ac3b1e489d0d2bafbe57efa, type: 2}
   specialty: priest
   tags:
@@ -32,7 +32,14 @@ MonoBehaviour:
   pierces: 0
   healing: 60
   lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 40
   chargeUnlockLevel: 1

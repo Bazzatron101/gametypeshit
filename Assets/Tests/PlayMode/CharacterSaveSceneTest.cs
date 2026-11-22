@@ -34,7 +34,7 @@ namespace HunterSystem.Tests
             var runner = Runner;
             Assert.That(runner.World.GetPlayer(LocalPlayer).Level, Is.EqualTo(1), "no save: a new character");
 
-            runner.World.GrantXp(LocalPlayer, 60);
+            runner.World.GrantXp(LocalPlayer, 6000);
             yield return new WaitForSeconds(0.1f);
             runner.RequestStatAllocation(LocalPlayer, Stat.Vitality);
             yield return new WaitForSeconds(1.5f); // longer than the autosave interval
@@ -86,7 +86,7 @@ namespace HunterSystem.Tests
         {
             TestSaves.UseFreshFolder();
             yield return Load("Greybox");
-            Runner.World.GrantXp(LocalPlayer, 60);
+            Runner.World.GrantXp(LocalPlayer, 6000);
             yield return new WaitForSeconds(0.1f); // the level has landed; the autosave has just run
             Runner.World.RaiseToLevel(LocalPlayer, 3);
             yield return new WaitForSeconds(0.1f); // too soon for another autosave
@@ -109,7 +109,7 @@ namespace HunterSystem.Tests
             var runner = Runner;
             Assert.That(runner.World.GetPlayer(LocalPlayer).Level, Is.EqualTo(3), "your character comes in");
 
-            runner.World.GrantXp(LocalPlayer, 5000);
+            runner.World.GrantXp(LocalPlayer, 10000);
             yield return new WaitForSeconds(1.5f);
             Assert.That(runner.World.GetPlayer(LocalPlayer).Level, Is.GreaterThan(3));
 

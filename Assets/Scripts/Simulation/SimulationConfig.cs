@@ -32,6 +32,21 @@ namespace HunterSystem.Simulation
 
         public int PlayerMaxHealth { get; set; } = 100;
 
+        /// <summary>A hunter's mana with no Intelligence above the start (ticket 118). 0 means skills must cost nothing.</summary>
+        public int PlayerMaxMana { get; set; }
+
+        /// <summary>One game day, in minutes of play (ticket 141).</summary>
+        public float DayLengthMinutes { get; set; } = 60f;
+
+        /// <summary>The hour a new world starts at (ticket 141): 7 is morning.</summary>
+        public int StartHour { get; set; } = 7;
+
+        /// <summary>Out of a gate, health and mana refill fully over this many seconds (ticket 118). 0 turns it off.</summary>
+        public float OutOfGateRefillSeconds { get; set; }
+
+        /// <summary>A hunter revived in a gate comes back with this percentage of their health, and no mana (ticket 118).</summary>
+        public int ReviveHealthPercent { get; set; } = 100;
+
         /// <summary>Move speed while charging a skill, as a percentage of normal.</summary>
         public int ChargeMoveSpeedPercent { get; set; } = 40;
 
@@ -64,6 +79,45 @@ namespace HunterSystem.Simulation
 
         /// <summary>Every piece of gear in the game (ticket 23). Gear is named by id in saves and snapshots, so host and clients must hold the same list; gates' pools name pieces from it.</summary>
         public IReadOnlyList<GearDefinition> Gear { get; set; } = Array.Empty<GearDefinition>();
+
+        /// <summary>The crafting materials (ticket 127).</summary>
+        /// <summary>How close a hunter stands to gather at a spot (ticket 128), in metres.</summary>
+        public float GatherReach { get; set; } = 2.5f;
+
+        /// <summary>The potions (ticket 142).</summary>
+        public IReadOnlyList<PotionDefinition> Potions { get; set; } = Array.Empty<PotionDefinition>();
+
+        /// <summary>Seconds between one potion and the next (ticket 142).</summary>
+        public float PotionCooldownSeconds { get; set; } = 20f;
+
+        /// <summary>Food and camping gear (ticket 119).</summary>
+        public IReadOnlyList<FoodDefinition> Foods { get; set; } = Array.Empty<FoodDefinition>();
+        public IReadOnlyList<CampingGearDefinition> CampingGear { get; set; } = Array.Empty<CampingGearDefinition>();
+
+        /// <summary>Camping (ticket 120): a kit at or above this condition makes a good camp.</summary>
+        public int GoodGearPercent { get; set; } = 30;
+
+        /// <summary>A camp with a worn kit (below the good condition) leaves hunters with this much of their damage until the next camp.</summary>
+        public int WornGearDamagePercent { get; set; } = 85;
+
+        /// <summary>A camp with no kit at all leaves hunters with this much damage.</summary>
+        public int NoGearDamagePercent { get; set; } = 70;
+
+        /// <summary>A camp with no kit at all gives back this share of what it would (the food share, then this).</summary>
+        public int NoGearHealingPercent { get; set; } = 50;
+
+        /// <summary>How long a party can be awake in a gate before fatigue sets in (ticket 121), in minutes.</summary>
+        public float AwakeLimitMinutes { get; set; } = 20f;
+
+        /// <summary>Fatigue leaves hunters with this much of their damage.</summary>
+        public int FatigueDamagePercent { get; set; } = 70;
+
+        /// <summary>Fatigue stretches a dodge's recovery to this percentage of its usual time (150 is half as long again).</summary>
+        public int FatigueDodgeRecoveryPercent { get; set; } = 150;
+
+        public IReadOnlyList<StorageDefinition> Storages { get; set; } = Array.Empty<StorageDefinition>();
+
+        public IReadOnlyList<MaterialDefinition> Materials { get; set; } = Array.Empty<MaterialDefinition>();
 
         /// <summary>The odds of each rarity in a gate's clear draw, and how gate rank and Luck tip them (ticket 61).</summary>
         public RarityOddsDefinition RarityOdds { get; set; } = new RarityOddsDefinition();
@@ -143,6 +197,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>Party-size scaling of the enemies that gates spawn (ticket 27). The default changes nothing.</summary>
         public PartyScalingDefinition PartyScaling { get; set; } = new PartyScalingDefinition();
+
+        /// <summary>After this many clears of a gate, the guild shows its whole reward list (ticket 143).</summary>
+        public int RewardRevealClears { get; set; } = 5;
 
         /// <summary>Text-only story scenes and what makes each one play (ticket 20).</summary>
         public IReadOnlyList<StorySceneDefinition> StoryScenes { get; set; } = Array.Empty<StorySceneDefinition>();

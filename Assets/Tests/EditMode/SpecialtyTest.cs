@@ -98,9 +98,13 @@ namespace HunterSystem.Tests
         /// <summary>A world in the hub with one hunter of <paramref name="classId"/> at <paramref name="level"/>.</summary>
         private static SimulationWorld World(string classId = "warrior", int level = DRankLevel, SimulationConfig config = null)
         {
-            var world = new SimulationWorld(config ?? Config());
+            config = config ?? Config();
+            var world = new SimulationWorld(config);
             world.AddPlayer(P, world.HubJoinPosition(P), NewHunter(classId));
             world.SetWorldOwner(P);
+            // A world's rank comes from its quests (ticket 109), not levels: these tests stand the world at the rank their hunter's level suggests.
+            var rankIndex = config.Progression.RankIndexAt(level);
+            world.SetWorldRank(config.Progression.Ranks[rankIndex].Id);
             if (level > 1) world.RaiseToLevel(P, level);
             Step(world);
             return world;
@@ -158,12 +162,12 @@ namespace HunterSystem.Tests
             var world = World(level: 1);
             Assert.That(world.IsOnBoard("warrior-trial-d"), Is.False, "an E-rank world");
 
-            world.RaiseToLevel(P, DRankLevel);
+            world.SetWorldRank("D"); // the world's rank is what the board follows (ticket 109)
             Step(world);
             Assert.That(world.IsOnBoard("warrior-trial-d"), Is.True, "the guild posts it: it has no site on the map");
             Assert.That(world.IsOnBoard("warrior-trial-b"), Is.False);
 
-            world.RaiseToLevel(P, BRankLevel);
+            world.SetWorldRank("B");
             Step(world);
             Assert.That(world.IsOnBoard("warrior-trial-b"), Is.True);
         }
@@ -208,17 +212,17 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void AHunterBelowTheTrialsRankDoesNotPassIt()
+        public void AGuestInTheWorldUsesTheWorldsRankSoPassesAtLowLevels()
         {
-            // The host's world is D-rank, so the board offers the D trial; the guest is an E-rank Warrior.
+            // Ticket 109: a character has no rank of its own. The host's world is D-rank, so a level-1 guest is D-rank too.
             var world = World();
             world.AddPlayer(Guest, world.HubJoinPosition(Guest), NewHunter("warrior"));
             Step(world);
 
             Clear(world, "warrior-trial-d");
 
-            Assert.That(world.GetPlayer(P).CanChooseSpecialty, Is.True, "the D-rank host passes");
-            Assert.That(world.GetPlayer(Guest).PassedTrials, Is.Empty, "the trial is for D-rank hunters");
+            Assert.That(world.GetPlayer(P).CanChooseSpecialty, Is.True, "the host passes");
+            Assert.That(world.GetPlayer(Guest).CanChooseSpecialty, Is.True, "and the guest, in the same world, at the same rank");
         }
 
         [Test]

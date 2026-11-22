@@ -49,6 +49,9 @@ namespace HunterSystem.Simulation
         public string Name { get; set; }
         public string Description { get; set; }
 
+        /// <summary>How high the species' eyes are above its feet, in metres: where the first-person camera sits (ticket 138).</summary>
+        public float EyeHeight { get; set; } = 1.6f;
+
         /// <summary>The stat the species is good at.</summary>
         public Stat BonusStat { get; set; }
 
@@ -80,21 +83,21 @@ namespace HunterSystem.Simulation
         /// </summary>
         public static SpeciesDefinition[] Standard() => new[]
         {
-            new SpeciesDefinition { Id = "kangaroo", Travel = TravelStyle.Run, Name = "Kangaroo", BonusStat = Stat.Strength, Perk = SpeciesPerk.Knockback, PerkAmount = 1.2f,
+            new SpeciesDefinition { Id = "kangaroo", EyeHeight = 1.9f, Travel = TravelStyle.Run, Name = "Kangaroo", BonusStat = Stat.Strength, Perk = SpeciesPerk.Knockback, PerkAmount = 1.2f,
                 Description = "Powerful legs and a solid tail. Hits push ordinary enemies back." },
-            new SpeciesDefinition { Id = "tasmanian-devil", Travel = TravelStyle.Run, Name = "Tasmanian devil", BonusStat = Stat.Strength, Perk = SpeciesPerk.FinishingBlow, PerkAmount = 15f, PerkThreshold = 30f,
+            new SpeciesDefinition { Id = "tasmanian-devil", EyeHeight = 1.2f, Travel = TravelStyle.Run, Name = "Tasmanian devil", BonusStat = Stat.Strength, Perk = SpeciesPerk.FinishingBlow, PerkAmount = 15f, PerkThreshold = 30f,
                 Description = "Small, loud and relentless. Hits on badly hurt enemies do more damage." },
-            new SpeciesDefinition { Id = "sugar-glider", Travel = TravelStyle.Fly, Name = "Sugar glider", BonusStat = Stat.Agility, Perk = SpeciesPerk.Glide, PerkAmount = 60f,
+            new SpeciesDefinition { Id = "sugar-glider", EyeHeight = 1.0f, Travel = TravelStyle.Fly, Name = "Sugar glider", BonusStat = Stat.Agility, Perk = SpeciesPerk.Glide, PerkAmount = 60f,
                 Description = "Light and quick. Glides on the way down from a jump." },
-            new SpeciesDefinition { Id = "wombat", Travel = TravelStyle.Bicycle, Name = "Wombat", BonusStat = Stat.Vitality, Perk = SpeciesPerk.ThickHide, PerkAmount = 20f,
+            new SpeciesDefinition { Id = "wombat", EyeHeight = 1.1f, Travel = TravelStyle.Bicycle, Name = "Wombat", BonusStat = Stat.Vitality, Perk = SpeciesPerk.ThickHide, PerkAmount = 20f,
                 Description = "Built like a barrel, with a hard rump. Takes less damage from behind." },
-            new SpeciesDefinition { Id = "koala", Travel = TravelStyle.Bicycle, Name = "Koala", BonusStat = Stat.Vitality, Perk = SpeciesPerk.RestfulHealing, PerkAmount = 1f, PerkThreshold = 6f,
+            new SpeciesDefinition { Id = "koala", EyeHeight = 1.3f, Travel = TravelStyle.Bicycle, Name = "Koala", BonusStat = Stat.Vitality, Perk = SpeciesPerk.RestfulHealing, PerkAmount = 1f, PerkThreshold = 6f,
                 Description = "Calm and unhurried. Slowly regains health out of a fight." },
-            new SpeciesDefinition { Id = "cockatoo", Travel = TravelStyle.Fly, Name = "Cockatoo", BonusStat = Stat.Intelligence, Perk = SpeciesPerk.QuickThinking, PerkAmount = 8f,
+            new SpeciesDefinition { Id = "cockatoo", EyeHeight = 1.2f, Travel = TravelStyle.Fly, Name = "Cockatoo", BonusStat = Stat.Intelligence, Perk = SpeciesPerk.QuickThinking, PerkAmount = 8f,
                 Description = "Clever and noisy. Skills cool down a little faster." },
-            new SpeciesDefinition { Id = "platypus", Travel = TravelStyle.Bicycle, Name = "Platypus", BonusStat = Stat.Sense, Perk = SpeciesPerk.KeenSenses, PerkAmount = 50f,
+            new SpeciesDefinition { Id = "platypus", EyeHeight = 1.0f, Travel = TravelStyle.Bicycle, Name = "Platypus", BonusStat = Stat.Sense, Perk = SpeciesPerk.KeenSenses, PerkAmount = 50f,
                 Description = "Feels the world through its bill. Senses hidden things from further away." },
-            new SpeciesDefinition { Id = "quokka", Travel = TravelStyle.Bicycle, Name = "Quokka", BonusStat = Stat.Luck, Perk = SpeciesPerk.Lucky, PerkAmount = 5f,
+            new SpeciesDefinition { Id = "quokka", EyeHeight = 1.1f, Travel = TravelStyle.Bicycle, Name = "Quokka", BonusStat = Stat.Luck, Perk = SpeciesPerk.Lucky, PerkAmount = 5f,
                 Description = "Always smiling, somehow. Slightly better drops." },
         };
 

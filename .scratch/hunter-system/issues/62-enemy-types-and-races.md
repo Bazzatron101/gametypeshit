@@ -7,7 +7,7 @@
 
 **Blocked by:** none (builds on 03: Light attack one enemy, 18: Boss and clear reward, 27: Party-size enemy scaling, all done)
 
-**Status:** split into 63-70 (this ticket is done when they are)
+**Status:** split into 63-70 (this ticket is done when they are). 63 to 68 are built; 69 needs an answer on which gate is the beast gate, and 70 needs the boss design.
 
 **Child tickets:**
 - 63: Enemy races as data, with weaknesses

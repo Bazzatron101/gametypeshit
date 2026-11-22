@@ -67,6 +67,8 @@ namespace HunterSystem.Tests
             new PlayerRevived(35, P, -1, PlayerRevived.NoLimit),
             new GateWiped(36, 2),
             new GateRestarted(37, 4),
+            new FloorChanged(38, 1),
+            new CampMade(39, 3, 4, 80, 75, 100),
             new GateCleared(38, "goblin-warren"),
             new BossAttackStarted(39, E, BossAttackKind.Charge, new Vec3(1f, 0f, 2f), new Vec3(0f, 0f, 1f), 60),
             new BossEnraged(40, E),

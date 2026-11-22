@@ -29,6 +29,13 @@ namespace HunterSystem.Simulation
             record.Modifiers.AddRange(player.Modifiers);
             record.Gold = player.Gold;
             record.Duplicates.AddRange(player.Duplicates.Select(d => d.Id));
+            foreach (var pair in player.Materials) record.Materials[pair.Key] = pair.Value;
+            foreach (var pair in player.GatheredAt) record.GatheredAt[pair.Key] = pair.Value;
+            foreach (var pair in player.PotionStacks) record.Potions[pair.Key] = pair.Value;
+            foreach (var pair in player.FoodStacks) record.Food[pair.Key] = pair.Value;
+            foreach (var kit in player.CampKits) { record.CampKitIds.Add(kit.Id); record.CampKitConditions.Add(kit.Condition); }
+            record.StoredGear.AddRange(player.StoredGear.Select(g => g.Id));
+            foreach (var pair in player.StoredMaterials) record.StoredMaterials[pair.Key] = pair.Value;
             record.Gear.AddRange(player.Bag.Select(g => g.Id));
             for (var slot = 0; slot < GearDefinition.SlotCount; slot++) record.Worn[slot] = player.Worn[slot]?.Id;
             return record;
@@ -142,13 +149,28 @@ namespace HunterSystem.Simulation
         {
             var progression = _config.Progression;
 
-            player.Level = Math.Min(Math.Max(character.Level, 1), progression.LevelCap);
-            player.Xp = Math.Min(Math.Max(character.Xp, 0), Math.Max(0, XpToNextLevel(player) - 1));
-            player.UnspentStatPoints = Math.Max(character.UnspentStatPoints, 0);
-            for (var i = 0; i < player.Stats.Length; i++)
+            // A save from before a lower level cap (ticket 112): the character loads at the cap with every spent point refunded,
+            // so the player has the cap's whole total of free points to spend again. Stats go back to the base values plus the
+            // class's bonus for the levels up to the cap. At or under the cap nothing changes.
+            if (character.Level > progression.LevelCap)
             {
-                var saved = character.Stats != null && i < character.Stats.Length ? character.Stats[i] : progression.StartingStatValue;
-                player.Stats[i] = Math.Max(saved, progression.StartingStatValue);
+                var levelsGained = Math.Max(0, progression.LevelCap - 1);
+                player.Level = progression.LevelCap;
+                player.Xp = 0;
+                player.UnspentStatPoints = progression.FreePointsPerLevel * levelsGained;
+                for (var i = 0; i < player.Stats.Length; i++)
+                    player.Stats[i] = progression.StartingStatValue + (player.Class?.StatPerLevel(i) ?? 0) * levelsGained;
+            }
+            else
+            {
+                player.Level = Math.Max(character.Level, 1);
+                player.Xp = Math.Min(Math.Max(character.Xp, 0), Math.Max(0, XpToNextLevel(player) - 1));
+                player.UnspentStatPoints = Math.Max(character.UnspentStatPoints, 0);
+                for (var i = 0; i < player.Stats.Length; i++)
+                {
+                    var saved = character.Stats != null && i < character.Stats.Length ? character.Stats[i] : progression.StartingStatValue;
+                    player.Stats[i] = Math.Max(saved, progression.StartingStatValue);
+                }
             }
 
             // Specialties (ticket 26), before skills: they decide which specialty skills the character keeps.
@@ -186,6 +208,28 @@ namespace HunterSystem.Simulation
             player.Mounted = false; // a character arrives on foot
             player.FlightHeight = 0f;
             player.Gold = Math.Max(0, character.Gold);
+            player.Materials.Clear();
+            foreach (var pair in character.Materials ?? new System.Collections.Generic.Dictionary<string, int>())
+                if (pair.Value > 0 && MaterialById(pair.Key) != null) player.Materials[pair.Key] = pair.Value; // one the game no longer has is dropped
+            player.FoodStacks.Clear();
+            foreach (var pair in character.Food ?? new System.Collections.Generic.Dictionary<string, int>())
+                if (pair.Value > 0 && FoodById(pair.Key) != null) player.FoodStacks[pair.Key] = pair.Value;
+            player.CampKits.Clear();
+            for (var i = 0; character.CampKitIds != null && i < character.CampKitIds.Count; i++)
+                if (CampingGearById(character.CampKitIds[i]) != null)
+                    player.CampKits.Add(new CampKit { Id = character.CampKitIds[i], Condition = Math.Clamp(i < character.CampKitConditions.Count ? character.CampKitConditions[i] : NewKitCondition, 0, NewKitCondition) });
+            player.PotionStacks.Clear();
+            player.PotionReadyAtTick = 0;
+            foreach (var pair in character.Potions ?? new System.Collections.Generic.Dictionary<string, int>())
+                if (pair.Value > 0 && PotionById(pair.Key) != null) player.PotionStacks[pair.Key] = pair.Value;
+            player.GatheredAt.Clear();
+            foreach (var pair in character.GatheredAt ?? new System.Collections.Generic.Dictionary<string, int>()) player.GatheredAt[pair.Key] = pair.Value;
+            player.StoredMaterials.Clear();
+            foreach (var pair in character.StoredMaterials ?? new System.Collections.Generic.Dictionary<string, int>())
+                if (pair.Value > 0 && MaterialById(pair.Key) != null) player.StoredMaterials[pair.Key] = pair.Value;
+            player.StoredGear.Clear();
+            foreach (var id in character.StoredGear ?? new System.Collections.Generic.List<string>())
+                if (GearById(id) is { } stored && !player.StoredGear.Contains(stored)) player.StoredGear.Add(stored);
             player.Duplicates.Clear();
             foreach (var id in character.Duplicates ?? Enumerable.Empty<string>())
                 if (LootById(id) is { } item) player.Duplicates.Add(item);

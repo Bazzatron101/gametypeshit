@@ -205,6 +205,9 @@ namespace HunterSystem.Simulation
             var skill = player.SkillSlots[slot];
             if (skill == null) return false;
             if (player.SkillReadyAtTick.TryGetValue(skill.Id, out var readyAt) && tick < readyAt) return false;
+            var cost = ManaCostOf(player, skill);
+            if (cost > 0 && ManaOf(player) < cost) return false; // not enough mana (ticket 118)
+            player.Mana = ManaOf(player) - cost; // paid on the press, for a charge too
 
             if (keyStillHeld && IsChargeUnlocked(player, skill))
             {
@@ -215,6 +218,22 @@ namespace HunterSystem.Simulation
 
             FireSkill(player, skill, slot, tick, chargeFraction: 0f, counter: false);
             return true;
+        }
+
+        /// <summary>What using <paramref name="skill"/> costs this player in mana: its cost changed by the modifiers in effect (ticket 118).</summary>
+        public int ManaCostOf(PlayerId id, SkillDefinition skill) => ManaCostOf(FindPlayer(id), skill);
+
+        private int ManaCostOf(Player player, SkillDefinition skill)
+        {
+            if (skill.ManaCost <= 0) return 0;
+            var percent = 0;
+            foreach (var m in ModifiersInEffect(player))
+            {
+                if (!m.AppliesTo(skill) || m.ManaCostPercent == 0) continue;
+                var times = m.PerWornTag == null ? 1 : WornWithTag(player, m.PerWornTag);
+                percent += m.ManaCostPercent * times;
+            }
+            return (int)Math.Round(skill.ManaCost * Math.Max(0, 100 + percent) / 100.0, MidpointRounding.AwayFromZero);
         }
 
         /// <summary>The key was let go: fire with the charge built so far.</summary>

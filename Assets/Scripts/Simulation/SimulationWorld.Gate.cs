@@ -54,6 +54,9 @@ namespace HunterSystem.Simulation
 
             public bool ClearAnnounced;
 
+            /// <summary>The party took the gate's rank-up quest (ticket 109).</summary>
+            public bool TakingQuest;
+
             /// <summary>After the clear (in a game with a hub): when the party is brought home. 0 until then.</summary>
             public int ReturnAtTick;
 
@@ -62,6 +65,20 @@ namespace HunterSystem.Simulation
 
             /// <summary>The raid's phases (ticket 29); null for a gate that is not a raid.</summary>
             public RaidRun Raid;
+
+            /// <summary>Every floor's run, this one included (ticket 117): each keeps its own rooms and checkpoints while the party is elsewhere.</summary>
+            public GateRun[] Floors;
+
+            public int FloorIndex;
+
+            /// <summary>Ticks the party has been awake in the gate since the entrance or the last camp (ticket 121).</summary>
+            public int AwakeTicks;
+
+            /// <summary>The open camp vote at this floor's stairs, or null (ticket 120).</summary>
+            public CampVote Camp;
+
+            /// <summary>After a move by stairs: nobody moves again until everyone has stepped off the stairs.</summary>
+            public bool StairsLock;
         }
 
         private GateRun _gate;
@@ -76,7 +93,13 @@ namespace HunterSystem.Simulation
         /// in the world is removed, and every player appears at the entrance on their feet at full
         /// health. Immediate, like <see cref="SpawnEnemy"/>. Host only.
         /// </summary>
-        public void StartGate(string gateId)
+        public void StartGate(string gateId) => StartGate(gateId, false);
+
+        /// <summary>
+        /// As <see cref="StartGate(string)"/>, taking the gate's rank-up quest (ticket 109) when <paramref name="takeRankUpQuest"/>
+        /// and it is on offer (<see cref="IsRankUpQuestOffered"/>): otherwise the flag is ignored.
+        /// </summary>
+        public void StartGate(string gateId, bool takeRankUpQuest)
         {
             if (_gate != null && !_gate.ClearAnnounced) throw new InvalidOperationException("A gate is still being run; leave it first.");
             var definition = _config.Gates.FirstOrDefault(g => g.Id == gateId)
@@ -84,13 +107,28 @@ namespace HunterSystem.Simulation
             foreach (var id in _enemyIds.ToList()) DespawnEnemy(id);
             ClearSummons();
             ClearEnemyShots();
-            _gate = NewRun(definition);
+            _gate = NewFloors(definition);
+            _gate.TakingQuest = takeRankUpQuest && IsRankUpQuestOffered(gateId);
             if (_config.Overworld != null) _gate.XpPercent = XpPercentFor(definition);
             foreach (var player in _players)
             {
                 StandUp(player, _gate.Layout.Entrance);
                 player.Ready = false; // readiness is for the hub
+                player.CampDamagePercent = 100; // no leftover penalty from a camp in another run (ticket 120)
             }
+        }
+
+        /// <summary>A run of a gate with all its floors made fresh, on the first.</summary>
+        private GateRun NewFloors(GateDefinition definition)
+        {
+            var floors = new GateRun[definition.FloorCount];
+            for (var i = 0; i < floors.Length; i++)
+            {
+                floors[i] = NewRun(definition.FloorAt(i));
+                floors[i].Floors = floors;
+                floors[i].FloorIndex = i;
+            }
+            return floors[0];
         }
 
         private GateRun NewRun(GateDefinition definition)
@@ -139,6 +177,12 @@ namespace HunterSystem.Simulation
                 if (Flat(player.Position - checkpoints[c].Position).Length <= _gate.Definition.CheckpointRadius)
                     _gate.Inside.Add((player.Id.Value, c));
             }
+            // Put on stairs (revived, joined, back from away), they arrived: it takes a step off and on to use them (ticket 117).
+            var stairs = _gate.Definition.StairsRadius;
+            var down = GateStairsDown();
+            var up = GateStairsUp();
+            if ((down.HasValue && Flat(player.Position - down.Value).Length <= stairs) || (up.HasValue && Flat(player.Position - up.Value).Length <= stairs))
+                _gate.StairsLock = true;
         }
 
         // --- What GateState reads ---------------------------------------------------------------
@@ -147,6 +191,95 @@ namespace HunterSystem.Simulation
         internal bool GateCheckpointActivated(int checkpoint) => _gate.CheckpointActivated[checkpoint];
         internal int GateLatestCheckpoint() => Array.LastIndexOf(_gate.CheckpointActivated, true);
         internal bool GateIsCleared() => _gate.ClearAnnounced;
+        internal bool GateTakingQuest() => _gate.TakingQuest;
+        internal int GateFloor() => _gate.FloorIndex;
+        internal int GateAwakeTicks() => _gate.AwakeTicks;
+        internal bool GateFatigued() => IsFatigued();
+        internal bool GateCampOpen() => _gate.Camp != null;
+        internal int GateCampDelta() => _gate.Camp?.Delta ?? 0;
+        internal int GateFloorCount() => _gate.Floors.Length;
+
+        internal Vec3? GateStairsDown()
+        {
+            var def = _gate.Definition;
+            if (_gate.FloorIndex >= _gate.Floors.Length - 1) return null;
+            var room = def.StairsRoom >= 0 && def.StairsRoom < def.Rooms.Count ? def.StairsRoom : def.Rooms.Count - 1;
+            return _gate.Layout.InRoom(room, def.StairsOffset);
+        }
+
+        internal Vec3? GateStairsUp() => _gate.FloorIndex > 0 ? _gate.Layout.Entrance : (Vec3?)null;
+
+        // --- Stairs (ticket 117) ------------------------------------------------------------------
+
+        /// <summary>
+        /// Taking stairs needs every living, present hunter in the stairs' area; then everyone moves to the matching stairs on the next
+        /// floor. After a move nobody moves again until everyone has stepped off the stairs, so arriving does not send the party back.
+        /// </summary>
+        private void UpdateStairs(int tick)
+        {
+            if (_gate.Floors.Length < 2) return;
+            var down = GateStairsDown();
+            var up = GateStairsUp();
+            var radius = _gate.Definition.StairsRadius;
+            var standing = _players.Where(p => p.IsAlive && !p.Away).ToList();
+            if (standing.Count == 0) return;
+            bool At(Player p, Vec3? where) => where.HasValue && Flat(p.Position - where.Value).Length <= radius;
+
+            if (_gate.StairsLock)
+            {
+                if (!standing.Any(p => At(p, down) || At(p, up))) _gate.StairsLock = false;
+                return;
+            }
+            if (_gate.Camp != null)
+            {
+                // The party left the stairs: the vote is off. Otherwise it waits for the last vote.
+                var site = _gate.Camp.Delta > 0 ? down : up;
+                if (!standing.All(p => At(p, site))) _gate.Camp = null;
+                return;
+            }
+            if (down.HasValue && standing.All(p => At(p, down))) _gate.Camp = new CampVote { Delta = +1 }; // camp or push on (ticket 120)
+            else if (up.HasValue && standing.All(p => At(p, up))) _gate.Camp = new CampVote { Delta = -1 };
+        }
+
+        /// <summary>The whole party goes to the next (or previous) floor: the one they leave is put away, the one they reach is as they left it.</summary>
+        private void MoveFloor(int delta, int tick)
+        {
+            var from = _gate;
+            var to = from.Floors[from.FloorIndex + delta];
+
+            // Put the floor away: rooms mid-fight start over, bodies are cleared, nothing of it stays in the world.
+            ResetRooms(from, onlyUnfinished: true);
+            for (var room = 0; room < from.Rooms.Length; room++)
+            {
+                foreach (var enemy in from.RoomEnemies[room]) if (HasEnemy(enemy)) DespawnEnemy(enemy);
+                from.RoomEnemies[room].Clear();
+                from.RoomTidyAtTick[room] = 0;
+            }
+            ClearSummons();
+            ClearEnemyShots();
+            _projectiles.Clear();
+
+            // What belongs to the whole run goes with the party.
+            to.Attempt = from.Attempt;
+            to.AwakeTicks = from.AwakeTicks;
+            to.WipeAtTick = 0;
+            to.ClearAnnounced = from.ClearAnnounced;
+            to.ReturnAtTick = from.ReturnAtTick;
+            to.XpPercent = from.XpPercent;
+            to.TakingQuest = from.TakingQuest;
+            foreach (var pair in from.RevivesUsed) to.RevivesUsed[pair.Key] = pair.Value;
+            to.Inside.Clear();
+            to.StairsLock = true;
+            _gate = to;
+
+            var arrival = delta > 0 ? to.Layout.Entrance : GateStairsDown().Value;
+            foreach (var player in _players)
+            {
+                player.Position = GateStandingPlace(arrival, player.Id);
+                NoteWhereTheyStand(player);
+            }
+            _events.Add(new FloorChanged(tick, to.FloorIndex));
+        }
 
         /// <summary>
         /// Whether the gate's goal is met now: its bosses defeated, or, when it has none, every room cleared but its side
@@ -154,6 +287,7 @@ namespace HunterSystem.Simulation
         /// </summary>
         private bool GateGoalMet()
         {
+            if (_gate.FloorIndex < _gate.Floors.Length - 1) return false; // the goal is on the last floor (ticket 117)
             if (!_gate.Definition.HasBoss)
             {
                 for (var room = 0; room < _gate.Rooms.Length; room++)
@@ -366,7 +500,7 @@ namespace HunterSystem.Simulation
             }
             _gate.RevivesUsed[player.Id] = used + 1;
             var checkpoint = GateLatestCheckpoint();
-            StandUp(player, _gate.View.LatestCheckpointPosition);
+            StandUp(player, _gate.View.LatestCheckpointPosition, revive: true);
             _events.Add(new PlayerRevived(tick, player.Id, checkpoint, _gate.Definition.SoloRevives - used - 1));
         }
 
@@ -431,9 +565,9 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>Back on their feet at full health beside <paramref name="point"/>.</summary>
-        private void StandUp(Player player, Vec3 point)
+        private void StandUp(Player player, Vec3 point, bool revive = false)
         {
-            GetUp(player);
+            GetUp(player, revive);
             player.Position = GateStandingPlace(point, player.Id);
             NoteWhereTheyStand(player);
         }
@@ -450,6 +584,10 @@ namespace HunterSystem.Simulation
         {
             if (_gate == null) return;
             var layout = _gate.Layout;
+            if (!_gate.ClearAnnounced) _gate.AwakeTicks++; // the party's timer runs inside the gate (ticket 121)
+            UpdateStairs(tick);
+            if (_gate == null) return;
+            layout = _gate.Layout; // the floor may have changed
             UpdateRaid(tick); // first: a blast that fells a solo player resets the boss like any other fall
             ResetBossesIfASoloPlayerFell();
 
@@ -464,7 +602,8 @@ namespace HunterSystem.Simulation
                     {
                         var elite = RollElite(spawn.Enemy, room, index++, tick); // ticket 68: now and then, the named version
                         if (elite != null) _gate.RoomElites[room]++;
-                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, layout.InRoom(room, offset), tier)); // in this room, not the next
+                        var spawnTier = QuestTierFor(spawn.Enemy, tier);
+                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, layout.InRoom(room, offset), spawnTier)); // in this room, not the next
                     }
                     _gate.Rooms[room] = RoomState.Entered;
                     _events.Add(new RoomEntered(tick, room));
@@ -491,14 +630,29 @@ namespace HunterSystem.Simulation
                 _gate.ClearAnnounced = true;
                 EndBossRooms(tick);
                 if (!_clearedGates.Contains(_gate.Definition.Id)) _clearedGates.Add(_gate.Definition.Id);
+                _clearCounts[_gate.Definition.Id] = ClearCountOf(_gate.Definition.Id) + 1;
                 _events.Add(new GateCleared(tick, _gate.Definition.Id));
                 GrantClearRewards(tick);
                 PassTrials(tick);
+                PromoteByQuest(tick);
             }
 
             if (UpdateReturn(tick)) return; // home: the gate is gone
             ReachCheckpoints(tick);
             CheckForWipe(tick);
+        }
+
+        /// <summary>A boss on a gate whose rank-up quest is taken is harder by the quest's percentages (ticket 109).</summary>
+        private PartyTier QuestTierFor(EnemyDefinition enemy, PartyTier tier)
+        {
+            var quest = _gate.TakingQuest ? _gate.Definition.RankUpQuest : null;
+            if (quest == null || enemy.Boss == null) return tier;
+            return new PartyTier
+            {
+                HealthPercent = (int)((long)(tier?.HealthPercent ?? 100) * quest.BossHealthPercent / 100),
+                DamagePercent = (int)((long)(tier?.DamagePercent ?? 100) * quest.BossDamagePercent / 100),
+                SpawnPercent = tier?.SpawnPercent ?? 100,
+            };
         }
 
         private bool IsGone(EnemyId id) => !_enemiesById.TryGetValue(id, out var enemy) || enemy.Health <= 0;
@@ -543,7 +697,7 @@ namespace HunterSystem.Simulation
             foreach (var fallen in _players)
             {
                 if (fallen.IsAlive || fallen.Away) continue;
-                StandUp(fallen, _gate.Layout.Checkpoints[checkpoint].Position);
+                StandUp(fallen, _gate.Layout.Checkpoints[checkpoint].Position, revive: true);
                 _events.Add(new PlayerRevived(tick, fallen.Id, checkpoint, PlayerRevived.NoLimit));
             }
         }
@@ -576,7 +730,7 @@ namespace HunterSystem.Simulation
             ResetRooms(_gate, onlyUnfinished: true);
             var checkpoint = GateLatestCheckpoint();
             foreach (var player in _players)
-                if (!player.Away) StandUp(player, _gate.View.LatestCheckpointPosition);
+                if (!player.Away) StandUp(player, _gate.View.LatestCheckpointPosition, revive: true);
             _events.Add(new GateWiped(tick, checkpoint));
         }
 
@@ -587,21 +741,22 @@ namespace HunterSystem.Simulation
             w.Write(_gate != null);
             if (_gate == null) return;
             w.Write(_gate.Definition.Id);
+            w.Write(_gate.FloorIndex);
             w.Write(_gate.Attempt);
             w.Write(_gate.WipeAtTick);
             w.Write(_gate.ClearAnnounced);
             w.Write(_gate.ReturnAtTick);
             w.Write(_gate.XpPercent);
-            w.Write(_gate.Rooms.Length);
-            for (var room = 0; room < _gate.Rooms.Length; room++)
+            w.Write(_gate.TakingQuest);
+            w.Write(_gate.StairsLock);
+            w.Write(_gate.AwakeTicks);
+            w.Write(_gate.Camp != null);
+            if (_gate.Camp != null)
             {
-                w.Write((byte)_gate.Rooms[room]);
-                w.Write(_gate.RoomTidyAtTick[room]);
-                w.Write(_gate.RoomElites[room]);
-                WriteIds(w, _gate.RoomEnemies[room].Select(e => e.Value));
+                w.Write(_gate.Camp.Delta);
+                w.Write(_gate.Camp.Votes.Count);
+                foreach (var vote in _gate.Camp.Votes.OrderBy(v => v.Key)) { w.Write(vote.Key); w.Write(vote.Value); }
             }
-            w.Write(_gate.CheckpointActivated.Length);
-            foreach (var activated in _gate.CheckpointActivated) w.Write(activated);
             w.Write(_gate.RevivesUsed.Count);
             foreach (var pair in _gate.RevivesUsed.OrderBy(p => p.Key.Value))
             {
@@ -614,7 +769,24 @@ namespace HunterSystem.Simulation
                 w.Write(player);
                 w.Write(checkpoint);
             }
-            WriteRaid(w, _gate.Raid);
+            WriteRaid(w, _gate.Floors[0].Raid); // a raid is on the first floor
+            w.Write(_gate.Floors.Length);
+            foreach (var floor in _gate.Floors) WriteFloor(w, floor);
+        }
+
+        /// <summary>One floor's own state: its rooms and checkpoints.</summary>
+        private static void WriteFloor(BinaryWriter w, GateRun floor)
+        {
+            w.Write(floor.Rooms.Length);
+            for (var room = 0; room < floor.Rooms.Length; room++)
+            {
+                w.Write((byte)floor.Rooms[room]);
+                w.Write(floor.RoomTidyAtTick[room]);
+                w.Write(floor.RoomElites[room]);
+                WriteIds(w, floor.RoomEnemies[room].Select(e => e.Value));
+            }
+            w.Write(floor.CheckpointActivated.Length);
+            foreach (var activated in floor.CheckpointActivated) w.Write(activated);
         }
 
         /// <summary>Reads a gate run without touching this world's state; the caller swaps it in once the whole snapshot has parsed.</summary>
@@ -624,21 +796,62 @@ namespace HunterSystem.Simulation
             var id = r.ReadString();
             var definition = _config.Gates.FirstOrDefault(g => g.Id == id)
                              ?? throw new FormatException($"The snapshot names gate '{id}', which this world does not have.");
-            var layout = new GateLayout(definition);
-            var run = new GateRun
+            var floorIndex = r.ReadInt32();
+            var attempt = r.ReadInt32();
+            var wipeAt = r.ReadInt32();
+            var cleared = r.ReadBoolean();
+            var returnAt = r.ReadInt32();
+            var xpPercent = r.ReadInt32();
+            var takingQuest = r.ReadBoolean();
+            var stairsLock = r.ReadBoolean();
+            var awakeTicks = r.ReadInt32();
+            CampVote camp = null;
+            if (r.ReadBoolean())
             {
-                Definition = definition,
-                Layout = layout,
-                Attempt = r.ReadInt32(),
-                WipeAtTick = r.ReadInt32(),
-                ClearAnnounced = r.ReadBoolean(),
-                ReturnAtTick = r.ReadInt32(),
-                XpPercent = r.ReadInt32(),
-            };
-            run.View = new GateState(this, definition, layout);
+                camp = new CampVote { Delta = r.ReadInt32() };
+                for (int i = 0, n = ReadCount(r); i < n; i++) camp.Votes[r.ReadInt32()] = r.ReadBoolean();
+            }
+            var revives = new Dictionary<PlayerId, int>();
+            for (int i = 0, n = ReadCount(r); i < n; i++) revives[new PlayerId(r.ReadInt32())] = r.ReadInt32();
+            var inside = new List<(int, int)>();
+            for (int i = 0, n = ReadCount(r); i < n; i++) inside.Add((r.ReadInt32(), r.ReadInt32()));
 
+            var floorCount = definition.FloorCount;
+            var raidProbe = new GateRun { Definition = definition };
+            ReadRaid(r, raidProbe);
+            var count = ReadCount(r);
+            if (count != floorCount || floorIndex < 0 || floorIndex >= floorCount) throw new FormatException("The gate has a different number of floors here.");
+            var floors = new GateRun[count];
+            for (var f = 0; f < count; f++)
+            {
+                var floorDefinition = definition.FloorAt(f);
+                var layout = new GateLayout(floorDefinition);
+                var run = new GateRun { Definition = floorDefinition, Layout = layout, Floors = floors, FloorIndex = f };
+                run.View = new GateState(this, floorDefinition, layout);
+                ReadFloor(r, run);
+                floors[f] = run;
+            }
+            var current = floors[floorIndex];
+            current.Attempt = attempt;
+            current.WipeAtTick = wipeAt;
+            current.ClearAnnounced = cleared;
+            current.ReturnAtTick = returnAt;
+            current.XpPercent = xpPercent;
+            current.TakingQuest = takingQuest;
+            current.StairsLock = stairsLock;
+            current.AwakeTicks = awakeTicks;
+            current.Camp = camp;
+            foreach (var pair in revives) current.RevivesUsed[pair.Key] = pair.Value;
+            foreach (var key in inside) current.Inside.Add(key);
+            floors[0].Raid = raidProbe.Raid;
+            return current;
+        }
+
+        private void ReadFloor(BinaryReader r, GateRun run)
+        {
+            var layout = run.Layout;
             var rooms = ReadCount(r);
-            if (rooms != definition.Rooms.Count) throw new FormatException("The gate has a different number of rooms here.");
+            if (rooms != run.Definition.Rooms.Count) throw new FormatException("The gate has a different number of rooms here.");
             run.Rooms = new RoomState[rooms];
             run.RoomEnemies = new List<EnemyId>[rooms];
             run.RoomTidyAtTick = new int[rooms];
@@ -656,10 +869,6 @@ namespace HunterSystem.Simulation
             if (checkpoints != layout.Checkpoints.Count) throw new FormatException("The gate has a different number of checkpoints here.");
             run.CheckpointActivated = new bool[checkpoints];
             for (var c = 0; c < checkpoints; c++) run.CheckpointActivated[c] = r.ReadBoolean();
-            for (int i = 0, n = ReadCount(r); i < n; i++) run.RevivesUsed[new PlayerId(r.ReadInt32())] = r.ReadInt32();
-            for (int i = 0, n = ReadCount(r); i < n; i++) run.Inside.Add((r.ReadInt32(), r.ReadInt32()));
-            ReadRaid(r, run);
-            return run;
         }
     }
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: fire-lance
   displayName: Fire Lance
   cooldownSeconds: 6
-  unlockLevel: 16
+  unlockLevel: 5
   characterClass: {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
   specialty: pyromancer
   tags:
@@ -30,7 +30,16 @@ MonoBehaviour:
   radius: 0.5
   projectileSpeed: 18
   pierces: 1
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 30
   chargeUnlockLevel: 1

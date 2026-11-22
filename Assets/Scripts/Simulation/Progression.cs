@@ -65,6 +65,44 @@ namespace HunterSystem.Simulation
             new RankDefinition { Id = "S", FlightCeiling = 60f, FirstLevel = 96 },
         };
 
+        /// <summary>The game's level cap (ticket 112, from ADR 0026): 20, like D&D, so enemies are easy to tune fairly.</summary>
+        public const int GameLevelCap = 20;
+
+        /// <summary>Free stat points per level at the game's cap: 15, so a level-20 hunter ends about as strong as a level-95 one was meant to.</summary>
+        public const int GameFreePointsPerLevel = 15;
+
+        /// <summary>
+        /// The game's rank bands at cap 20 (ticket 112): E 1, D 5, C 9, B 13, A 17, S 20. Bands no longer promote (ticket 109);
+        /// they say which levels a rank's gates are tuned for.
+        /// </summary>
+        public static RankDefinition[] GameRanks() => new[]
+        {
+            new RankDefinition { Id = "E", FirstLevel = 1 },
+            new RankDefinition { Id = "D", FirstLevel = 5, OpensRegions = new[] { "fenward" }, GrantsMount = true },
+            new RankDefinition { Id = "C", FlightCeiling = 10f, FirstLevel = 9 },
+            new RankDefinition { Id = "B", FlightCeiling = 20f, FirstLevel = 13, OpensRegions = new[] { "ashen" } },
+            new RankDefinition { Id = "A", FlightCeiling = 35f, FirstLevel = 17 },
+            new RankDefinition { Id = "S", FlightCeiling = 60f, FirstLevel = 20 },
+        };
+
+        /// <summary>
+        /// The game's XP curve at cap 20: 19 entries. Each band takes about as long to climb as the old 95-level band did
+        /// (the XP across the new band equals the sum of the old band's, split evenly): E's four levels are the old 1 to 15,
+        /// D's four the old 16 to 35, C's the old 36 to 55, B's the old 56 to 75, and A's three the old 76 to 94.
+        /// </summary>
+        public static int[] GameCurve() => new[]
+        {
+            5977, 5977, 5977, 5977, 45602, 45602, 45601, 45601, 113266, 113266, 113265, 113265,
+            202088, 202087, 202087, 202087, 387737, 387737, 387737,
+        };
+
+        /// <summary>
+        /// Where an old 95-level band's levels now start (ticket 112): the old level's band, as the new band's first level.
+        /// Used to remap charge unlock levels. Old E (1 to 15) is 1, D (16 to 35) 5, C (36 to 55) 9, B (56 to 75) 13, A (76 and up) 17.
+        /// </summary>
+        public static int RemapOldLevelByBand(int oldLevel) =>
+            oldLevel < 16 ? 1 : oldLevel < 36 ? 5 : oldLevel < 56 ? 9 : oldLevel < 76 ? 13 : 17;
+
         /// <summary>The index in <see cref="Ranks"/> of the band <paramref name="level"/> is in; 0 with no ranks.</summary>
         public int RankIndexAt(int level)
         {
@@ -133,6 +171,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>Max health gained per Vitality point.</summary>
         public int HealthPerVitality { get; set; } = 10;
+
+        /// <summary>Max mana gained per Intelligence point (ticket 118).</summary>
+        public int ManaPerIntelligence { get; set; }
 
         /// <summary>Move speed multiplier gained per Agility point (0.02 = +2%).</summary>
         public float MoveSpeedPerAgility { get; set; } = 0.02f;

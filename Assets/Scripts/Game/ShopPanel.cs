@@ -85,8 +85,65 @@ namespace HunterSystem.Game
             GUILayout.Label($"Pays {shop.SellPercent}% of an item's value.   Your gold: {me.Gold}", _label);
             GUILayout.Space(8);
 
+            if (shop.Stock.Count > 0) // potions for sale (ticket 142)
+            {
+                GUILayout.Label("For sale", _label);
+                foreach (var id in shop.Stock)
+                {
+                    var potion = world.PotionById(id);
+                    if (potion == null) continue;
+                    GUILayout.BeginHorizontal();
+                    GUILayout.Label($"{potion.Name}  (restores {potion.ManaPercent}% mana)   you have {world.PotionCount(me.Id, id)}", _label, GUILayout.Width(360));
+                    GUI.enabled = me.Gold >= potion.Price;
+                    if (GUILayout.Button($"Buy for {potion.Price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                    GUI.enabled = true;
+                    GUILayout.EndHorizontal();
+                }
+                GUILayout.Space(6);
+            }
+            foreach (var id in shop.Stock) // food and camping gear (ticket 119)
+            {
+                var food = world.FoodById(id);
+                var kit = world.CampingGearById(id);
+                if (food == null && kit == null) continue;
+                GUILayout.BeginHorizontal();
+                var price = food?.Price ?? kit.Price;
+                GUILayout.Label(food != null ? $"{food.Name}  ({food.Rations} ration{(food.Rations == 1 ? "" : "s")})   you have {world.FoodCount(me.Id, id)}" : $"{kit.Name}  (wears {kit.WearPerCamp} a camp)", _label, GUILayout.Width(360));
+                GUI.enabled = me.Gold >= price;
+                if (GUILayout.Button($"Buy for {price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+            }
+            if (shop.Repairs)
+                for (var k = 0; k < me.CampKits.Count; k++)
+                {
+                    var cost = world.RepairCost(me.Id, k);
+                    if (cost <= 0) continue;
+                    var index = k;
+                    GUILayout.BeginHorizontal();
+                    GUILayout.Label($"{world.CampingGearById(me.CampKits[k].Id)?.Name} at {me.CampKits[k].Condition}%", _label, GUILayout.Width(360));
+                    GUI.enabled = me.Gold >= cost;
+                    if (GUILayout.Button($"Repair for {cost} gold", _button, GUILayout.Height(26))) Sell("repair:" + index);
+                    GUI.enabled = true;
+                    GUILayout.EndHorizontal();
+                }
             var owned = me.Duplicates.GroupBy(d => d.Id).ToList();
-            if (owned.Count == 0)
+            if (me.Materials.Count > 0)
+            {
+                GUILayout.Label("Materials", _label);
+                foreach (var pair in me.Materials.OrderBy(m => m.Key))
+                {
+                    var material = world.MaterialById(pair.Key);
+                    if (material == null) continue;
+                    GUILayout.BeginHorizontal();
+                    GUILayout.Label($"{material.Name}  x{pair.Value}", _label, GUILayout.Width(200));
+                    if (GUILayout.Button($"Sell one ({world.SellPrice(shop, material.Id)})", _button, GUILayout.Height(26))) Sell(material.Id);
+                    if (pair.Value > 1 && GUILayout.Button($"Sell all ({world.SellPrice(shop, material.Id) * pair.Value})", _button, GUILayout.Height(26))) Sell("all:" + material.Id);
+                    GUILayout.EndHorizontal();
+                }
+                GUILayout.Space(6);
+            }
+            if (owned.Count == 0 && me.Materials.Count == 0)
             {
                 GUILayout.Label("You have nothing to sell. Once you own every reward a gate offers, each clear gives a duplicate to sell here.", _label);
             }

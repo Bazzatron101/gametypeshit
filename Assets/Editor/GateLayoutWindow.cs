@@ -73,6 +73,8 @@ namespace HunterSystem.Editor
             Repaint();
         }
 
+        private int _floor;
+
         private void OnGUI()
         {
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
@@ -97,7 +99,10 @@ namespace HunterSystem.Editor
             }
 
             GatePicture picture;
-            try { picture = GatePicture.Of(gate); }
+            if (_floor >= gate.FloorCount) _floor = 0;
+            if (gate.FloorCount > 1) // ticket 117: one floor at a time
+                _floor = GUILayout.Toolbar(_floor, Enumerable.Range(1, gate.FloorCount).Select(f => $"Floor {f}").ToArray());
+            try { picture = GatePicture.Of(gate, _floor); }
             catch (System.Exception e)
             {
                 EditorGUILayout.HelpBox($"This gate cannot be drawn: {e.Message}", MessageType.Error);

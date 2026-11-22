@@ -16,6 +16,7 @@ MonoBehaviour:
   length: 22
   hasCheckpoint: 0
   checkpointOffset: {x: 0, y: 0, z: 0}
+  veins: []
   spawns: []
   boss: {fileID: 0}
   bossOffset: {x: 0, y: 0, z: 0}

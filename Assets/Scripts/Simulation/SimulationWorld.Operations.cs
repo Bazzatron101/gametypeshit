@@ -30,6 +30,20 @@ namespace HunterSystem.Simulation
             Enqueue(tick => player.TakeDamage(amount, out _));
         }
 
+        /// <summary>For testing only: sets the player's mana at the start of the next tick (clamped to the maximum).</summary>
+        public void SetManaForTesting(PlayerId id, int mana)
+        {
+            var player = FindPlayer(id);
+            Enqueue(tick => player.Mana = Math.Max(0, mana));
+        }
+
+        /// <summary>For testing only: sets the player's gold at the start of the next tick.</summary>
+        public void SetGoldForTesting(PlayerId id, int gold)
+        {
+            var player = FindPlayer(id);
+            Enqueue(tick => player.Gold = Math.Max(0, gold));
+        }
+
         /// <summary>For testing only: sets one of the player's stats at the start of the next tick.</summary>
         public void SetStatsForTesting(PlayerId id, Stat stat, int value)
         {
@@ -108,9 +122,10 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>Full health and back on their feet, not mid-swing, mid-charge or mid-dodge.</summary>
-        private void GetUp(Player player)
+        private void GetUp(Player player, bool revive = false)
         {
-            player.Health = player.MaxHealth;
+            player.Health = revive ? Math.Max(1, player.MaxHealth * Math.Clamp(_config.ReviveHealthPercent, 1, 100) / 100) : player.MaxHealth;
+            if (revive) player.Mana = 0; // a revive brings a hunter back with no mana (ticket 118)
             player.LifeState = PlayerLifeState.Alive;
             player.PendingAttackLandsAtTick = 0;
             player.ClearCharge();

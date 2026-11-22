@@ -78,6 +78,36 @@ namespace HunterSystem.Simulation
                 if (id != null && !_clearedGates.Contains(id)) _clearedGates.Add(id);
         }
 
+        /// <summary>How many times each gate has been cleared in the host's world (ticket 143): any clear, solo or co-op, quest or not.</summary>
+        public System.Collections.Generic.IReadOnlyDictionary<string, int> ClearCounts => _clearCounts;
+
+        private readonly System.Collections.Generic.Dictionary<string, int> _clearCounts = new System.Collections.Generic.Dictionary<string, int>();
+
+        /// <summary>How many times the host's world has cleared <paramref name="gateId"/>.</summary>
+        public int ClearCountOf(string gateId) => gateId != null && _clearCounts.TryGetValue(gateId, out var n) ? n : 0;
+
+        /// <summary>Host only: the clear counts the host's world already holds (from its save), replacing any here.</summary>
+        public void SetClearCounts(System.Collections.Generic.IDictionary<string, int> counts)
+        {
+            _clearCounts.Clear();
+            if (counts == null) return;
+            foreach (var pair in counts) if (pair.Key != null && pair.Value > 0) _clearCounts[pair.Key] = pair.Value;
+        }
+
+        /// <summary>How many clears of a gate the guild needs before it shows the gate's rewards (ticket 143).</summary>
+        public int RewardRevealClears => _config.RewardRevealClears;
+
+        /// <summary>Whether the guild shows the gate's whole reward list: it has been cleared enough times (ticket 143).</summary>
+        public bool AreRewardsRevealed(string gateId) => ClearCountOf(gateId) >= _config.RewardRevealClears;
+
+        /// <summary>A gate's whole reward list (ticket 143), as the board shows it after enough clears.</summary>
+        public System.Collections.Generic.IReadOnlyList<LootDefinition> GateRewardList(string gateId) =>
+            (System.Collections.Generic.IReadOnlyList<LootDefinition>)_config.Gates.FirstOrDefault(g => g.Id == gateId)?.RewardPool
+            ?? System.Array.Empty<LootDefinition>();
+
+        /// <summary>Whether <paramref name="player"/> already owns <paramref name="item"/> (for the reward list).</summary>
+        public bool OwnsLoot(PlayerId player, LootDefinition item) => Owns(FindPlayer(player), item);
+
         /// <summary>True when the player stands close enough to the gate board to read it.</summary>
         public bool IsNearBoard(PlayerId player)
         {
@@ -103,7 +133,10 @@ namespace HunterSystem.Simulation
         /// The gate board's start: takes the party into <paramref name="gateId"/> if everyone present is ready.
         /// With an overworld, only a found gate in an open region (ADR 0015). Host only; immediate.
         /// </summary>
-        public bool TryStartGateFromHub(string gateId, out string reason)
+        public bool TryStartGateFromHub(string gateId, out string reason) => TryStartGateFromHub(gateId, out reason, false);
+
+        /// <summary>As above, taking the gate's rank-up quest (ticket 109) when it is on offer.</summary>
+        public bool TryStartGateFromHub(string gateId, out string reason, bool takeRankUpQuest)
         {
             if (!IsGateFound(gateId))
             {
@@ -116,7 +149,7 @@ namespace HunterSystem.Simulation
                 return false;
             }
             if (!CanStartGate(out reason)) return false;
-            StartGate(gateId);
+            StartGate(gateId, takeRankUpQuest);
             return true;
         }
 

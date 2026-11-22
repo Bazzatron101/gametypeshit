@@ -22,7 +22,7 @@ namespace HunterSystem.Simulation
         private float FlightCeilingOf(Player p)
         {
             var ranks = _config.Progression.Ranks;
-            var index = _config.Progression.RankIndexAt(p.Level);
+            var index = CharacterRankIndex(p);
             var ceiling = ranks != null && index >= 0 && index < ranks.Length ? ranks[index]?.FlightCeiling ?? 0f : 0f;
             return Math.Max(FlightFloor, ceiling);
         }

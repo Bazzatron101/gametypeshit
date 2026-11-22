@@ -74,47 +74,47 @@ namespace HunterSystem.Editor
         {
             new ClassDefinition
             {
-                Id = "warrior", Name = "Warrior", StatsPerLevel = ClassStats(str: 1, vit: 1),
-                Description = "Front line. Heavy blades and the health to stand in the fight. +1 Strength, +1 Vitality each level.",
+                Id = "warrior", Name = "Warrior", StatsPerLevel = ClassStats(str: 5, vit: 5),
+                Description = "Front line. Heavy blades and the health to stand in the fight. +5 Strength, +5 Vitality each level.",
             },
             new ClassDefinition
             {
-                Id = "rogue", Name = "Rogue", StatsPerLevel = ClassStats(agi: 1, luck: 1), JumpHeightPercent = 450,
-                Description = "Quick knives up close, and a leap that clears an enemy's charge. +1 Agility, +1 Luck each level.",
+                Id = "rogue", Name = "Rogue", StatsPerLevel = ClassStats(agi: 5, luck: 5), JumpHeightPercent = 450,
+                Description = "Quick knives up close, and a leap that clears an enemy's charge. +5 Agility, +5 Luck each level.",
             },
             new ClassDefinition
             {
-                Id = "archer", Name = "Archer", StatsPerLevel = ClassStats(agi: 1, sense: 1),
-                Description = "Keeps its distance: arrows, javelins and volleys. +1 Agility, +1 Sense each level.",
+                Id = "archer", Name = "Archer", StatsPerLevel = ClassStats(agi: 5, sense: 5),
+                Description = "Keeps its distance: arrows, javelins and volleys. +5 Agility, +5 Sense each level.",
             },
             new ClassDefinition
             {
-                Id = "wizard", Name = "Wizard", StatsPerLevel = ClassStats(intel: 1, sense: 1),
-                Description = "Starts with one weak Fireball and grows into the strongest spells in the game. +1 Intelligence, +1 Sense each level.",
+                Id = "wizard", Name = "Wizard", StatsPerLevel = ClassStats(intel: 5, sense: 5),
+                Description = "Starts with one weak Fireball and grows into the strongest spells in the game. +5 Intelligence, +5 Sense each level.",
             },
             new ClassDefinition
             {
                 // Ticket 55. Fights unarmed: quick palms and kicks up close, and a wave of force for reach.
-                Id = "monk", Name = "Monk", StatsPerLevel = ClassStats(agi: 1, vit: 1), StartingWeaponId = "hand-wraps",
-                Description = "Fights with bare hands: fast strikes, kicks, and a wave of force. +1 Agility, +1 Vitality each level.",
+                Id = "monk", Name = "Monk", StatsPerLevel = ClassStats(agi: 5, vit: 5), StartingWeaponId = "hand-wraps",
+                Description = "Fights with bare hands: fast strikes, kicks, and a wave of force. +5 Agility, +5 Vitality each level.",
             },
             new ClassDefinition
             {
                 // Ticket 56. Holy smites (Intelligence) and healing bolts that fly to an ally (Sense).
-                Id = "cleric", Name = "Cleric", StatsPerLevel = ClassStats(intel: 1, sense: 1), StartingWeaponId = "acolyte-sceptre",
-                Description = "A holy caster who keeps the party standing: smites that burn, and bolts of light that heal the ally they reach. +1 Intelligence, +1 Sense each level.",
+                Id = "cleric", Name = "Cleric", StatsPerLevel = ClassStats(intel: 5, sense: 5), StartingWeaponId = "acolyte-sceptre",
+                Description = "A holy caster who keeps the party standing: smites that burn, and bolts of light that heal the ally they reach. +5 Intelligence, +5 Sense each level.",
             },
             new ClassDefinition
             {
                 // Ticket 58. Dark spells that drain life: every hit heals the Warlock for part of it.
-                Id = "warlock", Name = "Warlock", StatsPerLevel = ClassStats(intel: 1, luck: 1), StartingWeaponId = "hexed-rod",
-                Description = "A dark caster who lives on what it takes: its spells heal it for part of the damage they deal. +1 Intelligence, +1 Luck each level.",
+                Id = "warlock", Name = "Warlock", StatsPerLevel = ClassStats(intel: 5, luck: 5), StartingWeaponId = "hexed-rod",
+                Description = "A dark caster who lives on what it takes: its spells heal it for part of the damage they deal. +5 Intelligence, +5 Luck each level.",
             },
             new ClassDefinition
             {
                 // Ticket 57. Calls creatures that fight for it: their hits rise with Intelligence, their health with Sense.
-                Id = "summoner", Name = "Summoner", StatsPerLevel = ClassStats(intel: 1, sense: 1), StartingWeaponId = "binding-staff",
-                Description = "Calls creatures to fight for it, up to three at once, each for a while or until it falls. +1 Intelligence, +1 Sense each level.",
+                Id = "summoner", Name = "Summoner", StatsPerLevel = ClassStats(intel: 5, sense: 5), StartingWeaponId = "binding-staff",
+                Description = "Calls creatures to fight for it, up to three at once, each for a while or until it falls. +5 Intelligence, +5 Sense each level.",
             },
         };
 
@@ -142,20 +142,20 @@ namespace HunterSystem.Editor
             {
                 Id = "rending-slash", Name = "Rending Slash", ClassId = "warrior", Effect = SkillEffectKind.Cone, Damage = 30, Range = 3f, ArcDegrees = 160f,
                 CooldownSeconds = 4f, UnlockLevel = 1, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
-                ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 4,
+                ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "ground-slam", Name = "Ground Slam", ClassId = "warrior", Effect = SkillEffectKind.Area, Damage = 20, Radius = 3.5f,
                 CooldownSeconds = 6f, UnlockLevel = 1, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
-                ChargeSeconds = 1f, ChargedSizePercent = 100, ChargeUnlockLevel = 6,
+                ChargeSeconds = 1f, ChargedSizePercent = 100, ChargeUnlockLevel = 1,
             },
             // Rogue
             new SkillDefinition
             {
                 Id = "twin-fangs", Name = "Twin Fangs", ClassId = "rogue", Effect = SkillEffectKind.Cone, Damage = 22, Range = 2.2f, ArcDegrees = 90f,
                 CooldownSeconds = 2.5f, UnlockLevel = 1, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
-                ChargeSeconds = 0.6f, ChargedDamagePercent = 80, ChargeUnlockLevel = 4,
+                ChargeSeconds = 0.6f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             // Archer
             new SkillDefinition
@@ -169,7 +169,7 @@ namespace HunterSystem.Editor
                 Id = "hunters-javelin", Name = "Hunter's Javelin", ClassId = "archer", Effect = SkillEffectKind.Projectile, Damage = 30, Range = 16f, Radius = 0.6f,
                 ProjectileSpeed = 22f, CooldownSeconds = 5f, UnlockLevel = 1, ScalingStat = Stat.Agility,
                 Tags = new[] { "projectile", "physical" },
-                ChargeSeconds = 1f, ChargedDamagePercent = 100, ChargeUnlockLevel = 8,
+                ChargeSeconds = 1f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
             // Wizard
             new SkillDefinition
@@ -189,13 +189,13 @@ namespace HunterSystem.Editor
             {
                 Id = "arrow-rain", Name = "Arrow Rain", ClassId = "archer", Effect = SkillEffectKind.Area, Damage = 26, Radius = 4f,
                 CooldownSeconds = 8f, UnlockLevel = 3, ScalingStat = Stat.Agility, Tags = new[] { "area", "physical" },
-                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 7,
+                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "flame-burst", Name = "Flame Burst", ClassId = "wizard", Effect = SkillEffectKind.Area, Damage = 35, Radius = 4f,
                 CooldownSeconds = 8f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "area", "magic" },
-                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 7,
+                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
@@ -210,38 +210,38 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "arcane-orb", Name = "Arcane Orb", ClassId = "wizard", Effect = SkillEffectKind.Projectile, Damage = 45, Range = 12f, Radius = 1.2f,
-                ProjectileSpeed = 9f, CooldownSeconds = 6f, UnlockLevel = 8, ScalingStat = Stat.Intelligence, Tags = new[] { "projectile", "magic" },
-                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 11,
+                ProjectileSpeed = 9f, CooldownSeconds = 6f, UnlockLevel = 8, ScalingStat = Stat.Intelligence, Tags = new[] { "projectile", "magic", "lightning" }, // ticket 97
+                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "whirlwind", Name = "Whirlwind", ClassId = "warrior", Effect = SkillEffectKind.Area, Damage = 30, Radius = 3.2f,
                 CooldownSeconds = 7f, UnlockLevel = 10, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
-                ChargeSeconds = 1.2f, ChargedSizePercent = 80, ChargeUnlockLevel = 12,
+                ChargeSeconds = 1.2f, ChargedSizePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "eviscerate", Name = "Eviscerate", ClassId = "rogue", Effect = SkillEffectKind.Cone, Damage = 60, Range = 2.5f, ArcDegrees = 60f,
                 CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
-                ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 13,
+                ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "volley", Name = "Volley", ClassId = "archer", Effect = SkillEffectKind.Cone, Damage = 40, Range = 10f, ArcDegrees = 40f,
                 CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
-                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 13,
+                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "inferno-wave", Name = "Inferno Wave", ClassId = "wizard", Effect = SkillEffectKind.Cone, Damage = 45, Range = 6f, ArcDegrees = 70f,
                 CooldownSeconds = 10f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "magic" },
-                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 18,
+                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 5,
             },
             new SkillDefinition
             {
                 // The capstone: no charge, it is already enormous.
                 Id = "monarchs-decree", Name = "Monarch's Decree", ClassId = "wizard", Effect = SkillEffectKind.Area, Damage = 80, Radius = 6f,
-                CooldownSeconds = 20f, UnlockLevel = 20, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area" },
+                CooldownSeconds = 20f, UnlockLevel = 20, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
             },
 
             // Monk (ticket 55): two starters, then a skill at 3, 5, 10 and 15.
@@ -270,7 +270,7 @@ namespace HunterSystem.Editor
             {
                 Id = "hundred-palms", Name = "Hundred Palms", ClassId = "monk", Effect = SkillEffectKind.Cone, Damage = 55, Range = 3f, ArcDegrees = 120f,
                 CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
-                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 12,
+                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
@@ -303,7 +303,7 @@ namespace HunterSystem.Editor
             {
                 Id = "judgement", Name = "Judgement", ClassId = "cleric", Effect = SkillEffectKind.Cone, Damage = 50, Range = 6f, ArcDegrees = 50f,
                 CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, Tags = new[] { "magic" , "holy" },
-                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 12,
+                ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
@@ -330,18 +330,18 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "soul-siphon", Name = "Soul Siphon", ClassId = "warlock", Effect = SkillEffectKind.Projectile, Damage = 32, Range = 12f, Radius = 0.6f, ProjectileSpeed = 15f,
-                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Intelligence, LifeStealPercent = 40, Tags = new[] { "magic", "projectile" },
+                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Intelligence, LifeStealPercent = 40, Tags = new[] { "magic", "projectile", "lightning" }, // ticket 97
             },
             new SkillDefinition
             {
                 Id = "abyssal-wave", Name = "Abyssal Wave", ClassId = "warlock", Effect = SkillEffectKind.Cone, Damage = 48, Range = 6f, ArcDegrees = 70f,
                 CooldownSeconds = 10f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, LifeStealPercent = 15, Tags = new[] { "magic" },
-                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 12,
+                ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "void-rupture", Name = "Void Rupture", ClassId = "warlock", Effect = SkillEffectKind.Area, Damage = 65, Radius = 5f,
-                CooldownSeconds = 14f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, LifeStealPercent = 20, Tags = new[] { "magic", "area" },
+                CooldownSeconds = 14f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, LifeStealPercent = 20, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
             },
 
             // Summoner (ticket 57): summons hit with Intelligence and stand up with Sense; a summoner keeps at most three.
@@ -385,7 +385,7 @@ namespace HunterSystem.Editor
             {
                 // A heavy two-handed blow straight ahead: the Vanguard leads the charge into the first enemy.
                 Id = "overhead-smash", Name = "Overhead Smash", ClassId = "warrior", SpecialtyId = "vanguard", Effect = SkillEffectKind.Cone, Damage = 55, Range = 3f, ArcDegrees = 90f,
-                CooldownSeconds = 6f, UnlockLevel = 16, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
             },
 
             // The Warrior's Berserker specialty (ticket 26, B-rank tier, under the Vanguard): learned only by Berserkers, from the start of B-rank.
@@ -393,13 +393,13 @@ namespace HunterSystem.Editor
             {
                 // A huge, short-cooldown swing: the Berserker stands in the crowd and keeps swinging.
                 Id = "cleave", Name = "Cleave", ClassId = "warrior", SpecialtyId = "berserker", Effect = SkillEffectKind.Cone, Damage = 65, Range = 3.5f, ArcDegrees = 220f,
-                CooldownSeconds = 4f, UnlockLevel = 56, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 4f, UnlockLevel = 13, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
             },
             new SkillDefinition
             {
                 // Hold to wind up a quake that empties the room around the Berserker.
                 Id = "earthsplitter", Name = "Earthsplitter", ClassId = "warrior", SpecialtyId = "berserker", Effect = SkillEffectKind.Area, Damage = 80, Radius = 4.5f,
-                CooldownSeconds = 11f, UnlockLevel = 62, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 11f, UnlockLevel = 13, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
                 ChargeSeconds = 1.2f, ChargedSizePercent = 60, ChargedDamagePercent = 80,
             },
         };
@@ -441,6 +441,50 @@ namespace HunterSystem.Editor
 
         /// <summary>Three Goblins at 25 XP each: enough for the first level-up (50 XP) in one fight.</summary>
         private static readonly Vector3[] GoblinSpawns = { new Vector3(0f, 0f, 8f), new Vector3(-4f, 0f, 10f), new Vector3(4f, 0f, 10f) };
+
+        /// <summary>
+        /// The first crafting materials (ticket 127): five overworld ones in two tiers, ore by rank, and one special material per race.
+        /// Tier is the lowest rank of the band: E for E and D, C for C and B, A for A and S.
+        /// </summary>
+        private static readonly (string id, string name, string tier, int value, string text)[] MaterialData =
+        {
+            ("wood-e", "Wood", "E", 5, "Plain timber from the wild."), ("wood-c", "Heartwood", "C", 20, "Dense timber from old trees."),
+            ("stone-e", "Stone", "E", 5, "Rough quarried stone."), ("stone-c", "Granite", "C", 20, "Hard, fine-grained stone."),
+            ("herb-e", "Herb", "E", 5, "A common healing plant."), ("herb-c", "Moonherb", "C", 20, "A rare herb that blooms at night."),
+            ("hide-e", "Hide", "E", 5, "A raw animal skin."), ("hide-c", "Tough Hide", "C", 20, "Thick hide from a strong beast."),
+            ("fibre-e", "Fibre", "E", 5, "Plant fibre for cord and cloth."), ("fibre-c", "Silk Fibre", "C", 20, "Fine, strong thread."),
+            ("iron", "Iron Ore", "E", 10, "Ore from the first dungeons."), ("steel", "Steel Ore", "C", 40, "Ore from deeper dungeons."),
+            ("starmetal", "Starmetal", "A", 150, "Metal that fell from the sky."),
+            ("goblin-trinket", "Goblin Trinket", "E", 15, "A shiny scrap a goblin treasured."), ("wolf-pelt", "Wolf Pelt", "E", 15, "A thick pelt from a dire wolf."),
+            ("boar-tusk", "Boar Tusk", "E", 15, "A curved tusk from an armoured boar."), ("bone-dust", "Bone Dust", "C", 40, "Ground from the old dead."),
+            ("rotten-ichor", "Rotten Ichor", "C", 40, "Foul fluid from the risen."), ("fish-scale", "Fish Scale", "C", 40, "A wide scale from a deep creature."),
+            ("mermaid-pearl", "Mermaid Pearl", "C", 90, "A pearl from the drowned places."), ("dragon-scale", "Dragon Scale", "A", 200, "A scale from dragon kin."),
+        };
+
+        /// <summary>
+        /// Ticket 129: each race drops its special material (goblins their trinkets, beasts wolf pelts), and rooms that every gate uses
+        /// carry ore veins (the entrance hall, which is safe, and each fighting room), so every gate has two or more. Set once, while a
+        /// piece has none or a race names none; after that the Inspector's values stand.
+        /// </summary>
+        private static void GiveRacesTheirMaterialsAndRoomsTheirVeins(RaceAsset[] races)
+        {
+            foreach (var race in races)
+            {
+                if (!string.IsNullOrEmpty(race.SpecialMaterialId)) continue;
+                race.SetSpecialMaterial(race.Id == "goblins" ? "goblin-trinket" : race.Id == "beasts" ? "wolf-pelt" : race.Id == "skeletons" ? "bone-dust" : race.Id == "fish-creatures" ? "fish-scale" : race.Id == "mermaids" ? "mermaid-pearl" : "");
+                EditorUtility.SetDirty(race);
+            }
+            var veinRooms = new Dictionary<string, Vector3> { ["EntranceHall"] = new Vector3(-3.5f, 0f, 3f), ["GoblinDen"] = new Vector3(5f, 0f, -6f),
+                ["GuardRoom"] = new Vector3(-6f, 0f, -7f), ["ProvingGround"] = new Vector3(-6f, 0f, -8f), ["RaidBarracks"] = new Vector3(-8f, 0f, -8f) };
+            foreach (var guid in AssetDatabase.FindAssets("t:RoomPieceAsset"))
+            {
+                var piece = AssetDatabase.LoadAssetAtPath<RoomPieceAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                if (piece != null && piece.name == "GreatHall" && piece.Veins.Count > 0) { piece.SetVeins(null); EditorUtility.SetDirty(piece); continue; } // the Warren would have four
+                if (piece == null || piece.Veins.Count > 0 || !veinRooms.TryGetValue(piece.name, out var at)) continue;
+                piece.SetVeins(new[] { at });
+                EditorUtility.SetDirty(piece);
+            }
+        }
 
         /// <summary>Creates any missing content assets and refreshes the content list, without touching the scenes.</summary>
         [MenuItem("Hunter System/Refresh Content")]
@@ -510,6 +554,7 @@ namespace HunterSystem.Editor
                 ("enemyMaterial", GetOrCreateMaterial("Greybox_Goblin", GoblinColour)),
                 ("bossMaterial", GetOrCreateMaterial("Greybox_Boss", new Color(0.55f, 0.12f, 0.12f))));
             simulation.AddComponent<ShopPanel>();
+            simulation.AddComponent<StoragePanel>(); // the guild chest (ticket 144)
             Wire(simulation.AddComponent<BossTelegraphView>(),
                 ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
                 ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
@@ -627,12 +672,14 @@ namespace HunterSystem.Editor
             RoomEncounterSplit.Split(); // ticket 72: rooms made before encounters existed hand their enemies over first
             var tuning = GetOrCreateSingle<PlayerTuningAsset>(PlayerTuningPath);
             var progression = GetOrCreateSingle<ProgressionAsset>(ProgressionPath); // its defaults hold the default curve
+            MigrateToLevelCap20(progression);
+            EnsureLightningTags(); // ticket 97 // before any asset is made from the new data, so only old assets are retuned
             var classes = ClassData.Select(GetOrCreateClass).ToArray();
             var skills = SkillData.Concat(SpecialtyTreeSkills).Select(data => GetOrCreateSkill(data, classes)).ToArray();
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
-            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace() }; // ticket 63
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal() };
+            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace() }; // tickets 63 and 95
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal(), GetOrCreateSkeletonArcher(), GetOrCreateSkeletonSwordsman(), GetOrCreateFishLunger(), GetOrCreateFishSpitter(), GetOrCreateMermaidSinger(), GetOrCreateMermaidSpearThrower(), GetOrCreateMermaidSiren() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -641,7 +688,7 @@ namespace HunterSystem.Editor
                 var reward = modifiers.Where(m => m.Id == trialRewards[c.Id]).ToArray();
                 return new[] { GetOrCreateTrial(c.DisplayName, "D", reward), GetOrCreateTrial(c.DisplayName, "B", reward) };
             });
-            var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers) }.Concat(trials.Values.SelectMany(t => t)).ToArray();
+            var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers), GetOrCreateCellarWarren() }.Concat(trials.Values.SelectMany(t => t)).ToArray();
             GiveWarriorItsSpecialties(classes.First(c => c.Id == "warrior"), trials["warrior"], passives);
             foreach (var c in classes)
                 if (trials.TryGetValue(c.Id, out var own)) FillSpecialtyTree(c, own, passives);
@@ -661,7 +708,30 @@ namespace HunterSystem.Editor
             // More gear (ticket 61): four sets and two weapons per class, each new piece in its gates' drop lists.
             content.SetGear(GetOrCreateMoreGear(content.Gear, gates.First(g => g.Id == "thornwood-hollow"), gates.First(g => g.IsRaid), trials));
 
+            GiveRacesTheirMaterialsAndRoomsTheirVeins(races); // ticket 129
             content.SetRaces(WithEveryProjectAsset(content.Races, races));
+            var manaPotion = GetOrCreate<PotionAsset>("Potions", "Mana Potion", a => a.Set("mana-potion", "Mana Potion", 25, 50));
+            var foodAssets = new[]
+            {
+                GetOrCreate<FoodAsset>("Food", "Plain Rations", a => a.Set("plain-rations", "Plain Rations", 1, 10)),
+                GetOrCreate<FoodAsset>("Food", "Hearty Meal", a => a.Set("hearty-meal", "Hearty Meal", 2, 25)),
+                GetOrCreate<FoodAsset>("Food", "Travel Rations", a => a.Set("travel-rations", "Travel Rations", 1, 6)),
+            };
+            var kitAssets = new[]
+            {
+                GetOrCreate<CampingGearAsset>("CampingGear", "Worn Camping Kit", a => a.Set("worn-kit", "Worn Camping Kit", 20, 1, 60)),
+                GetOrCreate<CampingGearAsset>("CampingGear", "Standard Camping Kit", a => a.Set("standard-kit", "Standard Camping Kit", 10, 2, 200)),
+                GetOrCreate<CampingGearAsset>("CampingGear", "Fine Camping Kit", a => a.Set("fine-kit", "Fine Camping Kit", 5, 4, 600)),
+            };
+            content.SetOutfitting(WithEveryProjectAsset(content.Foods, foodAssets), WithEveryProjectAsset(content.CampingGear, kitAssets));
+            foreach (var shop in content.Shops)
+                if (shop != null && shop.Id == "guild-exchange" && shop.FoodStock.Count == 0) { shop.SetOutfitting(foodAssets, kitAssets, true); EditorUtility.SetDirty(shop); } // ticket 119: it feeds, kits and mends
+            content.SetPotions(WithEveryProjectAsset(content.Potions, new[] { manaPotion }));
+            foreach (var shop in content.Shops)
+                if (shop != null && shop.Id == "guild-exchange" && shop.Stock.Count == 0) { shop.SetStock(new[] { manaPotion }); EditorUtility.SetDirty(shop); } // ticket 142
+            content.SetStorages(WithEveryProjectAsset(content.Storages, new[] { GetOrCreateGuildChest(hub) }));
+            content.SetMaterials(WithEveryProjectAsset(content.Materials, MaterialData.Select(m =>
+                GetOrCreate<MaterialDefinitionAsset>("Materials", m.name, a => a.Set(m.id, m.name, m.tier, m.value, m.text)))));
             content.ReplaceContent(tuning, progression,
                 WithEveryProjectAsset(content.Classes, classes),
                 WithEveryProjectAsset(content.Skills, skills),
@@ -702,11 +772,48 @@ namespace HunterSystem.Editor
         /// The guild's store, in the hub beside the gate board (ticket 22). It is the easiest store
         /// to reach and pays the least: half an item's value. Stores in the towns pay more.
         /// </summary>
+        /// <summary>The storage chest in the guild town, across from the store (ticket 144).</summary>
+        private static StorageAsset GetOrCreateGuildChest(HubAsset hub)
+        {
+            var centre = hub.ToDefinition().Centre;
+            return GetOrCreate<StorageAsset>("Storage", "Guild Chest", a => a.Set("guild-chest", "Guild Chest", new Vector3(centre.X + 7f, 0f, centre.Z + 5f), 2.5f));
+        }
+
         private static ShopAsset GetOrCreateGuildStore(HubAsset hub)
         {
             var centre = hub.ToDefinition().Centre;
             return GetOrCreate<ShopAsset>("Shops", "Guild Exchange", a =>
                 a.Set("guild-exchange", "Guild Exchange", new Vector3(centre.X - 7f, 0f, centre.Z + 5f), 2.5f, 50));
+        }
+
+        /// <summary>
+        /// Ticket 112: a project still at the old cap of 95 is brought down to 20, once: the curve, bands and free points, each
+        /// class's per-level bonuses times five, and the unlock levels that the old scale put above 20 (specialty tiers, charges)
+        /// moved to where their old band starts. It runs only while the progression asset is not yet at the game's cap, so it never repeats.
+        /// </summary>
+        private static void MigrateToLevelCap20(ProgressionAsset progression)
+        {
+            if (progression.LevelCap == ProgressionDefinition.GameLevelCap) return;
+            progression.SetToGameLevelCap();
+            EditorUtility.SetDirty(progression);
+            foreach (var guid in AssetDatabase.FindAssets("t:ClassDefinitionAsset"))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<ClassDefinitionAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                asset.MultiplyStatsPerLevel(5); // 94 levels / 19 levels, about 5
+                EditorUtility.SetDirty(asset);
+            }
+            foreach (var guid in AssetDatabase.FindAssets("t:SkillDefinitionAsset"))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<SkillDefinitionAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                var unlock = asset.UnlockLevel;
+                var charge = asset.ChargeUnlockLevel;
+                if (unlock > ProgressionDefinition.GameLevelCap || (asset.Specialty != null && unlock >= 16)) unlock = ProgressionDefinition.RemapOldLevelByBand(unlock);
+                if (charge > 1) charge = ProgressionDefinition.RemapOldLevelByBand(charge);
+                if (unlock == asset.UnlockLevel && charge == asset.ChargeUnlockLevel) continue;
+                asset.SetUnlockLevels(unlock, charge);
+                EditorUtility.SetDirty(asset);
+            }
+            AssetDatabase.SaveAssets();
         }
 
         private static ClassDefinitionAsset GetOrCreateClass(ClassDefinition data)
@@ -740,6 +847,11 @@ namespace HunterSystem.Editor
                 a.CopyFrom(data);
                 a.SetClass(characterClass);
             });
+            if (asset.ManaCost == 0 && asset.CooldownSeconds > 0f) // ticket 118: a cost from the cooldown, once; the Inspector's value stands after that
+            {
+                asset.SetManaCost(Mathf.Max(1, Mathf.RoundToInt(asset.CooldownSeconds * 5f)));
+                EditorUtility.SetDirty(asset);
+            }
             if (asset.Class == null && characterClass != null && asset.Id == data.Id)
             {
                 asset.SetClass(characterClass);
@@ -770,6 +882,113 @@ namespace HunterSystem.Editor
         private static RaceAsset GetOrCreateBeastRace() =>
             LabelledAI(GetOrCreate<RaceAsset>("Races", "Beasts", a => a.Set("beasts", "Beasts", new Color(0.55f, 0.38f, 0.22f), new Vector3(1.2f, 0.7f, 1.5f),
                 new[] { new RaceAsset.TagDamage { tag = SkillTags.Fire, percent = 150 } })));
+
+        /// <summary>
+        /// Ticket 97: two Wizard spells (Arcane Orb, a bolt; Monarch's Decree, an area) and two Warlock skills (Soul Siphon, a bolt; Void Rupture, an area)
+        /// carry the lightning tag. The builder data has it for a fresh project; this adds it to skill assets made before, once.
+        /// </summary>
+        private static void EnsureLightningTags()
+        {
+            var ids = new HashSet<string> { "arcane-orb", "monarchs-decree", "soul-siphon", "void-rupture" };
+            foreach (var guid in AssetDatabase.FindAssets("t:SkillDefinitionAsset"))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<SkillDefinitionAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                if (asset == null || !ids.Contains(asset.Id) || !asset.AddTag(SkillTags.Lightning)) continue;
+                EditorUtility.SetDirty(asset);
+            }
+        }
+
+        /// <summary>Ticket 97: the fish creatures, scaled and finned from bog and sea. Lightning does half as much again.</summary>
+        private static RaceAsset GetOrCreateFishRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Fish Creatures", a => a.Set("fish-creatures", "Fish creatures", new Color(0.25f, 0.55f, 0.55f), new Vector3(1f, 0.95f, 1.2f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Lightning, percent = 150 } })));
+
+        /// <summary>Ticket 98: the mermaids, sea-folk singers and spear carriers. Lightning does half as much again.</summary>
+        private static RaceAsset GetOrCreateMermaidRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Mermaids", a => a.Set("mermaids", "Mermaids", new Color(0.35f, 0.65f, 0.85f), new Vector3(0.95f, 1.05f, 0.95f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Lightning, percent = 150 } })));
+
+        /// <summary>Ticket 98: a singer who heals and strengthens (the shaman's support behaviour, ticket 67).</summary>
+        private static EnemyDefinitionAsset GetOrCreateMermaidSinger() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Mermaid Singer", a =>
+            {
+                a.SetStats("Mermaid Singer", maxHealth: 34, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 0, range: 0f, windupSeconds: 0.5f, cooldownSeconds: 1.5f, xpReward: 48);
+                a.SetSupport(keep: 6f, range: 8f, castFor: 1.2f, cooldown: 4f, heal: 30, buffDamage: 25, buffSpeed: 20, buffFor: 6f);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateMermaidRace());
+            }));
+
+        /// <summary>Ticket 98: a spear thrower (the archer behaviour, ticket 64).</summary>
+        private static EnemyDefinitionAsset GetOrCreateMermaidSpearThrower() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Mermaid Spear Thrower", a =>
+            {
+                a.SetStats("Mermaid Spear Thrower", maxHealth: 36, moveSpeed: 2.8f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 16, range: 11f, windupSeconds: 0.9f, cooldownSeconds: 2.4f, xpReward: 50);
+                a.SetRanged(preferred: 8f, retreat: 4.5f, speed: 17f, range: 15f);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateMermaidRace());
+            }));
+
+        /// <summary>Ticket 98: a siren (a new behaviour): her telegraphed song pulls hunters in a 70 degree cone toward her; a dodge or stepping out of the cone breaks it.</summary>
+        private static EnemyDefinitionAsset GetOrCreateMermaidSiren() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Mermaid Siren", a =>
+            {
+                a.SetStats("Mermaid Siren", maxHealth: 42, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 0, range: 0f, windupSeconds: 1.1f, cooldownSeconds: 4.5f, xpReward: 60);
+                a.SetSiren(range: 9f, arcDegrees: 70f, pullFor: 1.2f, speed: 4f, keep: 7f);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateMermaidRace());
+            }));
+
+        /// <summary>Ticket 97: a lunging skirmisher (the skirmisher behaviour): lurches out of the water in a short, hard lunge.</summary>
+        private static EnemyDefinitionAsset GetOrCreateFishLunger() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Fish Lunger", a =>
+            {
+                a.SetStats("Fish Lunger", maxHealth: 38, moveSpeed: 3.8f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 12, range: 1.2f, windupSeconds: 0.5f, cooldownSeconds: 1.7f, xpReward: 35);
+                a.SetSkirmisher(circle: 4f, lunge: 6.5f, speed: 12f, backOff: 2.5f, circleFor: 1.3f);
+                a.SetHeight(1.2f);
+                a.SetRace(GetOrCreateFishRace());
+            }));
+
+        /// <summary>Ticket 97: a ranged spitter (the archer behaviour): keeps back and spits.</summary>
+        private static EnemyDefinitionAsset GetOrCreateFishSpitter() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Fish Spitter", a =>
+            {
+                a.SetStats("Fish Spitter", maxHealth: 28, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 11, range: 10f, windupSeconds: 0.8f, cooldownSeconds: 2.2f, xpReward: 38);
+                a.SetRanged(preferred: 7f, retreat: 4f, speed: 13f, range: 13f);
+                a.SetHeight(1.2f);
+                a.SetRace(GetOrCreateFishRace());
+            }));
+
+        /// <summary>Ticket 95: the Skeletons: bones and old armour, pale grey. Holy light hurts them half again as much; arrows pass through their bones.</summary>
+        private static RaceAsset GetOrCreateSkeletonRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Skeletons", a => a.Set("skeletons", "Skeletons", new Color(0.78f, 0.78f, 0.74f), new Vector3(0.9f, 1.1f, 0.9f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Holy, percent = 150 }, new RaceAsset.TagDamage { tag = SkillTags.Projectile, percent = 75 } })));
+
+        /// <summary>Ticket 95: a skeleton archer (the archer behaviour, ticket 64): keeps its distance, a shorter draw and a harder bite than a goblin's.</summary>
+        private static EnemyDefinitionAsset GetOrCreateSkeletonArcher() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Skeleton Archer", a =>
+            {
+                a.SetStats("Skeleton Archer", maxHealth: 32, moveSpeed: 2.6f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 14, range: 11f, windupSeconds: 0.9f, cooldownSeconds: 2.4f, xpReward: 45);
+                a.SetRanged(preferred: 8f, retreat: 4.5f, speed: 15f, range: 15f);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateSkeletonRace());
+            }));
+
+        /// <summary>Ticket 95: a quick sword skeleton (the skirmisher behaviour, ticket 65): darts in, cuts, and back out.</summary>
+        private static EnemyDefinitionAsset GetOrCreateSkeletonSwordsman() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Skeleton Swordsman", a =>
+            {
+                a.SetStats("Skeleton Swordsman", maxHealth: 44, moveSpeed: 4.2f, stopDistance: 1.3f);
+                a.SetAttackAndReward(damage: 13, range: 1.5f, windupSeconds: 0.5f, cooldownSeconds: 1.6f, xpReward: 40);
+                a.SetSkirmisher(circle: 4.5f, lunge: 6f, speed: 11f, backOff: 3f, circleFor: 1.4f);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateSkeletonRace());
+            }));
 
         /// <summary>A placeholder look: labelled "AI" so the developer can find it to replace.</summary>
         private static T LabelledAI<T>(T asset) where T : Object
@@ -929,6 +1148,27 @@ namespace HunterSystem.Editor
             return GetOrCreate<GateDefinitionAsset>("Gates", "Goblin Warren",
                 a => a.Set("goblin-warren", "Goblin Warren", new[] { Room(entrance), Room(corridor), den, Room(corridor), guardRoom, Room(corridor), hall, antechamber, WarlordChamber() },
                     rewardPool));
+        }
+
+        /// <summary>
+        /// A two-floor test gate (ticket 117): a goblin den, stairs down in its last room, then a floor of an antechamber and the Warlord. It has no
+        /// place on the map: the board offers it as it offers any gate without a site.
+        /// </summary>
+        private static GateDefinitionAsset GetOrCreateCellarWarren()
+        {
+            var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
+            var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
+            var den = Room(GetOrCreateRoom("Goblin Den", 14f, 18f, checkpoint: true), GoblinDenEncounter());
+            var antechamber = Room(GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true));
+            var upper = new[] { Room(entrance), Room(corridor), den };
+            return GetOrCreate<GateDefinitionAsset>("Gates", "Cellar Warren", a =>
+            {
+                a.Set("cellar-warren", "Cellar Warren", upper);
+                a.SetLowerFloors(2, new Vector3(0f, 0f, 7f), new[]
+                {
+                    new GateDefinitionAsset.FloorEntry { rooms = new[] { Room(entrance), Room(corridor), antechamber, WarlordChamber() }, stairsRoom = -1 },
+                });
+            });
         }
 
         // --- The first raid (ticket 29) -------------------------------------------------------------

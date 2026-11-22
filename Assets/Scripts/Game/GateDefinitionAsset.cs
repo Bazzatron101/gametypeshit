@@ -82,6 +82,20 @@ namespace HunterSystem.Game
         private string intel = "[Guild notice for this gate: " + TextSceneAsset.Unwritten + "]";
         [SerializeField, Tooltip("In order from the entrance. The same piece or encounter may appear more than once.")] private RoomEntry[] roomEntries = new RoomEntry[0];
 
+        /// <summary>A floor below the first (ticket 117): its own rooms, and where its stairs down are if it is not the last.</summary>
+        [Serializable]
+        public struct FloorEntry
+        {
+            [Tooltip("This floor's rooms, entrance first, like the gate's own")] public RoomEntry[] rooms;
+            [Tooltip("The room (from 0) the stairs down are in. -1 for the last room. Unused on the last floor")] public int stairsRoom;
+            [Tooltip("From that room's centre, in metres")] public Vector3 stairsOffset;
+        }
+
+        [Header("Floors (ticket 117)")]
+        [SerializeField, Tooltip("The first floor's stairs down: the room it is in (-1 for the last room), when the gate has floors below")] private int stairsRoom = -1;
+        [SerializeField, Tooltip("From that room's centre, in metres")] private Vector3 stairsOffset;
+        [SerializeField, Tooltip("The floors below the first, in order. Empty for a one-floor gate. The boss belongs on the last.")] private FloorEntry[] lowerFloors = new FloorEntry[0];
+
         // Before ticket 72 a gate was a list of room pieces that held their own enemies. Only "Hunter System/Split
         // Rooms Into Encounters" reads this, to turn it into room entries; the content check fails while any are left.
         [SerializeField, HideInInspector] private RoomPieceAsset[] rooms = new RoomPieceAsset[0];
@@ -91,6 +105,12 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("The clear reward: each player draws one they do not have yet")] private ModifierDefinitionAsset[] rewardPool = new ModifierDefinitionAsset[0];
         [SerializeField, Tooltip("Gear in the same reward pool (ticket 23). Each piece must also be in the game content's gear list.")] private GearDefinitionAsset[] gearPool = new GearDefinitionAsset[0];
         [SerializeField, Tooltip("Leave off for a normal gate")] private RaidSettings raid;
+
+        [Header("Rank-up quest (ticket 109)")]
+        [SerializeField, Tooltip("This gate carries the quest that promotes the host's world from this gate's rank to the next. Needs a rank that is not the last, and a boss.")]
+        private bool carriesRankUpQuest;
+        [SerializeField, Range(100, 500), Tooltip("While the quest is taken, the boss's health as a percentage of normal")] private int questBossHealthPercent = 100;
+        [SerializeField, Range(100, 500), Tooltip("While the quest is taken, the boss's damage as a percentage of normal")] private int questBossDamagePercent = 100;
 
         [Header("Elites (ticket 68)")]
         [SerializeField, Tooltip("Elites that may turn up here, each in place of a spawn of the enemy it is based on. Each must be in the game content's elites")]
@@ -103,11 +123,21 @@ namespace HunterSystem.Game
         public string Rank => rank;
         public string Intel => intel;
         public IReadOnlyList<RoomEntry> Rooms => roomEntries ?? new RoomEntry[0];
+        public IReadOnlyList<FloorEntry> LowerFloors => lowerFloors ?? new FloorEntry[0];
+
+        /// <summary>How many floors the gate has.</summary>
+        public int FloorCount => 1 + LowerFloors.Count;
+
+        /// <summary>The room entries of floor <paramref name="floor"/> (0 is the gate's own).</summary>
+        public IReadOnlyList<RoomEntry> RoomsOf(int floor) => floor <= 0 ? Rooms : (LowerFloors[floor - 1].rooms ?? new RoomEntry[0]);
 
         /// <summary>Rooms still listed the pre-ticket-72 way, waiting to be split.</summary>
         public IReadOnlyList<RoomPieceAsset> LegacyRooms => rooms ?? new RoomPieceAsset[0];
         public IReadOnlyList<ModifierDefinitionAsset> RewardPool => rewardPool;
         public IReadOnlyList<GearDefinitionAsset> GearPool => gearPool;
+        public bool CarriesRankUpQuest => carriesRankUpQuest;
+        public int QuestBossHealthPercent => questBossHealthPercent;
+        public int QuestBossDamagePercent => questBossDamagePercent;
         public bool IsRaid => raid.isRaid;
         public RaidSettings Raid => raid;
         public IReadOnlyList<EliteDefinitionAsset> Elites => elites ?? new EliteDefinitionAsset[0];
@@ -124,6 +154,8 @@ namespace HunterSystem.Game
                 Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
                 EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
+            if (carriesRankUpQuest)
+                gate.RankUpQuest = new RankUpQuestDefinition { BossHealthPercent = questBossHealthPercent, BossDamagePercent = questBossDamagePercent };
             foreach (var elite in elites ?? new EliteDefinitionAsset[0])
             {
                 if (elite == null) { Debug.LogWarning($"{name}: an empty entry in the elites list was skipped.", this); continue; }
@@ -131,27 +163,14 @@ namespace HunterSystem.Game
                     made = elite.ToDefinition(enemies, gear); // not in the content's list: the simulation will refuse it, by name
                 gate.Elites.Add(made);
             }
-            var indexOf = new Dictionary<string, int>();
-            var kept = new List<RoomEntry>(); // the entries with a piece, numbered as the simulation numbers its rooms
-            foreach (var entry in Rooms)
+            FillFloor(gate, Rooms, enemies);
+            gate.StairsRoom = stairsRoom;
+            gate.StairsOffset = new Vec3(stairsOffset.x, 0f, stairsOffset.z);
+            foreach (var floor in LowerFloors)
             {
-                if (entry.room == null) { Debug.LogWarning($"{name}: a room entry with no room piece was skipped.", this); continue; }
-                var room = entry.room.ToDefinition(entry.encounter, enemies);
-                room.Label = LabelOf(entry, gate.Rooms.Count);
-                room.Turned = entry.turned;
-                room.IsSideRoom = entry.sideRoom;
-                if (!string.IsNullOrEmpty(entry.label) && !indexOf.ContainsKey(entry.label)) indexOf[entry.label] = gate.Rooms.Count;
-                gate.Rooms.Add(room);
-                kept.Add(entry);
-            }
-            for (var from = 0; from < kept.Count; from++)
-            foreach (var door in kept[from].doorways ?? new DoorwayEntry[0])
-            {
-                gate.Doorways.Add(new DoorwayDefinition
-                {
-                    From = from, Side = door.side, To = door.to != null && indexOf.TryGetValue(door.to, out var to) ? to : -1, // -1: the content check names it
-                    Shift = door.shift, Width = door.width > 0f ? door.width : GateLayout.DefaultDoorwayWidth,
-                });
+                var lower = new GateDefinition { StairsRoom = floor.stairsRoom, StairsOffset = new Vec3(floor.stairsOffset.x, 0f, floor.stairsOffset.z) };
+                FillFloor(lower, floor.rooms ?? new RoomEntry[0], enemies);
+                gate.Floors.Add(lower);
             }
             foreach (var modifier in rewardPool)
             {
@@ -165,6 +184,33 @@ namespace HunterSystem.Game
             }
             if (raid.isRaid) gate.Raid = RaidDefinition(enemies);
             return gate;
+        }
+
+        /// <summary>Fills <paramref name="target"/> with the rooms and doorways of <paramref name="entries"/>, numbering rooms as the simulation does.</summary>
+        private void FillFloor(GateDefinition target, IReadOnlyList<RoomEntry> entries, Dictionary<ScriptableObject, EnemyDefinition> enemies)
+        {
+            var indexOf = new Dictionary<string, int>();
+            var kept = new List<RoomEntry>(); // the entries with a piece, numbered as the simulation numbers its rooms
+            foreach (var entry in entries)
+            {
+                if (entry.room == null) { Debug.LogWarning($"{name}: a room entry with no room piece was skipped.", this); continue; }
+                var room = entry.room.ToDefinition(entry.encounter, enemies);
+                room.Label = LabelOf(entry, target.Rooms.Count);
+                room.Turned = entry.turned;
+                room.IsSideRoom = entry.sideRoom;
+                if (!string.IsNullOrEmpty(entry.label) && !indexOf.ContainsKey(entry.label)) indexOf[entry.label] = target.Rooms.Count;
+                target.Rooms.Add(room);
+                kept.Add(entry);
+            }
+            for (var from = 0; from < kept.Count; from++)
+            foreach (var door in kept[from].doorways ?? new DoorwayEntry[0])
+            {
+                target.Doorways.Add(new DoorwayDefinition
+                {
+                    From = from, Side = door.side, To = door.to != null && indexOf.TryGetValue(door.to, out var to) ? to : -1, // -1: the content check names it
+                    Shift = door.shift, Width = door.width > 0f ? door.width : GateLayout.DefaultDoorwayWidth,
+                });
+            }
         }
 
         private RaidDefinition RaidDefinition(Dictionary<ScriptableObject, EnemyDefinition> enemies)
@@ -266,6 +312,14 @@ namespace HunterSystem.Game
         }
 
         /// <summary>For editor tooling that creates gates in code.</summary>
+        /// <summary>For editor tooling (ticket 117): the floors below the first, and where the first floor's stairs down are.</summary>
+        public void SetLowerFloors(int firstStairsRoom, Vector3 firstStairsOffset, FloorEntry[] floors)
+        {
+            stairsRoom = firstStairsRoom;
+            stairsOffset = firstStairsOffset;
+            lowerFloors = floors ?? new FloorEntry[0];
+        }
+
         public void Set(string gateId, string gateName, RoomEntry[] gateRooms, ModifierDefinitionAsset[] reward = null)
         {
             rewardPool = reward ?? new ModifierDefinitionAsset[0];

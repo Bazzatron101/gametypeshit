@@ -6,17 +6,17 @@
 
 **Blocked by:** none for the switch itself; each rank-up quest comes with its gate: 69/70 Thornwood hollow, 110 Deep mine, 111 Battlefield, 102 Drowned chapel, 106 Snow pass
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (take a rank-up quest on a gate that carries one and see the promotion; none carries one until its gate ticket lands)
 
-- [ ] Reaching a level band no longer promotes the host's world
-- [ ] Clearing the gate that carries a promotion's rank-up quest, through that quest, promotes the host's world to the next rank straight away, with its promotion scene, and opens what that rank opens (ticket 25)
-- [ ] Clearing a rank-up gate too early, before its quest, gives only the items, never the promotion; the rank-up quest is still offered on that gate afterwards, so no promotion is ever lost
-- [ ] Taking the rank-up quest plays a story scene on entering the gate (blank lines, for the writing list) and makes the gate's boss harder (each boss sets its own quest change in its gate ticket, for example an extra attack or an earlier enrage)
-- [ ] No minimum level to take a rank-up quest: the gate's difficulty is the only gate
-- [ ] A guest's clear never promotes the host's world (as ticket 25's rule for levels)
-- [ ] A character has no rank of its own: it uses the rank of the world it is in (the host's). The first mount comes with the world reaching D, for everyone in it
-- [ ] Snapshots, saves and co-op carry the promotion as they do today
-- [ ] Tests replace `RankPromotionTest`'s level-band cases with quest-clear cases
+- [x] Reaching a level band no longer promotes the host's world
+- [x] Clearing the gate that carries a promotion's rank-up quest, through that quest, promotes the host's world to the next rank straight away, with its promotion scene, and opens what that rank opens (ticket 25)
+- [x] Clearing a rank-up gate too early, before its quest, gives only the items, never the promotion; the rank-up quest is still offered on that gate afterwards, so no promotion is ever lost
+- [x] Taking the rank-up quest plays a story scene on entering the gate (blank lines, for the writing list) and makes the gate's boss harder (each boss sets its own quest change in its gate ticket, for example an extra attack or an earlier enrage)
+- [x] No minimum level to take a rank-up quest: the gate's difficulty is the only gate
+- [x] A guest's clear never promotes the host's world (as ticket 25's rule for levels)
+- [x] A character has no rank of its own: it uses the rank of the world it is in (the host's). The first mount comes with the world reaching D, for everyone in it
+- [x] Snapshots, saves and co-op carry the promotion as they do today
+- [x] Tests replace `RankPromotionTest`'s level-band cases with quest-clear cases
 
 ## Where to work
 
@@ -71,3 +71,7 @@
 - **What the quest changes:** a story scene on entry, and a harder boss. Each gate ticket says how its boss gets harder.
 - **Character rank:** characters no longer have a rank of their own. Everyone uses the rank of the world they are in (the host's). This replaces ticket 25's per-character band, including the per-character mount at D.
 - **Levels:** no minimum level for a rank-up quest. Level bands no longer matter for rank.
+
+**2026-11-22 (agent):** Built the switch. `GateDefinition.RankUpQuest` (boss health and damage percent) marks a quest gate; `GateDefinitionAsset` has `carriesRankUpQuest` plus the two percents. The quest promotes from the gate's own rank to the next. `StartGate`, `TryStartGateFromHub` and `TryStartGateAtEntrance` take a `takeRankUpQuest` flag (ignored unless `IsRankUpQuestOffered`: the world is at the gate's rank); the gate board shows a tick box for the host. On the clear, `PromoteByQuest` promotes the world if the host is present and in the run (a guest-only clear never does), opening the rank's regions at once; the promotion scene still waits for home. Level bands no longer promote. `RankOf` and the species bonus, flight ceiling and trial checks use the world's rank (`CharacterRankIndex`); in a world with no host (arena) they fall back to the level band. The first mount comes with the world reaching D, for everyone in it. New story trigger `RankUpQuestTaken` (plays on entering the gate). The run's quest flag is in snapshots (no version bump: the snapshot format has none).
+- Decided: boss harder = a health and damage percent per gate, as party scaling does. Each gate ticket sets its numbers.
+- Not checked: no gate in the content carries a quest yet (they come with 69/70, 110, 111, 102, 106), so the board tick box and the quest scene asset were not seen in the game. `SpecialtyTest` and `TravelTest` now stand the world at a rank directly, since levels no longer move it; one specialty test changed meaning (a guest uses the world's rank).

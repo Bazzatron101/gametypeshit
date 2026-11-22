@@ -75,6 +75,23 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>An elite's loot: every player present draws one item from its list, as from a gate's clear pool.</summary>
+        /// <summary>The kill's race material (ticket 129), for each hunter present, from a hash of the tick, hunter and enemy.</summary>
+        private void DropRaceMaterial(Enemy enemy, int tick)
+        {
+            var materialId = enemy.Definition.Race?.SpecialMaterialId;
+            if (materialId == null || MaterialById(materialId) == null) return;
+            foreach (var player in _players)
+            {
+                if (player.Away) continue;
+                var roll = Mix((uint)tick, (uint)player.Id.Value, (uint)enemy.Id.Value + 7919u);
+                int count;
+                if (enemy.Definition.Boss != null) count = 3 + (int)(roll % 3);
+                else if (enemy.Definition.Elite != null) count = 1;
+                else count = roll % 4 == 0 ? 1 : 0;
+                AddMaterial(player, materialId, count);
+            }
+        }
+
         private void DropEliteLoot(Enemy enemy, int tick)
         {
             var elite = enemy.Definition.Elite;

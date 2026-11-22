@@ -20,13 +20,13 @@ namespace HunterSystem.Simulation
 
         /// <summary>
         /// What the player's species adds to <paramref name="stat"/> (ticket 81): its bonus at the hunter's own rank
-        /// (their level's band), so it grows at each promotion by itself. Never saved into the stats.
+        /// (the world's rank, ticket 109), so it grows at each promotion by itself. Never saved into the stats.
         /// </summary>
         private int SpeciesStatBonus(Player player, Stat stat)
         {
             var species = player.Species;
             if (species == null || species.BonusStat != stat) return 0;
-            return species.BonusAtRank(Math.Max(0, _config.Progression.RankIndexAt(player.Level)));
+            return species.BonusAtRank(Math.Max(0, CharacterRankIndex(player)));
         }
 
         /// <summary>What the gear the player wears adds to <paramref name="stat"/> (negative for a loss).</summary>
@@ -40,6 +40,29 @@ namespace HunterSystem.Simulation
 
         /// <summary>Points above the start, counting worn gear. Below zero when gear pulls a stat under its start.</summary>
         private int PointsAboveStart(Player player, Stat stat) => EffectiveStat(player, stat) - _config.Progression.StartingStatValue;
+
+        private int ComputeMaxMana(Player player) =>
+            Math.Max(0, _config.PlayerMaxMana + PointsAboveStart(player, Stat.Intelligence) * _config.StatEffects.ManaPerIntelligence);
+
+        private int ManaOf(Player player) => Math.Min(player.Mana, ComputeMaxMana(player));
+
+        /// <summary>
+        /// Each tick: out of a gate, health and mana refill over a few seconds; in one they do not come back on their own (ticket 118).
+        /// Mana is held at the maximum (it can fall when gear comes off).
+        /// </summary>
+        private void UpdateRecovery()
+        {
+            foreach (var player in _players)
+            {
+                var max = ComputeMaxMana(player);
+                player.Mana = Math.Min(player.Mana, max);
+                if (_gate != null || _config.OutOfGateRefillSeconds <= 0f || !player.IsAlive || player.Away) continue;
+                var perTick = Math.Max(1, (int)Math.Ceiling(max / (_config.OutOfGateRefillSeconds * _config.TickRate)));
+                player.Mana = Math.Min(max, player.Mana + perTick);
+                var healthPerTick = Math.Max(1, (int)Math.Ceiling(player.MaxHealth / (_config.OutOfGateRefillSeconds * _config.TickRate)));
+                player.Health = Math.Min(player.MaxHealth, player.Health + healthPerTick);
+            }
+        }
 
         private int ComputeMaxHealth(Player player) =>
             Math.Max(1, _config.PlayerMaxHealth + PointsAboveStart(player, Stat.Vitality) * _config.StatEffects.HealthPerVitality);
@@ -67,7 +90,10 @@ namespace HunterSystem.Simulation
                 : scalingStat == Stat.Sense ? _damagePerMillePerSense
                 : 0;
             var perMille = Math.Max(MinStatScalePerMille, 1000 + PointsAboveStart(player, scalingStat) * perPoint);
-            return (int)Math.Max(0L, ((long)baseDamage * perMille + 500) / 1000);
+            var scaled = Math.Max(0L, ((long)baseDamage * perMille + 500) / 1000);
+            scaled = scaled * player.CampDamagePercent / 100; // a poor camp (ticket 120)
+            if (IsFatigued()) scaled = scaled * Math.Clamp(_config.FatigueDamagePercent, 0, 100) / 100; // and fatigue stacks on it (ticket 121)
+            return (int)scaled;
         }
 
         /// <summary>XP needed to leave the current level, or 0 at the cap.</summary>

@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 
@@ -132,7 +133,11 @@ namespace HunterSystem.Simulation
                 p.Charge?.Slot, p.IsCharging ? ChargeFraction(p.Charge, Tick) : 0f, p.Away, p.Ready, p.IsAirborne, p.Sprinting, p.Class, p.JumpHeightPercent, p.Gold, p.Duplicates.ToArray(),
                 p.Bag.ToArray(), (GearDefinition[])p.Worn.Clone(), p.Name, p.Look,
                 hasMount: p.HasMount, isMounted: p.Mounted, specialties: p.Specialties.ToArray(), passedTrials: p.PassedTrials.ToArray(), specialtyPickWaiting: PickWaiting(p),
-                gearStats: GearStatsOf(p), species: p.Species, speciesStats: SpeciesStatsOf(p), flightHeight: p.FlightHeight);
+                gearStats: GearStatsOf(p), species: p.Species, speciesStats: SpeciesStatsOf(p), flightHeight: p.FlightHeight,
+                mana: ManaOf(p), maxMana: ComputeMaxMana(p), materials: new Dictionary<string, int>(p.Materials),
+                storedGear: p.StoredGear.ToArray(), storedMaterials: new Dictionary<string, int>(p.StoredMaterials),
+                potions: new Dictionary<string, int>(p.PotionStacks), potionCooldownTicks: Math.Max(0, p.PotionReadyAtTick - (Tick + 1)),
+                food: new Dictionary<string, int>(p.FoodStacks), campKits: p.CampKits.Select(k => new CampKitState(k.Id, k.Condition)).ToArray(), campDamagePercent: p.CampDamagePercent);
         }
 
         private PlayerStats SpeciesStatsOf(Player p)
@@ -203,6 +208,18 @@ namespace HunterSystem.Simulation
                     RequireRanged(ranged.PreferredDistance <= enemy.AttackRange && enemy.AttackRange <= ranged.ShotRange,
                         "it must shoot from where it likes to stand (preferred distance within attack range), and no further than its shot flies.");
                     RequireRanged(enemy.Boss == null, "a boss's attacks are its own.");
+                }
+                var siren = enemy.Siren;
+                if (siren != null)
+                {
+                    void RequireSiren(bool ok, string problem)
+                    {
+                        if (!ok) throw new ArgumentException($"Siren '{enemy.Name}': {problem}", nameof(config));
+                    }
+                    RequireSiren(siren.Range > 0f && siren.ArcDegrees > 0f && siren.ArcDegrees <= 360f, "its song needs a reach and a cone.");
+                    RequireSiren(siren.PullSeconds > 0f && siren.PullSpeed > 0f, "its pull needs time and speed.");
+                    RequireSiren(siren.KeepDistance > 0f && siren.KeepDistance <= siren.Range, "it must sing from where it stands (keep distance within its range).");
+                    RequireSiren(enemy.Boss == null && enemy.Ranged == null && enemy.Skirmisher == null, "a siren is only a siren.");
                 }
                 var skirmisher = enemy.Skirmisher;
                 if (skirmisher != null)
@@ -318,7 +335,7 @@ namespace HunterSystem.Simulation
                 if (!player.IsAlive) continue;
                 commands.TryGetValue(player.Id, out var cmd);
                 player.Aim = cmd.HasAim ? cmd.AimDirection : (Vec3?)null;
-                if (cmd.SellItemId != null) TrySell(player, cmd.SellItemId, tick);
+                if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId)) TrySell(player, cmd.SellItemId, tick);
                 player.Sprinting = false;
 
                 // No fighting from the saddle (ticket 42): starting an attack, a skill or a dodge puts the rider on foot first.
@@ -375,6 +392,7 @@ namespace HunterSystem.Simulation
                 UpdateJump(player, tick);
                 UpdateRestfulHealing(player, tick); // the koala's perk (ticket 81)
             }
+            UpdatePulls(tick); // a siren's song (ticket 98)
             UpdateProjectiles(tick);
             UpdateEnemyShots(tick); // ticket 64
             UpdateSummons(tick);
@@ -389,6 +407,9 @@ namespace HunterSystem.Simulation
             UpdateLeaks(tick);
             UpdateGate(tick);
             UpdateRanks(tick);
+            UpdateRecovery();
+            UpdateMap(tick);
+            AdvanceDayClock();
             UpdateStory(tick);
 
             Tick = tick;

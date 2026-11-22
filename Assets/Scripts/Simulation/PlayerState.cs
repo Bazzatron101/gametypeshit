@@ -23,6 +23,28 @@ namespace HunterSystem.Simulation
 
         public readonly int Health;
         public readonly int MaxHealth;
+
+        /// <summary>Mana and its maximum (ticket 118): skills cost it, camping and leaving a gate give it back.</summary>
+        public readonly int Mana;
+        public readonly int MaxMana;
+
+        /// <summary>The crafting materials carried, by material id with how many (ticket 127).</summary>
+        public readonly IReadOnlyDictionary<string, int> Materials;
+
+        /// <summary>What the character keeps in a town chest (ticket 144).</summary>
+        public readonly IReadOnlyList<GearDefinition> StoredGear;
+        public readonly IReadOnlyDictionary<string, int> StoredMaterials;
+
+        /// <summary>Potions held by id (ticket 142), and the ticks left before the next may be drunk.</summary>
+        public readonly IReadOnlyDictionary<string, int> Potions;
+        public readonly int PotionCooldownTicks;
+
+        /// <summary>Food held by id (ticket 119), and the camping kits carried with their condition.</summary>
+        public readonly IReadOnlyDictionary<string, int> Food;
+        public readonly IReadOnlyList<CampKitState> CampKits;
+
+        /// <summary>What the last camp left this hunter's damage at (ticket 120), as a percentage.</summary>
+        public readonly int CampDamagePercent;
         public readonly PlayerLifeState LifeState;
 
         /// <summary>Mid-dash: steering and attacks are locked out.</summary>
@@ -146,8 +168,21 @@ namespace HunterSystem.Simulation
             IReadOnlyList<GearDefinition> bag = null, IReadOnlyList<GearDefinition> worn = null, string name = null, CharacterLook look = default,
             bool hasMount = false, bool isMounted = false,
             IReadOnlyList<SpecialtyDefinition> specialties = null, IReadOnlyList<string> passedTrials = null, string specialtyPickWaiting = null,
-            PlayerStats gearStats = default, SpeciesDefinition species = null, PlayerStats speciesStats = default, float flightHeight = 0f)
+            PlayerStats gearStats = default, SpeciesDefinition species = null, PlayerStats speciesStats = default, float flightHeight = 0f, int mana = 0, int maxMana = 0, IReadOnlyDictionary<string, int> materials = null,
+            IReadOnlyList<GearDefinition> storedGear = null, IReadOnlyDictionary<string, int> storedMaterials = null,
+            IReadOnlyDictionary<string, int> potions = null, int potionCooldownTicks = 0,
+            IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100)
         {
+            CampDamagePercent = campDamagePercent;
+            Food = food ?? new Dictionary<string, int>();
+            CampKits = campKits ?? System.Array.Empty<CampKitState>();
+            Potions = potions ?? new Dictionary<string, int>();
+            PotionCooldownTicks = potionCooldownTicks;
+            StoredGear = storedGear ?? System.Array.Empty<GearDefinition>();
+            StoredMaterials = storedMaterials ?? new Dictionary<string, int>();
+            Materials = materials ?? new Dictionary<string, int>();
+            Mana = mana;
+            MaxMana = maxMana;
             FlightHeight = flightHeight;
             Species = species;
             SpeciesStats = speciesStats;

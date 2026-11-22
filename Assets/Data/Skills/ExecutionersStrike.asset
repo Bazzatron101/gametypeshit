@@ -15,7 +15,7 @@ MonoBehaviour:
   id: executioners-strike
   displayName: Executioner's Strike
   cooldownSeconds: 10
-  unlockLevel: 56
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 3541ba375ea2d5c48af24b398ddeaa92, type: 2}
   specialty: champion
   tags:
@@ -29,7 +29,16 @@ MonoBehaviour:
   radius: 3
   projectileSpeed: 15
   pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1.2
   chargedSizePercent: 60
   chargedDamagePercent: 80
+  manaCost: 50
   chargeUnlockLevel: 1

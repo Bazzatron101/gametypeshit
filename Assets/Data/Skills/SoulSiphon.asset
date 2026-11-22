@@ -21,6 +21,7 @@ MonoBehaviour:
   tags:
   - magic
   - projectile
+  - lightning
   scalingStat: 3
   effect: 2
   damage: 32
@@ -31,7 +32,14 @@ MonoBehaviour:
   pierces: 0
   healing: 0
   lifeStealPercent: 40
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 30
   chargeUnlockLevel: 1

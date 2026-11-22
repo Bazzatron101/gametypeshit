@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -55,6 +56,24 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, by item id, one entry per copy.</summary>
         public List<string> Duplicates = new List<string>();
 
+        /// <summary>Crafting materials by id with how many (ticket 127).</summary>
+        public Dictionary<string, int> Materials = new Dictionary<string, int>();
+
+        /// <summary>Kept in a town chest (ticket 144): gear by id, and materials by id with how many.</summary>
+        public List<string> StoredGear = new List<string>();
+
+        /// <summary>When each gathering spot was last gathered, in ticks into the world (ticket 128).</summary>
+        public Dictionary<string, int> GatheredAt = new Dictionary<string, int>();
+
+        /// <summary>Potions held by id with how many (ticket 142).</summary>
+        public Dictionary<string, int> Potions = new Dictionary<string, int>();
+
+        /// <summary>Food held by id with how many, and the camping kits carried: their ids and conditions side by side (ticket 119).</summary>
+        public Dictionary<string, int> Food = new Dictionary<string, int>();
+        public List<string> CampKitIds = new List<string>();
+        public List<int> CampKitConditions = new List<int>();
+        public Dictionary<string, int> StoredMaterials = new Dictionary<string, int>();
+
         /// <summary>Every piece of gear the character has, by id, worn or not (ticket 23).</summary>
         public List<string> Gear = new List<string>();
 
@@ -94,8 +113,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species.</summary>
-        public const byte Version = 8;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits.</summary>
+        public const byte Version = 13;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -119,6 +138,21 @@ namespace HunterSystem.Simulation
 
         /// <summary>Writes a character as the game before species did (for tests of loading old saves).</summary>
         public static byte[] EncodeVersion7ForTests(CharacterRecord c) => Encode(c, 7);
+
+        /// <summary>Encodes as version 8 did, without materials, so tests can read an old save.</summary>
+        public static byte[] EncodeVersion8ForTests(CharacterRecord c) => Encode(c, 8);
+
+        /// <summary>Encodes as version 9 did, without the chest.</summary>
+        public static byte[] EncodeVersion9ForTests(CharacterRecord c) => Encode(c, 9);
+
+        /// <summary>Encodes as version 10 did, without gathering times.</summary>
+        public static byte[] EncodeVersion10ForTests(CharacterRecord c) => Encode(c, 10);
+
+        /// <summary>Encodes as version 11 did, without potions.</summary>
+        public static byte[] EncodeVersion11ForTests(CharacterRecord c) => Encode(c, 11);
+
+        /// <summary>Encodes as version 12 did, without food and camping kits.</summary>
+        public static byte[] EncodeVersion12ForTests(CharacterRecord c) => Encode(c, 12);
 
         private static byte[] Encode(CharacterRecord c, byte version)
         {
@@ -170,6 +204,35 @@ namespace HunterSystem.Simulation
                 foreach (var rank in c.PassedTrials) w.Write(rank ?? "");
             }
             if (version >= 8) SimulationWorld.WriteNullable(w, c.SpeciesId);
+            if (version >= 9)
+            {
+                w.Write(c.Materials.Count);
+                foreach (var pair in c.Materials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            }
+            if (version >= 13)
+            {
+                w.Write(c.Food.Count);
+                foreach (var pair in c.Food.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+                w.Write(c.CampKitIds.Count);
+                for (var i = 0; i < c.CampKitIds.Count; i++) { w.Write(c.CampKitIds[i]); w.Write(i < c.CampKitConditions.Count ? c.CampKitConditions[i] : 100); }
+            }
+            if (version >= 12)
+            {
+                w.Write(c.Potions.Count);
+                foreach (var pair in c.Potions.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            }
+            if (version >= 11)
+            {
+                w.Write(c.GatheredAt.Count);
+                foreach (var pair in c.GatheredAt.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            }
+            if (version >= 10)
+            {
+                w.Write(c.StoredGear.Count);
+                foreach (var id in c.StoredGear) w.Write(id ?? "");
+                w.Write(c.StoredMaterials.Count);
+                foreach (var pair in c.StoredMaterials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            }
             w.Flush();
             return stream.ToArray();
         }
@@ -227,6 +290,22 @@ namespace HunterSystem.Simulation
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.PassedTrials.Add(r.ReadString());
                 }
                 if (version >= 8) c.SpeciesId = SimulationWorld.ReadNullable(r);
+                if (version >= 9)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.Materials[r.ReadString()] = r.ReadInt32();
+                if (version >= 13)
+                {
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.Food[r.ReadString()] = r.ReadInt32();
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) { c.CampKitIds.Add(r.ReadString()); c.CampKitConditions.Add(r.ReadInt32()); }
+                }
+                if (version >= 12)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.Potions[r.ReadString()] = r.ReadInt32();
+                if (version >= 11)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.GatheredAt[r.ReadString()] = r.ReadInt32();
+                if (version >= 10)
+                {
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.StoredGear.Add(r.ReadString());
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.StoredMaterials[r.ReadString()] = r.ReadInt32();
+                }
                 return c;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

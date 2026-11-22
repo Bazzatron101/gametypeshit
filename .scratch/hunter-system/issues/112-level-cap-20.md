@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (start a new game: level cap 20, long first level-up; load an old high-level save)
 
 ## Decided
 
@@ -20,13 +20,13 @@
 
 ## To build
 
-- [ ] `Assets/Data/Progression.asset`: cap 20, 19-entry XP curve, new band first levels, 15 free points per level
-- [ ] Class per-level bonuses ×5 in the builder's class data, then Refresh Content
-- [ ] Charge unlock levels remapped in the builder's skill data (`SkillData` and the specialty skills), then Refresh Content
-- [ ] Loading a character above level 20: level 20, XP 0, stats back to the base values plus class bonuses for 19 levels, all free points unspent
-- [ ] Companions clamped the same way
-- [ ] The HUD's "MAX LEVEL" shows at 20
-- [ ] Tests: progression tests updated for the new curve; a level-60 save loads at 20 with 285 points to spend (19 × 15); a level-12 save is unchanged
+- [x] `Assets/Data/Progression.asset`: cap 20, 19-entry XP curve, new band first levels, 15 free points per level
+- [x] Class per-level bonuses ×5 in the builder's class data, then Refresh Content
+- [x] Charge unlock levels remapped in the builder's skill data (`SkillData` and the specialty skills), then Refresh Content
+- [x] Loading a character above level 20: level 20, XP 0, stats back to the base values plus class bonuses for 19 levels, all free points unspent
+- [x] Companions clamped the same way
+- [x] The HUD's "MAX LEVEL" shows at 20
+- [x] Tests: progression tests updated for the new curve; a level-60 save loads at 20 with 285 points to spend (19 × 15); a level-12 save is unchanged
 
 ## Where to work
 
@@ -39,3 +39,10 @@
 ## Out of scope
 
 - Skill unlock levels (ticket 113 removes them). Gate levels (ticket 116).
+
+## Comments
+
+**2026-11-22 (agent):** Built. `ProgressionDefinition.GameCurve/GameRanks/GameLevelCap/GameFreePointsPerLevel` hold the numbers; `ProgressionAsset` defaults use them and `SetToGameLevelCap` retunes the existing asset. `RefreshContent` runs a one-time `MigrateToLevelCap20` (only while the asset is not yet at cap 20): class bonuses x5, charge unlocks remapped by band, and skill unlock levels above 20 (specialty tiers 16/56/62) remapped to 5/13/13. Builder data was changed to match for fresh projects. Old saves above 20 load at 20 with 15 x 19 points (in `Apply`); companions go through the same code.
+- Decided: the simulation's own `ProgressionDefinition` defaults stay at 95 (many unit tests build on them); only the game asset is 20.
+- **Heads-up:** with the new curve the first level-up needs 5,977 XP, but goblins give 25. Hunters will barely level until ticket 116 retunes enemy XP. Tests that need level-ups (bot stress, companions, first-gate playthrough, greybox scene) use the quick curve, or the old power per level for companions; the greybox scene test tops up XP.
+- Not checked in play: the HUD shows "MAX LEVEL" via the existing `IsAtLevelCap`.

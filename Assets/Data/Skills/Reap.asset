@@ -15,7 +15,7 @@ MonoBehaviour:
   id: reap
   displayName: Reap
   cooldownSeconds: 8
-  unlockLevel: 56
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
   specialty: soul-reaper
   tags:
@@ -30,7 +30,14 @@ MonoBehaviour:
   pierces: 0
   healing: 0
   lifeStealPercent: 35
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 40
   chargeUnlockLevel: 1

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: rapid-fire
   displayName: Rapid Fire
   cooldownSeconds: 2.5
-  unlockLevel: 56
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 1a8667069c9c1c94bb386f02f8d45ba5, type: 2}
   specialty: hawkeye
   tags:
@@ -29,7 +29,16 @@ MonoBehaviour:
   radius: 0.4
   projectileSpeed: 18
   pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 12
   chargeUnlockLevel: 1

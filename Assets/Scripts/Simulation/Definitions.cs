@@ -47,6 +47,9 @@ namespace HunterSystem.Simulation
         /// </summary>
         public SkirmisherDefinition Skirmisher { get; set; }
 
+        /// <summary>Set for a siren (ticket 98): a telegraphed song pulls hunters in its cone toward her. Null for most enemies.</summary>
+        public SirenDefinition Siren { get; set; }
+
         /// <summary>
         /// Set for a shielded brute (ticket 66): an armoured front that blocks hits, a slow turn so flanking works, and a
         /// gore that lands only on someone still in front of it. Heavy attacks into the guard wear it down until it breaks.
@@ -111,6 +114,29 @@ namespace HunterSystem.Simulation
 
         /// <summary>How fast it turns to face its target: slow enough that getting round it works.</summary>
         public float TurnDegreesPerSecond { get; set; } = 90f;
+    }
+
+    /// <summary>
+    /// A siren's song (ticket 98): she keeps her distance and, when ready, sings. The windup (the enemy's own) is the telegraph; when it ends,
+    /// every hunter in her cone is pulled toward her for <see cref="PullSeconds"/> at <see cref="PullSpeed"/>. A dodge breaks the pull, and so does
+    /// being out of the cone when the song lands.
+    /// </summary>
+    public sealed class SirenDefinition
+    {
+        /// <summary>How far the song reaches.</summary>
+        public float Range { get; set; } = 9f;
+
+        /// <summary>The cone's full angle, in degrees.</summary>
+        public float ArcDegrees { get; set; } = 70f;
+
+        /// <summary>How long a hunter caught by the song is pulled.</summary>
+        public float PullSeconds { get; set; } = 1.2f;
+
+        /// <summary>How fast the pull drags them, in metres per second.</summary>
+        public float PullSpeed { get; set; } = 4f;
+
+        /// <summary>She walks in until her target is this close, and no closer.</summary>
+        public float KeepDistance { get; set; } = 7f;
     }
 
     /// <summary>How a skirmisher circles, lunges and backs off (ticket 65).</summary>

@@ -75,7 +75,7 @@ namespace HunterSystem.Editor
             }
         }
 
-        public static GatePicture Of(GateDefinitionAsset asset)
+        public static GatePicture Of(GateDefinitionAsset asset, int floor = 0)
         {
             var picture = new GatePicture();
             if (asset == null) return picture;
@@ -83,13 +83,13 @@ namespace HunterSystem.Editor
             picture.Problems.AddRange(asset.EncounterProblems());
 
             // The simulation numbers rooms as ToDefinition does: entries with no piece are skipped.
-            var entries = asset.Rooms.Where(e => e.room != null).ToList();
+            var entries = asset.RoomsOf(floor).Where(e => e.room != null).ToList();
             if (entries.Count == 0)
             {
                 picture.Problems.Add("it has no rooms");
                 return picture;
             }
-            var definition = asset.ToDefinition(new Dictionary<ScriptableObject, EnemyDefinition>());
+            var definition = asset.ToDefinition(new Dictionary<ScriptableObject, EnemyDefinition>()).FloorAt(floor);
             var sketch = GateLayout.Sketch(definition);
             picture.IsStraightLine = definition.Doorways.Count == 0;
             picture.CheckpointRadius = definition.CheckpointRadius;

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: earthsplitter
   displayName: Earthsplitter
   cooldownSeconds: 11
-  unlockLevel: 62
+  unlockLevel: 13
   characterClass: {fileID: 11400000, guid: 3541ba375ea2d5c48af24b398ddeaa92, type: 2}
   specialty: berserker
   tags:
@@ -29,7 +29,17 @@ MonoBehaviour:
   arcDegrees: 120
   radius: 4.5
   projectileSpeed: 15
+  pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 1.2
   chargedSizePercent: 60
   chargedDamagePercent: 80
+  manaCost: 55
   chargeUnlockLevel: 1

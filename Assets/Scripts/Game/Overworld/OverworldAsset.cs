@@ -277,8 +277,22 @@ namespace HunterSystem.Game
             var overworld = new OverworldDefinition
             {
                 EntranceRadius = entranceRadius, FindRadius = findRadius, UnopenedRegionXpPercent = unopenedRegionXpPercent,
+                PlanGatherSpots = true, // ticket 128: the spots follow the gates, so a re-bake does not lose them
             };
             if (hasTown) overworld.TownRadius = townRadius;
+            overworld.MapOriginX = origin.x; // the revealed map (ticket 136)
+            overworld.MapOriginZ = origin.y;
+            overworld.MapWidth = tileSize * tilesX;
+            overworld.MapDepth = tileSize * tilesZ;
+            foreach (var settlement in settlements)
+            {
+                if (settlement == null || string.IsNullOrEmpty(settlement.label)) continue;
+                overworld.Places.Add(new PlaceSite
+                {
+                    Id = settlement.label, Name = settlement.label, Position = new Vec3(settlement.centre.x, 0f, settlement.centre.z), Radius = settlement.radius,
+                    Kind = settlement.style == TownStyle.Castle ? PlaceKind.Castle : settlement.style == TownStyle.GuildTown ? PlaceKind.Town : PlaceKind.Village,
+                });
+            }
             overworld.StartingRegions.AddRange(startingRegions);
             foreach (var site in gates)
                 overworld.Gates.Add(new GateSite

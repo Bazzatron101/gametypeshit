@@ -17,6 +17,7 @@ MonoBehaviour:
   cooldownSeconds: 7
   unlockLevel: 3
   characterClass: {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
+  specialty: 
   tags:
   - melee
   - area
@@ -28,7 +29,17 @@ MonoBehaviour:
   arcDegrees: 120
   radius: 2.5
   projectileSpeed: 15
+  pierces: 0
+  healing: 0
+  lifeStealPercent: 0
+  summonHealth: 60
+  summonLifetimeSeconds: 20
+  summonAttackRange: 1.5
+  summonAttackSeconds: 1
+  summonMoveSpeed: 4
+  summonCount: 1
   chargeSeconds: 0
   chargedSizePercent: 0
   chargedDamagePercent: 0
+  manaCost: 35
   chargeUnlockLevel: 1

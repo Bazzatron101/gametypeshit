@@ -42,6 +42,12 @@ namespace HunterSystem.Simulation
 
         /// <summary>The share of an item's <see cref="ModifierDefinition.SellValue"/> it pays, 1 to 100.</summary>
         public int SellPercent { get; set; } = 100;
+
+        /// <summary>The ids of the potions, food and camping gear this store sells (tickets 142 and 119).</summary>
+        public List<string> Stock { get; } = new List<string>();
+
+        /// <summary>This store repairs camping gear for gold (ticket 119).</summary>
+        public bool Repairs { get; set; }
     }
 
     /// <summary>A player sold a duplicate at a store.</summary>
@@ -82,6 +88,8 @@ namespace HunterSystem.Simulation
                 if (seen == null) _lootById[item.Id] = item;
             }
 
+            IndexMaterials();
+
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var shop in Shops)
             {
@@ -121,6 +129,7 @@ namespace HunterSystem.Simulation
         {
             var shop = ShopInReach(player.Id);
             if (shop == null) return;
+            if (TrySellMaterial(player, itemId, shop, tick)) return; // a stack of materials (ticket 127)
             var index = player.Duplicates.FindIndex(d => d.Id == itemId);
             if (index < 0) return;
             var gold = SellPrice(shop, itemId);
