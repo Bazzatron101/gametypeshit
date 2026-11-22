@@ -111,6 +111,7 @@ namespace HunterSystem.Game
         private bool carriesRankUpQuest;
         [SerializeField, Range(100, 500), Tooltip("While the quest is taken, the boss's health as a percentage of normal")] private int questBossHealthPercent = 100;
         [SerializeField, Range(100, 500), Tooltip("While the quest is taken, the boss's damage as a percentage of normal")] private int questBossDamagePercent = 100;
+        [SerializeField, Range(0, 99), Tooltip("While the quest is taken, the boss enrages at this percentage of its health instead of its usual one. 0 leaves it (ticket 111)")] private int questBossEnrageAtPercent;
 
         [Header("Elites (ticket 68)")]
         [SerializeField, Tooltip("Elites that may turn up here, each in place of a spawn of the enemy it is based on. Each must be in the game content's elites")]
@@ -138,6 +139,17 @@ namespace HunterSystem.Game
         public bool CarriesRankUpQuest => carriesRankUpQuest;
         public int QuestBossHealthPercent => questBossHealthPercent;
         public int QuestBossDamagePercent => questBossDamagePercent;
+        public int QuestBossEnrageAtPercent => questBossEnrageAtPercent;
+
+        /// <summary>For editor tooling (ticket 111): turns this gate into another (the board-only raid becomes the Battlefield) and gives it a rank-up quest.</summary>
+        public void Rework(string gateId, string gateName, string gateRank, int enrageAtPercent)
+        {
+            id = gateId;
+            displayName = gateName;
+            rank = gateRank;
+            carriesRankUpQuest = true;
+            questBossEnrageAtPercent = enrageAtPercent;
+        }
         public bool IsRaid => raid.isRaid;
         public RaidSettings Raid => raid;
         public IReadOnlyList<EliteDefinitionAsset> Elites => elites ?? new EliteDefinitionAsset[0];
@@ -155,7 +167,7 @@ namespace HunterSystem.Game
                 EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
             if (carriesRankUpQuest)
-                gate.RankUpQuest = new RankUpQuestDefinition { BossHealthPercent = questBossHealthPercent, BossDamagePercent = questBossDamagePercent };
+                gate.RankUpQuest = new RankUpQuestDefinition { BossHealthPercent = questBossHealthPercent, BossDamagePercent = questBossDamagePercent, BossEnrageAtHealthPercent = questBossEnrageAtPercent };
             foreach (var elite in elites ?? new EliteDefinitionAsset[0])
             {
                 if (elite == null) { Debug.LogWarning($"{name}: an empty entry in the elites list was skipped.", this); continue; }

@@ -86,5 +86,8 @@ namespace HunterSystem.Simulation
 
         /// <summary>Known to the guild from the start (story gates, each region's first gate): never hidden.</summary>
         public bool KnownFromStart { get; set; }
+
+        /// <summary>A story scene that must have played before the gate can be entered (ticket 111: the Watchtower after the Battlefield). Null for none.</summary>
+        public string RequiresSceneId { get; set; }
     }
 }

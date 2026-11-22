@@ -25,5 +25,9 @@ MonoBehaviour:
     offset: {x: -5, y: 0, z: 10}
   - enemy: {fileID: 11400000, guid: b8213ddf57ac7634ab101d13adabee64, type: 2}
     offset: {x: 5, y: 0, z: 10}
+  - enemy: {fileID: 11400000, guid: 1021d67a9e6621243abd4d5c856b80bb, type: 2}
+    offset: {x: -7, y: 0, z: 8}
+  - enemy: {fileID: 11400000, guid: 44bbc9641fe3b9545b4e4e6e024d668a, type: 2}
+    offset: {x: 7, y: 0, z: 8}
   boss: {fileID: 0}
   bossOffset: {x: 0, y: 0, z: 0}

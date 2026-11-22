@@ -19,6 +19,10 @@ MonoBehaviour:
   tileFolder: Overworld/Continent
   coarse: {fileID: 4900000, guid: 60a843d0f0c686b44bd3dda9ea7089c7, type: 3}
   gates:
+  - gateId: battlefield
+    entrance: {x: 1391.9142, y: 91.348885, z: 1456.7236}
+    region: ashen
+    knownFromStart: 1
   - gateId: goblin-warren
     entrance: {x: -4325.9077, y: 32.872448, z: 362.74146}
     region: greenmarch
@@ -31,6 +35,12 @@ MonoBehaviour:
   townCentre: {x: -4152.64, y: 28.073666, z: 765.78754}
   townRadius: 60
   roads:
+  - halfWidth: 4
+    points:
+    - {x: 2512.3762, y: 23.181608, z: -2573.737}
+    - {x: 2835.8086, y: 25.114626, z: -2343.425}
+    - {x: 3182.3433, y: 33.18865, z: -2113.113}
+    - {x: 3528.878, y: 24.379875, z: -1940.3789}
   - halfWidth: 4
     points:
     - {x: 3528.878, y: 34.77251, z: 74.85141}
@@ -147,12 +157,6 @@ MonoBehaviour:
     - {x: -3286.3037, y: 30.850876, z: 570.0223}
     - {x: -3193.8943, y: 11.548142, z: 742.7563}
     - {x: -3401.8152, y: 16.857714, z: 915.49036}
-  - halfWidth: 4
-    points:
-    - {x: 2512.3762, y: 23.181608, z: -2573.737}
-    - {x: 2835.8086, y: 25.114626, z: -2343.425}
-    - {x: 3182.3433, y: 33.18865, z: -2113.113}
-    - {x: 3528.878, y: 24.379875, z: -1940.3789}
   streets:
   - halfWidth: 3
     points:
@@ -879,14 +883,6 @@ MonoBehaviour:
     - {x: -4191.443, y: 28.073666, z: 781.86017}
     - {x: -4202.158, y: 27.919334, z: 755.9915}
   landmarks:
-  - label: 'Gate spot: Class quest: south island south (saltreach)'
-    position: {x: -1842.4093, y: 22.409843, z: -3091.939}
-  - label: 'Gate spot: Class quest: south island north (saltreach)'
-    position: {x: -1438.1188, y: 16.55965, z: -2078.5662}
-  - label: 'Gate spot: Heron isle (fenward)'
-    position: {x: -4372.1123, y: 43.187588, z: -1330.052}
-  - label: 'Gate spot: Riverbed gate (brokenstone)'
-    position: {x: -225.24753, y: 48.81995, z: -846.3967}
   - label: 'Gate spot: Peat camp (fenward)'
     position: {x: -3401.8152, y: 74.392, z: -328.19464}
   - label: 'Gate spot: Herd grounds (ashen)'
@@ -907,8 +903,6 @@ MonoBehaviour:
     position: {x: 1160.8911, y: 229.23637, z: -673.6627}
   - label: 'Gate spot: Lighthouse (saltreach)'
     position: {x: 3990.924, y: 73.42238, z: 2815.5647}
-  - label: 'Gate spot: Battlefield (ashen)'
-    position: {x: 1391.9142, y: 91.348885, z: 1456.7236}
   - label: 'Gate spot: Stone ring (ashen)'
     position: {x: 2835.8086, y: 43.126358, z: 1226.4116}
   - label: 'Gate spot: Cairns (brokenstone)'
@@ -961,6 +955,14 @@ MonoBehaviour:
     position: {x: -2131.1882, y: 61.472637, z: -236.06984}
   - label: North-west castle (the best guild's seat), a farming castle town
     position: {x: -3517.3267, y: 58.79408, z: 2539.1902}
+  - label: 'Gate spot: Class quest: south island south (saltreach)'
+    position: {x: -1842.4093, y: 22.409843, z: -3091.939}
+  - label: 'Gate spot: Class quest: south island north (saltreach)'
+    position: {x: -1438.1188, y: 16.55965, z: -2078.5662}
+  - label: 'Gate spot: Heron isle (fenward)'
+    position: {x: -4372.1123, y: 43.187588, z: -1330.052}
+  - label: 'Gate spot: Riverbed gate (brokenstone)'
+    position: {x: -225.24753, y: 48.81995, z: -846.3967}
   settlements:
   - label: Peninsula castle
     centre: {x: -918.31683, y: 36.62297, z: -2573.737}

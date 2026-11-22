@@ -603,7 +603,10 @@ namespace HunterSystem.Simulation
                         var elite = RollElite(spawn.Enemy, room, index++, tick); // ticket 68: now and then, the named version
                         if (elite != null) _gate.RoomElites[room]++;
                         var spawnTier = QuestTierFor(spawn.Enemy, tier);
-                        _gate.RoomEnemies[room].Add(SpawnEnemy(elite?.Enemy ?? spawn.Enemy, layout.InRoom(room, offset), spawnTier)); // in this room, not the next
+                        var spawned = SpawnEnemy(elite?.Enemy ?? spawn.Enemy, layout.InRoom(room, offset), spawnTier);
+                        _gate.RoomEnemies[room].Add(spawned);
+                        var questEnrage = _gate.TakingQuest ? _gate.Definition.RankUpQuest?.BossEnrageAtHealthPercent ?? 0 : 0;
+                        if (questEnrage > 0 && spawn.Enemy.Boss != null) _enemiesById[spawned].EnrageAtOverride = questEnrage; // ticket 111 // in this room, not the next
                     }
                     _gate.Rooms[room] = RoomState.Entered;
                     _events.Add(new RoomEntered(tick, room));

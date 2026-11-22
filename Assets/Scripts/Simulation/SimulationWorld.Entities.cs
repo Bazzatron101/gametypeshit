@@ -221,6 +221,9 @@ namespace HunterSystem.Simulation
 
             /// <summary>The attack winding up is a fire breath, not a bite (ticket 99), and the first tick the next breath may begin.</summary>
             public bool Breathing;
+
+            /// <summary>A rank-up quest's earlier enrage (ticket 111): the health percentage this boss enrages at, in place of its definition's. 0 for none.</summary>
+            public int EnrageAtOverride;
             public int BreathReadyAtTick;
 
             /// <summary>Which way it faces on the floor (unit length). Bosses turn slowly, so getting behind them works.</summary>

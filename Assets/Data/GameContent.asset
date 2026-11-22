@@ -409,6 +409,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ed37ec02ddbc183448027c6da3140d33, type: 2}
   - {fileID: 11400000, guid: ee5e3786362c6c1489f090a9fc75746a, type: 2}
   - {fileID: 11400000, guid: 67e256fed12a81d41ab76ec9bac9f9be, type: 2}
+  - {fileID: 11400000, guid: 745949393be730742a18157e0af45ea1, type: 2}
+  - {fileID: 11400000, guid: 05829ff2c5d53ab40a99e7915245fa61, type: 2}
   partyScaling: {fileID: 11400000, guid: 0c27ba66a0ac06047b8392d97a5c6987, type: 2}
   shops:
   - {fileID: 11400000, guid: c6ba4d36de34ccc44ad57a2dd63db4dd, type: 2}

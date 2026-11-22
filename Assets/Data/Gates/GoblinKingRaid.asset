@@ -12,23 +12,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bc173683bb56dd499cf53daa3ebb9f5, type: 3}
   m_Name: GoblinKingRaid
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GateDefinitionAsset
-  id: goblin-king-raid
-  displayName: The Goblin King's Throne
-  rank: 
-  intel: '[Guild notice: a raid gate for up to ten hunters. Split up to break the crystals together, then shelter from the King''s blast: write me]'
+  id: battlefield
+  displayName: The Battlefield
+  rank: C
+  intel: '[Guild notice: the Battlefield, where goblins and the risen hold the field under the Goblin King. Break his crystals, then shelter from his blast: write me]'
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: e830a39b74e843e4ba14280295d42577, type: 2}
     encounter: {fileID: 11400000, guid: 257ae0d18d855604f84f22b53d7d1282, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 44fc27ae78c1a34409f00680158a8eca, type: 2}
     encounter: {fileID: 11400000, guid: 5041ba52d9838784383e4f4b431a7eb2, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  stairsRoom: -1
+  stairsOffset: {x: 0, y: 0, z: 0}
+  lowerFloors: []
   rooms: []
   soloRevives: 3
   checkpointRadius: 2
@@ -63,7 +90,7 @@ MonoBehaviour:
     - {x: 13, y: 0, z: 12}
     - {x: 13, y: 0, z: -12}
     - {x: -13, y: 0, z: 12}
-    playersPerCrystal: 3
+    playersPerCrystal: 2
     crystalRegrowSeconds: 8
     shelterAtHealthPercent: 35
     firstShelterAfterSeconds: 2
@@ -76,6 +103,10 @@ MonoBehaviour:
     - {x: -10, y: 0, z: -9}
     - {x: -10, y: 0, z: 10}
     - {x: 10, y: 0, z: -10}
+  carriesRankUpQuest: 1
+  questBossHealthPercent: 100
+  questBossDamagePercent: 100
+  questBossEnrageAtPercent: 65
   elites: []
   eliteChancePercent: 0
   maxElites: 1

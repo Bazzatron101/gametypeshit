@@ -108,7 +108,7 @@ namespace HunterSystem.Editor
             new GateSpot("Cairns", 365f, 445f, "brokenstone", known: false),
             // Ashen steppe
             new GateSpot("Stone ring", 700f, 230f, "ashen", known: true),
-            new GateSpot("Battlefield", 575f, 210f, "ashen", known: true),
+            new GateSpot("Battlefield", 575f, 210f, "ashen", known: true, gateId: "battlefield"),
             // Saltreach coast
             new GateSpot("Lighthouse", 800f, 92f, "saltreach", known: true),
             // Riftlands

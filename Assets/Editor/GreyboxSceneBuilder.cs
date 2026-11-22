@@ -689,12 +689,14 @@ namespace HunterSystem.Editor
                 return new[] { GetOrCreateTrial(c.DisplayName, "D", reward), GetOrCreateTrial(c.DisplayName, "B", reward) };
             });
             var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers), GetOrCreateCellarWarren() }.Concat(trials.Values.SelectMany(t => t)).ToArray();
+            ReworkTheRaidAsTheBattlefield(gates); // ticket 111
             GiveWarriorItsSpecialties(classes.First(c => c.Id == "warrior"), trials["warrior"], passives);
             foreach (var c in classes)
                 if (trials.TryGetValue(c.Id, out var own)) FillSpecialtyTree(c, own, passives);
             var bosses = new[] { GetOrCreateGoblinWarlord(), GetOrCreateGoblinKing() };
             var hub = GetOrCreateSingle<HubAsset>(HubPath);
-            var scenes = new[] { GetOrCreateArrivalScene() }.Concat(GetOrCreatePromotionScenes())
+            var battlefield = gates.First(g => g.Id == "battlefield");
+            var scenes = new[] { GetOrCreateArrivalScene(), GetOrCreateBattlefieldQuestScene(battlefield), GetOrCreateWatchtowerScene(battlefield) }.Concat(GetOrCreatePromotionScenes())
                 .Concat(classes.Where(c => trials.ContainsKey(c.Id)).SelectMany(c => trials[c.Id].Select(t => GetOrCreateTrialScene(t, c.DisplayName)))).ToArray();
             var scaling = GetOrCreateSingle<PartyScalingAsset>(PartyScalingPath); // its defaults are the starting tiers
 
@@ -1291,20 +1293,22 @@ namespace HunterSystem.Editor
             var entrance = GetOrCreateRoom("Entrance Hall", 10f, 10f, checkpoint: false);
             var corridor = GetOrCreateRoom("Corridor", 4f, 8f, checkpoint: false);
             var barracks = Room(GetOrCreateRoom("Raid Barracks", 20f, 22f, checkpoint: true), GetOrCreateEncounter("Raid Barracks",
-                At(goblin, -6f, 3f), At(goblin, 6f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, -5f, 10f), At(hobgoblin, 5f, 10f)));
+                At(goblin, -6f, 3f), At(goblin, 6f, 3f), At(goblin, -3f, 7f), At(goblin, 3f, 7f), At(hobgoblin, -5f, 10f), At(hobgoblin, 5f, 10f),
+                At(GetOrCreateSkeletonArcher(), -7f, 8f), At(GetOrCreateSkeletonSwordsman(), 7f, 8f))); // ticket 111: goblins and skeletons
             var antechamber = Room(GetOrCreateRoom("Antechamber", 8f, 8f, checkpoint: true));
             var throne = Room(GetOrCreateRoom("Throne Hall", 36f, 36f, checkpoint: false),
                 GetOrCreateBossEncounter("Throne Hall", GetOrCreateGoblinKing(), new Vector3(0f, 0f, 2f)));
             return GetOrCreate<GateDefinitionAsset>("Gates", "Goblin King Raid", a =>
             {
-                a.Set("goblin-king-raid", "The Goblin King's Throne", new[] { Room(entrance), Room(corridor), barracks, Room(corridor), antechamber, throne }, rewardPool);
-                a.SetRankAndIntel("", $"[Guild notice: a raid gate for up to ten hunters. Split up to break the crystals together, then shelter from the King's blast: {TextSceneAsset.Unwritten}]");
+                a.Set("battlefield", "The Battlefield", new[] { Room(entrance), Room(corridor), barracks, Room(corridor), antechamber, throne }, rewardPool);
+                a.SetRankAndIntel("C", $"[Guild notice: the Battlefield, where goblins and the risen hold the field under the Goblin King. Break his crystals, then shelter from his blast: {TextSceneAsset.Unwritten}]");
+                a.Rework("battlefield", "The Battlefield", "C", 65); // ticket 111: it carries the C to B rank-up quest; the quest makes the King enrage earlier
                 a.SetRaid(new GateDefinitionAsset.RaidSettings
                 {
                     isRaid = true,
                     crystal = GetOrCreateRaidCrystal(),
                     crystalPlaces = new[] { new Vector3(-13f, 0f, -12f), new Vector3(13f, 0f, 12f), new Vector3(13f, 0f, -12f), new Vector3(-13f, 0f, 12f) },
-                    playersPerCrystal = 3,
+                    playersPerCrystal = 2, // ticket 111: one crystal for each two hunters, at least one, for a normal party
                     crystalRegrowSeconds = 8f,
                     shelterAtHealthPercent = 35,
                     firstShelterAfterSeconds = 2f,
@@ -1315,6 +1319,57 @@ namespace HunterSystem.Editor
                     shelterPlaces = new[] { new Vector3(10f, 0f, 9f), new Vector3(-10f, 0f, -9f), new Vector3(-10f, 0f, 10f), new Vector3(10f, 0f, -10f) },
                 });
             });
+        }
+
+        /// <summary>
+        /// Ticket 111: the board-only Goblin King raid (ticket 29) becomes the Battlefield, a rank C gate with the C to B rank-up quest. An asset made
+        /// before is reworked once (its id still the old one); a fresh project already has it. Its barracks gain the skeletons, and a crystal is for
+        /// each two hunters, not three.
+        /// </summary>
+        private static void ReworkTheRaidAsTheBattlefield(GateDefinitionAsset[] gates)
+        {
+            var old = gates.FirstOrDefault(g => g.Id == "goblin-king-raid");
+            if (old != null)
+            {
+                old.Rework("battlefield", "The Battlefield", "C", 65);
+                old.SetRankAndIntel("C", $"[Guild notice: the Battlefield, where goblins and the risen hold the field under the Goblin King. Break his crystals, then shelter from his blast: {TextSceneAsset.Unwritten}]");
+                var raid = old.Raid;
+                raid.playersPerCrystal = 2;
+                old.SetRaid(raid);
+                EditorUtility.SetDirty(old);
+            }
+            var barracks = AssetDatabase.FindAssets("t:EncounterAsset").Select(g => AssetDatabase.LoadAssetAtPath<EncounterAsset>(AssetDatabase.GUIDToAssetPath(g)))
+                .FirstOrDefault(e => e != null && e.name == "RaidBarracks");
+            if (barracks != null && barracks.Spawns.All(s => s.enemy == null || !s.enemy.name.StartsWith("Skeleton")))
+            {
+                var spawns = barracks.Spawns.ToList();
+                spawns.Add(new EncounterAsset.Spawn { enemy = GetOrCreateSkeletonArcher(), offset = new Vector3(-7f, 0f, 8f) });
+                spawns.Add(new EncounterAsset.Spawn { enemy = GetOrCreateSkeletonSwordsman(), offset = new Vector3(7f, 0f, 8f) });
+                barracks.Set(spawns.ToArray());
+                EditorUtility.SetDirty(barracks);
+            }
+        }
+
+        /// <summary>Ticket 111: the scene that plays on entering the Battlefield through its rank-up quest. Blank lines: the words are the developer's.</summary>
+        private static TextSceneAsset GetOrCreateBattlefieldQuestScene(GateDefinitionAsset battlefield)
+        {
+            TextSceneAsset.Line Blank(string who, string what) => new TextSceneAsset.Line { speaker = who, text = $"[{what}: {TextSceneAsset.Unwritten}]" };
+            return GetOrCreate<TextSceneAsset>("Scenes", "Battlefield Quest", a => a.Set("battlefield-quest", StoryTrigger.RankUpQuestTaken, new[]
+            {
+                Blank("", "Narration: the party takes the guild's rank-up quest and crosses to the Battlefield"),
+                Blank("[Guild NPC]", "What the guild asks of the party, and what the Goblin King has gathered"),
+            }, forGate: battlefield));
+        }
+
+        /// <summary>Ticket 111: the Watchtower event, told at home after any clear of the Battlefield, quest or not.</summary>
+        private static TextSceneAsset GetOrCreateWatchtowerScene(GateDefinitionAsset battlefield)
+        {
+            TextSceneAsset.Line Blank(string who, string what) => new TextSceneAsset.Line { speaker = who, text = $"[{what}: {TextSceneAsset.Unwritten}]" };
+            return GetOrCreate<TextSceneAsset>("Scenes", "Watchtower", a => a.Set("watchtower", StoryTrigger.GateCleared, new[]
+            {
+                Blank("", "Narration: with the Battlefield won, the Watchtower in the hills can be reached"),
+                Blank("[Guild NPC]", "What the guild knows of the Watchtower, and why it was shut"),
+            }, forGate: battlefield));
         }
 
         /// <summary>

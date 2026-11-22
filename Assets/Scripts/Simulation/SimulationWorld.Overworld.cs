@@ -64,6 +64,19 @@ namespace HunterSystem.Simulation
         public bool IsGateLicensed(string gateId) =>
             IsRegionOpen(_config.Overworld?.SiteOf(gateId)?.Region) && HasReachedRank(GateRankOf(gateId));
 
+        /// <summary>A gate whose site names a story scene can be entered only once that scene has played (ticket 111).</summary>
+        public bool IsGateOpenToEnter(string gateId, out string reason)
+        {
+            var required = _config.Overworld?.SiteOf(gateId)?.RequiresSceneId;
+            if (required != null && !_seenStoryScenes.Contains(required))
+            {
+                reason = "Something has to happen first.";
+                return false;
+            }
+            reason = null;
+            return true;
+        }
+
         /// <summary>The place with this id, or null (ticket 136).</summary>
         public PlaceSite PlaceById(string id) => _config.Overworld?.Places.FirstOrDefault(p => p != null && p.Id == id);
 
@@ -115,6 +128,7 @@ namespace HunterSystem.Simulation
                 reason = "Stand at a gate's entrance to go in.";
                 return false;
             }
+            if (!IsGateOpenToEnter(site.GateId, out reason)) return false;
             if (!CanStartGate(out reason)) return false;
             StartGate(site.GateId, takeRankUpQuest);
             return true;

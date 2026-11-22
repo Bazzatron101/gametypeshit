@@ -293,8 +293,10 @@ namespace HunterSystem.Simulation
         private void CheckEnrage(Enemy enemy)
         {
             var boss = enemy.Definition.Boss;
-            if (boss == null || enemy.Enraged || enemy.Health <= 0 || boss.EnrageAtHealthPercent <= 0) return;
-            if ((long)enemy.Health * 100 > (long)enemy.MaxHealth * boss.EnrageAtHealthPercent) return;
+            if (boss == null || enemy.Enraged || enemy.Health <= 0) return;
+            var at = enemy.EnrageAtOverride > 0 ? enemy.EnrageAtOverride : boss.EnrageAtHealthPercent;
+            if (at <= 0) return;
+            if ((long)enemy.Health * 100 > (long)enemy.MaxHealth * at) return;
             enemy.Enraged = true;
             enemy.EnragePending = true;
         }

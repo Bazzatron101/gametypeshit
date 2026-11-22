@@ -100,6 +100,7 @@ namespace HunterSystem.Simulation
                 w.Write(e.EnragePending);
                 w.Write(e.AttackSummonId);
                 w.Write(e.Breathing);
+                w.Write(e.EnrageAtOverride);
                 w.Write(e.BreathReadyAtTick);
             }
 
@@ -576,6 +577,7 @@ namespace HunterSystem.Simulation
                 e.EnragePending = r.ReadBoolean();
                 e.AttackSummonId = r.ReadInt32();
                 e.Breathing = r.ReadBoolean();
+                e.EnrageAtOverride = r.ReadInt32();
                 e.BreathReadyAtTick = r.ReadInt32();
                 parsed.Enemies.Add(e);
                 enemiesById.Add(e.Id.Value, e);

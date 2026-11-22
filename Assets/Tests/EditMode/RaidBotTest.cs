@@ -22,7 +22,7 @@ namespace HunterSystem.Tests
     public class RaidBotTest
     {
         private const int Latency = 6;
-        private const string RaidId = "goblin-king-raid";
+        private const string RaidId = "battlefield";
 
         private static SimulationConfig ContentConfig()
         {
@@ -42,6 +42,7 @@ namespace HunterSystem.Tests
             HostSession host = null;
             host = new HostSession(config, network.HostEndpoint, id => JoinPoint.For(host.World, id, Vec3.Zero));
             var hostId = host.AddLocalPlayer();
+            host.World.SetWorldRank("C"); // the Battlefield is a C-rank gate (ticket 111)
             var hostBot = new BotBrain(seed: hostId.Value);
             var clients = Enumerable.Range(0, HostSession.MaxPlayers - 1)
                 .Select(i => (session: new ClientSession(ContentConfig(), network.Connect(), $"bot-{i}"), bot: new BotBrain(seed: i + 2)))

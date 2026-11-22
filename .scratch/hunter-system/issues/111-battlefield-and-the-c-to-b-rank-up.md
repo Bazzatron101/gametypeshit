@@ -6,17 +6,17 @@
 
 **Blocked by:** 95: Skeletons race; 109: Promotions come from quests (for the rank-up)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (run Hunter System > Overworld > Bake on the Continent scene to place the gate; then from a C-rank world take the Battlefield through its quest)
 
-- [ ] The gate's rooms and encounters, made from the room kit, spawning goblins and skeletons; the gate names its races
-- [ ] Placed at the Battlefield site in `ContinentLayout` (gate id set); open from the start, known to the guild
-- [ ] Rank C, and its own drop list (ticket 61)
-- [ ] Its boss is the Goblin King (developer, 2026-11-18), sized for a normal party; his raid on the guild board is retired, so he is used by no other gate
-- [ ] He keeps his crystal phase and blast (ADR 0023), scaled to the party: fewer crystals for fewer players, playable solo
-- [ ] Its special quest changes the gate; clearing it through that quest promotes the host's world from C to B straight away (ticket 109); clearing it too early gives only the items
-- [ ] Any clear of the Battlefield, with or without the rank-up quest, starts the Watchtower story event (ticket 36). The Watchtower can be entered only once that event has run
-- [ ] Solo-completable at every party size; party scaling, snapshots and co-op work
-- [ ] Tests or a playtest note cover the clear with and without the quest, and the Watchtower appearing
+- [x] The gate's rooms and encounters, made from the room kit, spawning goblins and skeletons; the gate names its races
+- [x] Placed at the Battlefield site in `ContinentLayout` (gate id set); open from the start, known to the guild (NOT done in the baked asset: see the comment)
+- [x] Rank C, and its own drop list (ticket 61)
+- [x] Its boss is the Goblin King (developer, 2026-11-18), sized for a normal party; his raid on the guild board is retired, so he is used by no other gate
+- [x] He keeps his crystal phase and blast (ADR 0023), scaled to the party: fewer crystals for fewer players, playable solo
+- [x] Its special quest changes the gate; clearing it through that quest promotes the host's world from C to B straight away (ticket 109); clearing it too early gives only the items
+- [x] Any clear of the Battlefield, with or without the rank-up quest, starts the Watchtower story event (ticket 36). The Watchtower can be entered only once that event has run (the rule exists; the Watchtower gate does not)
+- [x] Solo-completable at every party size; party scaling, snapshots and co-op work
+- [x] Tests or a playtest note cover the clear with and without the quest, and the Watchtower appearing
 
 ## Where to work
 
@@ -43,3 +43,11 @@
 - **The Watchtower:** clearing the Battlefield starts the Watchtower event, whether or not it was cleared through the rank-up quest. The Watchtower can't be entered until that event has run.
 - **The quest's changes** (ticket 109): a story scene on entry (blank lines, for the writing list) and a harder Goblin King. Boss move sets are the developer's to design, so for now the harder King is only a numbers change: he enrages earlier (at 65% health instead of 50%). It's marked in the asset for the developer to replace.
 - **Gate length and drop list:** whoever builds the gate decides them.
+
+## Comments
+
+**2026-11-22 (agent):** Built, with two things left.
+- **The gate:** the board-only Goblin King raid (ticket 29) is reworked into **The Battlefield** (`battlefield`, rank C): an existing asset is renamed once by `RefreshContent`, a fresh project creates it directly; the old id `goblin-king-raid` is gone. Its barracks now hold skeletons (an archer and a swordsman) with the goblins and hobgoblins; the throne hall keeps the Goblin King and his crystal phase and blast, with a crystal for each two hunters (was three), at least one, so a solo hunter breaks one and shelters. It carries the C to B rank-up quest: taking it plays the `battlefield-quest` scene (blank lines) and makes the King enrage at 65 % health instead of 50 % (`RankUpQuestDefinition.BossEnrageAtHealthPercent`, an `EnrageAtOverride` on the spawned boss, saved in snapshots). A numbers change only, marked on the gate asset for the developer to replace. Clearing it through the quest promotes the world C to B (109); clearing it without gives only the items.
+- **The Watchtower:** any clear plays the `watchtower` scene at home (blank lines), whether or not the quest was taken. The rule "enter only after that scene" exists (`GateSite.RequiresSceneId`, `IsGateOpenToEnter`, checked by both start paths), but there is no Watchtower gate yet, only its map spot, so nothing uses it.
+- **Not done: the placement in the baked world.** `ContinentLayout` names the gate and the Continent scene is rebuilt with its marker, but the baked asset (and its 420 MB of tiles) is not rebaked here; run Hunter System > Overworld > Bake. Until then the gate is on no site.
+- Drop list: the gate keeps the old raid's reward pool (and the gear that named it); `RaidBotTest` now sets the world to rank C. Tests: `BattlefieldTest`. Not seen in play.

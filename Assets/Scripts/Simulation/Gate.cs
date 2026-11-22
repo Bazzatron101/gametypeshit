@@ -102,6 +102,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>The boss's damage while the quest is taken, as a percentage.</summary>
         public int BossDamagePercent { get; set; } = 100;
+
+        /// <summary>While the quest is taken, the boss enrages at this percentage of its health instead of its usual one (0: unchanged). An earlier enrage is the quest's harder boss until its move set is designed.</summary>
+        public int BossEnrageAtHealthPercent { get; set; }
     }
 
     public sealed class GateDefinition

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1313cb7fcb6f264fa2efc12e8f7c64d, type: 3}
+  m_Name: Watchtower
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.TextSceneAsset
+  id: watchtower
+  trigger: 1
+  gate: {fileID: 11400000, guid: 7d81d228b60154e489a85bec6a4d5377, type: 2}
+  rank: 
+  lines:
+  - speaker: 
+    text: '[Narration: with the Battlefield won, the Watchtower in the hills can be reached: write me]'
+  - speaker: '[Guild NPC]'
+    text: '[What the guild knows of the Watchtower, and why it was shut: write me]'

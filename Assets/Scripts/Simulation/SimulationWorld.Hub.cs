@@ -148,6 +148,7 @@ namespace HunterSystem.Simulation
                 reason = "The guild gives no work in that region yet.";
                 return false;
             }
+            if (!IsGateOpenToEnter(gateId, out reason)) return false;
             if (!CanStartGate(out reason)) return false;
             StartGate(gateId, takeRankUpQuest);
             return true;
