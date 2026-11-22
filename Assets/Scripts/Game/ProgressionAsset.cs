@@ -18,6 +18,12 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("XP to go from each level to the next: element 0 is level 1 to 2. Needs levelCap - 1 entries.")]
         private int[] xpToNextLevel = ProgressionDefinition.GameCurve();
 
+        [Header("Gate levels (ticket 116)")]
+        [SerializeField, Tooltip("Enemy health at each gate level, as a percentage of an enemy's own (level 1) health: element 0 is level 1. Retuning one level retunes every gate at it.")]
+        private int[] enemyHealthPercentByLevel = ProgressionDefinition.DefaultEnemyHealthTable();
+        [SerializeField, Tooltip("Enemy damage at each gate level, as a percentage of an enemy's own (level 1) damage")]
+        private int[] enemyDamagePercentByLevel = ProgressionDefinition.DefaultEnemyDamageTable();
+
         [Serializable]
         public struct Rank
         {
@@ -63,6 +69,8 @@ namespace HunterSystem.Game
             FreePointsPerLevel = freePointsPerLevel,
             StartingStatValue = startingStatValue,
             XpToNextLevel = (int[])xpToNextLevel.Clone(),
+            EnemyHealthPercentByLevel = (int[])enemyHealthPercentByLevel.Clone(),
+            EnemyDamagePercentByLevel = (int[])enemyDamagePercentByLevel.Clone(),
             Ranks = (ranks ?? new Rank[0]).Select(r => new RankDefinition
             {
                 Id = r.id, FirstLevel = r.firstLevel, OpensRegions = (r.opensRegions ?? new string[0]).ToArray(), GrantsMount = r.grantsMount, FlightCeiling = r.flightCeiling,

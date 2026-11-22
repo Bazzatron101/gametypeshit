@@ -128,6 +128,9 @@ namespace HunterSystem.Simulation
         /// </summary>
         public RankUpQuestDefinition RankUpQuest { get; set; }
 
+        /// <summary>The level this gate is tuned to (ticket 116), inside its rank's band: its enemies' health and damage come from the per-level table. 0 means the first level of its rank.</summary>
+        public int Level { get; set; }
+
         /// <summary>Solo: how many times a fallen player may revive at the latest checkpoint before the gate starts again.</summary>
         public int SoloRevives { get; set; } = 3;
 
@@ -189,7 +192,7 @@ namespace HunterSystem.Simulation
                 var floor = Floors[_floorViews.Count];
                 var view = new GateDefinition
                 {
-                    Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
+                    Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
                     WipeDelaySeconds = WipeDelaySeconds, EliteChancePercent = EliteChancePercent, MaxElites = MaxElites,
                     StairsRoom = floor.StairsRoom, StairsOffset = floor.StairsOffset, StairsRadius = StairsRadius,
                 };

@@ -30,6 +30,10 @@ namespace HunterSystem.Tests
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GameContentAsset>(AssetDatabase.GUIDToAssetPath(guid))).Single();
             var config = new SimulationConfig();
             content.ApplyTo(config);
+            // The Battlefield (ticket 111) is for a normal party: a crystal for each two. This test is the ten-player crystal split (a raid's rule, for Snow pass later), at three each.
+            var gate = config.Gates.Single(g => g.Id == RaidId);
+            gate.Raid.PlayersPerCrystal = 3;
+            gate.Level = 1; // and its enemies at level 1 strength (ticket 116): these are level 1 bots
             return config;
         }
 

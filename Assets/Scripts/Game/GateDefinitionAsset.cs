@@ -78,6 +78,7 @@ namespace HunterSystem.Game
         [SerializeField] private string displayName = "New Gate";
         [SerializeField, Tooltip("The guild rank this gate is licensed at (\"E\" to \"S\"): the board offers it once the host's world has that rank (ticket 25). Empty for any rank.")]
         private string rank = "";
+        [SerializeField, Min(0), Tooltip("The level this gate is tuned to (ticket 116), inside its rank's band. 0 means the first level of its rank")] private int level;
         [SerializeField, TextArea(2, 6), Tooltip("What the gate board says about this gate, written as the guild's notice (ticket 20)")]
         private string intel = "[Guild notice for this gate: " + TextSceneAsset.Unwritten + "]";
         [SerializeField, Tooltip("In order from the entrance. The same piece or encounter may appear more than once.")] private RoomEntry[] roomEntries = new RoomEntry[0];
@@ -122,6 +123,10 @@ namespace HunterSystem.Game
         public string Id => id;
         public string DisplayName => displayName;
         public string Rank => rank;
+        public int Level => level;
+
+        /// <summary>For editor tooling (ticket 116).</summary>
+        public void SetLevel(int gateLevel) => level = gateLevel;
         public string Intel => intel;
         public IReadOnlyList<RoomEntry> Rooms => roomEntries ?? new RoomEntry[0];
         public IReadOnlyList<FloorEntry> LowerFloors => lowerFloors ?? new FloorEntry[0];
@@ -163,7 +168,7 @@ namespace HunterSystem.Game
         {
             var gate = new GateDefinition
             {
-                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
+                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, Level = level, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
                 EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
             if (carriesRankUpQuest)

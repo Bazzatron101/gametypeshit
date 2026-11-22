@@ -367,6 +367,24 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void EveryGatesLevelIsInsideItsRanksBandAndTheTablesStartAtOneHundred()
+        {
+            // Ticket 116.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var p = config.Progression;
+            Assert.That(p.EnemyHealthPercentByLevel.Length, Is.EqualTo(p.LevelCap));
+            Assert.That(p.EnemyDamagePercentByLevel.Length, Is.EqualTo(p.LevelCap));
+            Assert.That(p.EnemyHealthPercentByLevel[0], Is.EqualTo(100), "level 1 plays as it always did");
+            Assert.That(p.EnemyDamagePercentByLevel[0], Is.EqualTo(100));
+            Assert.That(p.EnemyHealthPercentByLevel, Is.Ordered.Ascending, "higher levels are tougher");
+            foreach (var gate in config.Gates.Where(g => g.Rank != null))
+            {
+                Assert.That(gate.Level == 0 || (gate.Level >= p.FirstLevelOf(gate.Rank) && gate.Level <= p.LastLevelOf(gate.Rank)), Is.True, $"{gate.Name}: level {gate.Level} is inside rank {gate.Rank}'s band");
+            }
+        }
+
+        [Test]
         public void TheDragonKinHaveAWardenAWyvernAndADrake()
         {
             // Ticket 99: fire 25 %, projectile 150 %; a guarded fire-breather, a diving skirmisher, a strengthening caster that does not heal.

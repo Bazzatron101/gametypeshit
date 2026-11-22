@@ -151,7 +151,8 @@ namespace HunterSystem.Game
             {
                 GUILayout.BeginHorizontal();
                 var mark = cleared != null && cleared.Contains(gate.Id) ? "  (cleared)" : "";
-                GUILayout.Label($"   {gate.DisplayName}{mark}", _label, GUILayout.Width(300));
+                var rankText = string.IsNullOrEmpty(gate.Rank) ? "" : $"  [{gate.Rank}, Lv {world.GateLevel(gate.Id)}]"; // ticket 116
+                GUILayout.Label($"   {gate.DisplayName}{rankText}{mark}", _label, GUILayout.Width(300));
                 if (_runner.Host != null)
                 {
                     GUI.enabled = canStart;

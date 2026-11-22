@@ -44,6 +44,49 @@ namespace HunterSystem.Simulation
         /// <summary>Free stat points granted on each level-up, on top of (future) class bonuses.</summary>
         public int FreePointsPerLevel { get; set; } = 3;
 
+        /// <summary>
+        /// What enemy health and damage are at each gate level (ticket 116), as a percentage of the enemy's own numbers, which are its level 1
+        /// numbers: entry 0 is level 1 (always 100, so E-rank level 1 gates play as they always did), entry 19 level 20. Retuning one level
+        /// retunes every gate at it. Past the end, the last entry.
+        /// </summary>
+        public int[] EnemyHealthPercentByLevel { get; set; } = DefaultEnemyHealthTable();
+        public int[] EnemyDamagePercentByLevel { get; set; } = DefaultEnemyDamageTable();
+
+        /// <summary>The percentage in a table at <paramref name="level"/> (from 1); 100 with no table.</summary>
+        public static int PercentAt(int[] table, int level) =>
+            table == null || table.Length == 0 ? 100 : table[Math.Clamp(level, 1, table.Length) - 1];
+
+        /// <summary>First-pass health table: a quarter more a level, so a level-20 gate has about 70 times a level-1 gate's health.</summary>
+        public static int[] DefaultEnemyHealthTable()
+        {
+            var table = new int[GameLevelCap];
+            for (var i = 0; i < table.Length; i++) table[i] = (int)Math.Round(100 * Math.Pow(1.25, i));
+            return table;
+        }
+
+        /// <summary>First-pass damage table: an eighth more a level.</summary>
+        public static int[] DefaultEnemyDamageTable()
+        {
+            var table = new int[GameLevelCap];
+            for (var i = 0; i < table.Length; i++) table[i] = (int)Math.Round(100 * Math.Pow(1.125, i));
+            return table;
+        }
+
+        /// <summary>The first level of the rank's band, or 1 for no rank or an unknown one.</summary>
+        public int FirstLevelOf(string rankId)
+        {
+            var index = RankIndexOf(rankId);
+            return index >= 0 ? Ranks[index].FirstLevel : 1;
+        }
+
+        /// <summary>The last level of the rank's band: one before the next rank's first, or the cap for the last rank.</summary>
+        public int LastLevelOf(string rankId)
+        {
+            var index = RankIndexOf(rankId);
+            if (index < 0) return LevelCap;
+            return index + 1 < Ranks.Length ? Math.Max(Ranks[index].FirstLevel, Ranks[index + 1].FirstLevel - 1) : LevelCap;
+        }
+
         /// <summary>Every stat starts here; stat effects count points above it.</summary>
         public int StartingStatValue { get; set; } = 10;
 

@@ -424,7 +424,29 @@ namespace HunterSystem.Simulation
         internal PartyTierKind GatePartyTier() => PartyScalingDefinition.TierFor(PresentCount());
 
         /// <summary>The tier for the party present now.</summary>
-        private PartyTier CurrentPartyTier() => (_config.PartyScaling ?? Unscaled)[PartyScalingDefinition.TierFor(PresentCount())];
+        private PartyTier CurrentPartyTier()
+        {
+            var tier = (_config.PartyScaling ?? Unscaled)[PartyScalingDefinition.TierFor(PresentCount())];
+            if (_gate == null) return tier;
+            // Ticket 116: the gate's level sets its enemies' power; the party size scales on top, and nobody is scaled down for being over-levelled.
+            var level = GateLevelOf(_gate.Definition);
+            return new PartyTier
+            {
+                HealthPercent = (int)Math.Min(int.MaxValue, (long)tier.HealthPercent * ProgressionDefinition.PercentAt(_config.Progression.EnemyHealthPercentByLevel, level) / 100),
+                DamagePercent = (int)Math.Min(int.MaxValue, (long)tier.DamagePercent * ProgressionDefinition.PercentAt(_config.Progression.EnemyDamagePercentByLevel, level) / 100),
+                SpawnPercent = tier.SpawnPercent,
+            };
+        }
+
+        /// <summary>The level a gate is tuned to: its own, or the first level of its rank (ticket 116).</summary>
+        public int GateLevelOf(GateDefinition gate) => gate.Level > 0 ? gate.Level : _config.Progression.FirstLevelOf(gate.Rank);
+
+        /// <summary>The level of the gate with this id (for the board), or 1 for an unknown one.</summary>
+        public int GateLevel(string gateId)
+        {
+            var gate = _config.Gates.FirstOrDefault(g => g.Id == gateId);
+            return gate == null ? 1 : GateLevelOf(gate);
+        }
 
         private static readonly PartyScalingDefinition Unscaled = new PartyScalingDefinition();
 
