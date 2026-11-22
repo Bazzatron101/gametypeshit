@@ -209,6 +209,9 @@ namespace HunterSystem.Simulation
                         "it must shoot from where it likes to stand (preferred distance within attack range), and no further than its shot flies.");
                     RequireRanged(enemy.Boss == null, "a boss's attacks are its own.");
                 }
+                var burst = enemy.Burst;
+                if (burst != null && !(burst.Radius > 0f && burst.WarnSeconds > 0f && burst.CloudSeconds > 0f && burst.DamagePerSecond > 0))
+                    throw new ArgumentException($"Bloater '{enemy.Name}': its cloud needs a radius, a warning (the telegraph), a time and damage.", nameof(config));
                 var siren = enemy.Siren;
                 if (siren != null)
                 {
@@ -393,6 +396,7 @@ namespace HunterSystem.Simulation
                 UpdateRestfulHealing(player, tick); // the koala's perk (ticket 81)
             }
             UpdatePulls(tick); // a siren's song (ticket 98)
+            UpdateHazards(tick); // sickness clouds and puddles (ticket 96)
             UpdateProjectiles(tick);
             UpdateEnemyShots(tick); // ticket 64
             UpdateSummons(tick);

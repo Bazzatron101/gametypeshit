@@ -166,12 +166,17 @@ namespace HunterSystem.Simulation
                 }
                 if (landed)
                 {
+                    PuddleWhereShotEnded(shot, tick); // ticket 96
                     _enemyShots.RemoveAt(i);
                     continue;
                 }
                 shot.Position = from + shot.Direction * step;
                 shot.Travelled += step;
-                if (step <= 0f || shot.Travelled >= shot.Reach - Epsilon) _enemyShots.RemoveAt(i);
+                if (step <= 0f || shot.Travelled >= shot.Reach - Epsilon)
+                {
+                    PuddleWhereShotEnded(shot, tick);
+                    _enemyShots.RemoveAt(i);
+                }
             }
         }
 

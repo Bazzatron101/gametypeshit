@@ -151,6 +151,7 @@ namespace HunterSystem.Simulation
             WriteMap(w);
             WriteSummons(w);
             WriteEnemyShots(w); // ticket 64
+            WriteHazards(w); // ticket 96
 
             w.Flush();
             return stream.ToArray();
@@ -219,6 +220,9 @@ namespace HunterSystem.Simulation
             _nextSummonId = parsed.NextSummonId;
             _enemyShots.Clear();
             _enemyShots.AddRange(parsed.EnemyShots);
+            _hazards.Clear();
+            _hazards.AddRange(parsed.Hazards);
+            _nextHazardId = parsed.NextHazardId;
             _nextEnemyShotId = parsed.NextEnemyShotId;
             _events.Clear();
             _pendingOperations.Clear();
@@ -331,6 +335,9 @@ namespace HunterSystem.Simulation
                 w.Write(d.Ranged.ShotRange);
                 w.Write(d.Ranged.ShotRadius);
                 w.Write(d.Ranged.JumpClearance);
+                w.Write(d.Ranged.PuddleSeconds);
+                w.Write(d.Ranged.PuddleRadius);
+                w.Write(d.Ranged.PuddleDamagePerSecond);
             }
             w.Write(d.Skirmisher != null);
             if (d.Skirmisher != null)
@@ -340,6 +347,14 @@ namespace HunterSystem.Simulation
                 w.Write(d.Skirmisher.LungeSpeed);
                 w.Write(d.Skirmisher.BackOffDistance);
                 w.Write(d.Skirmisher.CircleSeconds);
+            }
+            w.Write(d.Burst != null);
+            if (d.Burst != null)
+            {
+                w.Write(d.Burst.Radius);
+                w.Write(d.Burst.WarnSeconds);
+                w.Write(d.Burst.CloudSeconds);
+                w.Write(d.Burst.DamagePerSecond);
             }
             w.Write(d.Siren != null);
             if (d.Siren != null)
@@ -472,6 +487,8 @@ namespace HunterSystem.Simulation
             public readonly List<string> FoundGates = new List<string>();
             public readonly List<string> OpenRegions = new List<string>();
             public ParsedMap Map;
+            public int NextHazardId;
+            public List<Hazard> Hazards;
             public int WorldRank;
             public int Day;
             public int TickOfDay;
@@ -603,6 +620,7 @@ namespace HunterSystem.Simulation
             parsed.Map = ReadMap(r);
             (parsed.NextSummonId, parsed.Summons) = ReadSummons(r, playersById);
             (parsed.NextEnemyShotId, parsed.EnemyShots) = ReadEnemyShots(r);
+            (parsed.NextHazardId, parsed.Hazards) = ReadHazards(r, () => ReadCount(r));
 
             if (r.BaseStream.Position != r.BaseStream.Length) throw new FormatException("Unexpected bytes after the snapshot.");
             return parsed;
@@ -792,6 +810,7 @@ namespace HunterSystem.Simulation
                 {
                     PreferredDistance = r.ReadSingle(), RetreatDistance = r.ReadSingle(), ShotSpeed = r.ReadSingle(),
                     ShotRange = r.ReadSingle(), ShotRadius = r.ReadSingle(), JumpClearance = r.ReadSingle(),
+                    PuddleSeconds = r.ReadSingle(), PuddleRadius = r.ReadSingle(), PuddleDamagePerSecond = r.ReadInt32(),
                 };
             }
             if (r.ReadBoolean())
@@ -801,6 +820,10 @@ namespace HunterSystem.Simulation
                     CircleDistance = r.ReadSingle(), LungeDistance = r.ReadSingle(), LungeSpeed = r.ReadSingle(),
                     BackOffDistance = r.ReadSingle(), CircleSeconds = r.ReadSingle(),
                 };
+            }
+            if (r.ReadBoolean())
+            {
+                d.Burst = new BurstDefinition { Radius = r.ReadSingle(), WarnSeconds = r.ReadSingle(), CloudSeconds = r.ReadSingle(), DamagePerSecond = r.ReadInt32() };
             }
             if (r.ReadBoolean())
             {

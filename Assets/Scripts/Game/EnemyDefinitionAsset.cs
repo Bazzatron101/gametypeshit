@@ -29,6 +29,16 @@ namespace HunterSystem.Game
         [SerializeField, Min(0.05f), Tooltip("Ranged: how close to its line counts as a hit")] private float shotRadius = 0.4f;
         [SerializeField, Min(0.05f), Tooltip("Ranged: a jump this high or higher lets the shot pass under")] private float jumpClearance = 0.5f;
 
+        [Header("Sickness (ticket 96)")]
+        [SerializeField, Tooltip("Bloater: bursts into a sickness cloud when it dies")] private bool bursts;
+        [SerializeField, Min(0.1f), Tooltip("Bloater: the cloud's radius")] private float burstRadius = 3.5f;
+        [SerializeField, Min(0.1f), Tooltip("Bloater: how long the cloud is only a warning mark")] private float burstWarnSeconds = 1.2f;
+        [SerializeField, Min(0.1f), Tooltip("Bloater: how long the cloud then lasts")] private float burstCloudSeconds = 5f;
+        [SerializeField, Min(1), Tooltip("Bloater: damage a second to anyone standing in it")] private int burstDamagePerSecond = 8;
+        [SerializeField, Min(0f), Tooltip("Ranged: its shot leaves a puddle this many seconds where it ends. 0 for none")] private float puddleSeconds;
+        [SerializeField, Min(0.1f)] private float puddleRadius = 1.5f;
+        [SerializeField, Min(1)] private int puddleDamagePerSecond = 6;
+
         [Header("Siren (ticket 98)")]
         [SerializeField, Tooltip("A siren: her telegraphed song pulls hunters in her cone toward her")] private bool siren;
         [SerializeField, Min(0.1f), Tooltip("Siren: how far the song reaches")] private float sirenRange = 9f;
@@ -77,6 +87,7 @@ namespace HunterSystem.Game
                 {
                     PreferredDistance = preferredDistance, RetreatDistance = retreatDistance, ShotSpeed = shotSpeed,
                     ShotRange = shotRange, ShotRadius = shotRadius, JumpClearance = jumpClearance,
+                    PuddleSeconds = puddleSeconds, PuddleRadius = puddleRadius, PuddleDamagePerSecond = puddleDamagePerSecond,
                 }
                 : null,
             Support = support
@@ -92,6 +103,9 @@ namespace HunterSystem.Game
                     ArcDegrees = guardArcDegrees, BlockPercent = blockPercent, BreakDamage = guardBreakDamage,
                     BrokenSeconds = guardBrokenSeconds, TurnDegreesPerSecond = guardTurnDegreesPerSecond,
                 }
+                : null,
+            Burst = bursts
+                ? new BurstDefinition { Radius = burstRadius, WarnSeconds = burstWarnSeconds, CloudSeconds = burstCloudSeconds, DamagePerSecond = burstDamagePerSecond }
                 : null,
             Siren = siren
                 ? new SirenDefinition { Range = sirenRange, ArcDegrees = sirenArcDegrees, PullSeconds = pullSeconds, PullSpeed = pullSpeed, KeepDistance = sirenKeepDistance }
@@ -154,6 +168,24 @@ namespace HunterSystem.Game
             guardBreakDamage = breakDamage;
             guardBrokenSeconds = brokenSeconds;
             guardTurnDegreesPerSecond = turnDegreesPerSecond;
+        }
+
+        /// <summary>For editor tooling: makes it a bloater (ticket 96).</summary>
+        public void SetBurst(float radius, float warn, float cloud, int perSecond)
+        {
+            bursts = true;
+            burstRadius = radius;
+            burstWarnSeconds = warn;
+            burstCloudSeconds = cloud;
+            burstDamagePerSecond = perSecond;
+        }
+
+        /// <summary>For editor tooling: its ranged shot leaves a puddle (ticket 96).</summary>
+        public void SetPuddle(float seconds, float radius, int perSecond)
+        {
+            puddleSeconds = seconds;
+            puddleRadius = radius;
+            puddleDamagePerSecond = perSecond;
         }
 
         /// <summary>For editor tooling: makes it a siren (ticket 98).</summary>

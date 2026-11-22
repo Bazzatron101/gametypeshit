@@ -471,7 +471,7 @@ namespace HunterSystem.Editor
             foreach (var race in races)
             {
                 if (!string.IsNullOrEmpty(race.SpecialMaterialId)) continue;
-                race.SetSpecialMaterial(race.Id == "goblins" ? "goblin-trinket" : race.Id == "beasts" ? "wolf-pelt" : race.Id == "skeletons" ? "bone-dust" : race.Id == "fish-creatures" ? "fish-scale" : race.Id == "mermaids" ? "mermaid-pearl" : "");
+                race.SetSpecialMaterial(race.Id == "goblins" ? "goblin-trinket" : race.Id == "beasts" ? "wolf-pelt" : race.Id == "skeletons" ? "bone-dust" : race.Id == "fish-creatures" ? "fish-scale" : race.Id == "mermaids" ? "mermaid-pearl" : race.Id == "zombies" ? "rotten-ichor" : "");
                 EditorUtility.SetDirty(race);
             }
             var veinRooms = new Dictionary<string, Vector3> { ["EntranceHall"] = new Vector3(-3.5f, 0f, 3f), ["GoblinDen"] = new Vector3(5f, 0f, -6f),
@@ -678,8 +678,8 @@ namespace HunterSystem.Editor
             var skills = SkillData.Concat(SpecialtyTreeSkills).Select(data => GetOrCreateSkill(data, classes)).ToArray();
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
-            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace() }; // tickets 63 and 95
-            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal(), GetOrCreateSkeletonArcher(), GetOrCreateSkeletonSwordsman(), GetOrCreateFishLunger(), GetOrCreateFishSpitter(), GetOrCreateMermaidSinger(), GetOrCreateMermaidSpearThrower(), GetOrCreateMermaidSiren() };
+            var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace(), GetOrCreateZombieRace() }; // tickets 63 and 95
+            var enemies = new[] { GetOrCreateGoblinDefinition(), GetOrCreateHobgoblinDefinition(), GetOrCreateGoblinArcher(), GetOrCreateDireWolf(), GetOrCreateArmouredBoar(), GetOrCreateGoblinShaman(), GetOrCreateRaidCrystal(), GetOrCreateSkeletonArcher(), GetOrCreateSkeletonSwordsman(), GetOrCreateFishLunger(), GetOrCreateFishSpitter(), GetOrCreateMermaidSinger(), GetOrCreateMermaidSpearThrower(), GetOrCreateMermaidSiren(), GetOrCreateShambler(), GetOrCreateBloater(), GetOrCreateZombieSpitter() };
 
             // Each class's two trials (ADR 0022), with a clear reward that suits the class.
             var trialRewards = new Dictionary<string, string> { ["warrior"] = "deep-rend", ["rogue"] = "split-shot", ["archer"] = "split-shot", ["wizard"] = "searing", ["monk"] = "split-shot", ["cleric"] = "split-shot", ["warlock"] = "split-shot", ["summoner"] = "split-shot" };
@@ -902,6 +902,44 @@ namespace HunterSystem.Editor
         private static RaceAsset GetOrCreateFishRace() =>
             LabelledAI(GetOrCreate<RaceAsset>("Races", "Fish Creatures", a => a.Set("fish-creatures", "Fish creatures", new Color(0.25f, 0.55f, 0.55f), new Vector3(1f, 0.95f, 1.2f),
                 new[] { new RaceAsset.TagDamage { tag = SkillTags.Lightning, percent = 150 } })));
+
+        /// <summary>Ticket 96: the zombies: rotting, slow and many, sickly green-grey. Fire does half as much again.</summary>
+        private static RaceAsset GetOrCreateZombieRace() =>
+            LabelledAI(GetOrCreate<RaceAsset>("Races", "Zombies", a => a.Set("zombies", "Zombies", new Color(0.45f, 0.55f, 0.42f), new Vector3(1f, 1f, 1f),
+                new[] { new RaceAsset.TagDamage { tag = SkillTags.Fire, percent = 150 } })));
+
+        /// <summary>Ticket 96: a slow shambler: cheap, weak, and met in crowds (encounters put many in a room).</summary>
+        private static EnemyDefinitionAsset GetOrCreateShambler() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Shambler", a =>
+            {
+                a.SetStats("Shambler", maxHealth: 18, moveSpeed: 1.5f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 6, range: 1.6f, windupSeconds: 0.9f, cooldownSeconds: 2.4f, xpReward: 12);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateZombieRace());
+            }));
+
+        /// <summary>Ticket 96: a bloater, a slow brute that bursts on death into a telegraphed sickness cloud (damage over time while standing in it).</summary>
+        private static EnemyDefinitionAsset GetOrCreateBloater() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Bloater", a =>
+            {
+                a.SetStats("Bloater", maxHealth: 90, moveSpeed: 1.4f, stopDistance: 1.5f);
+                a.SetAttackAndReward(damage: 16, range: 1.9f, windupSeconds: 1.1f, cooldownSeconds: 2.8f, xpReward: 50);
+                a.SetBurst(radius: 3.5f, warn: 1.2f, cloud: 5f, perSecond: 8);
+                a.SetHeight(1.9f);
+                a.SetRace(GetOrCreateZombieRace());
+            }));
+
+        /// <summary>Ticket 96: a spitter (the archer behaviour): lobs sickness that leaves a short-lived puddle where it falls.</summary>
+        private static EnemyDefinitionAsset GetOrCreateZombieSpitter() =>
+            LabelledAI(GetOrCreate<EnemyDefinitionAsset>("Enemies", "Zombie Spitter", a =>
+            {
+                a.SetStats("Zombie Spitter", maxHealth: 26, moveSpeed: 2f, stopDistance: 1.2f);
+                a.SetAttackAndReward(damage: 8, range: 11f, windupSeconds: 1f, cooldownSeconds: 2.6f, xpReward: 36);
+                a.SetRanged(preferred: 8f, retreat: 4f, speed: 11f, range: 13f);
+                a.SetPuddle(seconds: 4f, radius: 1.6f, perSecond: 6);
+                a.SetHeight(1.7f);
+                a.SetRace(GetOrCreateZombieRace());
+            }));
 
         /// <summary>Ticket 98: the mermaids, sea-folk singers and spear carriers. Lightning does half as much again.</summary>
         private static RaceAsset GetOrCreateMermaidRace() =>

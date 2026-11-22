@@ -50,6 +50,9 @@ namespace HunterSystem.Simulation
         /// <summary>Set for a siren (ticket 98): a telegraphed song pulls hunters in its cone toward her. Null for most enemies.</summary>
         public SirenDefinition Siren { get; set; }
 
+        /// <summary>Set for a bloater (ticket 96): when it dies it bursts into a sickness cloud. Null for most enemies.</summary>
+        public BurstDefinition Burst { get; set; }
+
         /// <summary>
         /// Set for a shielded brute (ticket 66): an armoured front that blocks hits, a slow turn so flanking works, and a
         /// gore that lands only on someone still in front of it. Heavy attacks into the guard wear it down until it breaks.
@@ -139,6 +142,18 @@ namespace HunterSystem.Simulation
         public float KeepDistance { get; set; } = 7f;
     }
 
+    /// <summary>
+    /// A bloater's burst (ticket 96): where it falls a cloud is marked (the telegraph, harmless), and after <see cref="WarnSeconds"/> it turns
+    /// to sickness that hurts everyone standing in it, <see cref="DamagePerSecond"/>, for <see cref="CloudSeconds"/>.
+    /// </summary>
+    public sealed class BurstDefinition
+    {
+        public float Radius { get; set; } = 3.5f;
+        public float WarnSeconds { get; set; } = 1.2f;
+        public float CloudSeconds { get; set; } = 5f;
+        public int DamagePerSecond { get; set; } = 8;
+    }
+
     /// <summary>How a skirmisher circles, lunges and backs off (ticket 65).</summary>
     public sealed class SkirmisherDefinition
     {
@@ -178,6 +193,12 @@ namespace HunterSystem.Simulation
 
         /// <summary>A jumping player this high off the ground or higher lets it pass under them.</summary>
         public float JumpClearance { get; set; } = 0.5f;
+
+        /// <summary>Ticket 96: where its shot ends (on a hunter or at the end of its flight) it leaves a puddle of sickness for this long. 0 for none.</summary>
+        public float PuddleSeconds { get; set; }
+
+        public float PuddleRadius { get; set; } = 1.5f;
+        public int PuddleDamagePerSecond { get; set; } = 6;
     }
 
     public enum AttackKind

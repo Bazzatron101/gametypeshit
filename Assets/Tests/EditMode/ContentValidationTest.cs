@@ -367,6 +367,25 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void TheZombiesHaveAShamblerABloaterAndASpitter()
+        {
+            // Ticket 96: fire 150 %; the bloater bursts into a telegraphed cloud; the spitter's shot leaves a puddle.
+            var content = Content();
+            EnemyDefinition Enemy(string name) => content.Enemies.Single(e => e != null && e.name == name).ToDefinition();
+            var shambler = Enemy("Shambler");
+            var bloater = Enemy("Bloater");
+            var spitter = Enemy("ZombieSpitter");
+            Assert.That(new[] { shambler, bloater, spitter }.Select(e => e.Race.Id).Distinct(), Is.EqualTo(new[] { "zombies" }));
+            Assert.That(shambler.Race.DamagePercentFor(new[] { "fire" }), Is.EqualTo(150));
+            Assert.That(shambler.MaxHealth, Is.LessThan(bloater.MaxHealth), "cheap and weak");
+            Assert.That(shambler.MoveSpeed, Is.LessThan(2f), "slow");
+            Assert.That(bloater.Burst, Is.Not.Null);
+            Assert.That(bloater.Burst.WarnSeconds, Is.GreaterThan(0f), "the cloud is telegraphed");
+            Assert.That(spitter.Ranged, Is.Not.Null);
+            Assert.That(spitter.Ranged.PuddleSeconds, Is.GreaterThan(0f));
+        }
+
+        [Test]
         public void TheSkeletonsAreARaceWithAnArcherAndASwordsman()
         {
             // Ticket 95: holy takes 150 %, projectiles 75 %; an archer and a skirmisher built on the existing behaviours.

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10eb3e51f7b727841bd0ee9328c7146e, type: 3}
+  m_Name: Bloater
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.EnemyDefinitionAsset
+  displayName: Bloater
+  race: {fileID: 11400000, guid: d4ecf2f8a97724b42a9cd9bd536ccb2b, type: 2}
+  maxHealth: 90
+  moveSpeed: 1.4
+  stopDistance: 1.5
+  height: 1.9
+  attackDamage: 16
+  attackRange: 1.9
+  attackWindupSeconds: 1.1
+  attackCooldownSeconds: 2.8
+  ranged: 0
+  preferredDistance: 7
+  retreatDistance: 4
+  shotSpeed: 14
+  shotRange: 14
+  shotRadius: 0.4
+  jumpClearance: 0.5
+  bursts: 1
+  burstRadius: 3.5
+  burstWarnSeconds: 1.2
+  burstCloudSeconds: 5
+  burstDamagePerSecond: 8
+  puddleSeconds: 0
+  puddleRadius: 1.5
+  puddleDamagePerSecond: 6
+  siren: 0
+  sirenRange: 9
+  sirenArcDegrees: 70
+  pullSeconds: 1.2
+  pullSpeed: 4
+  sirenKeepDistance: 7
+  skirmisher: 0
+  circleDistance: 5
+  lungeDistance: 7
+  lungeSpeed: 12
+  backOffDistance: 3
+  circleSeconds: 1.5
+  guard: 0
+  guardArcDegrees: 140
+  blockPercent: 80
+  guardBreakDamage: 60
+  guardBrokenSeconds: 4
+  guardTurnDegreesPerSecond: 90
+  support: 0
+  keepDistance: 6
+  castRange: 8
+  castSeconds: 1.2
+  castCooldownSeconds: 4
+  healPercent: 25
+  buffDamagePercent: 30
+  buffSpeedPercent: 25
+  buffSeconds: 6
+  xpReward: 50
