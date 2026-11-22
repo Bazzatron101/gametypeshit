@@ -2,6 +2,8 @@
 
 **What to build:** Reusable things to place in rooms, each its own data piece: cover/pillars, traps/hazards, chests, and ledges/stairs. Split from ticket 71. Build in that order; each can land on its own.
 
+**Read first:** ADR 0025, ADR 0006, ADR 0007. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** none (parent: 71). Ledges/stairs use the ground model from ticket 37 (done)
 
 **Status:** ready-for-agent
@@ -15,6 +17,14 @@
 - [ ] Bot teammates walk round cover and avoid live traps
 - [ ] New looks are placeholders labelled "AI"
 - [ ] Tests cover each feature, its telegraph, and snapshots
+
+## Where to work
+
+- Room data: `Game/RoomPieceAsset.cs`, `Simulation/Gate.cs`
+- Hits and telegraphs: `SimulationWorld.Bosses.cs` (telegraphs), `Game/BossTelegraphView.cs`
+- Chest loot: `SimulationWorld.Gate.cs` (`GrantDraw`)
+- Bots: `Netcode/BotBrain.cs`, `Simulation/GroundPath.cs`
+- Tests: `GateRulesTest`, `ArcherTest` (shots blocked by cover), `SimulationSnapshotTest`
 
 ## Comments
 

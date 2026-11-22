@@ -4,7 +4,7 @@
 
 **Blocked by:** 33: Bot teammates (done), 20: Mission board and text scenes
 
-**Status:** ready-for-agent
+**Status:** needs-info (story design is the developer's; the open questions are under Notes)
 
 - [ ] Each friend has a name and a personality the writing can lean on
 - [ ] Friends can speak in text scenes (as a speaker, like the guild NPC)

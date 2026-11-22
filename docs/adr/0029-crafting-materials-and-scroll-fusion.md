@@ -56,3 +56,12 @@ The developer chose:
 - Gathering spots add many small objects to the overworld; they belong to the per-tile scenes (ADR 0020) and
   their regrow state to each player's character.
 - Fused skills are new skills, so each pair is content work: a new skill asset, its scroll, and its class lock.
+
+## Update (2026-11-22, developer's answers for tickets 127–132)
+
+- **Hub storage** holds materials and ingredients (ticket 144).
+- **A game day clock** (60 minutes of play per day, with day and night; ticket 141): gathering spots and ore veins regrow once per game day. Rarer gathering spots sit near gates' leak zones.
+- **Recipes:** most belong to a town's blacksmith; some are found around the map and then work at any smith (ticket 145).
+- **Crafting odds** go from 60/28/10/2 to 25/30/25/20 over 100 crafts; Luck tips them as it tips drops.
+- **The smith's prices:** Rare 5× and Epic 25× the Common price.
+- **Fusion** happens at a scribe in guild towns, from scrolls only. Each fusion takes a dungeon material as a catalyst and sets its own lock. Pairs are hidden: a wrong try loses the catalyst, keeps the scrolls.

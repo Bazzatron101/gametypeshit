@@ -2,6 +2,8 @@
 
 **What to build:** The Mermaids as an enemy race, for the starting gates that spawn them: Drowned chapel, Riverbed gate, and the Lighthouse (with fish creatures). Split from ticket 94.
 
+**Read first:** tickets 63–67 (races and enemy behaviours), ADR 0002. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 63: Enemy races as data, with weaknesses; 97: Fish creatures (adds the lightning tag)
 
 **Status:** ready-for-agent
@@ -13,12 +15,17 @@
 - [ ] Party scaling, snapshots, co-op and bot teammates work with its types
 - [ ] Tests cover each new behaviour, its telegraph and dodge, and snapshots mid-attack
 
+## Where to work
+
+- Race data: `Simulation/Race.cs`, `Game/RaceAsset.cs`, `Assets/Data/Races`; enemies in `Game/EnemyDefinitionAsset.cs`, `Assets/Data/Enemies`, builder enemy data
+- Behaviours to reuse: archer `SimulationWorld.Archers.cs`, skirmisher `SimulationWorld.Skirmishers.cs`, support/shaman `SimulationWorld.Support.cs`, brute in `SimulationWorld.Enemies.cs`
+- Tags: `Simulation/Modifiers.cs` (`SkillTags.Standard`)
+- Looks: `Game/EnemyView.cs`, `Game/GreyboxVisuals.cs` (placeholders labelled "AI")
+- Tests: `RaceTest`, `ArcherTest`, `WolfTest`, `ShamanTest`, `BoarTest`, `SimulationSnapshotTest`
+
 ## Notes
 
-**To settle in triage:**
-- **Types:** which ones (for example casters that heal or buff, and spear throwers).
-- **Weakness:** for example extra lightning damage.
-- **Look:** sea-folk, singers and spear carriers.
+**Settled:** the developer's triage comment below (2026-11-18) gives the types, weakness and look. It is final.
 
 ## Comments
 

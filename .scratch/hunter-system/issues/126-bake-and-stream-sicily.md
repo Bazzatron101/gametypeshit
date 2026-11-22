@@ -2,6 +2,8 @@
 
 **What to build:** Bake the continent from Sicily's maps and check streaming still holds at the bigger size. ADR 0028 (about 21 × 16 km against about 10.5 × 7.5 km today).
 
+**Read first:** ADR 0028, ADR 0020 (streaming), ADR 0015 (coordinates). `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 122: Sicily's heights and water
 
 **Status:** ready-for-agent
@@ -13,6 +15,17 @@
 - [ ] The streaming radius still keeps ahead of a mount at 16 m/s
 - [ ] The spread-out stress test (ticket 44) runs on the new map with players at its far ends
 - [ ] The old drawn map's images are removed from `docs/maps` (kept in history)
+
+## Where to work
+
+- Bake: `Assets/Editor/Overworld/OverworldTools.cs` (Generate Terrain Tiles, Bake), `Game/Overworld/GroundBake.cs`
+- Streaming: `Game/Overworld/TileStreamer.cs`, `Simulation/TiledGround.cs`
+- Git LFS is installed (3.7). Track the tiles with `git lfs track "Assets/StreamingAssets/Overworld/**/*.bytes"` (it adds a line to `.gitattributes`) before the first full bake
+- Measurements: `docs/measurements/overworld-streaming.md`; tests `OverworldStreamingTest`, `SpreadOutStressTest`, `ContinentCrossingTest`
+
+## Decided
+
+- Sites (gates, towns) stay where `ContinentLayout.cs` has them until tickets 123 and 124 move them; if a site lands in the sea on the new map, move it to the nearest land and list it in your closing comment.
 
 ## Notes
 

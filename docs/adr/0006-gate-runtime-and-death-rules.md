@@ -88,3 +88,7 @@ enough to simulate, and four points were not written anywhere. The developer dec
   layout step that places rooms on a grid; the rules above do not change.
 - Enemy views and gate geometry are built from the simulation at run time, so a new gate needs no
   hand-made scene: only room piece assets and a list.
+
+## Update (2026-11-22)
+
+- With mana and camping (ADR 0027), a revive brings a hunter back at **half health and no mana**, not full health. In gates with floors, a solo restart with no revives left restarts the **current floor**, not the whole gate.

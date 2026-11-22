@@ -56,3 +56,8 @@ The developer chose:
   credits can say so.
 - The drawn map and its painted images are kept in git history and removed from `docs/maps` once Sicily's
   images replace them.
+
+## Update (2026-11-22)
+
+- **Heights are stretched ×4,** not ×2: Etna stands about 895 m. Many slopes become too steep to walk, crossed by passes.
+- **Rivers:** every OpenStreetMap `waterway=river` (big and medium rivers), plus lakes; no streams or canals.

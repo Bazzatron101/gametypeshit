@@ -2,6 +2,8 @@
 
 **What to build:** Room pieces in more shapes than plain rectangles: for example L-shapes, round chambers, and long halls with side alcoves. Split from ticket 71.
 
+**Read first:** ADR 0025, ADR 0006. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 73: Gate layouts that turn, branch and loop
 
 **Status:** ready-for-agent
@@ -12,3 +14,10 @@
 - [ ] At least four new pieces: an L-room, a round chamber, a hall with alcoves, and a T-junction for branches
 - [ ] Gate geometry is still built from data at run time; new looks are placeholders labelled "AI"
 - [ ] Tests cover containment in each shape and doorways lining up
+
+## Where to work
+
+- Room pieces: `Game/RoomPieceAsset.cs`, `Simulation/Gate.cs`, `Simulation/GateLayout.cs` (doorways and placement)
+- Containment: `Simulation/Ground.cs`, `SimulationWorld.Ground.cs`
+- Editor view: `Assets/Editor/GateLayoutWindow.cs`, `GatePicture.cs`
+- Tests: `GateLayoutTest`, `GroundTest`

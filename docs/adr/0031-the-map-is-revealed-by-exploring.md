@@ -41,3 +41,9 @@ The developer chose:
   the map opens; rank and story still open regions (the guild's work), not the map.
 - Snapshots carry the revealed cells near each player and new reveals, not the whole grid (ticket 41's
   interest management).
+
+## Update (2026-11-22, developer's answers for tickets 136 and 137)
+
+- **Radii are smaller:** walking 100 m; a village 300 m, a town 500 m, a castle 800 m.
+- **Gates the guild already knows** reveal a 100 m circle at the start.
+- **One waypoint** per player, shown on the map and in the world. **Fast travel only at waystones.**

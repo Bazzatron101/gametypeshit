@@ -2,6 +2,8 @@
 
 **What to build:** A town grows when hunters claim a gate bounty at its guild, clear gates near it, or move the story on. From the developer, 2026-11-17 (ticket 36): "the bounty will pay with gold and development of the location here the bounty was claimed/made". Today settlements are generated once from where they stand (tickets 82-89) and never change. This ticket gives each town a development level that rises with those and shows in the town.
 
+**Read first:** ADR 0015, ADR 0005. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** none. Bounties are added later (see below). Parts of a level that belong to unbuilt tickets (trades 85, life 87, castles 88, the bigger guild town 89) are added to it as those land.
 
 **Status:** ready-for-agent
@@ -31,6 +33,14 @@
 8. ~~Which places are war-struck?~~ A gradient: worst in the south-east, better towards the north-west start.
 9. ~~"Nearby"~~ In the town's region; regions are set on the map.
 10. ~~The blocker~~ Start with clears and story progress; add bounties later.
+
+## Where to work
+
+- World save: `Game/Saves.cs` (`WorldRecord`, `Version`); clears in `SimulationWorld.Gate.cs`
+- Town looks: `Game/Overworld/TownPlanner.cs`, `Game/Overworld/SettlementTrade.cs`
+- Tests: `SaveFilesTest`, `SettlementTradeTest`
+
+**Heads-up:** the overworld is moving to Sicily (ADR 0028, tickets 122–126). Build on the generators and layout data, not on today's coordinates; anything tied to a named place should use its id, so it survives the move.
 
 ## Comments
 

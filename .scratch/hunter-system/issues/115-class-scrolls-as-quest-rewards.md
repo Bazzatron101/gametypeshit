@@ -1,20 +1,37 @@
 # 115: Class-specific scrolls as quest rewards
 
-**What to build:** Quests give scrolls for each hunter's own class, so players are not left waiting on drops. From the developer, 2026-11-19: "to make it easier for players there are class specific rewards for quests". ADR 0026.
+**What to build:** A quest can reward a scroll chosen for each hunter's class, given once per character. From the developer, 2026-11-19: "to make it easier for players there are class specific rewards for quests".
 
-**Blocked by:** 113: Skills come from scrolls; 109: Promotions come from quests (for the rank-up quests)
+**Read first:** ADR 0026, ticket 109 (rank-up quests), ADR 0022 (class trials). `docs/agents/working-a-ticket.md`.
 
-**Status:** ready-for-agent
+**Blocked by:** 113: Skills come from scrolls; 109: Promotions come from quests
 
-- [ ] A quest's reward can be class-specific: one scroll per class, and each hunter who clears it gets the one for their class
-- [ ] The rank-up quests (ticket 109), the investigation gates' special quests and the class trials (ADR 0022) each give a class-specific scroll
-- [ ] Guests get their own class's reward too, kept in their own save (as XP and loot today); a guest's clear still never promotes the host's world
-- [ ] A reward the hunter already knows comes as a duplicate to sell, never nothing
-- [ ] The first quest a new hunter can take gives every class its first skill
-- [ ] Tests: two hunters of different classes clearing the same quest each get their own class's scroll; a guest keeps theirs
+**Status:** ready-for-agent (the mechanism). Each quest's scroll per class is the developer's to pick.
 
-## Notes
+## Decided
 
-**To settle in triage:**
-- **Which scrolls:** the developer picks each quest's scroll per class, or the builder picks one from the quest's rank (suggested for a first pass).
-- **Repeat clears:** is a quest's scroll given once per character, or every clear?
+- A quest reward is a table: class id → scroll id. Each hunter who clears the quest gets the scroll for their class (developer, 2026-11-19).
+- **The developer picks each quest's scroll for each class** (developer, 2026-11-22). Build the mechanism with the tables **empty**; an empty entry gives nothing. Do not choose scrolls yourself.
+- **Once per character:** the first clear of that quest gives the scroll; repeats give normal loot (developer, 2026-11-22). The character remembers which quest rewards it has had.
+- Guests get their own class's scroll, kept in their own save. A guest's clear never promotes the host's world.
+- A reward the hunter already knows arrives as a duplicate to sell.
+- Quests with a reward table: the rank-up quests (ticket 109), the investigation gates' special quests, and the class trials.
+
+## To build
+
+- [ ] `QuestRewardDefinition` (or a field on the quest/gate data): class id → scroll id, empty by default
+- [ ] On a quest clear, each player present without that quest's reward yet gets their class's scroll; the character records the quest id
+- [ ] `CharacterRecord` keeps the received quest-reward ids. Bump `Version`
+- [ ] Builder: every rank-up quest, special quest and trial has a table with all eight classes, entries left empty, and a comment "developer picks"
+- [ ] A content report (not a failing check) listing empty entries, so the developer can see what's left to pick
+- [ ] Tests (with a test table): two classes clearing the same quest get their own scrolls; a second clear gives none; a guest keeps theirs
+
+## Where to work
+
+- Quest clears: `Simulation/SimulationWorld.Gate.cs` (clear handling), `SimulationWorld.Ranks.cs`, `SimulationWorld.Specialties.cs` (trials)
+- Save: `Simulation/CharacterRecord.cs`
+- Data: `Game/GateDefinitionAsset.cs`, builder gate data
+
+## For the developer
+
+Fill each quest's table (one scroll per class) once scrolls exist; until then those quests give no scroll.

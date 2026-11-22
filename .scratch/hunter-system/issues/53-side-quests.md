@@ -4,7 +4,7 @@
 
 **Blocked by:** 20: Mission board and text scenes
 
-**Status:** ready-for-agent
+**Status:** needs-info (story design is the developer's; the open questions are under Notes)
 
 - [ ] Side quests exist apart from the main missions and can be skipped
 - [ ] Doing a side quest helps someone in the world, and the world shows it

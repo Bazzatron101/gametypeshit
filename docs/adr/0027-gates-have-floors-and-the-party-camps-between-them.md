@@ -52,3 +52,13 @@ The developer chose:
 - Party-size scaling (ADR 0010) now has food to scale: a bigger party eats more.
 - Existing gates are one floor. Which gates get several floors is content work, gate by gate.
 - New UI: a mana bar, the camp screen with its warning, the awake timer, food and gear in the bag.
+
+## Update (2026-11-22, developer's answers for tickets 117–121)
+
+- **Stairs go both ways,** and camping is offered at every stairs, up or down.
+- **The party votes** to camp or push on; a tie goes to the host.
+- **A solo player out of revives** restarts at the current floor's entrance; other floors keep their state. Floor counts are set per gate.
+- **Revives bring a hunter back at half health and no mana** (changes ADR 0006's full health).
+- **Mana potions** (ticket 142): 25% of max mana each, 20-second cooldown, bought in town.
+- **Food** keeps forever; gates drop ingredients, not ready food. The camp uses the best-condition camping gear in the party, and only that piece wears.
+- **Penalties:** gear below 30%: 15% less damage; no gear: 30% less damage and half healing; fatigue after 20 minutes awake, one step only.

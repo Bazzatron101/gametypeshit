@@ -283,7 +283,7 @@ Feel and enjoyment, which are checked by hand with the milestone feel tests belo
 
 - Licensed or existing IP. The game is original and borrows only genre tropes.
 - True PvP, global leaderboards, and any online backend.
-- Trading between players, shared loot pools, and a player economy beyond selling duplicates.
+- Trading between players, shared loot pools, and a player economy beyond selling duplicates. (One exception: a hunter can hand a scroll to a party member who can read it, ADR 0026.)
 - Dedicated servers and anti-cheat, since sessions are host-run among friends.
 - Animated or voiced cutscenes. Story is told through text-only in-engine scenes.
 - Large networked enemy swarms with hundreds of enemies.

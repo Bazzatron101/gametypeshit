@@ -2,6 +2,8 @@
 
 **What to build:** The host's world is promoted only by clearing a gate through its special quest, never by reaching a level band. From the developer, 2026-11-18 (ticket 36's comments): "Only quests". Today the host's level promotes the world (ticket 25).
 
+**Read first:** ADR 0009 (story scenes), ticket 25. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** none for the switch itself; each rank-up quest comes with its gate: 69/70 Thornwood hollow, 110 Deep mine, 111 Battlefield, 102 Drowned chapel, 106 Snow pass
 
 **Status:** ready-for-agent
@@ -16,17 +18,22 @@
 - [ ] Snapshots, saves and co-op carry the promotion as they do today
 - [ ] Tests replace `RankPromotionTest`'s level-band cases with quest-clear cases
 
+## Where to work
+
+- Ranks: `Simulation/SimulationWorld.Ranks.cs` (today promotes by level band: replace that), `Simulation/Progression.cs`
+- Gate clears and quests: `Simulation/SimulationWorld.Gate.cs`; a "taking the quest" flag on the run, chosen at the gate board (`Game/GateBoard.cs`)
+- Story scenes: `Simulation/SimulationWorld.Story.cs` (`StoryTrigger`), `Game/TextSceneAsset.cs`
+- Mounts with rank: `Simulation/SimulationWorld.Mounts.cs`
+- World save: `Game/Saves.cs` (`WorldRecord.Rank`)
+- Tests: `RankPromotionTest`, `StorySceneTest`, `MountTest`
+
 ## Notes
 
 **Rank-up quests (developer, 2026-11-18):** E to D Thornwood hollow, D to C Deep mine, C to B the Battlefield, B to A the Drowned chapel, A to S Snow pass.
 
 **Investigation gates (ticket 36):** Thornwood hollow (E), Old well, Barrow, Deep mine (D), Peat camp, Causeway gate (C).
 
-**To settle in triage:**
-- **After an early clear:** can the gate's special quest still be done later (for example when the guild reopens the gate), or is that gate's promotion lost?
-- **What the special quest changes in the gate:** layout, boss, extra rooms, a story scene?
-- **Levels:** do levels still matter for rank at all, for example a minimum level to take the promotion quest, or each character's own rank (ticket 25 gives each character the band its level is in)?
-- **The mount** comes with a rank today (ticket 25's checks); it moves with the promotion.
+**Settled:** the developer's triage comment below (2026-11-18) answers all four. It is final.
 
 ## Comments
 

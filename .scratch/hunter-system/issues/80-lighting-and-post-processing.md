@@ -2,6 +2,8 @@
 
 **What to build:** Make today's greybox look intentional without new models. Do it with lighting, post-processing and material tuning only, so every scene (hub, overworld, gates, the raid) has a mood instead of flat default lighting. This is the free first step before buying or making real art. It stays inside the flat-shaded low-poly style (ADR 0002) on URP. The overall mood is **warm and moody**.
 
+**Read first:** ADR 0002. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** none
 
 **Status:** ready-for-agent
@@ -23,6 +25,13 @@
 - [ ] `Mobile_RPAsset` still runs
 - [ ] No large frame-time cost on High: compare before and after in the arena with a full party and many enemies, and record the numbers in a comment
 - [ ] Before/after screenshots of the hub, the overworld, each gate and the raid in a comment
+
+## Where to work
+
+- Render settings: `Assets/Settings/` (`PC_RPAsset`, `PC_Renderer`, `DefaultVolumeProfile`)
+- Scene setup: `Assets/Editor/GreyboxSceneBuilder.cs`, `Assets/Editor/Overworld/GreyboxSceneBuilder.Continent.cs`
+- Materials made in code: `Game/GreyboxVisuals.cs`, `Game/GearLooks.cs`, `Game/PlayerView.cs`, `Game/LegendaryGlow.cs`
+- There is no settings menu yet: put the Graphics Quality option in the Escape menu (`Game/EscapeMenu.cs`) and keep it in `PlayerPrefs`
 
 ## Notes
 

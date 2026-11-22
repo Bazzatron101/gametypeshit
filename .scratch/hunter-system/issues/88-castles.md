@@ -6,6 +6,8 @@
 - **A bigger keep:** taller and grander, seen from far off.
 - **Houses outside the walls:** farms and cottages round the walls (ticket 86 for the fields).
 
+**Read first:** ADR 0015, tickets 83 and 84. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 83: Streets instead of rings, 84: More building kinds (parent: 82)
 
 **Status:** ready-for-agent
@@ -17,3 +19,10 @@
 - [ ] Outside: cottages and farms round the walls
 - [ ] Walls never cut a road, a gate entrance or the guild's board; a castle on a slope still closes its ring
 - [ ] Tests: every road into a castle passes through a gate; inside can be reached from outside only through gates
+
+## Where to work
+
+- `Game/Overworld/TownPlanner.cs`, castle sites in `Assets/Editor/Overworld/ContinentLayout.cs`, footprints in `Simulation/Ground.cs`
+- Tests: `EnvironmentTest`, `GroundTest`
+
+**Heads-up:** the overworld is moving to Sicily (ADR 0028, tickets 122–126). Build on the generators and layout data, not on today's coordinates; anything tied to a named place should use its id, so it survives the move.

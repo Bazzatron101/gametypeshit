@@ -51,3 +51,13 @@ The developer chose:
   skill to having at least one scroll somewhere (a drop list or a quest reward), so no skill is unreachable.
 - Early gates get harder for a hunter with no skills, so E-rank gates need to drop scrolls often, or the
   first quest needs to give one.
+
+## Update (2026-11-22, developer's answers for tickets 112–116)
+
+- **Old saves above level 20** load at 20 with their stat points refunded to spend again.
+- **Scroll locks** list classes and/or specialties; a hunter reads a scroll if either matches.
+- **Scrolls can be read anywhere,** inside gates too.
+- **A scroll can be handed to a party member** who can read it. This is a narrow exception to the spec's non-goal "trading between players": scrolls only, within a party, no market.
+- **Drops:** each gate's drop list is fixed (no leaning to the party's classes); about one scroll per player every three clears. The guild shows a gate's full reward list after five clears (ticket 143).
+- **Quest scrolls** are picked by the developer, quest by quest and class by class, and given once per character.
+- **Fair difficulty:** a party at a gate's level clears it with a real risk of a death or two; two levels above, it coasts.

@@ -40,3 +40,11 @@ The developer chose:
 - "One meal for the party" means a mixed party trades off: the buff that suits the floor, not each class.
 - Bought food stays the cheap way to feed; cooking is the way to buff.
 - More gathering spots (ticket 128) and gate drops (ticket 129) for ingredients.
+
+## Update (2026-11-22, developer's answers for tickets 134 and 135)
+
+- **Recipes:** six simple meals (one per stat) are known from the start; stronger ones are learned from inn keepers or found.
+- **Cooking experience** makes buffs stronger: +10% at 25, +20% at 50, +30% at 100 meals cooked.
+- **The party votes on the meal,** as on the camp.
+- **Short of servings,** the meal can still be chosen: everyone's buff and the camp's healing scale by servings ÷ hunters.
+- **A meal at the gate's entrance** gives floor 1 a buff (no healing).

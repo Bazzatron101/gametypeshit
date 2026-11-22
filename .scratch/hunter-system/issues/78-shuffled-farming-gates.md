@@ -2,6 +2,8 @@
 
 **What to build:** Repeatable farming gates build a new layout from their pieces every run, so farming stays fresh (spec story 43). Story gates keep their fixed layouts. Split from ticket 71.
 
+**Read first:** ADR 0025, ADR 0003. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 72: Encounters separate from rooms, 73: Gate layouts that turn, branch and loop
 
 **Status:** ready-for-agent
@@ -13,6 +15,12 @@
 - [ ] Each run gets a new layout (developer's default; change in triage if it should be daily or weekly)
 - [ ] Party scaling (ticket 27) and solo-completability still hold
 - [ ] Tests cover the same seed giving the same layout, many seeds all passing the check, and a guest joining mid-run
+
+## Where to work
+
+- Layouts: `Simulation/GateLayout.cs`, `Simulation/Gate.cs`, `SimulationWorld.Gate.cs`
+- Seeds and snapshots: `SimulationWorld.Snapshot.cs`; deterministic draws as in `Mix` (`SimulationWorld.Gate.cs`)
+- Content check: `ContentValidationTest`; tests `GateLayoutTest`, `NetSessionTest`
 
 ## Comments
 

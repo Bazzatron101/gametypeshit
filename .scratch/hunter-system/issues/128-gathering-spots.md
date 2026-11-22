@@ -1,21 +1,33 @@
 # 128: Gathering spots in the overworld
 
-**What to build:** Spots in the overworld where hunters gather materials; they regrow after a while. From the developer, 2026-11-19: materials "collected in the overworld"; gathering spots that regrow. ADR 0029.
+**What to build:** Spots in the overworld where hunters gather materials; each regrows after a game day. From the developer, 2026-11-19: materials "collected in the overworld"; gathering spots that regrow.
 
-**Blocked by:** 127: Crafting materials
+**Read first:** ADR 0029, ADR 0020 (tiles), ADR 0015 (leaks). `docs/agents/working-a-ticket.md`.
+
+**Blocked by:** 127: Crafting materials; 141: The day clock
 
 **Status:** ready-for-agent
 
-- [ ] A gathering spot gives one material kind (a tree for wood, a rock for stone, a bush for herbs); walk up and press E to gather a few
-- [ ] After gathering, the spot is empty for that player for a regrow time (a configuration value per kind); each player gathers their own, so a friend's gathering doesn't empty it for you
-- [ ] Spots are placed by kind of ground and region (woods for wood, hills for stone), with higher-tier materials in higher-rank regions
-- [ ] Spots are in the per-tile data so they stream with the tile (ADR 0020)
-- [ ] An empty spot looks empty; a full one has a small cue that it can be gathered
-- [ ] Gathering is a player command, so the host decides; snapshots carry each player's empty spots near them
-- [ ] Tests: gathering gives the material; a spot stays empty until it regrows; two players gather the same spot
+## Decided
 
-## Notes
+- A spot gives one material kind (tree → wood, rock → stone, bush → herb, and so on). Walk up and press E to gather 2–4 (a deterministic draw).
+- **A spot regrows one game day after it was gathered** (developer, 2026-11-22); the day clock is ticket 141. Each player gathers their own, so a friend's gathering doesn't empty it for you.
+- Spots are placed by ground and region: woods for wood, hills for stone, meadows for herbs. Higher-tier spots in higher-rank regions.
+- **Rarer spots sit near gates' leak zones** (developer, 2026-11-22): C–B tier spots are placed within a gate's leak radius, so gathering them carries risk.
+- Spots are part of each tile's data and stream with it.
 
-**To settle in triage:**
-- **Regrow time:** real time, or time in the game world (ticket 121's day)? Suggested: about 10 minutes of play.
-- **Danger:** do the best spots sit in leak zones, so gathering carries risk?
+## To build
+
+- [ ] Spot data per tile (position, material, tier) written by the bake; read by the streamer
+- [ ] A gather command; the host checks reach and the player's own regrow state
+- [ ] Each character keeps, per spot, the game day it was last gathered; save and snapshot that (near spots only in snapshots)
+- [ ] An empty spot looks bare; a full one has a small cue
+- [ ] Placement rules in the bake, including the leak-zone rule
+- [ ] Placeholder looks labelled "AI"
+- [ ] Tests: gathering gives the material; the spot is empty for that player until a day passes; a second player can still gather it; rare spots only near leaks
+
+## Where to work
+
+- Bake and tiles: `Assets/Editor/Overworld/OverworldTools.cs`, `Game/Overworld/GroundBake.cs`, `Game/Overworld/EnvironmentScatter.cs` (placement by ground), `Game/Overworld/TileStreamer.cs`
+- Leak zones: `Simulation/SimulationWorld.Leaks.cs`
+- Save: `Simulation/CharacterRecord.cs`

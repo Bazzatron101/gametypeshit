@@ -1,22 +1,35 @@
 # 137: The full-screen map
 
-**What to build:** A full-screen map of Sicily on a key, showing only what the host's world has revealed. From the developer, 2026-11-19: "we will add a map to the game"; a full-screen map only, with no minimap. ADR 0031.
+**What to build:** A full-screen map on M, showing only what the host's world has revealed, with one waypoint. From the developer, 2026-11-19: "we will add a map to the game"; a full-screen map only, no minimap.
 
-**Blocked by:** 136: The map is revealed by exploring; 122: Sicily's heights and water (for the map image)
+**Read first:** ADR 0031. `docs/agents/working-a-ticket.md`.
+
+**Blocked by:** 136: The map is revealed by exploring
 
 **Status:** ready-for-agent
 
-- [ ] Press M out of a gate to open the map; M or Esc closes it; the game keeps running behind it in co-op
-- [ ] The map image is drawn at bake time from the same data as the terrain (heights, water, roads), so it matches the ground
-- [ ] Unrevealed ground is dark; revealed ground shows the land, rivers, roads, towns, castles and landmarks with their real names
-- [ ] Found gates show with a mark by kind (known, hidden-but-found, story) and rank; hidden gates never show until found
-- [ ] Every player in the world shows as a marker, the viewer's own stands out
-- [ ] Pan by dragging and zoom with the mouse wheel; it opens centred on the player
-- [ ] No minimap on the HUD
+## Decided
+
+- M opens and closes the map, out of gates only; Esc closes it. In co-op the game keeps running behind it.
+- The map image is drawn at bake time from the same data as the terrain (heights, water, roads), so map and ground agree. It works with today's continent and with Sicily (ticket 122) unchanged.
+- Unrevealed ground is dark. Revealed ground shows land, rivers, roads, towns, castles and landmarks with their names.
+- Found gates show with a mark by kind (guild-known, found, story) and rank. Hidden gates never show until found.
+- Every player shows as a marker; the viewer's own stands out.
+- **One waypoint per player** (developer, 2026-11-22): click to set, click it again to clear. It also shows in the world as a marker with distance.
+- **Fast travel only at waystones** (developer, 2026-11-22); the map just shows found waystones.
+- Pan by dragging, zoom with the wheel; opens centred on the player. No minimap.
+
+## To build
+
+- [ ] Bake step writing the map image (a texture beside the tiles)
+- [ ] The map screen with fog from the revealed grid, place names, gate marks, player markers
+- [ ] Waypoint: per player, kept in the player's settings (not the world), shown on the map and in the world
 - [ ] Placeholder map style and icons labelled "AI"
+- [ ] PlayMode test: the map opens on M, shows a revealed place's name and hides an unrevealed one; setting a waypoint shows the world marker
 
-## Notes
+## Where to work
 
-**To settle in triage:**
-- **Markers of your own:** can the player pin notes or a waypoint on the map? (Suggested: one waypoint, shown as a marker in the world.)
-- **Waystones** (ticket 36): travel from the map by clicking a found waystone, or only at a waystone?
+- Bake: `Assets/Editor/Overworld/OverworldTools.cs`
+- Screen: a new IMGUI panel in `Game/Overworld/`, opened like `Game/GearPanel.cs`
+- Revealed grid: ticket 136
+- Place names: `Game/Overworld/PlaceNameHud.cs`

@@ -2,6 +2,8 @@
 
 **What to build:** The Battlefield gate (ashen, rank C), open from the start, spawning goblins and skeletons, carrying the **C to B rank-up quest**, and unlocking the Watchtower when cleared. From the developer, 2026-11-18 (ticket 36's comments). It is **not a raid**: the 10-player raid is the A to S promotion at Snow pass (ticket 106).
 
+**Read first:** ADR 0023 (the raid's crystal and shelter), ADR 0010, ticket 109. `docs/agents/working-a-ticket.md`.
+
 **Blocked by:** 95: Skeletons race; 109: Promotions come from quests (for the rank-up)
 
 **Status:** ready-for-agent
@@ -16,11 +18,17 @@
 - [ ] Solo-completable at every party size; party scaling, snapshots and co-op work
 - [ ] Tests or a playtest note cover the clear with and without the quest, and the Watchtower appearing
 
+## Where to work
+
+- The Goblin King and his phases: `Simulation/SimulationWorld.Raid.cs`, `Simulation/Raid.cs`, `Game/BossDefinitionAsset.cs`; party scaling in `Simulation/PartyScaling.cs`
+- Gate data: builder gate data in `Assets/Editor/GreyboxSceneBuilder.cs`; site in `Assets/Editor/Overworld/ContinentLayout.cs`
+- Retire the board-only raid entry (ticket 29) in the gate board data
+- The Watchtower event: `Simulation/SimulationWorld.Story.cs`
+- Tests: `RaidTest`, `RaidBotTest`, `GatePlaythroughTest`
+
 ## Notes
 
-**To settle in triage:**
-- **Does the Watchtower need the quest clear,** or any clear of the Battlefield?
-- What its quest is and how it changes the gate; the gate's length.
+**Settled:** the developer's triage comment below (2026-11-18) answers both. It is final.
 
 ## Comments
 
