@@ -65,3 +65,25 @@ The developer chose:
 - **Crafting odds** go from 60/28/10/2 to 25/30/25/20 over 100 crafts; Luck tips them as it tips drops.
 - **The smith's prices:** Rare 5× and Epic 25× the Common price.
 - **Fusion** happens at a scribe in guild towns, from scrolls only. Each fusion takes a dungeon material as a catalyst and sets its own lock. Pairs are hidden: a wrong try loses the catalyst, keeps the scrolls.
+
+## Update (2026-11-23): crafting is a forge minigame
+
+The developer: "I want the crafting to be a interactive game where the player will put time into making the
+item and through doing it to a perfect standard it will increase their chances of making the item a higher
+grade". Crafting yourself (not paying the smith) is now played at the forge (ticket 146).
+
+- **Forge in steps.** Each craft is a few short stages: **heat** the metal to the right glow, **strike** on the
+  beat as a marker sweeps, **quench** at the right moment. Each strike or moment scores Perfect (100), Good (60)
+  or Miss (0); the craft's score is the average, 0–100%.
+- **Harder by rank.** Higher-rank recipes have more strikes and tighter windows (E–D: 4 strikes; C–B: 6;
+  A–S: 8 and a second heat). All configuration values.
+- **Score and experience both count.** Crafting experience still sets the base odds (60/28/10/2 → 25/30/25/20
+  over 100 crafts, plus Luck). The score then scales the **Epic and Legendary** chances for that craft:
+  - 100%: ×2; from 50% to 100%: from ×1 up to ×2 in a straight line;
+  - 25% to 50%: ×0.5;
+  - the change is taken from (or given to) Common, then Rare, so the odds still add up.
+- **A terrible score ruins the piece.** Under 25%, no item is made; half the materials (rounded up) are lost,
+  and the rest and the fee come back. A ruined craft still counts toward crafting experience.
+- **Paying the smith** (set rarity up to Epic) skips the minigame, as before.
+- The minigame runs on the crafting player's own machine; the craft command carries its score (a whole
+  number), and the host applies the odds from it. In co-op among friends the score is trusted.

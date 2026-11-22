@@ -13,7 +13,7 @@
 - On the crafting screen, each recipe can be made by the smith at Common, Rare or Epic. Legendary is never offered.
 - The smith takes the recipe's materials plus gold: the Common price is the recipe's fee × 5; **Rare is 5× the Common price and Epic 25×** (developer, 2026-11-22). Multipliers are configuration values.
 - The piece comes out at exactly the chosen rarity.
-- The smith's work does not count toward the hunter's crafting experience.
+- The smith's work does not count toward the hunter's crafting experience, and skips the forge minigame (ticket 146).
 
 ## To build
 
