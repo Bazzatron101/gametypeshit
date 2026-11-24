@@ -258,6 +258,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9a67e6a19e32e794db31b28c36d9497c, type: 2}
   storages:
   - {fileID: 11400000, guid: 1c5b0e8555d196c45a0ac4250b9fa84c, type: 2}
+  scrollChancePercent: 33
   scrolls:
   - {fileID: 11400000, guid: 06867712c26cdde4bb59643f70a2b982, type: 2}
   - {fileID: 11400000, guid: 7a5fb963524c5b045935b21915b757c5, type: 2}

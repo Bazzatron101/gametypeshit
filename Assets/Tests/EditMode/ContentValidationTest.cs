@@ -643,6 +643,21 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void EveryGateDropsScrollsAndEveryScrollDropsSomewhere()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            new SimulationWorld(config);
+
+            foreach (var gate in config.Gates)
+                Assert.That(gate.RewardPool.OfType<ScrollDefinition>().Count(), Is.GreaterThanOrEqualTo(1), $"{gate.Name}: its drop list has a scroll");
+            var dropped = config.Gates.SelectMany(g => g.RewardPool.OfType<ScrollDefinition>()).Select(s => s.Id).ToHashSet();
+            foreach (var scroll in config.Scrolls)
+                Assert.That(dropped, Does.Contain(scroll.Id), $"{scroll.Name}: some gate drops it (quest rewards come with ticket 115)");
+            Assert.That(config.ScrollChancePercent, Is.InRange(1, 100));
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();

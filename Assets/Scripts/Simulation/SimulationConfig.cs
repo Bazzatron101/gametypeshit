@@ -86,6 +86,9 @@ namespace HunterSystem.Simulation
         /// </summary>
         public bool KnowEverySkillAtStart { get; set; }
 
+        /// <summary>The chance, per player per gate clear, that a scroll drops from the gate's list on top of the usual reward (ticket 114): 33 is about one in three clears.</summary>
+        public int ScrollChancePercent { get; set; } = 33;
+
         /// <summary>Every scroll in the game (ticket 113), each teaching one skill to the classes and specialties it is locked to.</summary>
         public IReadOnlyList<ScrollDefinition> Scrolls { get; set; } = Array.Empty<ScrollDefinition>();
 

@@ -347,14 +347,33 @@ namespace HunterSystem.Simulation
         /// </summary>
         private void GrantClearRewards(int tick)
         {
-            var pool = _gate.Definition.RewardPool;
-            if (pool.Count == 0) return;
+            var pool = _gate.Definition.RewardPool.Where(item => !(item is ScrollDefinition)).ToList();
+            var scrolls = _gate.Definition.RewardPool.OfType<ScrollDefinition>().ToList();
+            if (pool.Count == 0 && scrolls.Count == 0) return;
             var rankSteps = Math.Max(0, _config.Progression.RankIndexOf(_gate.Definition.Rank));
             foreach (var player in _players)
             {
                 if (player.Away) continue;
-                GrantDraw(player, pool, rankSteps, Mix((uint)tick, (uint)player.Id.Value, (uint)_gate.Attempt), tick, null);
+                var roll = Mix((uint)tick, (uint)player.Id.Value, (uint)_gate.Attempt);
+                if (pool.Count > 0) GrantDraw(player, pool, rankSteps, roll, tick, null);
+                // Ticket 114: on top of that, a chance of one scroll from the gate's fixed list, whatever the party plays.
+                if (scrolls.Count > 0 && Mix(roll, 0x5C201u, 1u) % 100u < (uint)Math.Clamp(_config.ScrollChancePercent, 0, 100))
+                    GrantScrollDraw(player, scrolls, rankSteps, Mix(roll, 0x5C201u, 2u), tick);
             }
+        }
+
+        /// <summary>
+        /// One scroll from <paramref name="scrolls"/>, weighted by rarity (a higher-rank gate and Luck tip it toward rarer ones). The list is
+        /// the gate's own: it does not lean toward the party's classes. One the hunter cannot read, already holds or knows is a duplicate, to sell or hand on.
+        /// </summary>
+        private void GrantScrollDraw(Player player, IReadOnlyList<ScrollDefinition> scrolls, int rankSteps, uint roll, int tick)
+        {
+            var luck = DropLuck(player);
+            var scroll = WeightedPick(scrolls, s => _config.RarityOdds.WeightOf(s.Rarity, rankSteps, luck), roll);
+            var duplicate = Owns(player, scroll);
+            if (duplicate) player.Duplicates.Add(scroll);
+            else player.Scrolls.Add(scroll);
+            _events.Add(new GateRewardGranted(tick, player.Id, scroll, duplicate, null));
         }
 
         /// <summary>

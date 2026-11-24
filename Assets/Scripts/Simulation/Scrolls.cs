@@ -14,6 +14,9 @@ namespace HunterSystem.Simulation
         public string SkillId { get; set; } = "";
         public string[] ClassIds { get; set; } = Array.Empty<string>();
         public string[] SpecialtyIds { get; set; } = Array.Empty<string>();
+
+        /// <summary>How rare the scroll is in a drop list (ticket 114): it weighs the draw like gear's tier. A scroll any class can read is Rare, so it comes up less.</summary>
+        public Rarity Rarity { get; set; }
     }
 
     public sealed partial class SimulationWorld

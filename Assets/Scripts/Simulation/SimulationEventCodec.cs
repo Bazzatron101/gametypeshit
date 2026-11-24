@@ -391,7 +391,7 @@ namespace HunterSystem.Simulation
                         NoReward => null,
                         ModifierReward => SimulationWorld.ReadModifier(r),
                         GearReward => GearById(config, r.ReadString()),
-                        ScrollReward => (config.Scrolls ?? Array.Empty<ScrollDefinition>()).FirstOrDefault(s => s != null && s.Id == r.ReadString()) ?? throw new FormatException("Unknown scroll."),
+                        ScrollReward => ScrollById(config, r.ReadString()),
                         _ => throw new FormatException("Unknown kind of reward."),
                     };
                     var duplicate = r.ReadBoolean();
@@ -511,6 +511,9 @@ namespace HunterSystem.Simulation
                 default: throw new FormatException($"Unknown event code {(byte)code}.");
             }
         }
+
+        private static ScrollDefinition ScrollById(SimulationConfig config, string id) =>
+            (config.Scrolls ?? Array.Empty<ScrollDefinition>()).FirstOrDefault(s => s != null && s.Id == id) ?? throw new FormatException($"Unknown scroll '{id}'.");
 
         private static GearDefinition GearById(SimulationConfig config, string id) =>
             (config.Gear ?? Array.Empty<GearDefinition>()).FirstOrDefault(g => g != null && g.Id == id) ?? throw new FormatException($"Unknown gear '{id}'.");

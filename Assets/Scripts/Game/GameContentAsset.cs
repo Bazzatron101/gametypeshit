@@ -23,6 +23,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Camping gear (ticket 119)")] private CampingGearAsset[] campingGear = new CampingGearAsset[0];
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
+        [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
         [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
         [SerializeField, Tooltip("Every crafting material (ticket 127)")] private MaterialDefinitionAsset[] materials = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
@@ -171,7 +172,9 @@ namespace HunterSystem.Game
                 gearList.Add(asset.ToDefinition(gearDefinitions));
             }
             config.Gear = gearList.ToArray();
-            config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
+            var scrollDefinitions = new Dictionary<ScrollDefinitionAsset, ScrollDefinition>();
+            config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition(scrollDefinitions)).ToArray();
+            config.ScrollChancePercent = scrollChancePercent;
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();
             config.RarityOdds = rarityOdds.ToDefinition();
 
@@ -192,7 +195,7 @@ namespace HunterSystem.Game
             foreach (var asset in gates)
             {
                 if (asset == null) { Debug.LogWarning($"{name}: an empty entry in the gates list was skipped.", this); continue; }
-                gateList.Add(asset.ToDefinition(enemyDefinitions, gearDefinitions, eliteDefinitions));
+                gateList.Add(asset.ToDefinition(enemyDefinitions, gearDefinitions, eliteDefinitions, scrollDefinitions));
             }
             config.Gates = gateList.ToArray();
             config.Hub = hub != null ? hub.ToDefinition() : null;

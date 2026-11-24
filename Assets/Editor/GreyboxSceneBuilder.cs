@@ -753,10 +753,52 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Scenes, scenes),
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
+            GiveGatesTheirScrolls(content);
             EditorUtility.SetDirty(content);
             AssetDatabase.SaveAssets();
             // Saving re-imports the asset; hand back the reloaded object, or scene references to it come out empty.
             return AssetDatabase.LoadAssetAtPath<GameContentAsset>(ContentPath);
+        }
+
+        private static readonly string[] RankOrder = { "E", "D", "C", "B", "A", "S" };
+
+        /// <summary>
+        /// Ticket 114: each skill has a rank, from its old unlock level (the old bands: E 1 to 15, D 16 to 35, and so on). A specialty's
+        /// skill takes the rank of the level it was remapped to (D at 5, B at 13). A gate's scroll list is the scrolls of its rank, or of the
+        /// nearest lower rank that has any (no skill sits at C, A or S). A scroll any class can read is Rare, so it comes up less. Set once:
+        /// a gate that already has a list keeps it.
+        /// </summary>
+        private static void GiveGatesTheirScrolls(GameContentAsset content)
+        {
+            var rankOf = new Dictionary<string, int>();
+            foreach (var scroll in content.Scrolls)
+            {
+                if (scroll == null || scroll.Skill == null) continue;
+                if (!scroll.IsLocked && scroll.Rarity == Rarity.Common) { scroll.SetRarity(Rarity.Rare); EditorUtility.SetDirty(scroll); }
+                var level = OldUnlockLevelOf(scroll.Skill);
+                rankOf[scroll.Id] = scroll.Skill.Specialty != null ? (level >= 13 ? 3 : level >= 5 ? 1 : 0) : (level <= 15 ? 0 : 1);
+            }
+            foreach (var gate in content.Gates)
+            {
+                if (gate == null || gate.ScrollPool.Count > 0) continue;
+                var rank = System.Math.Max(0, System.Array.IndexOf(RankOrder, gate.Rank)); // a gate with no rank is an E gate
+                for (var r = rank; r >= 0; r--)
+                {
+                    var here = content.Scrolls.Where(s => s != null && rankOf.TryGetValue(s.Id, out var skillRank) && skillRank == r).ToArray();
+                    if (here.Length == 0) continue;
+                    gate.SetScrollPool(here);
+                    EditorUtility.SetDirty(gate);
+                    break;
+                }
+            }
+        }
+
+        /// <summary>The unlock level a skill asset was saved with (the field no longer exists in code, but old assets still hold it).</summary>
+        private static int OldUnlockLevelOf(SkillDefinitionAsset asset)
+        {
+            var text = System.IO.File.ReadAllText(AssetDatabase.GetAssetPath(asset));
+            var match = System.Text.RegularExpressions.Regex.Match(text, @"unlockLevel:\s*(\d+)");
+            return match.Success ? int.Parse(match.Groups[1].Value) : 1;
         }
 
         /// <summary>

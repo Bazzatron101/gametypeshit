@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (clear a few gates and see roughly one in three give a scroll; the gate board lists them as "Scroll, Rare" etc. once revealed)
 
 ## Decided
 
@@ -19,11 +19,11 @@
 
 ## To build
 
-- [ ] Drop lists (`GateDefinition.RewardPool`) can hold scrolls; scrolls have a rarity
-- [ ] A per-player scroll chance on each clear (configuration, 33%), drawn from the gate's scrolls with the existing weighted, deterministic draw
-- [ ] Builder: each skill's rank from its old unlock level; each gate's list gets its rank's scrolls; boss skill rewards become scrolls
-- [ ] Content check: every gate's list has at least one scroll; every non-weapon skill's scroll is in at least one list or quest reward
-- [ ] Tests: drops come only from the gate's list; the chance is close to 33% over many seeded clears; the draw is the same on host and replay
+- [x] Drop lists (`GateDefinition.RewardPool`) can hold scrolls; scrolls have a rarity
+- [x] A per-player scroll chance on each clear (configuration, 33%), drawn from the gate's scrolls with the existing weighted, deterministic draw
+- [x] Builder: each skill's rank from its old unlock level; each gate's list gets its rank's scrolls; boss skill rewards become scrolls
+- [x] Content check: every gate's list has at least one scroll; every non-weapon skill's scroll is in at least one list or quest reward
+- [x] Tests: drops come only from the gate's list; the chance is close to 33% over many seeded clears; the draw is the same on host and replay
 
 ## Where to work
 
@@ -34,3 +34,11 @@
 ## Out of scope
 
 - The guild showing a gate's full reward list after five clears (ticket 143).
+
+## Comments
+
+**2026-11-24 (agent):** Built. `ScrollDefinition.Rarity`; `SimulationConfig.ScrollChancePercent` (33, set on the content asset); a gate asset has a `scrollPool`. On a clear, each player present still gets the usual draw from the non-scroll part of the list, then a separate seeded roll (a hash of tick, player, attempt) at the chance for one scroll from the gate's scrolls, weighted by rarity, rank and Luck like gear. The list is fixed: a scroll the hunter cannot read, holds or knows is a duplicate (sells or can be handed on), as for a class nobody plays.
+- Decided: the builder reads each skill's old unlock level from the skill asset's saved `unlockLevel` (the field is gone from code but still in the YAML) and sets a gate's scrolls once, only if it has none. Class skills: up to 15 is E, above is D. Specialty skills: 13 and up is B, 5 and up is D. No skill sits at C, A or S, so a gate there gets the scrolls of the nearest lower rank that has some, and a gate with no rank counts as E. Scrolls any class can read are Rare.
+- Not done: "boss clear rewards that are skills become scrolls": no boss reward is a skill today, so there was nothing to convert.
+- Tests: `ScrollDropTest` (about 33% over 600 clears, only the gate's list, replay is identical, unreadable and readable scrolls); content check that every gate has a scroll and every scroll drops somewhere. `GatePlaythroughTest` now counts the clear's usual reward apart from a scroll. A decoder bug (reading the scroll id once per scroll) was caught by `RaidBotTest`.
+- Both suites pass (EditMode 1127, PlayMode 52).

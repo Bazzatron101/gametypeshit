@@ -15,6 +15,7 @@ MonoBehaviour:
   id: battlefield
   displayName: The Battlefield
   rank: C
+  level: 0
   intel: '[Guild notice: the Battlefield, where goblins and the risen hold the field under the Goblin King. Break his crystals, then shelter from his blast: write me]'
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
@@ -82,6 +83,24 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 151f2e7d7c0bb6146abc034b3d4404e5, type: 2}
   - {fileID: 11400000, guid: 0410de802ccb41842a6b72fea99c19aa, type: 2}
   - {fileID: 11400000, guid: 44ce9a424ca3b12478eee144d0a2a3ed, type: 2}
+  scrollPool:
+  - {fileID: 11400000, guid: 48414281f50e3214d85dc8099d444bf1, type: 2}
+  - {fileID: 11400000, guid: 0316c482da050044c919ce5ff90fdc6d, type: 2}
+  - {fileID: 11400000, guid: ef93c26b85598a64d99e69f8daa17b62, type: 2}
+  - {fileID: 11400000, guid: c9bdb18596d11f049ac2068daa5697ef, type: 2}
+  - {fileID: 11400000, guid: 9066c9b008f905b4d8495644bf226853, type: 2}
+  - {fileID: 11400000, guid: 9305c4d6f354c324cbeef2f9b7283881, type: 2}
+  - {fileID: 11400000, guid: 20a9fd630f95f094dbbd767890307bc8, type: 2}
+  - {fileID: 11400000, guid: f0c666c81f73df248af756713b5aec27, type: 2}
+  - {fileID: 11400000, guid: f278e29defb99d3409e85832e162bbe5, type: 2}
+  - {fileID: 11400000, guid: cdaa160b4540404478e694768163c9a6, type: 2}
+  - {fileID: 11400000, guid: 13f340bb44b7a944c942ce9baac10c7a, type: 2}
+  - {fileID: 11400000, guid: 524dda362bc637b499dbf343a47474c7, type: 2}
+  - {fileID: 11400000, guid: e1d64ea1b05041544a58d316daf36a79, type: 2}
+  - {fileID: 11400000, guid: 020bff64e527cf941bcda97e6f054b6a, type: 2}
+  - {fileID: 11400000, guid: 4078a121f13fe3c4fabae514c0d1f656, type: 2}
+  - {fileID: 11400000, guid: 7f5b496e55bc7844db10330aa47516f6, type: 2}
+  - {fileID: 11400000, guid: 64269fae97cf8bf429b82a4bbcbfee91, type: 2}
   raid:
     isRaid: 1
     crystal: {fileID: 11400000, guid: e5f429f724667d94a89c419480e76fdb, type: 2}

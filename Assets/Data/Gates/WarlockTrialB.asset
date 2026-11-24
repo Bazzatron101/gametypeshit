@@ -15,20 +15,48 @@ MonoBehaviour:
   id: warlock-trial-b
   displayName: Warlock's B-rank Trial
   rank: B
+  level: 0
   intel: '[Guild notice: the Warlock''s B-rank trial, for B-rank Warlocks: write me]'
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 363a93cf3196ee546aa74f442ef515e9, type: 2}
     encounter: {fileID: 11400000, guid: 184362ba9048922479adf821571f47da, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
     encounter: {fileID: 11400000, guid: 05e0f366676849f438fc9537f60d47a7, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  stairsRoom: -1
+  stairsOffset: {x: 0, y: 0, z: 0}
+  lowerFloors: []
   rooms: []
   soloRevives: 3
   checkpointRadius: 2
@@ -37,6 +65,71 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b50137990e8813f488c3942f6b2ac9f5, type: 2}
   gearPool:
   - {fileID: 11400000, guid: 0410de802ccb41842a6b72fea99c19aa, type: 2}
+  scrollPool:
+  - {fileID: 11400000, guid: bc7af307eb7f5bb47a517f2dcb259b34, type: 2}
+  - {fileID: 11400000, guid: 5dd025c483020fc45a961b217e3bdc3e, type: 2}
+  - {fileID: 11400000, guid: 0eac679ebb3b5af429f0f664dd4e5856, type: 2}
+  - {fileID: 11400000, guid: e3002d778487f9b42a10ba8d7013fc89, type: 2}
+  - {fileID: 11400000, guid: 8900f00b4bf477148a009fcd1b62fa3f, type: 2}
+  - {fileID: 11400000, guid: 0e8b295cea05db043bc944db50706ed1, type: 2}
+  - {fileID: 11400000, guid: ba7d1f839c0907945b943f2361c197d4, type: 2}
+  - {fileID: 11400000, guid: 9b785cc4acfa5114ba5b385a7ae194af, type: 2}
+  - {fileID: 11400000, guid: 2e7d7543d76c2c24385830e7eee7dfac, type: 2}
+  - {fileID: 11400000, guid: 2cba5cb0260475144b98f93bc7273797, type: 2}
+  - {fileID: 11400000, guid: b4f1f3e23be0fee4ba028a826ae73902, type: 2}
+  - {fileID: 11400000, guid: 6dbb61c2dab499840be98bfbfc254719, type: 2}
+  - {fileID: 11400000, guid: ced9b2022f3896b43afa5b05236b8579, type: 2}
+  - {fileID: 11400000, guid: 9f54d386a66ba90489a1302abeae2d1c, type: 2}
+  - {fileID: 11400000, guid: b12129bc8e4fce6409b3c085c2ee8ae0, type: 2}
+  - {fileID: 11400000, guid: d3940246a74a9734b9ba9da9a3dafe10, type: 2}
+  - {fileID: 11400000, guid: c6cbc3342f056a94298ad7538f54185b, type: 2}
+  - {fileID: 11400000, guid: 118a7fa854163624bbe84059f271ae2c, type: 2}
+  - {fileID: 11400000, guid: 29a334c12765ae14495ec92fcc30e66a, type: 2}
+  - {fileID: 11400000, guid: 9219bdf2aeaefa44e8376c880e308599, type: 2}
+  - {fileID: 11400000, guid: 927f90202e074d44a91fcd37ec3ab239, type: 2}
+  - {fileID: 11400000, guid: 70317b2e615184f4a9af0f27afbd62c8, type: 2}
+  - {fileID: 11400000, guid: 1ca3acd7c343d264d9377f5b50a6a956, type: 2}
+  - {fileID: 11400000, guid: 34acf74cddc2bec4bac50c406f27e5e0, type: 2}
+  - {fileID: 11400000, guid: 32c99a5a586c76744a15f9f920d282f0, type: 2}
+  - {fileID: 11400000, guid: bcf5561c7ac63b44fb92715f67c41ec3, type: 2}
+  - {fileID: 11400000, guid: 7bbe4da0182bb994fa1c35ad1f897065, type: 2}
+  - {fileID: 11400000, guid: ec8163f0c290bdb41b38734e2b3717de, type: 2}
+  - {fileID: 11400000, guid: 4c9dd5feed8d1d941ad73124f61d3432, type: 2}
+  - {fileID: 11400000, guid: 9ca3a0c4c6a341b43b95e4283244e3c6, type: 2}
+  - {fileID: 11400000, guid: 5a33df8f03b424d438d872931f329e6a, type: 2}
+  - {fileID: 11400000, guid: 704862029e5c1f148a02530bdc462941, type: 2}
+  - {fileID: 11400000, guid: 44ace5d9b67a18349b45edcc37f0d374, type: 2}
+  - {fileID: 11400000, guid: 532b0d9dc974c074289d11b44e0a3e33, type: 2}
+  - {fileID: 11400000, guid: 417edd4c70b41b74ca1fbeb35ec06f3b, type: 2}
+  - {fileID: 11400000, guid: 45d443e29021fc44097ecb6aa38ef370, type: 2}
+  - {fileID: 11400000, guid: 792609ec1ee210941a3f709d2b891aa6, type: 2}
+  - {fileID: 11400000, guid: ae5a349c0d9b0e24c9c6a015b279f010, type: 2}
+  - {fileID: 11400000, guid: 9de234ad1c9d1a44da6e09ba82bdbd76, type: 2}
+  - {fileID: 11400000, guid: f366c36d9260d6e4a935ee003095d3ed, type: 2}
+  - {fileID: 11400000, guid: e88afc3c8d52a3540897b3485285b498, type: 2}
+  - {fileID: 11400000, guid: 0eb223a97f9997241937bb24d93d32c9, type: 2}
+  - {fileID: 11400000, guid: 22625544db0f1a04789a1951efd5574b, type: 2}
+  - {fileID: 11400000, guid: 298de074a157dd04fa3e1df89cd68148, type: 2}
+  - {fileID: 11400000, guid: 5aaf4b4f3d3d6994fae8a309a3e82c50, type: 2}
+  - {fileID: 11400000, guid: c7ea840d28d21ac468d812b1e1f708f2, type: 2}
+  - {fileID: 11400000, guid: 2f38a71fa8f2ad945a5d81326209d928, type: 2}
+  - {fileID: 11400000, guid: 4b2344a217661064fa610fb0492801e4, type: 2}
+  - {fileID: 11400000, guid: 9a2ce90f7a5854c419b254db7d6d0a29, type: 2}
+  - {fileID: 11400000, guid: 3e52ce5dbe6efaf47b42a39ca216a454, type: 2}
+  - {fileID: 11400000, guid: 1de96439368c3234996d47b7fb6c6e1a, type: 2}
+  - {fileID: 11400000, guid: a3de033194fe96b4d9a9dc92b0720f2d, type: 2}
+  - {fileID: 11400000, guid: c592f871a0957d44da840dae4e58c5bf, type: 2}
+  - {fileID: 11400000, guid: 325c60aa36370924ba3123391227ce72, type: 2}
+  - {fileID: 11400000, guid: ee753ce4635d2fb419bc6f004b1f5cb8, type: 2}
+  - {fileID: 11400000, guid: 520adb4117f9bfb4592ef93c8ba160a0, type: 2}
+  - {fileID: 11400000, guid: 4a53f50d710f8e746ba0f607a4170a1b, type: 2}
+  - {fileID: 11400000, guid: 46d6bc9247eafa54289e38f4903c6c80, type: 2}
+  - {fileID: 11400000, guid: b04ef9bff4db23745856ca1cd0d18ba7, type: 2}
+  - {fileID: 11400000, guid: 82e404096879ac54b96ad970e690e534, type: 2}
+  - {fileID: 11400000, guid: 8b0633c2d088d4c44b623e48ad41e6df, type: 2}
+  - {fileID: 11400000, guid: 34bfb9ffb73ce15469a3ec2854623891, type: 2}
+  - {fileID: 11400000, guid: 833688f977dd60a48ab40bafd068406e, type: 2}
+  - {fileID: 11400000, guid: 2d6ec75870f912d49bd05467c571a706, type: 2}
   raid:
     isRaid: 0
     crystal: {fileID: 0}
@@ -50,6 +143,10 @@ MonoBehaviour:
     shelterRadius: 0
     shelterDamagePercent: 0
     shelterPlaces: []
+  carriesRankUpQuest: 0
+  questBossHealthPercent: 100
+  questBossDamagePercent: 100
+  questBossEnrageAtPercent: 0
   elites: []
   eliteChancePercent: 0
   maxElites: 1

@@ -171,7 +171,7 @@ namespace HunterSystem.Game
                     GUILayout.Label("      Rewards:", _intel);
                     foreach (var item in world.GateRewardList(gate.Id))
                     {
-                        var rarity = item is HunterSystem.Simulation.GearDefinition g ? g.Rarity.ToString() : "Modifier";
+                        var rarity = item is HunterSystem.Simulation.GearDefinition g ? g.Rarity.ToString() : item is HunterSystem.Simulation.ScrollDefinition sc ? "Scroll, " + sc.Rarity : "Modifier";
                         GUILayout.Label($"         {item.Name}  ({rarity}){(world.OwnsLoot(me.Value, item) ? "  - owned" : "")}", _intel);
                     }
                 }

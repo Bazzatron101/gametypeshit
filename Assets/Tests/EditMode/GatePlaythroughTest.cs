@@ -79,7 +79,7 @@ namespace HunterSystem.Tests
             Assert.That(world.Gate.HasBoss, Is.True);
             Assert.That(events.OfType<BossAttackStarted>(), Is.Not.Empty, "the boss attacked");
             Assert.That(events.OfType<BossEnraged>().Count(), Is.EqualTo(1), "and enraged once");
-            var rewards = events.OfType<GateRewardGranted>().ToList();
+            var rewards = events.OfType<GateRewardGranted>().Where(r => !(r.Reward is ScrollDefinition)).ToList(); // a scroll is a chance on top (ticket 114)
             Assert.That(rewards.Select(r => r.Player), Is.EquivalentTo(world.PlayerIds), "every player was rewarded");
             foreach (var reward in rewards)
             {

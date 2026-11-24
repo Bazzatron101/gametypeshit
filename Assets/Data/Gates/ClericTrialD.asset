@@ -15,20 +15,48 @@ MonoBehaviour:
   id: cleric-trial-d
   displayName: Cleric's D-rank Trial
   rank: D
+  level: 0
   intel: '[Guild notice: the Cleric''s D-rank trial, for D-rank Clerics: write me]'
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
     encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
     encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
   - room: {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
     encounter: {fileID: 11400000, guid: 05e0f366676849f438fc9537f60d47a7, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  stairsRoom: -1
+  stairsOffset: {x: 0, y: 0, z: 0}
+  lowerFloors: []
   rooms: []
   soloRevives: 3
   checkpointRadius: 2
@@ -37,6 +65,24 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b50137990e8813f488c3942f6b2ac9f5, type: 2}
   gearPool:
   - {fileID: 11400000, guid: 2f71c53e13c60054f8f1bfcdf9da4838, type: 2}
+  scrollPool:
+  - {fileID: 11400000, guid: 48414281f50e3214d85dc8099d444bf1, type: 2}
+  - {fileID: 11400000, guid: 0316c482da050044c919ce5ff90fdc6d, type: 2}
+  - {fileID: 11400000, guid: ef93c26b85598a64d99e69f8daa17b62, type: 2}
+  - {fileID: 11400000, guid: c9bdb18596d11f049ac2068daa5697ef, type: 2}
+  - {fileID: 11400000, guid: 9066c9b008f905b4d8495644bf226853, type: 2}
+  - {fileID: 11400000, guid: 9305c4d6f354c324cbeef2f9b7283881, type: 2}
+  - {fileID: 11400000, guid: 20a9fd630f95f094dbbd767890307bc8, type: 2}
+  - {fileID: 11400000, guid: f0c666c81f73df248af756713b5aec27, type: 2}
+  - {fileID: 11400000, guid: f278e29defb99d3409e85832e162bbe5, type: 2}
+  - {fileID: 11400000, guid: cdaa160b4540404478e694768163c9a6, type: 2}
+  - {fileID: 11400000, guid: 13f340bb44b7a944c942ce9baac10c7a, type: 2}
+  - {fileID: 11400000, guid: 524dda362bc637b499dbf343a47474c7, type: 2}
+  - {fileID: 11400000, guid: e1d64ea1b05041544a58d316daf36a79, type: 2}
+  - {fileID: 11400000, guid: 020bff64e527cf941bcda97e6f054b6a, type: 2}
+  - {fileID: 11400000, guid: 4078a121f13fe3c4fabae514c0d1f656, type: 2}
+  - {fileID: 11400000, guid: 7f5b496e55bc7844db10330aa47516f6, type: 2}
+  - {fileID: 11400000, guid: 64269fae97cf8bf429b82a4bbcbfee91, type: 2}
   raid:
     isRaid: 0
     crystal: {fileID: 0}
@@ -50,6 +96,10 @@ MonoBehaviour:
     shelterRadius: 0
     shelterDamagePercent: 0
     shelterPlaces: []
+  carriesRankUpQuest: 0
+  questBossHealthPercent: 100
+  questBossDamagePercent: 100
+  questBossEnrageAtPercent: 0
   elites: []
   eliteChancePercent: 0
   maxElites: 1

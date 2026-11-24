@@ -105,6 +105,7 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Co-op: seconds after the whole party is down before everyone returns at the latest checkpoint")] private float wipeDelaySeconds = 3f;
         [SerializeField, Tooltip("The clear reward: each player draws one they do not have yet")] private ModifierDefinitionAsset[] rewardPool = new ModifierDefinitionAsset[0];
         [SerializeField, Tooltip("Gear in the same reward pool (ticket 23). Each piece must also be in the game content's gear list.")] private GearDefinitionAsset[] gearPool = new GearDefinitionAsset[0];
+        [SerializeField, Tooltip("Scrolls this gate can drop (ticket 114), a fixed list. Each must also be in the game content's scrolls")] private ScrollDefinitionAsset[] scrollPool = new ScrollDefinitionAsset[0];
         [SerializeField, Tooltip("Leave off for a normal gate")] private RaidSettings raid;
 
         [Header("Rank-up quest (ticket 109)")]
@@ -123,6 +124,10 @@ namespace HunterSystem.Game
         public string Id => id;
         public string DisplayName => displayName;
         public string Rank => rank;
+        public IReadOnlyList<ScrollDefinitionAsset> ScrollPool => scrollPool;
+
+        /// <summary>For editor tooling (ticket 114): sets the gate's scroll list.</summary>
+        public void SetScrollPool(ScrollDefinitionAsset[] assets) => scrollPool = assets ?? new ScrollDefinitionAsset[0];
         public int Level => level;
 
         /// <summary>For editor tooling (ticket 116).</summary>
@@ -164,7 +169,7 @@ namespace HunterSystem.Game
         /// <param name="gear">Gear already made for this config, so the pool and the gear list share definitions.</param>
         /// <param name="eliteDefinitions">The content's elites (ticket 68), so the gate names the same ones as the elite list.</param>
         public GateDefinition ToDefinition(Dictionary<ScriptableObject, EnemyDefinition> enemies, Dictionary<GearDefinitionAsset, GearDefinition> gear = null,
-            Dictionary<EliteDefinitionAsset, EliteDefinition> eliteDefinitions = null)
+            Dictionary<EliteDefinitionAsset, EliteDefinition> eliteDefinitions = null, Dictionary<ScrollDefinitionAsset, ScrollDefinition> scrolls = null)
         {
             var gate = new GateDefinition
             {
@@ -198,6 +203,11 @@ namespace HunterSystem.Game
             {
                 if (piece == null) { Debug.LogWarning($"{name}: an empty entry in the gear pool was skipped.", this); continue; }
                 gate.RewardPool.Add(piece.ToDefinition(gear));
+            }
+            foreach (var scroll in scrollPool ?? new ScrollDefinitionAsset[0])
+            {
+                if (scroll == null) { Debug.LogWarning($"{name}: an empty entry in the scroll pool was skipped.", this); continue; }
+                gate.RewardPool.Add(scroll.ToDefinition(scrolls));
             }
             if (raid.isRaid) gate.Raid = RaidDefinition(enemies);
             return gate;
