@@ -8,8 +8,8 @@ using UnityEngine;
 namespace HunterSystem.Editor
 {
     /// <summary>
-    /// The whole continent's terrain recipe (tickets 39 and 45), from the elevation and water maps in
-    /// docs/maps (made by scripts/make-overworld-heights.py). Copies the maps into the project with the
+    /// The whole continent's terrain recipe (tickets 39, 45 and 122), from the elevation and water maps in
+    /// docs/maps (made from Sicily's real data by scripts/make-sicily-maps.py). Copies the maps into the project with the
     /// import settings the pipeline needs (readable, linear, uncompressed, 16-bit heights), labels them
     /// "AI" (placeholders to replace), and makes or refreshes Assets/Data/Overworld/ContinentSource.asset.
     /// Generating and baking the full map is ticket 45.
@@ -22,13 +22,31 @@ namespace HunterSystem.Editor
         public const string SourcePath = "Assets/Data/Overworld/ContinentSource.asset";
         public const string AiLabel = "AI";
 
-        /// <summary>Metres for the heights map's white (scripts/make-overworld-heights.py SCALE).</summary>
-        public const float HeightScale = 250f;
+        /// <summary>
+        /// Metres for the heights map's white (scripts/make-sicily-maps.py HEIGHT_SCALE). Real heights are scaled 1:15 and
+        /// stretched by <see cref="HeightStretch"/>, so Etna's 3,357 m is about 895 m.
+        /// </summary>
+        public const float HeightScale = 900f;
 
-        /// <summary>The drawn map's size: 10.5 km east to west; 909 × 673 drawing, so about 7.77 km north to south.</summary>
+        /// <summary>How much the 1:15 heights are stretched (ADR 0028, ticket 122); the script's HEIGHT_STRETCH.</summary>
+        public const float HeightStretch = 4f;
+
+        /// <summary>The map's size (ticket 122): Sicily with the Egadi and Aeolian islands at 1:15, 21 km east to west and 16 km north to south.</summary>
         public const float TileSize = 250f;
-        public const int TilesX = 42;   // 10.5 km
-        public const int TilesZ = 31;   // 7.75 km
+        public const int TilesX = 84;   // 21 km
+        public const int TilesZ = 64;   // 16 km
+
+        /// <summary>Where the map's centre (the world's origin) is on Earth, and the scale (scripts/make-sicily-maps.py).</summary>
+        public const double CentreLon = 13.95, CentreLat = 37.75, RealMetresPerGameMetre = 15.0;
+        private const double MetresPerDegreeLat = 111100.0, MetresPerDegreeLonAtEquator = 111320.0;
+
+        /// <summary>The world position (x east, z north, metres from the origin) of a place on Earth. The same formula as the maps script.</summary>
+        public static Vector2 GeoToWorld(double latitude, double longitude)
+        {
+            var y = (latitude - CentreLat) * MetresPerDegreeLat;
+            var x = (longitude - CentreLon) * MetresPerDegreeLonAtEquator * System.Math.Cos(latitude * System.Math.PI / 180.0);
+            return new Vector2((float)(x / RealMetresPerGameMetre), (float)(y / RealMetresPerGameMetre));
+        }
 
         [MenuItem("Hunter System/Overworld/Set Up Continent Recipe")]
         public static void SetUpFromMenu()
@@ -58,7 +76,7 @@ namespace HunterSystem.Editor
             source.tilesZ = TilesZ;
             source.origin = new Vector2(-TilesX * TileSize / 2f, -TilesZ * TileSize / 2f); // the map's centre at the origin (ADR 0015)
             source.heightmapResolution = 257;
-            source.maxHeight = 260f;
+            source.maxHeight = HeightScale + 20f;
             source.heights.baseHeight = 0f;
             source.heights.noiseAmplitude = 1f; // the painted map already has its hills; a little extra texture only
             source.heights.noiseScale = 40f;

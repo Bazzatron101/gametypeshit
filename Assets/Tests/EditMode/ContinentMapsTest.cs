@@ -11,7 +11,7 @@ namespace HunterSystem.Tests
     /// <summary>
     /// The continent's painted maps (ticket 39): rivers and lakes from a painted water map are water even
     /// above sea level, a road over a river is a crossing, they are drawn as water, and the continent
-    /// recipe reads the elevation and water maps made from the reference drawing.
+    /// recipe reads the elevation and water maps made from Sicily's real data (ticket 122).
     /// </summary>
     public class ContinentMapsTest
     {
@@ -87,20 +87,22 @@ namespace HunterSystem.Tests
             Assert.That(AssetDatabase.GetLabels(heights), Has.Member(ContinentSetup.AiLabel), "a placeholder to replace");
             Assert.That(AssetDatabase.GetLabels(source.heights.paintedWater), Has.Member(ContinentSetup.AiLabel));
             Assert.That(source.maxHeight, Is.GreaterThanOrEqualTo(ContinentSetup.HeightScale));
-            Assert.That(source.AreaSize.x, Is.EqualTo(10500f));
+            Assert.That(source.AreaSize.x, Is.EqualTo(21000f));
+            Assert.That(source.AreaSize.y, Is.EqualTo(16000f));
 
-            // Points from the drawing (909 × 673), in world metres with the map's centre at the origin.
-            Vector2 World(float px, float py) => new Vector2(
-                source.origin.x + px / 909f * source.AreaSize.x, source.origin.y + (1f - py / 673f) * source.AreaSize.y);
+            // Real places of Sicily (ticket 122), through the same projection the maps script used.
             float Height(Vector2 p) => source.heights.Sample(p.x, p.y, source.origin, source.AreaSize);
-            bool Water(Vector2 p) => source.heights.IsPaintedWater(p.x, p.y, source.origin, source.AreaSize);
+            Vector2 At(double lat, double lon) => ContinentSetup.GeoToWorld(lat, lon);
 
-            Assert.That(Height(World(546f, 360f)), Is.GreaterThan(150f), "the snowy mountains are high");
-            Assert.That(Height(World(10f, 10f)), Is.LessThan(source.rules.seaLevel), "the far corner is sea");
-            Assert.That(Height(World(600f, 260f)), Is.InRange(source.rules.seaLevel, 120f), "the plains are land, below the peaks");
-            Assert.That(Water(World(690f, 300f)), Is.True, "the Steppe lake");
-            Assert.That(Water(World(790f, 300f)), Is.True, "the Ember river");
-            Assert.That(Water(World(600f, 260f)), Is.False, "the plains are dry");
+            Assert.That(Height(At(37.751, 14.994)), Is.GreaterThan(600f), "Etna's summit is high land (about 895 m)");
+            Assert.That(Height(At(37.751, 14.994)), Is.LessThanOrEqualTo(ContinentSetup.HeightScale));
+            Assert.That(Height(At(38.116, 13.361)), Is.InRange(source.rules.seaLevel, 200f), "Palermo is low land");
+            Assert.That(Height(At(38.1305, 13.3705)), Is.LessThan(source.rules.seaLevel), "Palermo's harbour is sea");
+            Assert.That(Height(At(37.30, 13.58)), Is.GreaterThan(source.rules.seaLevel), "Agrigento is land");
+            Assert.That(Height(At(36.9, 13.0)), Is.LessThan(source.rules.seaLevel), "the sea off the south-west coast");
+            Assert.That(Height(At(37.93, 12.33)), Is.GreaterThan(source.rules.seaLevel), "Favignana, of the Egadi, is land");
+            Assert.That(Height(At(38.795, 15.213)), Is.GreaterThan(source.rules.seaLevel), "Stromboli, of the Aeolian islands, is land");
+            Assert.That(Height(source.origin + new Vector2(50f, 50f)), Is.LessThan(source.rules.seaLevel), "the far corner is sea");
         }
     }
 }

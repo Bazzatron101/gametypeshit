@@ -41,3 +41,6 @@ crashlytics-build.properties
 # Hunter System > Overworld > Rebuild Continent Scene
 /Assets/StreamingAssets/Overworld/Continent/
 /Assets/StreamingAssets/Overworld/Continent.meta
+
+# Downloaded map source data (ticket 122): never committed
+/Data/Source/

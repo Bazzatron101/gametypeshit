@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** needs-info (rivers and lakes: every public Overpass server refused or timed out; say whether to download the Geofabrik Sicily extract instead, or fetch the three JSON files by hand)
 
 ## Decided
 
@@ -19,13 +19,15 @@
 
 ## To build
 
-- [ ] A script `scripts/make-sicily-maps.py` that downloads (or reads already-downloaded) source files, reprojects to a flat metre grid centred on the box, and writes the 16-bit heights PNG and the water PNG the pipeline reads today
-- [ ] It records the source files, dates and versions in `docs/maps/sicily-sources.md`
-- [ ] Outputs replace `overworld-heights-ai.png` and `overworld-water-ai.png` (labelled "AI" in Unity, per the art rule)
-- [ ] `ContinentSetup.cs`: the new map size (about 21 × 16 km) and `HeightScale` for the ×4 stretch
-- [ ] A credits text `docs/maps/CREDITS.md` with the two attributions, and the same lines in the game's credits (if there is no credits screen yet, add them to the build's `HOW TO PLAY.txt`)
-- [ ] A low-detail preview `docs/maps/sicily-preview.png` (land, water, a 1 km grid, real place names for the 20 largest towns) for tickets 123 and 124
-- [ ] `ContinentMapsTest` updated to the new size; a test that a few known points read as land or sea (Etna's summit high land, Palermo's harbour sea)
+- [x] (heights and coast only, see the comment) A script `scripts/make-sicily-maps.py` that downloads (or reads already-downloaded) source files, reprojects to a flat metre grid centred on the box, and writes the 16-bit heights PNG and the water PNG the pipeline reads today
+- [x] It records the source files, dates and versions in `docs/maps/sicily-sources.md`
+- [x] Outputs replace `overworld-heights-ai.png` and `overworld-water-ai.png` (labelled "AI" in Unity, per the art rule)
+- [x] `ContinentSetup.cs`: the new map size (about 21 × 16 km) and `HeightScale` for the ×4 stretch
+- [x] A credits text `docs/maps/CREDITS.md` with the two attributions, and the same lines in the game's credits (if there is no credits screen yet, add them to the build's `HOW TO PLAY.txt`)
+- [x] A low-detail preview `docs/maps/sicily-preview.png` (land, water, a 1 km grid, real place names for the 20 largest towns) for tickets 123 and 124
+- [x] `ContinentMapsTest` updated to the new size; a test that a few known points read as land or sea (Etna's summit high land, Palermo's harbour sea)
+
+- [ ] Rivers (`waterway=river`) and lakes (`natural=water`) from OpenStreetMap on the water map: not done, see the comment
 
 ## Where to work
 
@@ -40,3 +42,17 @@ Downloading needs network access. If the script can't download, have it print th
 ## Out of scope
 
 - Baking the tiles (ticket 126). Placing regions, towns and gates (123, 124).
+
+## Comments
+
+**2026-11-25** (Claude)
+
+*Built.* `scripts/make-sicily-maps.py` downloaded the 12 Copernicus GLO-30 tiles (two of them, N36 E013 and one more, do not exist: open sea; about 50 MB in `Data/Source/dem/`, now git-ignored) and made the maps at 5 m a pixel, 4200 x 3200, north up:
+- `docs/maps/overworld-heights-ai.png` (16 bit, 900 m for white) and `overworld-water-ai.png`, copied by `ContinentSetup` into `Assets/Art/Maps` (labelled AI as before). Real heights x 4/15, land at least 5 m, sea level 4 m, shallows 15 m wide at 2.5 m along every coast, then the floor falls to 0. Etna comes out at 882 m (the smoothed model's 3,309 m).
+- `ContinentSetup`: 84 x 64 tiles of 250 m (21 x 16 km), `HeightScale` 900, `HeightStretch` 4, `maxHeight` 920, and `GeoToWorld(lat, lon)`, the same projection as the script (a flat metre grid, true along each row, centre lon 13.95, lat 37.75).
+- `docs/maps/sicily-preview.png` (land, a 1 km grid, 24 real place names: the 20 largest towns plus Etna, Favignana, Lipari and Stromboli), `docs/maps/sicily-sources.md`, `docs/maps/CREDITS.md`, and the same credits in the build's `HOW TO PLAY.txt` (the `Builds` folder is not in Git).
+- `ContinentMapsTest` reads the new size and checks Etna (high land), Palermo (low land) and its harbour (sea), Agrigento (land), the sea off the south-west, Favignana and Stromboli (land) and the far corner (sea). It passes.
+
+*Not done: rivers and lakes.* The public Overpass servers (overpass-api.de, kumi, private.coffee, mail.ru, openstreetmap.fr) refused or timed out from here, so nothing was fetched from OpenStreetMap. The coast comes from the elevation model instead (land where the model is above the sea, specks under about a hectare dropped), and the water map is empty. The script still has the OpenStreetMap path (coast, rivers, lakes, fetched in 12 pieces), untried; run it with no `--dem-only` once `Data/Source/osm/{coast,rivers,lakes}.json` exist. Two ways to get them: fetch the three queries from the error text by hand at overpass-turbo.eu, or allow me to download the Geofabrik Sicily extract (roughly 100 MB, a different source from the one you approved) and read it with a PBF reader.
+
+*Left failing for 123, 124 and 126.* Sites in `ContinentLayout` still sit where the drawn map put them, so these existing tests fail on the new map: `ContinentCrossingTest` (towns and gate spots on land: 22 are in the sea; the crossing is now 100 minutes, not 40, as the new map is three times the land), `SettlementTradeTest` (two: Peninsula castle's forest share and Southport's mine) and `SpreadOutStressTest` (1.56 ms against 1 ms, the known speed flake, here on the bigger map). Ticket 126 moves the sites onto land and rebakes.
