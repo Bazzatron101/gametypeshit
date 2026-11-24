@@ -286,6 +286,8 @@ MonoBehaviour:
     footprint: {x: 12, y: 9}
     role: hall
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: inn
     mesh: {fileID: 4300000, guid: 9e9c858846d99384483df015a150af3b, type: 2}
     materials:
@@ -296,6 +298,8 @@ MonoBehaviour:
     footprint: {x: 9, y: 7}
     role: inn
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: shop
     mesh: {fileID: 4300000, guid: 4e8962e65ce385742b174bcc06b2acf3, type: 2}
     materials:
@@ -306,6 +310,8 @@ MonoBehaviour:
     footprint: {x: 6, y: 6}
     role: shop
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: house
     mesh: {fileID: 4300000, guid: 169df3db67ce18a4588f4c96237051d4, type: 2}
     materials:
@@ -316,6 +322,8 @@ MonoBehaviour:
     footprint: {x: 6, y: 5}
     role: house
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: cottage
     mesh: {fileID: 4300000, guid: e78d602c95820ee41ab83cc40d0e867a, type: 2}
     materials:
@@ -326,6 +334,8 @@ MonoBehaviour:
     footprint: {x: 5, y: 4.5}
     role: house
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: long-house
     mesh: {fileID: 4300000, guid: 60b1a0392c91b7c4899a88ed4a903d64, type: 2}
     materials:
@@ -336,6 +346,8 @@ MonoBehaviour:
     footprint: {x: 8, y: 5}
     role: house
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: well
     mesh: {fileID: 4300000, guid: c693e0d9894b8ad4a94f76814a5b25db, type: 2}
     materials:
@@ -345,6 +357,8 @@ MonoBehaviour:
     footprint: {x: 2.4, y: 2.4}
     role: well
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: tower
     mesh: {fileID: 4300000, guid: 154fed454c4bc4649b829b1c09056ba5, type: 2}
     materials:
@@ -353,6 +367,8 @@ MonoBehaviour:
     footprint: {x: 5.5, y: 5.5}
     role: tower
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: keep
     mesh: {fileID: 4300000, guid: 8a8f1cce158c90b4fa2ded0e7d56fa95, type: 2}
     materials:
@@ -363,6 +379,8 @@ MonoBehaviour:
     footprint: {x: 11, y: 11}
     role: keep
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: two-storey-house
     mesh: {fileID: 4300000, guid: a6e91463f3b210c4c8d7767974c93f0c, type: 2}
     materials:
@@ -373,6 +391,8 @@ MonoBehaviour:
     footprint: {x: 6, y: 6}
     role: house
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: small-cottage
     mesh: {fileID: 4300000, guid: 81ed250e26233dc42a472f074f01aea0, type: 2}
     materials:
@@ -383,6 +403,8 @@ MonoBehaviour:
     footprint: {x: 4.5, y: 4}
     role: house
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: smithy
     mesh: {fileID: 4300000, guid: 993ead5e132c7e54cbf6c870e4df6988, type: 2}
     materials:
@@ -393,6 +415,8 @@ MonoBehaviour:
     footprint: {x: 7, y: 6}
     role: smithy
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: chapel
     mesh: {fileID: 4300000, guid: 0b8252c14b17e3140a560c803186f2ec, type: 2}
     materials:
@@ -403,6 +427,8 @@ MonoBehaviour:
     footprint: {x: 6, y: 11}
     role: chapel
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: stables
     mesh: {fileID: 4300000, guid: bbf3f5d279d469f40b91e3a57b78231a, type: 2}
     materials:
@@ -413,6 +439,8 @@ MonoBehaviour:
     footprint: {x: 11, y: 5}
     role: stables
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: barn
     mesh: {fileID: 4300000, guid: d56dac31b49289545bdb0a655b5d2bb2, type: 2}
     materials:
@@ -423,6 +451,8 @@ MonoBehaviour:
     footprint: {x: 9, y: 7}
     role: barn
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: warehouse
     mesh: {fileID: 4300000, guid: f7963b32c684f0f43a3e2d3c688da491, type: 2}
     materials:
@@ -433,6 +463,8 @@ MonoBehaviour:
     footprint: {x: 10, y: 8}
     role: warehouse
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: workshop
     mesh: {fileID: 4300000, guid: 9e6dec63e1f564b4d96fd123c945c8b0, type: 2}
     materials:
@@ -443,6 +475,8 @@ MonoBehaviour:
     footprint: {x: 7, y: 5}
     role: workshop
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: market-hall
     mesh: {fileID: 4300000, guid: 63e630608ee40d74d900c2210ff0f5ac, type: 2}
     materials:
@@ -453,6 +487,8 @@ MonoBehaviour:
     footprint: {x: 9, y: 7}
     role: market
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: sawmill
     mesh: {fileID: 4300000, guid: fb2cde2d5cba33b4faa91666ae255a9d, type: 2}
     materials:
@@ -463,6 +499,8 @@ MonoBehaviour:
     footprint: {x: 10, y: 7}
     role: sawmill
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: woodyard
     mesh: {fileID: 4300000, guid: 29096ebb8990f5b48b469dcb1d6c44ef, type: 2}
     materials:
@@ -472,6 +510,8 @@ MonoBehaviour:
     footprint: {x: 9, y: 7}
     role: woodyard
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: log-pile
     mesh: {fileID: 4300000, guid: ad5f6801793ff344e9a7960a1d9bc09c, type: 2}
     materials:
@@ -480,6 +520,8 @@ MonoBehaviour:
     footprint: {x: 4.5, y: 2.6}
     role: log-pile
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: stump
     mesh: {fileID: 4300000, guid: 94da557aa701639489c5fd355c840411, type: 2}
     materials:
@@ -488,6 +530,8 @@ MonoBehaviour:
     footprint: {x: 0.9, y: 0.9}
     role: stump
     walkable: 1
+    instanced: 0
+    drawDistance: 220
   - id: mine
     mesh: {fileID: 4300000, guid: fb017b7a46e7f9442809212e04e24679, type: 2}
     materials:
@@ -497,6 +541,8 @@ MonoBehaviour:
     footprint: {x: 7, y: 5}
     role: mine
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: spoil-heap
     mesh: {fileID: 4300000, guid: 4d7a8d430aea04f4f9a37db5797289e0, type: 2}
     materials:
@@ -505,6 +551,8 @@ MonoBehaviour:
     footprint: {x: 5, y: 5}
     role: spoil
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: cart-track
     mesh: {fileID: 4300000, guid: 01411d077e12eba4eb703bc350d3d542, type: 2}
     materials:
@@ -513,6 +561,8 @@ MonoBehaviour:
     footprint: {x: 1.6, y: 4}
     role: track
     walkable: 1
+    instanced: 0
+    drawDistance: 220
   - id: ore-cart
     mesh: {fileID: 4300000, guid: d5d21ff92e56c214e9765ca1b4ca1d8a, type: 2}
     materials:
@@ -522,6 +572,8 @@ MonoBehaviour:
     footprint: {x: 1.4, y: 2}
     role: ore-cart
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: smelter
     mesh: {fileID: 4300000, guid: ac62fd64444afd947b9def5235c9a87a, type: 2}
     materials:
@@ -532,6 +584,8 @@ MonoBehaviour:
     footprint: {x: 7, y: 6}
     role: smelter
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: net-shed
     mesh: {fileID: 4300000, guid: 001ca7bb2825dbf44b2e36520cc7cec7, type: 2}
     materials:
@@ -542,6 +596,8 @@ MonoBehaviour:
     footprint: {x: 6, y: 4.5}
     role: net-shed
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: fish-racks
     mesh: {fileID: 4300000, guid: 7f8374ff556ad824d9f2ec1427d9ece4, type: 2}
     materials:
@@ -550,6 +606,8 @@ MonoBehaviour:
     footprint: {x: 5, y: 2}
     role: fish-racks
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: boat
     mesh: {fileID: 4300000, guid: 3de6caa19668ad740bf27c579be34519, type: 2}
     materials:
@@ -559,6 +617,8 @@ MonoBehaviour:
     footprint: {x: 2.2, y: 5}
     role: boat
     walkable: 0
+    instanced: 0
+    drawDistance: 220
   - id: granary
     mesh: {fileID: 4300000, guid: 9a7607f510431ca469b179dd3ceff1f8, type: 2}
     materials:
@@ -569,6 +629,99 @@ MonoBehaviour:
     footprint: {x: 6, y: 6}
     role: granary
     walkable: 0
+    instanced: 0
+    drawDistance: 220
+  - id: lamp-post
+    mesh: {fileID: 4300000, guid: 108bf191720a55b4ead560b0f184b5e9, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    - {fileID: 2100000, guid: c63364677ee44f644a8fe73b097d73ff, type: 2}
+    footprint: {x: 0.5, y: 0.5}
+    role: lamp
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: market-stall
+    mesh: {fileID: 4300000, guid: 01dee5e724017da4d9513267c6b92272, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
+    - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
+    footprint: {x: 3.2, y: 2.2}
+    role: stall
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: cart
+    mesh: {fileID: 4300000, guid: 757464a7f03e24f40b364ea3be63795d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    footprint: {x: 1.8, y: 2.8}
+    role: cart
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: crate
+    mesh: {fileID: 4300000, guid: 3245491e45ab54f4f9aab439a5c8787a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 315251477419dd143a2da2239fbeff7f, type: 2}
+    footprint: {x: 0.9, y: 0.9}
+    role: crate
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: barrel
+    mesh: {fileID: 4300000, guid: e7f79a14472b83048b4f302432a62215, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    footprint: {x: 0.85, y: 0.85}
+    role: barrel
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: sign
+    mesh: {fileID: 4300000, guid: afaaed1f7082998489b0d13fe136d77d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
+    footprint: {x: 1, y: 0.4}
+    role: sign
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: bench
+    mesh: {fileID: 4300000, guid: 512acdb56f9e20e42ab4068f03f21870, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    footprint: {x: 1.7, y: 0.6}
+    role: bench
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: washing-line
+    mesh: {fileID: 4300000, guid: fa22612c052cd9845b3a3ed112281e6d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    - {fileID: 2100000, guid: a936947593042804c8e4cf93ada3846f, type: 2}
+    footprint: {x: 3, y: 0.4}
+    role: washing-line
+    walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: fence
+    mesh: {fileID: 4300000, guid: 453151a6098f388439bff1373b778cf7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    footprint: {x: 3, y: 1.2}
+    role: fence
+    walkable: 0
+    instanced: 1
+    drawDistance: 220
   regionLooks:
   - region: greenmarch
     swaps: []

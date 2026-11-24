@@ -94,6 +94,96 @@ namespace HunterSystem.Game
             }
         }
 
+        // --- Town props (ticket 87): instanced, by kind and region, in 64 m chunks drawn only near the camera -------
+
+        private const float ChunkSize = 64f;
+
+        private sealed class PropChunk
+        {
+            public Vector3 Centre;
+            public readonly List<Matrix4x4> Building = new List<Matrix4x4>();
+            public Matrix4x4[] Matrices;
+        }
+
+        private sealed class PropGroup
+        {
+            public Mesh Mesh;
+            public RenderParams[] Params;
+            public float DrawDistance;
+            public readonly Dictionary<long, PropChunk> Chunks = new Dictionary<long, PropChunk>();
+        }
+
+        private readonly Dictionary<string, PropGroup> _townProps = new Dictionary<string, PropGroup>();
+
+        /// <summary>How many town props (lamps, fences, crates…) are set up for instanced drawing.</summary>
+        public int TownPropCount
+        {
+            get
+            {
+                var n = 0;
+                foreach (var g in _townProps.Values) foreach (var c in g.Chunks.Values) n += c.Matrices != null ? c.Matrices.Length : 0;
+                return n;
+            }
+        }
+
+        /// <summary>Takes the overworld's small props (kinds marked instanced) for instanced drawing.</summary>
+        public void AddTownProps(EnvironmentAsset environment, OverworldAsset overworld)
+        {
+            if (environment == null || overworld == null) return;
+            foreach (var b in overworld.Buildings)
+            {
+                var kind = b != null ? environment.Building(b.kindId) : null;
+                if (kind == null || !kind.instanced || kind.mesh == null) continue;
+                var key = kind.id + "|" + b.region;
+                if (!_townProps.TryGetValue(key, out var group))
+                {
+                    var materials = environment.MaterialsFor(kind, b.region);
+                    var count = Mathf.Min(kind.mesh.subMeshCount, materials.Length);
+                    group = new PropGroup { Mesh = kind.mesh, Params = new RenderParams[count], DrawDistance = kind.drawDistance };
+                    for (var i = 0; i < count; i++)
+                    {
+                        if (materials[i] == null || !materials[i].enableInstancing)
+                        {
+                            Debug.LogWarning($"Town prop '{kind.id}': material {i} is missing or not set for GPU instancing, so it is not drawn.");
+                            group.Params = new RenderParams[0];
+                            break;
+                        }
+                        group.Params[i] = new RenderParams(materials[i]) { shadowCastingMode = ShadowCastingMode.On, receiveShadows = true };
+                    }
+                    _townProps[key] = group;
+                }
+                var cx = Mathf.FloorToInt(b.position.x / ChunkSize);
+                var cz = Mathf.FloorToInt(b.position.z / ChunkSize);
+                var chunkKey = ((long)cx << 32) ^ (uint)cz;
+                if (!group.Chunks.TryGetValue(chunkKey, out var chunk))
+                    group.Chunks[chunkKey] = chunk = new PropChunk { Centre = new Vector3((cx + 0.5f) * ChunkSize, 0f, (cz + 0.5f) * ChunkSize) };
+                chunk.Building.Add(Matrix4x4.TRS(b.position, Quaternion.Euler(0f, b.yaw, 0f), Vector3.one));
+            }
+            foreach (var group in _townProps.Values)
+                foreach (var chunk in group.Chunks.Values)
+                {
+                    chunk.Matrices = chunk.Building.ToArray();
+                    chunk.Building.Clear();
+                }
+        }
+
+        /// <summary>Draws this frame's town props near <paramref name="eye"/>.</summary>
+        public void DrawTownProps(Vector3 eye)
+        {
+            var halfDiagonal = ChunkSize * 0.7072f;
+            foreach (var group in _townProps.Values)
+            {
+                if (group.Params.Length == 0) continue;
+                foreach (var chunk in group.Chunks.Values)
+                {
+                    if (Vector2.Distance(new Vector2(eye.x, eye.z), new Vector2(chunk.Centre.x, chunk.Centre.z)) - halfDiagonal > group.DrawDistance) continue;
+                    for (var sub = 0; sub < group.Params.Length; sub++)
+                        for (var start = 0; start < chunk.Matrices.Length; start += MaxPerCall)
+                            Graphics.RenderMeshInstanced(group.Params[sub], group.Mesh, sub, chunk.Matrices, Mathf.Min(MaxPerCall, chunk.Matrices.Length - start), start);
+                }
+            }
+        }
+
         /// <summary>Puts every building in the overworld into the scene under <paramref name="parent"/>, standing on the ground.</summary>
         public static int PlaceBuildings(EnvironmentAsset environment, OverworldAsset overworld, Transform parent)
         {
@@ -104,7 +194,7 @@ namespace HunterSystem.Game
             foreach (var b in overworld.Buildings)
             {
                 var kind = b != null ? environment.Building(b.kindId) : null;
-                if (kind?.mesh == null) continue;
+                if (kind?.mesh == null || kind.instanced) continue; // small props are drawn instanced (ticket 87)
                 var go = new GameObject(kind.id);
                 go.transform.SetParent(root.transform, false);
                 go.transform.SetPositionAndRotation(b.position, Quaternion.Euler(0f, b.yaw, 0f));

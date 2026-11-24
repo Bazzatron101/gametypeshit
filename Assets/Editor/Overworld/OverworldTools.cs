@@ -566,6 +566,10 @@ namespace HunterSystem.Editor
                 // What the trade puts round the place (ticket 85), and docks for any place by the water.
                 var grounds = TradeGrounds.Plan(site, trade, kinds, layout, land, source.rules.seaLevel);
                 foreach (var piece in grounds.Pieces) planned.Buildings.Add(Stand(piece.Placement, piece.Height, region));
+
+                // The small things that make it lived in (ticket 87): lamps, stalls, crates, signs, fences.
+                var round = grounds.Pieces.Select(p => p.Placement).ToList();
+                foreach (var prop in TownProps.Plan(site, layout, kinds, round)) planned.Buildings.Add(Stand(prop, null, region));
                 for (var i = 0; i < grounds.Docks.Count; i++)
                     planned.Docks.Add(new OverworldAsset.BridgeData
                     {

@@ -422,6 +422,9 @@ namespace HunterSystem.Game
             return Mathf.Sqrt(dx * dx + dz * dz);
         }
 
+        /// <summary>Whether two footprints, each grown by half <paramref name="gap"/>, overlap (ticket 87).</summary>
+        public static bool Overlaps(Placement a, Placement b, float gap) => Overlap(a, b, gap);
+
         /// <summary>Two footprints, each grown by half the gap, overlap (separating axes).</summary>
         private static bool Overlap(Placement a, Placement b, float gap)
         {

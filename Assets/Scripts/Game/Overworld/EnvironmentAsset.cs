@@ -46,6 +46,8 @@ namespace HunterSystem.Game
             [Tooltip("Width (X) and depth (Z) of the ground it blocks, in metres. Its door faces +Z.")] public Vector2 footprint = new Vector2(6f, 6f);
             [Tooltip("What it is in a layout: hall, inn, shop, house, well, tower, keep, or a trade's (ticket 85): sawmill, mine, net-shed…")] public string role = "house";
             [Tooltip("Walked over rather than round (a stump, a cart track): the bake leaves its ground open (ticket 85)")] public bool walkable;
+            [Tooltip("A small prop (lamp, crate, fence…) drawn with GPU instancing, one call per kind, instead of one object each (ticket 87). Its materials need Enable GPU Instancing.")] public bool instanced;
+            [Min(10f), Tooltip("An instanced prop is drawn only this close to the camera, in metres")] public float drawDistance = 220f;
         }
 
         /// <summary>

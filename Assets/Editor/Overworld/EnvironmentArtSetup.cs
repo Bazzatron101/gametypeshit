@@ -145,6 +145,16 @@ namespace HunterSystem.Editor
                 Building("fish-racks", "fish-racks", new Vector2(5f, 2f), Save("FishRacks", FishRacks()), M("Timber", "Fish")),
                 Building("boat", "boat", new Vector2(2.2f, 5f), Save("Boat", Boat()), M("Hull", "Timber", "Net")),
                 Building("granary", "granary", new Vector2(6f, 6f), Save("Granary", Granary()), M("Timber", "Thatch", "Door", "Stone")),
+                // The life round the buildings (ticket 87): small props, drawn instanced; only the fence blocks.
+                Small("lamp-post", TownProps.Lamp, new Vector2(0.5f, 0.5f), Save("LampPost", LampPost()), M("Iron", "FlowerYellow")),
+                Small("market-stall", TownProps.Stall, new Vector2(3.2f, 2.2f), Save("MarketStall", MarketStall()), M("Timber", "Banner", "Tiles")),
+                Small("cart", TownProps.Cart, new Vector2(1.8f, 2.8f), Save("Cart", Cart()), M("Timber", "Iron")),
+                Small("crate", TownProps.Crate, new Vector2(0.9f, 0.9f), Save("Crate", Crate()), M("Timber", "Door")),
+                Small("barrel", TownProps.Barrel, new Vector2(0.85f, 0.85f), Save("Barrel", Barrel()), M("Timber", "Iron")),
+                Small("sign", TownProps.Sign, new Vector2(1f, 0.4f), Save("Sign", Sign()), M("Timber", "Banner")),
+                Small("bench", TownProps.Bench, new Vector2(1.7f, 0.6f), Save("Bench", Bench()), M("Timber", "Stone")),
+                Small("washing-line", TownProps.WashingLine, new Vector2(3f, 0.4f), Save("WashingLine", WashingLine()), M("Timber", "Iron", "Whitewash")),
+                Small("fence", TownProps.Fence, new Vector2(3f, 1.2f), Save("Fence", Fence()), M("Timber"), walkable: false), // blocks, as a footprint does
             };
 
             // A look per region (ticket 84): the same buildings in each region's own materials.
@@ -180,6 +190,7 @@ namespace HunterSystem.Editor
                 {
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
                     have.walkable |= made.walkable;
+                    have.instanced |= made.instanced; // small props (ticket 87)
                 });
                 environment.regionLooks = Merge(environment.regionLooks, looks, l => l.region, (have, made) => { if (have.swaps == null || have.swaps.Length == 0) have.swaps = made.swaps; });
                 EditorUtility.SetDirty(environment);
@@ -216,6 +227,14 @@ namespace HunterSystem.Editor
 
         private static EnvironmentAsset.BuildingKind Building(string id, string role, Vector2 footprint, Mesh mesh, Material[] materials, bool walkable = false) =>
             new EnvironmentAsset.BuildingKind { id = id, role = role, footprint = footprint, mesh = mesh, materials = materials, walkable = walkable };
+
+        /// <summary>A small prop (ticket 87): drawn instanced, and walked through unless <paramref name="walkable"/> is off.</summary>
+        private static EnvironmentAsset.BuildingKind Small(string id, string role, Vector2 footprint, Mesh mesh, Material[] materials, bool walkable = true)
+        {
+            var kind = Building(id, role, footprint, mesh, materials, walkable);
+            kind.instanced = true;
+            return kind;
+        }
 
         private static EnvironmentAsset.PropKind Tree(EnvironmentAsset.PropKind kind)
         {
@@ -694,6 +713,102 @@ namespace HunterSystem.Editor
             kit.Box(0, new Vector3(-3f, 0.9f, -3f), new Vector3(3f, 3.6f, 3f));
             kit.Gable(1, 6.8f, 6.8f, 3.6f, 2.6f);
             kit.Box(2, new Vector3(-0.6f, 0.9f, 2.95f), new Vector3(0.6f, 2.8f, 3.08f));
+            return kit.Build();
+        }
+
+        // --- The life round the buildings (ticket 87) ------------------------------------------------------
+
+        /// <summary>A lamp post: an iron pole with an arm and a lit lantern (submesh 1).</summary>
+        private static Mesh LampPost()
+        {
+            var kit = new MeshKit(2);
+            kit.Prism(0, Vector3.zero, 0.12f, 0.07f, 3.1f, 6);
+            kit.Box(0, new Vector3(-0.04f, 2.9f, -0.04f), new Vector3(0.4f, 3.0f, 0.04f));
+            kit.Box(1, new Vector3(0.25f, 2.45f, -0.14f), new Vector3(0.55f, 2.9f, 0.14f)); // the lantern
+            kit.Cone(0, new Vector3(0.4f, 2.9f, 0f), 0.28f, 0.22f, 4);
+            return kit.Build();
+        }
+
+        /// <summary>A market stall: four posts, a counter with goods, a striped awning (submesh 1).</summary>
+        private static Mesh MarketStall()
+        {
+            var kit = new MeshKit(3);
+            foreach (var x in new[] { -1.4f, 1.4f })
+            foreach (var z in new[] { -0.8f, 0.8f })
+                kit.Box(0, new Vector3(x - 0.06f, 0f, z - 0.06f), new Vector3(x + 0.06f, 2.3f, z + 0.06f));
+            kit.Box(0, new Vector3(-1.4f, 0.6f, 0.45f), new Vector3(1.4f, 0.95f, 0.85f)); // the counter
+            kit.Box(1, new Vector3(-1.6f, 2.3f, -1f), new Vector3(1.6f, 2.45f, 1.1f)); // the awning
+            kit.Box(1, new Vector3(-1.6f, 2.0f, 1.0f), new Vector3(1.6f, 2.3f, 1.1f)); // its valance
+            kit.Blob(2, new Vector3(-0.7f, 1.1f, 0.65f), new Vector3(0.35f, 0.15f, 0.2f), 101, 0.2f);
+            kit.Blob(2, new Vector3(0.3f, 1.1f, 0.65f), new Vector3(0.35f, 0.15f, 0.2f), 102, 0.2f);
+            kit.Blob(2, new Vector3(0.9f, 1.05f, 0.6f), new Vector3(0.25f, 0.12f, 0.2f), 103, 0.2f);
+            return kit.Build();
+        }
+
+        /// <summary>A hand cart along Z: a bed, two wheels and shafts (submesh 1 for the iron).</summary>
+        private static Mesh Cart()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-0.7f, 0.5f, -1f), new Vector3(0.7f, 0.65f, 0.8f));
+            foreach (var x in new[] { -0.7f, 0.7f }) kit.Box(0, new Vector3(x - 0.04f, 0.65f, -1f), new Vector3(x + 0.04f, 1.05f, 0.8f));
+            kit.Box(0, new Vector3(-0.7f, 0.65f, -1.04f), new Vector3(0.7f, 1.05f, -0.96f));
+            foreach (var x in new[] { -0.82f, 0.74f }) kit.Box(1, new Vector3(x, 0.05f, -0.4f), new Vector3(x + 0.08f, 0.95f, 0.3f)); // the wheels
+            foreach (var x in new[] { -0.45f, 0.45f }) kit.Box(0, new Vector3(x - 0.04f, 0.55f, 0.8f), new Vector3(x + 0.04f, 0.65f, 1.3f)); // the shafts
+            return kit.Build();
+        }
+
+        private static Mesh Crate()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-0.4f, 0f, -0.4f), new Vector3(0.4f, 0.8f, 0.4f));
+            kit.Box(1, new Vector3(-0.42f, 0.35f, -0.42f), new Vector3(0.42f, 0.45f, 0.42f)); // a band round it
+            return kit.Build();
+        }
+
+        private static Mesh Barrel()
+        {
+            var kit = new MeshKit(2);
+            kit.Prism(0, Vector3.zero, 0.38f, 0.38f, 0.95f, 8);
+            kit.Prism(1, new Vector3(0f, 0.15f, 0f), 0.4f, 0.4f, 0.07f, 8);
+            kit.Prism(1, new Vector3(0f, 0.7f, 0f), 0.4f, 0.4f, 0.07f, 8);
+            return kit.Build();
+        }
+
+        /// <summary>A sign on a post with a board hanging from its arm, for an inn or a shop.</summary>
+        private static Mesh Sign()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-0.45f, 0f, -0.05f), new Vector3(-0.35f, 2.4f, 0.05f));
+            kit.Box(0, new Vector3(-0.4f, 2.2f, -0.04f), new Vector3(0.45f, 2.3f, 0.04f));
+            kit.Box(1, new Vector3(-0.05f, 1.55f, -0.04f), new Vector3(0.45f, 2.2f, 0.04f));
+            return kit.Build();
+        }
+
+        private static Mesh Bench()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-0.8f, 0.42f, -0.22f), new Vector3(0.8f, 0.5f, 0.22f));
+            kit.Box(0, new Vector3(-0.8f, 0.5f, -0.24f), new Vector3(0.8f, 0.95f, -0.17f));
+            foreach (var x in new[] { -0.65f, 0.65f }) kit.Box(1, new Vector3(x - 0.07f, 0f, -0.2f), new Vector3(x + 0.07f, 0.42f, 0.2f));
+            return kit.Build();
+        }
+
+        /// <summary>A washing line between two poles, with sheets hanging from it (submesh 2).</summary>
+        private static Mesh WashingLine()
+        {
+            var kit = new MeshKit(3);
+            foreach (var x in new[] { -1.4f, 1.4f }) kit.Box(0, new Vector3(x - 0.05f, 0f, -0.05f), new Vector3(x + 0.05f, 2f, 0.05f));
+            kit.Box(1, new Vector3(-1.4f, 1.85f, -0.015f), new Vector3(1.4f, 1.88f, 0.015f));
+            foreach (var x in new[] { -0.9f, -0.1f, 0.7f }) kit.Box(2, new Vector3(x - 0.3f, 1.15f, -0.02f), new Vector3(x + 0.3f, 1.85f, 0.02f));
+            return kit.Build();
+        }
+
+        /// <summary>A run of fence, three metres along X: posts and two rails.</summary>
+        private static Mesh Fence()
+        {
+            var kit = new MeshKit(1);
+            foreach (var x in new[] { -1.45f, -0.5f, 0.5f, 1.45f }) kit.Box(0, new Vector3(x - 0.06f, 0f, -0.06f), new Vector3(x + 0.06f, 1.1f, 0.06f));
+            foreach (var y in new[] { 0.35f, 0.8f }) kit.Box(0, new Vector3(-1.5f, y, -0.03f), new Vector3(1.5f, y + 0.1f, 0.03f));
             return kit.Build();
         }
 

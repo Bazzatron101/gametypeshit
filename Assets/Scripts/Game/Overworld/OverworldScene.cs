@@ -93,6 +93,7 @@ namespace HunterSystem.Game
             _environmentView = environment != null ? new EnvironmentView(environment, _ground.TileSize) : null;
             Shown = BuildFarGround();
             EnvironmentView.PlaceBuildings(environment, overworld, Shown.transform);
+            _environmentView?.AddTownProps(environment, overworld); // lamps, crates, fences… drawn instanced (ticket 87)
             BuildBridges(Shown.transform);
             _streamer = NewStreamer();
 
@@ -171,6 +172,7 @@ namespace HunterSystem.Game
             if (_environmentView == null || !WorldShown) return; // no trees inside a gate
             var eye = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
             _environmentView.Draw(eye);
+            _environmentView.DrawTownProps(eye);
         }
 
         /// <summary>
