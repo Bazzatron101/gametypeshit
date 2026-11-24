@@ -42,6 +42,7 @@ namespace HunterSystem.Simulation
         {
             public int Delta;
             public readonly Dictionary<int, bool> Votes = new Dictionary<int, bool>(); // player id -> true for camp
+            public readonly Dictionary<int, string> Meals = new Dictionary<int, string>(); // player id -> a meal id or "skip" (ticket 135)
         }
 
         /// <summary>The awake limit in seconds (ticket 121).</summary>
@@ -98,7 +99,7 @@ namespace HunterSystem.Simulation
             }
             var delta = camp.Delta;
             _gate.Camp = null;
-            if (doCamp) MakeCamp(voters, tick);
+            if (doCamp) MakeCamp(voters, tick, camp.Meals);
             MoveFloor(delta, tick);
         }
 
@@ -107,12 +108,22 @@ namespace HunterSystem.Simulation
         /// threshold or better, everyone heals fully and refills mana; short of food they get that share; a worn kit or none takes damage
         /// off them through the next floor, and no kit halves what they get back.
         /// </summary>
-        private void MakeCamp(List<Player> voters, int tick)
+        private void MakeCamp(List<Player> voters, int tick, Dictionary<int, string> mealVotes)
         {
             var forecast = ForecastCamp();
             _gate.AwakeTicks = 0; // a camp clears fatigue even when it is a poor one (ticket 121)
             var need = voters.Count;
-            TakeRations(Math.Min(forecast.Rations, need));
+
+            // The meal the party voted for (ticket 135): a serving each as their ration, its buff and the healing scaled by servings over hunters;
+            // plain food makes up the rest of the rations. No meal chosen: any earlier buff ends.
+            var mealEaten = 0;
+            var mealScale = 100;
+            var chosen = ChooseMeal(mealVotes, voters);
+            if (chosen != null) (mealEaten, mealScale) = EatMeal(voters, chosen);
+            else foreach (var player in voters) ClearMealBuff(player);
+            var taken = Math.Min(Math.Max(0, forecast.Rations - mealEaten), need - mealEaten);
+            TakeRations(taken);
+            forecast = new CampForecast(forecast.Hunters, forecast.Rations, forecast.KitCondition, forecast.RestorePercent * mealScale / 100, forecast.DamagePercent);
             if (forecast.KitCondition >= 0) WearBestCampKit();
             foreach (var player in voters)
             {

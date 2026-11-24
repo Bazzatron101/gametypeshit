@@ -112,7 +112,7 @@ namespace HunterSystem.Simulation
             foreach (var player in _players.OrderBy(p => p.Id.Value))
             {
                 if (player.Away) continue;
-                foreach (var food in HeldFoods(player).OrderBy(f => f.Rations).ThenBy(f => f.Id, StringComparer.Ordinal))
+                foreach (var food in HeldFoods(player).OrderBy(f => f.IsMeal).ThenBy(f => f.Rations).ThenBy(f => f.Id, StringComparer.Ordinal)) // plain food first: meals are kept for their buffs
                 {
                     while (needed > 0 && player.FoodStacks.TryGetValue(food.Id, out var have) && have > 0)
                     {

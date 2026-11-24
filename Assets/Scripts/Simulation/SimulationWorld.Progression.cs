@@ -16,7 +16,7 @@ namespace HunterSystem.Simulation
         /// The stat as it counts in play: the character's own value plus what worn gear adds (ticket 51) plus
         /// the species' bonus (ticket 81). Every stat effect goes through here, so both reach them all at once.
         /// </summary>
-        private int EffectiveStat(Player player, Stat stat) => player.Stats[(int)stat] + GearStatBonus(player, stat) + SpeciesStatBonus(player, stat);
+        private int EffectiveStat(Player player, Stat stat) => player.Stats[(int)stat] + GearStatBonus(player, stat) + SpeciesStatBonus(player, stat) + MealStatBonus(player, stat);
 
         /// <summary>
         /// What the player's species adds to <paramref name="stat"/> (ticket 81): its bonus at the hunter's own rank

@@ -228,6 +228,7 @@ namespace HunterSystem.Simulation
                 GetUp(player);
                 player.Position = site != null ? ComingOutPosition(player.Id, site) : HubJoinPosition(player.Id);
                 player.Ready = false;
+                ClearMealBuff(player); // a meal's buff ends with the run (ticket 135)
             }
             _events.Add(new ReturnedToHub(tick, gateId, cleared));
         }

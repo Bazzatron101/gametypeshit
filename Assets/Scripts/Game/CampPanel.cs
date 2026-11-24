@@ -28,6 +28,27 @@ namespace HunterSystem.Game
                 if (e is CampMade) _fadeUntil = Time.unscaledTime + FadeSeconds;
         }
 
+        /// <summary>Votes for a meal at the camp or at the entrance (ticket 135); a null id is plain food.</summary>
+        public void VoteMeal(string mealId)
+        {
+            var me = _runner != null ? _runner.LocalPlayerId : null;
+            if (me.HasValue) _runner.RequestSale(me.Value, "meal:" + (mealId ?? "skip"));
+        }
+
+        private static string BuffText(System.Collections.Generic.IEnumerable<StatBonus> buff) => string.Join(", ", buff.Select(b => $"+{b.Amount} {b.Stat}"));
+
+        /// <summary>The meal buttons: each meal the party carries with its servings and buff, and plain food.</summary>
+        private void MealChoices(SimulationWorld world, PlayerId me, System.Collections.Generic.IReadOnlyDictionary<PlayerId, string> votes, int hunters)
+        {
+            votes.TryGetValue(me, out var mine);
+            foreach (var meal in world.PartyMealSupply())
+            {
+                var short1 = meal.Servings < hunters ? $"  (short: {meal.Servings * 100 / System.Math.Max(1, hunters)}% buff and healing)" : "";
+                if (GUILayout.Button($"{(mine == meal.Id ? "> " : "")}{meal.Name}: {meal.Servings} serving{(meal.Servings == 1 ? "" : "s")}, {BuffText(meal.Buff)}{short1}", _button)) VoteMeal(meal.Id);
+            }
+            if (GUILayout.Button($"{(mine == "skip" ? "> " : "")}Plain food (no buff)", _button)) VoteMeal(null);
+        }
+
         public void Vote(bool camp)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
@@ -47,6 +68,7 @@ namespace HunterSystem.Game
 
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
+            if (world != null && me.HasValue && world.HasGate && world.HasPlayer(me.Value)) DrawMealStatus(world, me.Value);
             IsOpen = world != null && me.HasValue && world.HasGate && world.Gate.CampVoteOpen && world.HasPlayer(me.Value);
             if (!IsOpen) return;
             EnsureStyles();
@@ -69,6 +91,13 @@ namespace HunterSystem.Game
                 if (forecast.NoGear) GUILayout.Label($"No camping gear: {100 - forecast.DamagePercent}% less damage through the next floor, and half the rest.", _warn);
                 else if (forecast.WornGear) GUILayout.Label($"Worn gear: {100 - forecast.DamagePercent}% less damage through the next floor.", _warn);
             }
+            var supply = world.PartyMealSupply();
+            if (supply.Count > 0)
+            {
+                GUILayout.Space(4);
+                GUILayout.Label("Eat a meal? The party picks one; a tie goes to the host.", _label);
+                MealChoices(world, me.Value, world.CampMealVotes, forecast.Hunters);
+            }
             GUILayout.Space(8);
             foreach (var id in world.PlayerIds.Where(i => !world.GetPlayer(i).IsAway))
             {
@@ -81,6 +110,25 @@ namespace HunterSystem.Game
             if (GUILayout.Button("Push on", _button, GUILayout.Height(34))) Vote(false);
             GUILayout.EndHorizontal();
             GUILayout.Label("A tie goes to the host.", _label);
+            GUILayout.EndArea();
+        }
+
+        /// <summary>The meal you are under, in a corner, and the vote on a meal before the first floor (ticket 135).</summary>
+        private void DrawMealStatus(SimulationWorld world, PlayerId me)
+        {
+            EnsureStyles();
+            var state = world.GetPlayer(me);
+            if (state.MealName != null)
+            {
+                var stats = string.Join(", ", System.Enum.GetValues(typeof(Stat)).Cast<Stat>().Where(s => state.MealStats[s] != 0).Select(s => $"+{state.MealStats[s]} {s}"));
+                GUI.Label(new Rect(12, Screen.height - 54, 520, 24), $"Meal: {state.MealName} ({stats}{(state.MealPercent < 100 ? $", {state.MealPercent}% of its buff" : "")})", _label);
+            }
+            if (!world.IsEntranceMealOpen || world.IsCampVoteOpen) return;
+            var hunters = world.PlayerIds.Count(i => !world.GetPlayer(i).IsAway);
+            GUILayout.BeginArea(new Rect(Screen.width - 380, 80, 360, 300), GUI.skin.box);
+            GUILayout.Label("EAT BEFORE YOU GO IN?", _title);
+            GUILayout.Label("A meal's buff lasts to the first camp. No healing, no ration used toward a camp.", _label);
+            MealChoices(world, me, world.EntranceMealVotes, hunters);
             GUILayout.EndArea();
         }
 

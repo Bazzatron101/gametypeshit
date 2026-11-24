@@ -77,6 +77,9 @@ namespace HunterSystem.Simulation
             /// <summary>The open camp vote at this floor's stairs, or null (ticket 120).</summary>
             public CampVote Camp;
 
+            /// <summary>The party's vote on a meal before the first floor, or null once settled or when there was none to eat (ticket 135).</summary>
+            public CampVote EntranceMeal;
+
             /// <summary>After a move by stairs: nobody moves again until everyone has stepped off the stairs.</summary>
             public bool StairsLock;
         }
@@ -115,7 +118,9 @@ namespace HunterSystem.Simulation
                 StandUp(player, _gate.Layout.Entrance);
                 player.Ready = false; // readiness is for the hub
                 player.CampDamagePercent = 100; // no leftover penalty from a camp in another run (ticket 120)
+                ClearMealBuff(player); // nor a meal's buff (ticket 135)
             }
+            OpenEntranceMeal();
         }
 
         /// <summary>A run of a gate with all its floors made fresh, on the first.</summary>
@@ -270,6 +275,7 @@ namespace HunterSystem.Simulation
             foreach (var pair in from.RevivesUsed) to.RevivesUsed[pair.Key] = pair.Value;
             to.Inside.Clear();
             to.StairsLock = true;
+            from.EntranceMeal = null;
             _gate = to;
 
             var arrival = delta > 0 ? to.Layout.Entrance : GateStairsDown().Value;
@@ -827,6 +833,14 @@ namespace HunterSystem.Simulation
                 w.Write(_gate.Camp.Delta);
                 w.Write(_gate.Camp.Votes.Count);
                 foreach (var vote in _gate.Camp.Votes.OrderBy(v => v.Key)) { w.Write(vote.Key); w.Write(vote.Value); }
+                w.Write(_gate.Camp.Meals.Count);
+                foreach (var meal in _gate.Camp.Meals.OrderBy(v => v.Key)) { w.Write(meal.Key); w.Write(meal.Value); }
+            }
+            w.Write(_gate.EntranceMeal != null);
+            if (_gate.EntranceMeal != null)
+            {
+                w.Write(_gate.EntranceMeal.Meals.Count);
+                foreach (var meal in _gate.EntranceMeal.Meals.OrderBy(v => v.Key)) { w.Write(meal.Key); w.Write(meal.Value); }
             }
             w.Write(_gate.RevivesUsed.Count);
             foreach (var pair in _gate.RevivesUsed.OrderBy(p => p.Key.Value))
@@ -881,6 +895,13 @@ namespace HunterSystem.Simulation
             {
                 camp = new CampVote { Delta = r.ReadInt32() };
                 for (int i = 0, n = ReadCount(r); i < n; i++) camp.Votes[r.ReadInt32()] = r.ReadBoolean();
+                for (int i = 0, n = ReadCount(r); i < n; i++) camp.Meals[r.ReadInt32()] = r.ReadString();
+            }
+            CampVote entranceMeal = null;
+            if (r.ReadBoolean())
+            {
+                entranceMeal = new CampVote();
+                for (int i = 0, n = ReadCount(r); i < n; i++) entranceMeal.Meals[r.ReadInt32()] = r.ReadString();
             }
             var revives = new Dictionary<PlayerId, int>();
             for (int i = 0, n = ReadCount(r); i < n; i++) revives[new PlayerId(r.ReadInt32())] = r.ReadInt32();
@@ -912,6 +933,7 @@ namespace HunterSystem.Simulation
             current.StairsLock = stairsLock;
             current.AwakeTicks = awakeTicks;
             current.Camp = camp;
+            current.EntranceMeal = entranceMeal;
             foreach (var pair in revives) current.RevivesUsed[pair.Key] = pair.Value;
             foreach (var key in inside) current.Inside.Add(key);
             floors[0].Raid = raidProbe.Raid;

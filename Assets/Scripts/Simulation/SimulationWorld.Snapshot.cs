@@ -287,6 +287,9 @@ namespace HunterSystem.Simulation
             w.Write(p.Materials.Count);
             foreach (var pair in p.Materials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(p.CampDamagePercent);
+            foreach (var bonus in p.MealStats) w.Write(bonus);
+            WriteNullable(w, p.MealName);
+            w.Write(p.MealPercent);
             w.Write(p.PulledBy);
             w.Write(p.PulledUntilTick);
             w.Write(p.FoodStacks.Count);
@@ -723,6 +726,9 @@ namespace HunterSystem.Simulation
                 p.Materials[materialId] = count;
             }
             p.CampDamagePercent = r.ReadInt32();
+            for (var i = 0; i < p.MealStats.Length; i++) p.MealStats[i] = r.ReadInt32();
+            p.MealName = ReadNullable(r);
+            p.MealPercent = r.ReadInt32();
             p.PulledBy = r.ReadInt32();
             p.PulledUntilTick = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++)

@@ -66,6 +66,11 @@ namespace HunterSystem.Simulation
             /// <summary>The gates whose class scroll this hunter has had (ticket 115): a quest gives it once per character.</summary>
             public readonly List<string> QuestRewards = new List<string>();
 
+            /// <summary>The meal eaten at the last camp or at the entrance (ticket 135): what it adds to each stat, its name, and how much of its buff the servings gave.</summary>
+            public readonly int[] MealStats = new int[PlayerStats.Count];
+            public string MealName;
+            public int MealPercent;
+
             /// <summary>The meal recipes this hunter has learned (ticket 134), beside the ones everyone knows, and how many servings they have cooked.</summary>
             public readonly List<string> KnownRecipes = new List<string>();
             public int MealsCooked;
