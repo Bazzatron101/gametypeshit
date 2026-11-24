@@ -21,6 +21,7 @@ namespace HunterSystem.Game
         private bool _mountPending;
         private bool _sprintHeld;
         private float? _aimYawDegrees;
+        private float? _aimPitchDegrees;
         private readonly Queue<string> _sales = new Queue<string>();
         private readonly Queue<(string equip, GearSlot? unequip)> _gearChanges = new Queue<(string, GearSlot?)>();
         private bool? _setReadyPending;
@@ -46,6 +47,7 @@ namespace HunterSystem.Game
             _sprintHeld = sampled.Sprint; // held, like movement: the latest state
             _climbHeld = sampled.Climb; // flying up or down (ticket 90): held, the latest state
             _aimYawDegrees = sampled.AimYawDegrees; // where the camera looks now
+            _aimPitchDegrees = sampled.HasAim ? sampled.AimPitchDegrees : (float?)null;
             if (sampled.SetReady.HasValue) _setReadyPending = sampled.SetReady;
             if (sampled.UseSkillSlot.HasValue) _skillSlotPending = sampled.UseSkillSlot; // the latest press wins
             // A source that chooses stats or skills itself (a bot) is queued like a menu choice: once each, in order.
@@ -97,7 +99,7 @@ namespace HunterSystem.Game
             var gear = _gearChanges.Count > 0 ? _gearChanges.Dequeue() : (null, null);
             var command = new PlayerCommand(_moveX, _moveZ,
                 lightAttack: _lightAttackPending, dodge: _dodgePending, heavyAttack: _heavyAttackPending,
-                allocateStat: allocate, useSkillSlot: _skillSlotPending, assignSkill: assign, heldSkillSlots: _heldSkillSlots, respawn: _respawnPending, setReady: _setReadyPending, jump: _jumpPending, sprint: _sprintHeld, aimYawDegrees: _aimYawDegrees, sellItemId: sell,
+                allocateStat: allocate, useSkillSlot: _skillSlotPending, assignSkill: assign, heldSkillSlots: _heldSkillSlots, respawn: _respawnPending, setReady: _setReadyPending, jump: _jumpPending, sprint: _sprintHeld, aimYawDegrees: _aimYawDegrees, aimPitchDegrees: _aimPitchDegrees, sellItemId: sell,
                 equipGearId: gear.equip, unequipSlot: gear.unequip, changeLook: _lookPending, toggleMount: _mountPending,
                 chooseSpecialtyId: _specialtyPending, climb: _climbHeld);
             _lookPending = null;

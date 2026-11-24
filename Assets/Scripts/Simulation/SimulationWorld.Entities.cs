@@ -106,6 +106,9 @@ namespace HunterSystem.Simulation
             /// <summary>Where this tick's command aims skills (the camera), or null to use the facing. Set each tick the player is standing, before any skill; never saved.</summary>
             public Vec3? Aim;
 
+            /// <summary>How far the aim climbs per metre along the floor (ticket 140); 0 when level or unaimed.</summary>
+            public float AimRise;
+
             /// <summary>The tick the current jump took off; 0 on the ground.</summary>
             public int JumpStartTick;
 

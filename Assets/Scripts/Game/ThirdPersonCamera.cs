@@ -17,6 +17,9 @@ namespace HunterSystem.Game
         public const float DefaultDistance = 7f;
         public const float DefaultPitch = 30f;
 
+        /// <summary>How far the third-person camera can look up, in degrees (negative looks up): aim goes up as well as down (ticket 140). A scene saved with a smaller range still gets this one.</summary>
+        public const float ThirdPersonMinPitch = -35f;
+
         [SerializeField] private Transform target;
         [SerializeField, Tooltip("Look-at point above the target's feet, in metres")] private float targetHeight = DefaultTargetHeight;
         [SerializeField, Min(1f)] private float distance = DefaultDistance;
@@ -60,7 +63,7 @@ namespace HunterSystem.Game
         {
             if (on == _firstPerson) return;
             _firstPerson = on;
-            pitch = on ? Mathf.Clamp(pitch, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch, minPitch, maxPitch);
+            pitch = on ? Mathf.Clamp(pitch, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch, Mathf.Min(minPitch, ThirdPersonMinPitch), maxPitch);
             ShowBody(!on);
             try { PlayerPrefs.SetInt(FirstPersonKey, on ? 1 : 0); }
             catch { /* preferences unavailable: the choice lasts this session */ }
@@ -122,6 +125,21 @@ namespace HunterSystem.Game
             if (Application.isFocused && !InMenu) LockCursor(true); // a menu opened first keeps the cursor free
         }
 
+        /// <summary>The aim's pitch in degrees, positive looking up: where shots climb or dive (ticket 140).</summary>
+        public float AimPitchUp => -pitch;
+
+        /// <summary>A small cross at the middle of the screen shows where the aim points, in both camera modes (ticket 140).</summary>
+        private void OnGUI()
+        {
+            if (target == null || InMenu || Cursor.lockState != CursorLockMode.Locked) return;
+            var centre = new Vector2(Screen.width / 2f, Screen.height / 2f);
+            var old = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, 0.8f);
+            GUI.DrawTexture(new Rect(centre.x - 1f, centre.y - 8f, 2f, 16f), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(centre.x - 8f, centre.y - 1f, 16f, 2f), Texture2D.whiteTexture);
+            GUI.color = old;
+        }
+
         private void LateUpdate()
         {
             HandleCursorLock();
@@ -135,7 +153,7 @@ namespace HunterSystem.Game
                 var isMouse = _look.activeControl != null && _look.activeControl.device is Pointer;
                 var scale = isMouse ? mouseSensitivity : stickSensitivity * Time.deltaTime;
                 yaw += delta.x * scale;
-                pitch = _firstPerson ? Mathf.Clamp(pitch - delta.y * scale, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch - delta.y * scale, minPitch, maxPitch);
+                pitch = _firstPerson ? Mathf.Clamp(pitch - delta.y * scale, -FirstPersonMaxPitch, FirstPersonMaxPitch) : Mathf.Clamp(pitch - delta.y * scale, Mathf.Min(minPitch, ThirdPersonMinPitch), maxPitch);
             }
 
             if (target == null) return;

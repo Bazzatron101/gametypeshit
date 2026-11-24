@@ -136,7 +136,7 @@ namespace HunterSystem.Netcode
                 if (command.AssignSkill.Value.SkillId != null) w.Write(command.AssignSkill.Value.SkillId);
             }
             w.Write(command.HasAim);
-            if (command.HasAim) w.Write(command.AimYaw);
+            if (command.HasAim) { w.Write(command.AimYaw); w.Write(command.AimPitch); }
             w.Write(command.SellItemId != null);
             if (command.SellItemId != null) w.Write(command.SellItemId);
             w.Write(command.EquipGearId != null);
@@ -176,7 +176,12 @@ namespace HunterSystem.Netcode
                 var slot = r.ReadInt32();
                 assign = new SkillAssignment(slot, r.ReadBoolean() ? r.ReadString() : null);
             }
-            float? aim = r.ReadBoolean() ? r.ReadUInt16() * (360f / PlayerCommand.AimSteps) : (float?)null;
+            float? aim = null, aimPitch = null;
+            if (r.ReadBoolean())
+            {
+                aim = r.ReadUInt16() * (360f / PlayerCommand.AimSteps);
+                aimPitch = r.ReadInt16() * (360f / PlayerCommand.AimSteps);
+            }
             var sell = r.ReadBoolean() ? r.ReadString() : null;
             var equip = r.ReadBoolean() ? r.ReadString() : null;
             var unequip = r.ReadSByte();
@@ -189,7 +194,7 @@ namespace HunterSystem.Netcode
                 useSkillSlot: useSkill >= 0 ? useSkill : (int?)null,
                 assignSkill: assign, heldSkillSlots: held, respawn: (buttons & RespawnBit) != 0,
                 setReady: (buttons & SetReadyBit) != 0 ? (buttons & ReadyValueBit) != 0 : (bool?)null,
-                jump: (buttons & JumpBit) != 0, sprint: (buttons & SprintBit) != 0, aimYawDegrees: aim, sellItemId: sell,
+                jump: (buttons & JumpBit) != 0, sprint: (buttons & SprintBit) != 0, aimYawDegrees: aim, aimPitchDegrees: aimPitch, sellItemId: sell,
                 equipGearId: equip, unequipSlot: unequip >= 0 && unequip < GearDefinition.SlotCount ? (GearSlot)unequip : (GearSlot?)null,
                 changeLook: look, toggleMount: (more & 1) != 0, chooseSpecialtyId: specialty,
                 climb: (more & 2) != 0 ? 1 : (more & 4) != 0 ? -1 : 0));

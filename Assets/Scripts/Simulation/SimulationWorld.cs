@@ -344,6 +344,7 @@ namespace HunterSystem.Simulation
                 if (!player.IsAlive) continue;
                 commands.TryGetValue(player.Id, out var cmd);
                 player.Aim = cmd.HasAim ? cmd.AimDirection : (Vec3?)null;
+                player.AimRise = cmd.HasAim ? cmd.AimRise : 0f;
                 if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId) && !TryScrollCommand(player, cmd.SellItemId, tick)) TrySell(player, cmd.SellItemId, tick);
                 player.Sprinting = false;
 

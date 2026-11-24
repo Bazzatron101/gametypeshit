@@ -58,7 +58,8 @@ namespace HunterSystem.Game
                 jump: Pressed(_jump), sprint: _sprint != null && _sprint.IsPressed(),
                 toggleMount: Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame,
                 climb: Climb(), // flying (ticket 90): hold jump to climb, C to dive
-                aimYawDegrees: camera != null ? camera.transform.eulerAngles.y : (float?)null); // skills fire where the camera looks
+                aimYawDegrees: camera != null ? camera.transform.eulerAngles.y : (float?)null, // skills fire where the camera looks
+                aimPitchDegrees: camera != null ? -Mathf.DeltaAngle(0f, camera.transform.eulerAngles.x) : (float?)null); // up as well as down (ticket 140)
         }
 
         private int Climb()

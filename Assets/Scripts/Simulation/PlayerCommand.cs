@@ -14,15 +14,15 @@ namespace HunterSystem.Simulation
 
         /// <summary>This command with a different stat allocation (or none).</summary>
         public PlayerCommand WithAllocateStat(Stat? stat) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, stat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb);
+            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, stat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
 
         /// <summary>This command with a piece of gear to wear (or none).</summary>
         public PlayerCommand WithEquipGear(string gearId) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, gearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb);
+            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, gearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
 
         /// <summary>This command with a specialty to take (or none), ticket 26.</summary>
         public PlayerCommand WithChooseSpecialty(string specialtyId) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, specialtyId, Climb);
+            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, specialtyId, Climb, HasAim ? AimPitchDegrees : null);
 
         public readonly float MoveX, MoveZ;
         public readonly bool LightAttack;
@@ -94,6 +94,21 @@ namespace HunterSystem.Simulation
         public readonly ushort AimYaw;
         public readonly bool HasAim;
 
+        /// <summary>
+        /// The aim's pitch (ticket 140), in the same steps as the yaw but signed: positive looks up. Meaningful only when <see cref="HasAim"/>.
+        /// Projectiles fly along it; melee, cones and ground areas ignore it.
+        /// </summary>
+        public readonly short AimPitch;
+
+        /// <summary>The largest pitch the aim carries, up or down, in degrees (the host takes no more, whatever a client sends).</summary>
+        public const float MaxAimPitchDegrees = 80f;
+
+        /// <summary>The aim's pitch in degrees (positive up), 0 when there is no aim.</summary>
+        public float AimPitchDegrees => HasAim ? AimPitch * (360f / AimSteps) : 0f;
+
+        /// <summary>How far an aimed projectile climbs for each metre it travels along the floor: the tangent of the pitch. 0 when level.</summary>
+        public float AimRise => AimPitch == 0 ? 0f : MathF.Tan(AimPitchDegrees * MathF.PI / 180f);
+
         /// <summary>The aim in degrees, or null for none.</summary>
         public float? AimYawDegrees => HasAim ? AimYaw * (360f / AimSteps) : (float?)null;
 
@@ -111,8 +126,9 @@ namespace HunterSystem.Simulation
             Stat? allocateStat = null, int? useSkillSlot = null, SkillAssignment? assignSkill = null, int heldSkillSlots = 0,
             bool respawn = false, bool? setReady = null, bool jump = false, bool sprint = false, float? aimYawDegrees = null, string sellItemId = null,
             string equipGearId = null, GearSlot? unequipSlot = null, CharacterLook? changeLook = null, bool toggleMount = false,
-            string chooseSpecialtyId = null, int climb = 0)
+            string chooseSpecialtyId = null, int climb = 0, float? aimPitchDegrees = null)
         {
+            AimPitch = HasPitch(aimYawDegrees, aimPitchDegrees) ? ToPitchSteps(aimPitchDegrees.Value) : (short)0;
             Climb = (sbyte)Math.Sign(climb);
             ChooseSpecialtyId = chooseSpecialtyId;
             ToggleMount = toggleMount;
@@ -138,6 +154,12 @@ namespace HunterSystem.Simulation
             AssignSkill = assignSkill;
             HeldSkillSlots = heldSkillSlots;
         }
+
+        private static bool HasPitch(float? yaw, float? pitch) =>
+            yaw.HasValue && !float.IsNaN(yaw.Value) && !float.IsInfinity(yaw.Value) && pitch.HasValue && !float.IsNaN(pitch.Value) && !float.IsInfinity(pitch.Value);
+
+        private static short ToPitchSteps(float degrees) =>
+            (short)MathF.Round(Math.Clamp(degrees, -MaxAimPitchDegrees, MaxAimPitchDegrees) * (AimSteps / 360f));
 
         private static ushort ToAimSteps(float degrees)
         {

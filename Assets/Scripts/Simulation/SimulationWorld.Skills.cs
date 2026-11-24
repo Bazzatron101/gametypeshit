@@ -9,6 +9,9 @@ namespace HunterSystem.Simulation
     {
         public const int SkillSlotCount = 6;
 
+        /// <summary>How tall a player stands, for a projectile's height check (ticket 140).</summary>
+        private const float PlayerHeight = 1.8f;
+
         /// <summary>Projectiles in flight, oldest first.</summary>
         public IReadOnlyList<ProjectileState> Projectiles
         {
@@ -293,7 +296,7 @@ namespace HunterSystem.Simulation
                             Damage = skill.Heals ? ScaledDamage(player, resolved.BaseHealing, skill.ScalingStat) : damage,
                             Speed = skill.ProjectileSpeed,
                             Position = player.Position,
-                            Direction = RotateFlat(player.Facing, offset),
+                            Direction = WithRise(RotateFlat(player.Facing, offset), aimed ? player.AimRise : 0f), // the aim climbs or dives (ticket 140)
                             LaunchTick = tick,
                         });
                     }
@@ -316,6 +319,23 @@ namespace HunterSystem.Simulation
             foreach (var enemy in targets) ExplodeIfModified(attacker, enemy, damage, skill, tick);
         }
 
+        /// <summary>The floor direction with a rise: metres up per metre along the floor (ticket 140). Flat maths ignores the rise; positions follow it.</summary>
+        private static Vec3 WithRise(Vec3 flat, float rise) => new Vec3(flat.X, rise, flat.Z);
+
+        /// <summary>How high above the feet a projectile flies when it leaves the hand, and so what a level shot hits.</summary>
+        private const float ProjectileHeight = 1f;
+
+        /// <summary>
+        /// Whether a projectile that has flown <paramref name="along"/> metres on the floor from <paramref name="from"/> is at the height
+        /// of something standing at <paramref name="feet"/> and <paramref name="height"/> tall, give or take <paramref name="radius"/>.
+        /// A shot passes over a low target and can hit one on a ledge (ticket 140).
+        /// </summary>
+        private static bool AtHeight(Vec3 from, Vec3 direction, float along, float feet, float height, float radius)
+        {
+            var y = from.Y + ProjectileHeight + direction.Y * along;
+            return y >= feet - radius && y <= feet + height + radius;
+        }
+
         /// <summary>Turns a floor direction by <paramref name="degrees"/> (positive turns right, toward +X from +Z).</summary>
         private static Vec3 RotateFlat(Vec3 direction, float degrees)
         {
@@ -323,7 +343,7 @@ namespace HunterSystem.Simulation
             var r = degrees * MathF.PI / 180f;
             var cos = MathF.Cos(r);
             var sin = MathF.Sin(r);
-            return new Vec3(direction.X * cos + direction.Z * sin, 0f, -direction.X * sin + direction.Z * cos);
+            return new Vec3(direction.X * cos + direction.Z * sin, direction.Y, -direction.X * sin + direction.Z * cos);
         }
 
         /// <summary>Moves each projectile, hitting the first live enemy along this tick's stretch of its path.</summary>
@@ -395,6 +415,7 @@ namespace HunterSystem.Simulation
                 var miss = Flat(offset - direction * t).Length;
                 if (miss > radius) continue;
                 var contact = Math.Max(0f, t - MathF.Sqrt(MathF.Max(0f, radius * radius - miss * miss)));
+                if (!AtHeight(from, direction, contact, player.Position.Y, PlayerHeight, radius)) continue;
                 if (contact < along) { along = contact; first = player; }
             }
             return first;
@@ -437,6 +458,7 @@ namespace HunterSystem.Simulation
                 if (miss > radius) continue;
                 // Back up to where the edge of the hit radius first touches the enemy.
                 var contact = Math.Max(0f, t - MathF.Sqrt(MathF.Max(0f, radius * radius - miss * miss)));
+                if (!AtHeight(from, direction, contact, enemy.Position.Y, enemy.Definition.Height, radius)) continue; // over or under it (ticket 140)
                 if (contact < along) { along = contact; first = enemy; }
             }
             return first;

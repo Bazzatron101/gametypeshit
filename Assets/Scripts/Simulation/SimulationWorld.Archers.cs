@@ -31,6 +31,9 @@ namespace HunterSystem.Simulation
             public readonly List<int> Passed = new List<int>();
         }
 
+        /// <summary>A jump does not take a player out of a shot's height: that is the shot's own clearance rule, so the height check allows for it.</summary>
+        private const float ShotJumpAllowance = 3f;
+
         private readonly List<EnemyShot> _enemyShots = new List<EnemyShot>();
         private int _nextEnemyShotId = 1;
 
@@ -126,6 +129,12 @@ namespace HunterSystem.Simulation
             var ranged = enemy.Definition.Ranged;
             var origin = enemy.Position;
             var direction = enemy.AttackDirection;
+            // It aims at the height its target stands at, so a ledge matters for both sides (ticket 140). A jump later still passes under it.
+            if (enemy.AttackTarget != null && direction.Length >= 0.5f)
+            {
+                var rise = (Ground.HeightAt(enemy.AttackTarget.Position) - origin.Y) / MathF.Max(0.5f, Flat(enemy.AttackTarget.Position - origin).Length);
+                direction = WithRise(direction, Math.Clamp(rise, -1.5f, 1.5f));
+            }
             enemy.AttackLandsAtTick = 0;
             enemy.AttackTarget = null;
             enemy.AttackSummonId = 0;
@@ -135,7 +144,7 @@ namespace HunterSystem.Simulation
             {
                 Id = _nextEnemyShotId++, Owner = enemy.Id, Damage = PartyScalingDefinition.Scale(enemy.Definition.AttackDamage, HitPercent(enemy)),
                 Position = origin, Direction = direction, Speed = ranged.ShotSpeed, Radius = ranged.ShotRadius, Clearance = ranged.JumpClearance,
-                Reach = Ground.ReachAlong(origin, direction, ranged.ShotRange), LaunchTick = tick,
+                Reach = Ground.ReachAlong(origin, Flat(direction), ranged.ShotRange), LaunchTick = tick,
             });
         }
 
@@ -214,6 +223,7 @@ namespace HunterSystem.Simulation
             {
                 if (!player.IsAlive || player.Away || shot.Passed.Contains(player.Id.Value)) continue;
                 var contact = ContactAlong(from, shot.Direction, length, shot.Radius, player.Position);
+                if (contact == float.MaxValue || !AtHeight(from, shot.Direction, contact, player.Position.Y - ShotJumpAllowance, PlayerHeight + ShotJumpAllowance, shot.Radius)) continue;
                 if (contact < along) { along = contact; first = player; }
             }
             return first;
