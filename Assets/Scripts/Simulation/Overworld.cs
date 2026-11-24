@@ -14,6 +14,12 @@ namespace HunterSystem.Simulation
         /// <summary>Gathering spots (ticket 128), when placed by hand. Empty with <see cref="PlanGatherSpots"/> set uses the planner's.</summary>
         public List<GatherSpot> GatherSpots { get; } = new List<GatherSpot>();
 
+        /// <summary>Recipe pages lying in the world (ticket 145), when placed by hand. Empty with <see cref="PlanRecipePages"/> set uses the planner's.</summary>
+        public List<RecipePage> RecipePages { get; } = new List<RecipePage>();
+
+        /// <summary>Let <see cref="RecipePagePlanner"/> place a page for every recipe no smith teaches and no kitchen sells (ticket 145).</summary>
+        public bool PlanRecipePages { get; set; }
+
         /// <summary>Let <see cref="GatherSpotPlanner"/> place the gathering spots from the gate sites (ticket 128).</summary>
         public bool PlanGatherSpots { get; set; }
 

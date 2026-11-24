@@ -732,6 +732,21 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void TheRecipesOnlyPagesTeachAreTheLegendaryWeaponsAndFourMeals()
+        {
+            // Ticket 145: a page lies in the overworld for every recipe no smith teaches and no kitchen sells.
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var taught = config.Smiths.SelectMany(s => s.RecipeIds).ToHashSet();
+            var sold = config.Kitchens.SelectMany(k => k.RecipesForSale).ToHashSet();
+            var gearPages = config.GearRecipes.Where(r => !taught.Contains(r.Id)).ToList();
+            var mealPages = config.MealRecipes.Where(r => !r.KnownFromStart && !sold.Contains(r.Id)).ToList();
+            Assert.That(gearPages.Count, Is.GreaterThanOrEqualTo(6));
+            Assert.That(gearPages.All(r => config.Gear.Single(g => g.Id == r.OutputGearId).Rarity == Rarity.Legendary), Is.True, "stronger than the smiths' own");
+            Assert.That(mealPages.Count, Is.EqualTo(4));
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();

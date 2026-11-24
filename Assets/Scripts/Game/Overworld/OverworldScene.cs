@@ -82,6 +82,7 @@ namespace HunterSystem.Game
             if (GetComponent<MapScreen>() == null) gameObject.AddComponent<MapScreen>(); // M opens the map (ticket 137)
             if (GetComponent<DayNightLight>() == null) gameObject.AddComponent<DayNightLight>(); // the sun follows the world's clock (ticket 141)
             if (GetComponent<GatheringView>() == null) gameObject.AddComponent<GatheringView>(); // spots and the E prompt (ticket 128)
+            if (GetComponent<RecipePageView>() == null) gameObject.AddComponent<RecipePageView>(); // recipe pages (ticket 145)
             if (GetComponent<PlaceNameHud>() == null) gameObject.AddComponent<PlaceNameHud>(); // names each place and its trade on the way in (ticket 85)
             foreach (var terrain in FindObjectsByType<Terrain>(FindObjectsSortMode.None)) terrain.gameObject.SetActive(false);
             if (overworld == null || !overworld.IsBaked) return;

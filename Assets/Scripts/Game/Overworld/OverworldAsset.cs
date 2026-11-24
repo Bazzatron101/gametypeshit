@@ -278,6 +278,7 @@ namespace HunterSystem.Game
             {
                 EntranceRadius = entranceRadius, FindRadius = findRadius, UnopenedRegionXpPercent = unopenedRegionXpPercent,
                 PlanGatherSpots = true, // ticket 128: the spots follow the gates, so a re-bake does not lose them
+                PlanRecipePages = true, // ticket 145: so do the recipe pages
             };
             if (hasTown) overworld.TownRadius = townRadius;
             overworld.MapOriginX = origin.x; // the revealed map (ticket 136)
