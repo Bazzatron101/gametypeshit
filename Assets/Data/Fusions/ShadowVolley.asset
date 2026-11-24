@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735548cddb936844084950f9f7c09040, type: 3}
+  m_Name: ShadowVolley
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FusionAsset
+  id: fusion-shadow-volley
+  scrollA: {fileID: 11400000, guid: fde1660e6c2d4b841964dc2155c645a4, type: 2}
+  scrollB: {fileID: 11400000, guid: 6cba991d78b0e6e40b81ae070d849735, type: 2}
+  catalyst: {fileID: 11400000, guid: 17ff0713d69c6f04e9b4eb697559d897, type: 2}
+  result: {fileID: 11400000, guid: 7ff77ec854fa4764885d5598c966400c, type: 2}

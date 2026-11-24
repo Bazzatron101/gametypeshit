@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9eb8d855d68a7b4c9640d21820105ec, type: 3}
+  m_Name: ScrollofWitheringNova
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
+  id: scroll-fused-withering-nova
+  displayName: Scroll of Withering Nova
+  description: Fused from two scrolls. Read it to learn Withering Nova.
+  skill: {fileID: 11400000, guid: 4f0c88342a917f840a77802952080695, type: 2}
+  classes:
+  - {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
+  specialties: []
+  rarity: 2
+  sellValue: 200

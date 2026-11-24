@@ -134,7 +134,7 @@ namespace HunterSystem.Netcode
             foreach (var skill in config.Skills)
             {
                 if (allowed == 0) break;
-                if (!config.Scrolls.Any(sc => sc.SkillId == skill.Id && sc.SpecialtyIds.Length == 0 && (sc.ClassIds.Length == 0 || Array.IndexOf(sc.ClassIds, player.Class?.Id) >= 0))) continue;
+                if (!config.Scrolls.Any(sc => sc.SkillId == skill.Id && !config.Fusions.Any(f => f.ResultScrollId == sc.Id) && sc.SpecialtyIds.Length == 0 && (sc.ClassIds.Length == 0 || Array.IndexOf(sc.ClassIds, player.Class?.Id) >= 0))) continue;
                 if (player.KnownSkills.Any(k => k.Id == skill.Id)) { allowed--; continue; }
                 world.TeachSkill(id, skill.Id);
                 allowed--;

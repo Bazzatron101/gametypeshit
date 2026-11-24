@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735548cddb936844084950f9f7c09040, type: 3}
+  m_Name: PhantomPack
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FusionAsset
+  id: fusion-phantom-pack
+  scrollA: {fileID: 11400000, guid: 4471f073cb6bc404eacd0a4fb3d43dd6, type: 2}
+  scrollB: {fileID: 11400000, guid: 9088ea565244b3940bb915f292bddfd3, type: 2}
+  catalyst: {fileID: 11400000, guid: aad86e863b7ed754f9b4784671f38860, type: 2}
+  result: {fileID: 11400000, guid: 1c7f3b96cc83ebd4fa7fe595053c3aae, type: 2}

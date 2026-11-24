@@ -49,6 +49,13 @@ namespace HunterSystem.Game
             // The stores that stand in the hub (the guild's); stores elsewhere are drawn where they stand.
             foreach (var shop in _runner.World.Shops)
                 if (floor.Contains(shop.Position)) Box(shop.Name, new Vector3(shop.Position.X, 0.55f, shop.Position.Z), new Vector3(2.4f, 1.1f, 1f), shopMaterial);
+            DrawScribes(hub);
+        }
+
+        private void DrawScribes(HubDefinition hub)
+        {
+            foreach (var scribe in _runner.World.Scribes)
+                if (hub.Floor.Contains(scribe.Position)) Box(scribe.Name, new Vector3(scribe.Position.X, 0.9f, scribe.Position.Z), new Vector3(1.2f, 1.8f, 1.2f), boardMaterial); // a placeholder pillar
         }
 
         private void Box(string boxName, Vector3 position, Vector3 size, Material material)

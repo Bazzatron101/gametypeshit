@@ -66,6 +66,9 @@ namespace HunterSystem.Simulation
             /// <summary>The gates whose class scroll this hunter has had (ticket 115): a quest gives it once per character.</summary>
             public readonly List<string> QuestRewards = new List<string>();
 
+            /// <summary>The fusions this hunter has found by trying (ticket 132), by id.</summary>
+            public readonly List<string> FoundFusions = new List<string>();
+
             /// <summary>Scrolls held, not yet read (ticket 113).</summary>
             public readonly List<ScrollDefinition> Scrolls = new List<ScrollDefinition>();
 

@@ -56,6 +56,9 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, by item id, one entry per copy.</summary>
         public List<string> Duplicates = new List<string>();
 
+        /// <summary>The fusions the character has found (ticket 132), by id.</summary>
+        public List<string> FoundFusions = new List<string>();
+
         /// <summary>The ids of the quest gates whose class scroll the character has had (ticket 115).</summary>
         public List<string> QuestRewards = new List<string>();
 
@@ -119,8 +122,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had.</summary>
-        public const byte Version = 15;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had. Version 16: and the fusions found.</summary>
+        public const byte Version = 16;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -249,6 +252,11 @@ namespace HunterSystem.Simulation
                 w.Write(c.QuestRewards.Count);
                 foreach (var id in c.QuestRewards) w.Write(id ?? "");
             }
+            if (version >= 16)
+            {
+                w.Write(c.FoundFusions.Count);
+                foreach (var id in c.FoundFusions) w.Write(id ?? "");
+            }
             w.Flush();
             return stream.ToArray();
         }
@@ -326,6 +334,8 @@ namespace HunterSystem.Simulation
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.Scrolls.Add(r.ReadString());
                 if (version >= 15)
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.QuestRewards.Add(r.ReadString());
+                if (version >= 16)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.FoundFusions.Add(r.ReadString());
                 return c;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

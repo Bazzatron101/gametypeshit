@@ -95,6 +95,7 @@ namespace HunterSystem.Tests
             new AttackJumped(46, E, P),
             new GateRewardGranted(47, P, Ember, isDuplicate: true),
             new ItemSold(48, P, "ember", "guild", 50),
+            new FusionAttempted(49, P, "scroll-steam"), new FusionAttempted(49, P, null),
             new RaidShieldRaised(61, E, 4),
             new RaidCrystalsRegrew(62, 2),
             new RaidShieldBroken(63, E),

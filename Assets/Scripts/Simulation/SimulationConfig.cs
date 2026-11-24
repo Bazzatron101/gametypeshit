@@ -89,6 +89,12 @@ namespace HunterSystem.Simulation
         /// <summary>The chance, per player per gate clear, that a scroll drops from the gate's list on top of the usual reward (ticket 114): 33 is about one in three clears.</summary>
         public int ScrollChancePercent { get; set; } = 33;
 
+        /// <summary>The scroll fusions (ticket 132), found by trying at a scribe.</summary>
+        public IReadOnlyList<FusionDefinition> Fusions { get; set; } = Array.Empty<FusionDefinition>();
+
+        /// <summary>The scribes who fuse scrolls (ticket 132).</summary>
+        public IReadOnlyList<ScribeDefinition> Scribes { get; set; } = Array.Empty<ScribeDefinition>();
+
         /// <summary>Every scroll in the game (ticket 113), each teaching one skill to the classes and specialties it is locked to.</summary>
         public IReadOnlyList<ScrollDefinition> Scrolls { get; set; } = Array.Empty<ScrollDefinition>();
 

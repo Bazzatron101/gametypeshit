@@ -24,6 +24,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
+        [SerializeField, Tooltip("Scroll fusions (ticket 132)")] private FusionAsset[] fusions = new FusionAsset[0];
+        [SerializeField, Tooltip("Scribes who fuse scrolls (ticket 132)")] private ScribeAsset[] scribes = new ScribeAsset[0];
         [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
         [SerializeField, Tooltip("Every crafting material (ticket 127)")] private MaterialDefinitionAsset[] materials = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
@@ -102,6 +104,15 @@ namespace HunterSystem.Game
         public IReadOnlyList<GearDefinitionAsset> Gear => gear;
         public IReadOnlyList<MaterialDefinitionAsset> Materials => materials;
         public IReadOnlyList<ScrollDefinitionAsset> Scrolls => scrolls;
+        public IReadOnlyList<FusionAsset> Fusions => fusions;
+        public IReadOnlyList<ScribeAsset> Scribes => scribes;
+
+        /// <summary>For editor tooling (ticket 132).</summary>
+        public void SetFusions(FusionAsset[] fusionAssets, ScribeAsset[] scribeAssets)
+        {
+            fusions = fusionAssets ?? new FusionAsset[0];
+            scribes = scribeAssets ?? new ScribeAsset[0];
+        }
         public IReadOnlyList<StorageAsset> Storages => storages;
         public IReadOnlyList<PotionAsset> Potions => potions;
         public IReadOnlyList<FoodAsset> Foods => foods;
@@ -175,6 +186,8 @@ namespace HunterSystem.Game
             var scrollDefinitions = new Dictionary<ScrollDefinitionAsset, ScrollDefinition>();
             config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition(scrollDefinitions)).ToArray();
             config.ScrollChancePercent = scrollChancePercent;
+            config.Fusions = (fusions ?? new FusionAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
+            config.Scribes = (scribes ?? new ScribeAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();
             config.RarityOdds = rarityOdds.ToDefinition();
 

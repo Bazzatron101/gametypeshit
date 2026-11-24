@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9eb8d855d68a7b4c9640d21820105ec, type: 3}
+  m_Name: ScrollofSunfall
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
+  id: scroll-fused-sunfall
+  displayName: Scroll of Sunfall
+  description: Fused from two scrolls. Read it to learn Sunfall.
+  skill: {fileID: 11400000, guid: 32e2fcfdf54678643b9ed1ff543f5329, type: 2}
+  classes:
+  - {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
+  specialties: []
+  rarity: 2
+  sellValue: 200

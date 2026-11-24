@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735548cddb936844084950f9f7c09040, type: 3}
+  m_Name: WitheringNova
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FusionAsset
+  id: fusion-withering-nova
+  scrollA: {fileID: 11400000, guid: 4965eea3ec3400a4591194964ad332b7, type: 2}
+  scrollB: {fileID: 11400000, guid: 73b7855c97dc61e43b7dce40d54ff6a1, type: 2}
+  catalyst: {fileID: 11400000, guid: 2b77757b619fd4245a10cd89b8c2bfbb, type: 2}
+  result: {fileID: 11400000, guid: d4ec552dd9266b541974ff215e9d09f4, type: 2}

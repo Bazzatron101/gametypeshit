@@ -638,7 +638,7 @@ namespace HunterSystem.Tests
                 var scrolls = config.Scrolls.Where(s => s.SkillId == skill.Id).ToArray();
                 Assert.That(scrolls.Length, Is.EqualTo(1), $"{skill.Name}: one scroll teaches it");
                 if (skill.SpecialtyId != null) Assert.That(scrolls[0].SpecialtyIds, Is.EqualTo(new[] { skill.SpecialtyId }), $"{skill.Name}: locked to its specialty");
-                else if (skill.ClassId != null) Assert.That(scrolls[0].ClassIds, Is.EqualTo(new[] { skill.ClassId }), $"{skill.Name}: locked to its class");
+                else if (skill.ClassId != null) Assert.That(scrolls[0].ClassIds, Does.Contain(skill.ClassId), $"{skill.Name}: locked to its class (a fusion may add another)");
             }
         }
 
@@ -652,8 +652,9 @@ namespace HunterSystem.Tests
             foreach (var gate in config.Gates)
                 Assert.That(gate.RewardPool.OfType<ScrollDefinition>().Count(), Is.GreaterThanOrEqualTo(1), $"{gate.Name}: its drop list has a scroll");
             var dropped = config.Gates.SelectMany(g => g.RewardPool.OfType<ScrollDefinition>()).Select(s => s.Id).ToHashSet();
+            var fused = config.Fusions.Select(f => f.ResultScrollId).ToHashSet();
             foreach (var scroll in config.Scrolls)
-                Assert.That(dropped, Does.Contain(scroll.Id), $"{scroll.Name}: some gate drops it (quest rewards come with ticket 115)");
+                Assert.That(dropped.Contains(scroll.Id) || fused.Contains(scroll.Id), Is.True, $"{scroll.Name}: some gate drops it, or a fusion makes it");
             Assert.That(config.ScrollChancePercent, Is.InRange(1, 100));
         }
 

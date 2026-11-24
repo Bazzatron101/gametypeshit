@@ -555,6 +555,7 @@ namespace HunterSystem.Editor
                 ("bossMaterial", GetOrCreateMaterial("Greybox_Boss", new Color(0.55f, 0.12f, 0.12f))));
             simulation.AddComponent<ShopPanel>();
             simulation.AddComponent<StoragePanel>(); // the guild chest (ticket 144)
+            simulation.AddComponent<ScribePanel>(); // the guild scribe (ticket 132)
             Wire(simulation.AddComponent<BossTelegraphView>(),
                 ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
                 ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
@@ -675,7 +676,7 @@ namespace HunterSystem.Editor
             MigrateToLevelCap20(progression);
             EnsureLightningTags(); // ticket 97 // before any asset is made from the new data, so only old assets are retuned
             var classes = ClassData.Select(GetOrCreateClass).ToArray();
-            var skills = SkillData.Concat(SpecialtyTreeSkills).Select(data => GetOrCreateSkill(data, classes)).ToArray();
+            var skills = SkillData.Concat(SpecialtyTreeSkills).Concat(FusedSkillData).Select(data => GetOrCreateSkill(data, classes)).ToArray();
             var modifiers = DemoModifierData.Select(GetOrCreateModifier).ToArray();
             var passives = SpecialtyModifierData.Concat(SpecialtyTreePassives).Select(GetOrCreateModifier).ToArray();
             var races = new[] { GetOrCreateGoblinRace(), GetOrCreateBeastRace(), GetOrCreateSkeletonRace(), GetOrCreateFishRace(), GetOrCreateMermaidRace(), GetOrCreateZombieRace(), GetOrCreateDragonKinRace() }; // tickets 63 and 95
@@ -732,7 +733,7 @@ namespace HunterSystem.Editor
             foreach (var shop in content.Shops)
                 if (shop != null && shop.Id == "guild-exchange" && shop.Stock.Count == 0) { shop.SetStock(new[] { manaPotion }); EditorUtility.SetDirty(shop); } // ticket 142
             content.SetStorages(WithEveryProjectAsset(content.Storages, new[] { GetOrCreateGuildChest(hub) }));
-            content.SetScrolls(WithEveryProjectAsset(content.Scrolls, skills.Select(skill =>
+            content.SetScrolls(WithEveryProjectAsset(content.Scrolls, skills.Where(skill => !IsFusedSkill(skill.Id)).Select(skill =>
             {
                 // One scroll per class and specialty skill (ticket 113): a specialty's skills lock to that specialty, the rest to their class.
                 var lockedClass = skill.Class != null ? new[] { skill.Class } : new ClassDefinitionAsset[0];
@@ -753,6 +754,7 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Scenes, scenes),
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
+            MakeFusions(content, hub, skills); // ticket 132: after the materials and scrolls exist
             GiveGatesTheirScrolls(content);
             GiveQuestsTheirRewardTables(content);
             EditorUtility.SetDirty(content);
@@ -774,7 +776,7 @@ namespace HunterSystem.Editor
             var rankOf = new Dictionary<string, int>();
             foreach (var scroll in content.Scrolls)
             {
-                if (scroll == null || scroll.Skill == null) continue;
+                if (scroll == null || scroll.Skill == null || IsFusedSkill(scroll.Skill.Id)) continue; // a fused scroll never drops
                 if (!scroll.IsLocked && scroll.Rarity == Rarity.Common) { scroll.SetRarity(Rarity.Rare); EditorUtility.SetDirty(scroll); }
                 var level = OldUnlockLevelOf(scroll.Skill);
                 rankOf[scroll.Id] = scroll.Skill.Specialty != null ? (level >= 13 ? 3 : level >= 5 ? 1 : 0) : (level <= 15 ? 0 : 1);

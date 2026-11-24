@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735548cddb936844084950f9f7c09040, type: 3}
+  m_Name: SearingOrb
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FusionAsset
+  id: fusion-searing-orb
+  scrollA: {fileID: 11400000, guid: e01f0aab077d6854986ce4ce014bd1a6, type: 2}
+  scrollB: {fileID: 11400000, guid: a4fe192ef89014e4b8bd5e1585bfe85c, type: 2}
+  catalyst: {fileID: 11400000, guid: 8dc0517ff18cbfc48b1d9f823d80d45b, type: 2}
+  result: {fileID: 11400000, guid: 410b574118e0e1a4c9ae95616de49603, type: 2}
