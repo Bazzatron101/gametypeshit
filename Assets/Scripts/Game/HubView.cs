@@ -50,6 +50,8 @@ namespace HunterSystem.Game
             foreach (var shop in _runner.World.Shops)
                 if (floor.Contains(shop.Position)) Box(shop.Name, new Vector3(shop.Position.X, 0.55f, shop.Position.Z), new Vector3(2.4f, 1.1f, 1f), shopMaterial);
             DrawScribes(hub);
+            foreach (var kitchen in _runner.World.Kitchens)
+                if (floor.Contains(kitchen.Position)) Box(kitchen.Name, new Vector3(kitchen.Position.X, 0.5f, kitchen.Position.Z), new Vector3(2f, 1f, 1.2f), shopMaterial); // a placeholder counter
         }
 
         private void DrawScribes(HubDefinition hub)

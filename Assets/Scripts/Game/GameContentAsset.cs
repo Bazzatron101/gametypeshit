@@ -24,6 +24,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
+        [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
+        [SerializeField, Tooltip("Inn kitchens (ticket 134)")] private KitchenAsset[] kitchens = new KitchenAsset[0];
         [SerializeField, Tooltip("Scroll fusions (ticket 132)")] private FusionAsset[] fusions = new FusionAsset[0];
         [SerializeField, Tooltip("Scribes who fuse scrolls (ticket 132)")] private ScribeAsset[] scribes = new ScribeAsset[0];
         [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
@@ -105,6 +107,15 @@ namespace HunterSystem.Game
         public IReadOnlyList<MaterialDefinitionAsset> Materials => materials;
         public IReadOnlyList<ScrollDefinitionAsset> Scrolls => scrolls;
         public IReadOnlyList<FusionAsset> Fusions => fusions;
+        public IReadOnlyList<MealRecipeAsset> MealRecipes => mealRecipes;
+        public IReadOnlyList<KitchenAsset> Kitchens => kitchens;
+
+        /// <summary>For editor tooling (ticket 134).</summary>
+        public void SetCooking(MealRecipeAsset[] recipeAssets, KitchenAsset[] kitchenAssets)
+        {
+            mealRecipes = recipeAssets ?? new MealRecipeAsset[0];
+            kitchens = kitchenAssets ?? new KitchenAsset[0];
+        }
         public IReadOnlyList<ScribeAsset> Scribes => scribes;
 
         /// <summary>For editor tooling (ticket 132).</summary>
@@ -186,6 +197,8 @@ namespace HunterSystem.Game
             var scrollDefinitions = new Dictionary<ScrollDefinitionAsset, ScrollDefinition>();
             config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition(scrollDefinitions)).ToArray();
             config.ScrollChancePercent = scrollChancePercent;
+            config.MealRecipes = (mealRecipes ?? new MealRecipeAsset[0]).Where(r => r != null).Select(r => r.ToDefinition()).ToArray();
+            config.Kitchens = (kitchens ?? new KitchenAsset[0]).Where(k => k != null).Select(k => k.ToDefinition()).ToArray();
             config.Fusions = (fusions ?? new FusionAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
             config.Scribes = (scribes ?? new ScribeAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();

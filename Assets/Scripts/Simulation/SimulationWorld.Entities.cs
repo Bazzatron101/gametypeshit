@@ -66,6 +66,10 @@ namespace HunterSystem.Simulation
             /// <summary>The gates whose class scroll this hunter has had (ticket 115): a quest gives it once per character.</summary>
             public readonly List<string> QuestRewards = new List<string>();
 
+            /// <summary>The meal recipes this hunter has learned (ticket 134), beside the ones everyone knows, and how many servings they have cooked.</summary>
+            public readonly List<string> KnownRecipes = new List<string>();
+            public int MealsCooked;
+
             /// <summary>The fusions this hunter has found by trying (ticket 132), by id.</summary>
             public readonly List<string> FoundFusions = new List<string>();
 

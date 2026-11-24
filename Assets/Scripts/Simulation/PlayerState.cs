@@ -129,6 +129,10 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, one entry per copy.</summary>
         public readonly IReadOnlyList<LootDefinition> Duplicates;
 
+        /// <summary>The meal recipes learned beyond the ones everyone knows, and the servings cooked (ticket 134).</summary>
+        public readonly IReadOnlyList<string> KnownRecipes;
+        public readonly int MealsCooked;
+
         /// <summary>The fusions found by trying (ticket 132), by id.</summary>
         public readonly IReadOnlyList<string> FoundFusions;
 
@@ -178,8 +182,11 @@ namespace HunterSystem.Simulation
             IReadOnlyList<GearDefinition> storedGear = null, IReadOnlyDictionary<string, int> storedMaterials = null,
             IReadOnlyDictionary<string, int> potions = null, int potionCooldownTicks = 0,
             IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100,
-            IReadOnlyList<ScrollDefinition> scrolls = null, IReadOnlyList<string> foundFusions = null)
+            IReadOnlyList<ScrollDefinition> scrolls = null, IReadOnlyList<string> foundFusions = null,
+            IReadOnlyList<string> knownRecipes = null, int mealsCooked = 0)
         {
+            KnownRecipes = knownRecipes ?? System.Array.Empty<string>();
+            MealsCooked = mealsCooked;
             FoundFusions = foundFusions ?? System.Array.Empty<string>();
             Scrolls = scrolls ?? System.Array.Empty<ScrollDefinition>();
             CampDamagePercent = campDamagePercent;

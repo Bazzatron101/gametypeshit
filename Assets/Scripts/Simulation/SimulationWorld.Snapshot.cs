@@ -315,6 +315,9 @@ namespace HunterSystem.Simulation
             foreach (var s in p.Specialties) w.Write(s.Id);
             w.Write(p.PassedTrials.Count);
             foreach (var rank in p.PassedTrials) w.Write(rank);
+            w.Write(p.KnownRecipes.Count);
+            foreach (var recipeId in p.KnownRecipes) w.Write(recipeId);
+            w.Write(p.MealsCooked);
             w.Write(p.FoundFusions.Count);
             foreach (var fusionId in p.FoundFusions) w.Write(fusionId);
             w.Write(p.QuestRewards.Count);
@@ -773,6 +776,8 @@ namespace HunterSystem.Simulation
                 p.Specialties.Add(_config.SpecialtyById(specialtyId) ?? throw new FormatException($"The snapshot names specialty '{specialtyId}', which this game does not have."));
             }
             for (int i = 0, n = ReadCount(r); i < n; i++) p.PassedTrials.Add(r.ReadString());
+            for (int i = 0, n = ReadCount(r); i < n; i++) p.KnownRecipes.Add(r.ReadString());
+            p.MealsCooked = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) p.FoundFusions.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) p.QuestRewards.Add(r.ReadString());
             return p;

@@ -31,6 +31,8 @@ namespace HunterSystem.Simulation
             record.Scrolls.AddRange(player.Scrolls.Select(s => s.Id));
             record.QuestRewards.AddRange(player.QuestRewards);
             record.FoundFusions.AddRange(player.FoundFusions);
+            record.KnownRecipes.AddRange(player.KnownRecipes);
+            record.MealsCooked = player.MealsCooked;
             record.Duplicates.AddRange(player.Duplicates.Select(d => d.Id));
             foreach (var pair in player.Materials) record.Materials[pair.Key] = pair.Value;
             foreach (var pair in player.GatheredAt) record.GatheredAt[pair.Key] = pair.Value;
@@ -199,6 +201,10 @@ namespace HunterSystem.Simulation
                 if (skill != null && Array.IndexOf(player.SkillSlots, skill) < 0) player.SkillSlots[slot] = skill;
             }
             // A character keeps every skill it knows (ticket 113); new skills now come only from scrolls.
+            player.KnownRecipes.Clear();
+            foreach (var recipeId in character.KnownRecipes ?? Enumerable.Empty<string>())
+                if (RecipeById(recipeId) != null && !player.KnownRecipes.Contains(recipeId)) player.KnownRecipes.Add(recipeId);
+            player.MealsCooked = Math.Max(0, character.MealsCooked);
             player.FoundFusions.Clear();
             foreach (var fusionId in character.FoundFusions ?? Enumerable.Empty<string>())
                 if (FusionById(fusionId) != null && !player.FoundFusions.Contains(fusionId)) player.FoundFusions.Add(fusionId);

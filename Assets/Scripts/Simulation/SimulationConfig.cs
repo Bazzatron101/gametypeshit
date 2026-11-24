@@ -89,6 +89,10 @@ namespace HunterSystem.Simulation
         /// <summary>The chance, per player per gate clear, that a scroll drops from the gate's list on top of the usual reward (ticket 114): 33 is about one in three clears.</summary>
         public int ScrollChancePercent { get; set; } = 33;
 
+        /// <summary>The meal recipes (ticket 134) and the inn kitchens where hunters cook.</summary>
+        public IReadOnlyList<MealRecipeDefinition> MealRecipes { get; set; } = Array.Empty<MealRecipeDefinition>();
+        public IReadOnlyList<KitchenDefinition> Kitchens { get; set; } = Array.Empty<KitchenDefinition>();
+
         /// <summary>The scroll fusions (ticket 132), found by trying at a scribe.</summary>
         public IReadOnlyList<FusionDefinition> Fusions { get; set; } = Array.Empty<FusionDefinition>();
 

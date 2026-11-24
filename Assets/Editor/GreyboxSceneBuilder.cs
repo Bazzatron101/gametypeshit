@@ -556,6 +556,7 @@ namespace HunterSystem.Editor
             simulation.AddComponent<ShopPanel>();
             simulation.AddComponent<StoragePanel>(); // the guild chest (ticket 144)
             simulation.AddComponent<ScribePanel>(); // the guild scribe (ticket 132)
+            simulation.AddComponent<CookingPanel>(); // the guild kitchen (ticket 134)
             Wire(simulation.AddComponent<BossTelegraphView>(),
                 ("areaMaterial", GetOrCreateMaterial("Greybox_TelegraphArea", new Color(0.55f, 0.18f, 0.12f))),
                 ("fillMaterial", GetOrCreateMaterial("Greybox_TelegraphFill", new Color(1f, 0.3f, 0.12f))),
@@ -755,6 +756,7 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Scenes, scenes),
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
+            MakeCooking(content, hub); // ticket 134
             StockTheMarket(content); // ticket 133: the materials are in the list by now
             MakeFusions(content, hub, skills); // ticket 132: after the materials and scrolls exist
             GiveGatesTheirScrolls(content);

@@ -111,6 +111,8 @@ namespace HunterSystem.Simulation
                 Scrolls = new List<string>(Scrolls ?? new List<string>()),
                 QuestRewards = new List<string>(QuestRewards ?? new List<string>()),
                 FoundFusions = new List<string>(FoundFusions ?? new List<string>()),
+                KnownRecipes = new List<string>(KnownRecipes ?? new List<string>()),
+                MealsCooked = MealsCooked,
                 Gear = new List<string>(Gear ?? new List<string>()),
                 Worn = (string[])(Worn ?? new string[GearDefinition.SlotCount]).Clone(),
             };

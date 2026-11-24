@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d222a3496df9704ab7140f0c5a38c4a, type: 3}
+  m_Name: GrilledGame
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
+  id: grilled-game
+  displayName: Grilled Game
+  ingredients:
+  - ingredient: {fileID: 11400000, guid: 37665372ebef1af4fbc83d36d3795d1f, type: 2}
+    count: 1
+  - ingredient: {fileID: 11400000, guid: ec664d74456a1884cbe1032dab66a8ee, type: 2}
+    count: 1
+  servings: 2
+  buff:
+  - stat: 0
+    amount: 2
+  knownFromStart: 1
+  price: 0

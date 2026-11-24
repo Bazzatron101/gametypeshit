@@ -275,6 +275,21 @@ MonoBehaviour:
   storages:
   - {fileID: 11400000, guid: 1c5b0e8555d196c45a0ac4250b9fa84c, type: 2}
   scrollChancePercent: 33
+  mealRecipes:
+  - {fileID: 11400000, guid: 94f5c9946dafc9b47bf9b203288caa50, type: 2}
+  - {fileID: 11400000, guid: bddf41d876112bd41a4bfdbbfd41ef50, type: 2}
+  - {fileID: 11400000, guid: 0d25be02d792e1547adc73c251cec081, type: 2}
+  - {fileID: 11400000, guid: cd5bca77cb1ad3f4aa0d34aa42fd8afb, type: 2}
+  - {fileID: 11400000, guid: 4a45432a85e19d1489c1ad506aea13e2, type: 2}
+  - {fileID: 11400000, guid: bdb30ee4248a4de40ab843ca3ee2fcb0, type: 2}
+  - {fileID: 11400000, guid: 32a25afcbcc545245b5802836763e4f5, type: 2}
+  - {fileID: 11400000, guid: b987e48d156c38545b22cb98ae0e7a0c, type: 2}
+  - {fileID: 11400000, guid: 5a72dae813ee61e46a5f9e3c7aeda563, type: 2}
+  - {fileID: 11400000, guid: dcab205f0d22cf447b81ccfada326fc6, type: 2}
+  - {fileID: 11400000, guid: f97b6ecb12e7b5445b607c02822cab5b, type: 2}
+  - {fileID: 11400000, guid: cb6ac94df111bb94e9f5e45a64b84a5e, type: 2}
+  kitchens:
+  - {fileID: 11400000, guid: 85d9d178a1eb37a42865ad9ca3617d9c, type: 2}
   fusions:
   - {fileID: 11400000, guid: 887ddef857bef364c96bb1effc3f15b9, type: 2}
   - {fileID: 11400000, guid: bfbb7c74f8e6c2f48ba9df9008f0ab13, type: 2}

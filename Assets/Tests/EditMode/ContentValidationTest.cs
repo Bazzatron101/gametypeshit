@@ -698,6 +698,23 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void TheFirstMealRecipesAreSixSimpleAndSixStronger()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            new SimulationWorld(config); // every ingredient is a real ingredient, every buff valid
+
+            var simple = config.MealRecipes.Where(r => r.KnownFromStart).ToList();
+            var stronger = config.MealRecipes.Where(r => !r.KnownFromStart).ToList();
+            Assert.That(simple.Count, Is.EqualTo(6));
+            Assert.That(simple.SelectMany(r => r.Buff.Select(b => b.Stat)).Distinct().Count(), Is.EqualTo(6), "one per stat");
+            Assert.That(simple.All(r => r.Buff.Count == 1 && r.Buff[0].Amount == 2), Is.True, "+2 to one stat");
+            Assert.That(stronger.Count, Is.EqualTo(6));
+            Assert.That(stronger.All(r => r.Buff.Count == 2 && r.Buff.All(b => b.Amount == 3) && r.Price > 0), Is.True, "+3 to two stats, and for sale");
+            Assert.That(config.Kitchens.SelectMany(k => k.RecipesForSale).Count(), Is.InRange(1, 2), "the guild keeper sells one or two");
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();

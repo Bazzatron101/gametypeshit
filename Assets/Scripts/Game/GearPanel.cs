@@ -105,6 +105,11 @@ namespace HunterSystem.Game
             GUILayout.Label("Camp supplies", _heading); // ticket 119: rations and kit condition
             var rations = state.Food.Sum(f => f.Value * (world.FoodById(f.Key)?.Rations ?? 0));
             GUILayout.Label($"Rations: {rations}", _small);
+            foreach (var pair in state.Food.OrderBy(f => f.Key))
+            {
+                var meal = world.FoodById(pair.Key);
+                if (meal != null && meal.IsMeal) GUILayout.Label($"{meal.Name}  x{pair.Value}   ({string.Join(", ", meal.Buff.Select(b => "+" + b.Amount + " " + b.Stat))})", _small);
+            }
             foreach (var kit in state.CampKits) GUILayout.Label($"{world.CampingGearById(kit.Id)?.Name ?? kit.Id}: {kit.Condition}%", _small);
             GUILayout.Label("Scrolls", _heading); // ticket 113: read one to learn its skill, or hand it to a party member
             if (state.Scrolls.Count == 0) GUILayout.Label("None. Gates and quests give scrolls.", _small);

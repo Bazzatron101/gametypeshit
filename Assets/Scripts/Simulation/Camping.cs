@@ -14,6 +14,11 @@ namespace HunterSystem.Simulation
         public int Rations { get; set; } = 1;
 
         public int Price { get; set; } = 10;
+
+        /// <summary>A cooked meal (ticket 134): its buff, already raised for the cook's experience. Empty for plain food.</summary>
+        public List<StatBonus> Buff { get; } = new List<StatBonus>();
+
+        public bool IsMeal { get; set; }
     }
 
     /// <summary>
@@ -54,7 +59,7 @@ namespace HunterSystem.Simulation
         public IReadOnlyList<FoodDefinition> Foods => _config.Foods ?? Array.Empty<FoodDefinition>();
         public IReadOnlyList<CampingGearDefinition> CampingGear => _config.CampingGear ?? Array.Empty<CampingGearDefinition>();
 
-        public FoodDefinition FoodById(string id) => Foods.FirstOrDefault(f => f != null && f.Id == id);
+        public FoodDefinition FoodById(string id) => Foods.FirstOrDefault(f => f != null && f.Id == id) ?? MealAsFood(id); // a meal is food (ticket 134)
         public CampingGearDefinition CampingGearById(string id) => CampingGear.FirstOrDefault(g => g != null && g.Id == id);
 
         /// <summary>How many of a food the player carries.</summary>
@@ -107,7 +112,7 @@ namespace HunterSystem.Simulation
             foreach (var player in _players.OrderBy(p => p.Id.Value))
             {
                 if (player.Away) continue;
-                foreach (var food in Foods.OrderBy(f => f.Rations).ThenBy(f => f.Id, StringComparer.Ordinal))
+                foreach (var food in HeldFoods(player).OrderBy(f => f.Rations).ThenBy(f => f.Id, StringComparer.Ordinal))
                 {
                     while (needed > 0 && player.FoodStacks.TryGetValue(food.Id, out var have) && have > 0)
                     {
@@ -119,6 +124,10 @@ namespace HunterSystem.Simulation
             }
             return needed <= 0;
         }
+
+        /// <summary>The foods in the player's pack: the bought kinds and any cooked meals they carry (ticket 134).</summary>
+        private IEnumerable<FoodDefinition> HeldFoods(Player player) =>
+            Foods.Where(f => f != null).Concat(player.FoodStacks.Keys.Where(k => !Foods.Any(f => f != null && f.Id == k)).Select(FoodById).Where(f => f != null)).ToList();
 
         /// <summary>The camping kit in the best condition that anyone present carries, or null. Ties go to the lower player id.</summary>
         public (PlayerId owner, CampKitState kit)? BestCampKit()
