@@ -130,7 +130,14 @@ namespace HunterSystem.Game
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
             {
                 var material = world.MaterialById(pair.Key);
-                if (material != null) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
+                if (material != null && !material.IsIngredient) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
+            }
+            GUILayout.Label("Ingredients", _heading); // ticket 133: for cooking, kept with the food
+            if (!state.Materials.Any(m => world.MaterialById(m.Key)?.IsIngredient == true)) GUILayout.Label("None yet.", _small);
+            foreach (var pair in state.Materials.OrderBy(m => m.Key))
+            {
+                var material = world.MaterialById(pair.Key);
+                if (material != null && material.IsIngredient) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
             }
             GUILayout.EndVertical();
 

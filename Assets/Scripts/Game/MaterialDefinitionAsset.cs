@@ -13,13 +13,26 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("The rank this material belongs to (\"E\", \"C\", \"A\"): the lowest rank of the band it is found in")] private string tier = "E";
         [SerializeField, Min(1), Tooltip("Gold a store paying full value gives for one")] private int sellValue = 5;
 
+        [SerializeField, Tooltip("An ingredient for cooking (ticket 133)")] private bool isIngredient;
+        [SerializeField, Tooltip("Gathered at overworld spots (ticket 133)")] private bool gathered;
+        [SerializeField, Min(0), Tooltip("Gold a market charges for one; 0 = not sold")] private int price;
+
         public string Id => id;
+        public bool IsIngredient => isIngredient;
+
+        /// <summary>For editor tooling (ticket 133).</summary>
+        public void SetIngredient(bool gatheredAtSpots, int marketPrice)
+        {
+            isIngredient = true;
+            gathered = gatheredAtSpots;
+            price = marketPrice;
+        }
         public string DisplayName => displayName;
         public string Tier => tier;
 
         public MaterialDefinition ToDefinition() => new MaterialDefinition
         {
-            Id = id, Name = displayName, Description = description, Tier = tier, SellValue = sellValue,
+            Id = id, Name = displayName, Description = description, Tier = tier, SellValue = sellValue, IsIngredient = isIngredient, Gathered = gathered, Price = price,
         };
 
         /// <summary>For editor tooling that creates materials in code.</summary>

@@ -30,6 +30,12 @@ namespace HunterSystem.Simulation
         /// <summary>The material its enemies drop (ticket 129): about one kill in four, every elite, three to five from a boss. Null for none.</summary>
         public string SpecialMaterialId { get; set; }
 
+        /// <summary>The ingredient its enemies drop (ticket 133): game meat from beasts, fish from fish creatures. About one kill in three, every elite, two or three from a boss. Null for none.</summary>
+        public string IngredientId { get; set; }
+
+        /// <summary>A rare ingredient only elites and bosses drop (ticket 133), such as dragon pepper from dragon kin. Null for none.</summary>
+        public string RareIngredientId { get; set; }
+
         /// <summary>The tags this race takes more or less damage from. Tags it does not list do the usual damage.</summary>
         public List<RaceTagDamage> TagDamage { get; } = new List<RaceTagDamage>();
 

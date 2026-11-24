@@ -101,6 +101,17 @@ namespace HunterSystem.Game
                 }
                 GUILayout.Space(6);
             }
+            foreach (var id in shop.Stock) // ingredients (ticket 133)
+            {
+                var ingredient = world.MaterialById(id);
+                if (ingredient == null || !ingredient.IsIngredient) continue;
+                GUILayout.BeginHorizontal();
+                GUILayout.Label($"{ingredient.Name}   you have {world.MaterialCount(me.Id, id)}", _label, GUILayout.Width(360));
+                GUI.enabled = me.Gold >= ingredient.Price;
+                if (GUILayout.Button($"Buy for {ingredient.Price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                GUI.enabled = true;
+                GUILayout.EndHorizontal();
+            }
             foreach (var id in shop.Stock) // food and camping gear (ticket 119)
             {
                 var food = world.FoodById(id);

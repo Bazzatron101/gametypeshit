@@ -741,6 +741,7 @@ namespace HunterSystem.Editor
                 return GetOrCreate<ScrollDefinitionAsset>("Scrolls", "Scroll of " + skill.DisplayName, a => a.Set("scroll-" + skill.Id, "Scroll of " + skill.DisplayName,
                     "Read it to learn " + skill.DisplayName + ".", skill, skill.Specialty != null ? new ClassDefinitionAsset[0] : lockedClass, lockedSpecialty, 50));
             })));
+            MakeIngredients(races); // ticket 133
             content.SetMaterials(WithEveryProjectAsset(content.Materials, MaterialData.Select(m =>
                 GetOrCreate<MaterialDefinitionAsset>("Materials", m.name, a => a.Set(m.id, m.name, m.tier, m.value, m.text)))));
             content.ReplaceContent(tuning, progression,
@@ -754,6 +755,7 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Scenes, scenes),
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
+            StockTheMarket(content); // ticket 133: the materials are in the list by now
             MakeFusions(content, hub, skills); // ticket 132: after the materials and scrolls exist
             GiveGatesTheirScrolls(content);
             GiveQuestsTheirRewardTables(content);

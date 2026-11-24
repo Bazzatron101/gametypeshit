@@ -160,9 +160,11 @@ namespace HunterSystem.Simulation
             var potion = PotionById(id);
             var food = FoodById(id);
             var kit = CampingGearById(id);
-            var price = potion?.Price ?? food?.Price ?? kit?.Price ?? -1;
+            var ingredient = MaterialById(id);
+            var price = potion?.Price ?? food?.Price ?? kit?.Price ?? (ingredient != null && ingredient.IsIngredient && ingredient.Price > 0 ? ingredient.Price : -1);
             if (price < 0 || player.Gold < price) return true;
             player.Gold -= price;
+            if (ingredient != null && potion == null && food == null && kit == null) { AddMaterial(player, id, 1); return true; } // an ingredient from the market (ticket 133)
             if (potion != null) AddPotions(player, id, 1);
             else if (food != null) AddFood(player, id, 1);
             else player.CampKits.Add(new CampKit { Id = id, Condition = NewKitCondition });

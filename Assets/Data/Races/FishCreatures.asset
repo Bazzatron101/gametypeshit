@@ -17,6 +17,8 @@ MonoBehaviour:
   bodyColor: {r: 0.25, g: 0.55, b: 0.55, a: 1}
   bodyShape: {x: 1, y: 0.95, z: 1.2}
   specialMaterialId: fish-scale
+  ingredientId: fish-fillet
+  rareIngredientId: 
   tagDamage:
   - tag: lightning
     percent: 150

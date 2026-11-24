@@ -13,6 +13,15 @@ namespace HunterSystem.Simulation
     {
         /// <summary>The rank this material belongs to ("E", "C", "A"): the lowest rank of the band it is found in.</summary>
         public string Tier { get; set; }
+
+        /// <summary>An ingredient for cooking (ticket 133), not a crafting material. The bag shows it with food.</summary>
+        public bool IsIngredient { get; set; }
+
+        /// <summary>Gathered at spots in the overworld (ticket 133): the planner places spots for it.</summary>
+        public bool Gathered { get; set; }
+
+        /// <summary>Gold a market charges for one, or 0 when it is not sold (ticket 133).</summary>
+        public int Price { get; set; }
     }
 
     public sealed partial class SimulationWorld

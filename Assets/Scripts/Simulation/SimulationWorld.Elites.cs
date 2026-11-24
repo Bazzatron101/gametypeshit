@@ -78,6 +78,7 @@ namespace HunterSystem.Simulation
         /// <summary>The kill's race material (ticket 129), for each hunter present, from a hash of the tick, hunter and enemy.</summary>
         private void DropRaceMaterial(Enemy enemy, int tick)
         {
+            DropRaceIngredients(enemy, tick);
             var materialId = enemy.Definition.Race?.SpecialMaterialId;
             if (materialId == null || MaterialById(materialId) == null) return;
             foreach (var player in _players)
@@ -89,6 +90,26 @@ namespace HunterSystem.Simulation
                 else if (enemy.Definition.Elite != null) count = 1;
                 else count = roll % 4 == 0 ? 1 : 0;
                 AddMaterial(player, materialId, count);
+            }
+        }
+
+        /// <summary>The kill's ingredients (ticket 133), for each hunter present, as for the race material but with their own rolls.</summary>
+        private void DropRaceIngredients(Enemy enemy, int tick)
+        {
+            var race = enemy.Definition.Race;
+            if (race == null) return;
+            var boss = enemy.Definition.Boss != null;
+            var elite = enemy.Definition.Elite != null;
+            foreach (var player in _players)
+            {
+                if (player.Away) continue;
+                if (race.IngredientId != null && MaterialById(race.IngredientId) != null)
+                {
+                    var roll = Mix((uint)tick, (uint)player.Id.Value, (uint)enemy.Id.Value + 104729u);
+                    AddMaterial(player, race.IngredientId, boss ? 2 + (int)(roll % 2) : elite ? 1 : roll % 3 == 0 ? 1 : 0);
+                }
+                if (race.RareIngredientId != null && MaterialById(race.RareIngredientId) != null && (boss || elite))
+                    AddMaterial(player, race.RareIngredientId, 1);
             }
         }
 

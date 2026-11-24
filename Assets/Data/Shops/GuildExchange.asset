@@ -27,4 +27,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e0ade935a43ecc6469639fdac82e8da2, type: 2}
   - {fileID: 11400000, guid: c2f1fa5a94a316d45a66eefcbf12568a, type: 2}
   - {fileID: 11400000, guid: 382a952e8a54b44468c5d3b5cd251622, type: 2}
+  ingredientStock:
+  - {fileID: 11400000, guid: b5154ff6267668a4995480cef026f9f3, type: 2}
+  - {fileID: 11400000, guid: ec664d74456a1884cbe1032dab66a8ee, type: 2}
+  - {fileID: 11400000, guid: 60f2d5bc00744894394036cb3760d2fc, type: 2}
+  - {fileID: 11400000, guid: 18421b1c421432a418498b395b9c7af4, type: 2}
   repairs: 1

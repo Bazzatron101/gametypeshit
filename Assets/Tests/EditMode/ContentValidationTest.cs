@@ -271,7 +271,7 @@ namespace HunterSystem.Tests
             // Ticket 127: 10 overworld materials (5 kinds, 2 tiers), 3 ores and 8 special materials.
             var config = new SimulationConfig();
             Content().ApplyTo(config);
-            Assert.That(config.Materials.Count, Is.EqualTo(21));
+            Assert.That(config.Materials.Count(m => !m.IsIngredient), Is.EqualTo(21), "crafting materials; ingredients are counted apart (ticket 133)");
             Assert.That(config.Materials.Select(m => m.Id), Is.Unique);
             var ranks = config.Progression.Ranks.Select(r => r.Id).ToArray();
             foreach (var m in config.Materials)
@@ -669,6 +669,32 @@ namespace HunterSystem.Tests
             Assert.That(tables.Count, Is.GreaterThan(0), "the rank-up quests and trials have their tables");
             foreach (var g in tables)
                 Assert.That(g.ClassScrolls.Select(e => e.characterClass).Distinct().Count(), Is.EqualTo(content.Classes.Count(c => c != null)), $"{g.DisplayName}: a row for every class");
+        }
+
+        [Test]
+        public void TheFirstIngredientsAreGatheredBoughtAndDropped()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            var world = new SimulationWorld(config);
+            var ingredients = config.Materials.Where(m => m.IsIngredient).ToList();
+            Assert.That(ingredients.Count, Is.InRange(12, 14));
+            foreach (var id in new[] { "lemon", "orange", "olive", "wild-fennel", "caper", "almond" })
+                Assert.That(ingredients.Single(i => i.Id == id).Gathered, Is.True, $"{id} is gathered");
+            var market = config.Shops.Single(s => s.Id == "guild-exchange");
+            foreach (var id in new[] { "flour", "salt", "olive-oil", "rice" })
+            {
+                Assert.That(ingredients.Single(i => i.Id == id).Price, Is.GreaterThan(0), $"{id} has a price");
+                Assert.That(market.Stock, Has.Member(id), $"the market sells {id}");
+            }
+            var races = Content().Races.Where(r => r != null).ToList();
+            Assert.That(races.Single(r => r.Id == "beasts").IngredientId, Is.EqualTo("game-meat"));
+            Assert.That(races.Single(r => r.Id == "fish-creatures").IngredientId, Is.EqualTo("fish-fillet"));
+            Assert.That(races.Single(r => r.Id == "dragon-kin").RareIngredientId, Is.EqualTo("dragon-pepper"));
+            foreach (var race in races)
+                foreach (var id in new[] { race.IngredientId, race.RareIngredientId }.Where(i => !string.IsNullOrEmpty(i)))
+                    Assert.That(world.MaterialById(id)?.IsIngredient, Is.True, $"{race.DisplayName}'s drop {id} is an ingredient");
+            // The spots themselves are planned from the continent's gates (the overworld asset sets PlanGatherSpots); IngredientTest covers the planner.
         }
 
         [Test]

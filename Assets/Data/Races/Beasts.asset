@@ -17,6 +17,8 @@ MonoBehaviour:
   bodyColor: {r: 0.55, g: 0.38, b: 0.22, a: 1}
   bodyShape: {x: 1.2, y: 0.7, z: 1.5}
   specialMaterialId: wolf-pelt
+  ingredientId: game-meat
+  rareIngredientId: 
   tagDamage:
   - tag: fire
     percent: 150

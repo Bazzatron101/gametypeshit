@@ -29,11 +29,23 @@ namespace HunterSystem.Game
         [Header("Drops (ticket 129)")]
         [SerializeField, Tooltip("The material id its enemies drop: about 1 kill in 4, every elite, 3 to 5 from a boss. Empty for none")] private string specialMaterialId = "";
 
+        [SerializeField, Tooltip("The ingredient its enemies drop (ticket 133): about 1 kill in 3, every elite, 2 or 3 from a boss. Empty for none")] private string ingredientId = "";
+        [SerializeField, Tooltip("A rare ingredient only elites and bosses drop (ticket 133). Empty for none")] private string rareIngredientId = "";
+
         [Header("Weaknesses")]
         [SerializeField, Tooltip("Tags it takes more (or less) damage from. Unlisted tags do the usual damage")] private TagDamage[] tagDamage = new TagDamage[0];
 
         public string Id => id;
         public string SpecialMaterialId => specialMaterialId;
+        public string IngredientId => ingredientId;
+        public string RareIngredientId => rareIngredientId;
+
+        /// <summary>For editor tooling (ticket 133).</summary>
+        public void SetIngredients(string common, string rare)
+        {
+            ingredientId = common ?? "";
+            rareIngredientId = rare ?? "";
+        }
 
         /// <summary>For editor tooling (ticket 129).</summary>
         public void SetSpecialMaterial(string materialId) => specialMaterialId = materialId ?? "";
@@ -46,6 +58,7 @@ namespace HunterSystem.Game
             var race = new RaceDefinition
             {
                 Id = id, Name = displayName, SpecialMaterialId = string.IsNullOrEmpty(specialMaterialId) ? null : specialMaterialId,
+                IngredientId = string.IsNullOrEmpty(ingredientId) ? null : ingredientId, RareIngredientId = string.IsNullOrEmpty(rareIngredientId) ? null : rareIngredientId,
                 ColorR = bodyColor.r, ColorG = bodyColor.g, ColorB = bodyColor.b,
                 BodyWidth = bodyShape.x, BodyHeight = bodyShape.y, BodyLength = bodyShape.z,
             };

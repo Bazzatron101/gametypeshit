@@ -32,10 +32,20 @@ namespace HunterSystem.Simulation
             if (overworld == null) return spots;
             var leak = Math.Max(2f, overworld.LeakRadius);
 
+            // Gathered ingredients (ticket 133): the town has each E-tier one; each gate has one more, in turn, its own tier, so a region has its own.
+            var ingredients = (config.Materials ?? Array.Empty<MaterialDefinition>()).Where(m => m != null && m.IsIngredient && m.Gathered).OrderBy(m => m.Id, StringComparer.Ordinal).ToList();
+            var commonIngredients = ingredients.Where(m => m.Tier == "E").ToList();
+            var rareIngredients = ingredients.Where(m => m.Tier != "E").ToList();
+
             if (config.Hub != null)
+            {
                 for (var i = 0; i < Kinds.Length; i++)
                     spots.Add(Spot("town", i, config.Hub.Centre, Math.Max(overworld.TownRadius, 20f) + 25f, 0f, "e"));
+                for (var i = 0; i < commonIngredients.Count; i++)
+                    spots.Add(IngredientSpot("town", commonIngredients[i], i, commonIngredients.Count, config.Hub.Centre, Math.Max(overworld.TownRadius, 20f) + 40f));
+            }
 
+            var commonSites = 0;
             foreach (var site in overworld.Gates.Where(g => g != null).OrderBy(g => g.GateId, StringComparer.Ordinal))
             {
                 var gate = config.Gates?.FirstOrDefault(g => g.Id == site.GateId);
@@ -45,8 +55,28 @@ namespace HunterSystem.Simulation
                     spots.Add(rare
                         ? Spot(site.GateId, i, site.Entrance, leak * 0.7f, 0.3f, "c") // inside the leak zone
                         : Spot(site.GateId, i, site.Entrance, leak + 12f, 0.3f, "e")); // just outside it
+                if (rare && rareIngredients.Count > 0)
+                {
+                    // A hard gate's leak zone holds every rare ingredient, so none is out of reach for want of a gate.
+                    for (var r = 0; r < rareIngredients.Count; r++)
+                        spots.Add(IngredientSpot(site.GateId, rareIngredients[r], r, rareIngredients.Count, site.Entrance, leak * 0.5f));
+                }
+                else if (commonIngredients.Count > 0)
+                    spots.Add(IngredientSpot(site.GateId, commonIngredients[commonSites++ % commonIngredients.Count], 0, 1, site.Entrance, rare ? leak * 0.5f : leak + 18f));
             }
             return spots;
+        }
+
+        private static GatherSpot IngredientSpot(string place, MaterialDefinition material, int index, int count, Vec3 centre, float radius)
+        {
+            var angle = (index / (float)Math.Max(1, count) + 0.6f) * 2f * (float)Math.PI;
+            return new GatherSpot
+            {
+                Id = $"spot-{place}-{material.Id}",
+                Position = new Vec3(centre.X + (float)Math.Cos(angle) * radius, 0f, centre.Z + (float)Math.Sin(angle) * radius),
+                MaterialId = material.Id,
+                Tier = material.Tier ?? "E",
+            };
         }
 
         private static GatherSpot Spot(string place, int kind, Vec3 centre, float radius, float turn, string tier)

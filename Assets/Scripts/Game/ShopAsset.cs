@@ -19,11 +19,16 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Potions this store sells (ticket 142)")] private PotionAsset[] stock = new PotionAsset[0];
         [SerializeField, Tooltip("Food this store sells (ticket 119)")] private FoodAsset[] foodStock = new FoodAsset[0];
         [SerializeField, Tooltip("Camping gear this store sells (ticket 119)")] private CampingGearAsset[] gearStock = new CampingGearAsset[0];
+        [SerializeField, Tooltip("Ingredients this market sells (ticket 133), at each one's price")] private MaterialDefinitionAsset[] ingredientStock = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("This store repairs camping gear for gold (ticket 119)")] private bool repairs;
 
         public System.Collections.Generic.IReadOnlyList<FoodAsset> FoodStock => foodStock;
         public System.Collections.Generic.IReadOnlyList<CampingGearAsset> GearStock => gearStock;
         public bool Repairs => repairs;
+        public System.Collections.Generic.IReadOnlyList<MaterialDefinitionAsset> IngredientStock => ingredientStock;
+
+        /// <summary>For editor tooling (ticket 133).</summary>
+        public void SetIngredientStock(MaterialDefinitionAsset[] ingredients) => ingredientStock = ingredients ?? new MaterialDefinitionAsset[0];
 
         /// <summary>For editor tooling (ticket 119).</summary>
         public void SetOutfitting(FoodAsset[] food, CampingGearAsset[] gear, bool repairsGear)
@@ -46,6 +51,7 @@ namespace HunterSystem.Game
             foreach (var potion in stock ?? new PotionAsset[0]) if (potion != null) shop.Stock.Add(potion.Id);
             foreach (var food in foodStock ?? new FoodAsset[0]) if (food != null) shop.Stock.Add(food.Id);
             foreach (var kit in gearStock ?? new CampingGearAsset[0]) if (kit != null) shop.Stock.Add(kit.Id);
+            foreach (var ingredient in ingredientStock ?? new MaterialDefinitionAsset[0]) if (ingredient != null) shop.Stock.Add(ingredient.Id);
             shop.Repairs = repairs;
             return shop;
         }
