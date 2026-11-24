@@ -417,6 +417,9 @@ namespace HunterSystem.Game
         /// <summary>The revealed map (ticket 136): its bits as the simulation packs them, and the places found.</summary>
         public byte[] MapBits;
         public List<string> FoundPlaces = new List<string>();
+
+        /// <summary>How far each town has developed (ticket 91): points by place id. An older world has none, so every town starts at its first level.</summary>
+        public Dictionary<string, int> TownDevelopment = new Dictionary<string, int>();
     }
 
     /// <summary>The host's bot teammates (ADR 0014), beside the world they play in: characters and experience.</summary>
@@ -455,7 +458,7 @@ namespace HunterSystem.Game
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSWD");
 
         /// <summary>1: cleared gates. 2: and the story scenes seen. 3: and found gates and open regions. 4: and the world's rank. 5: and each gate's clear count. 6: and the day clock. 7: and the revealed map.</summary>
-        private const byte Version = 7;
+        private const byte Version = 8;
 
         private readonly RecordFile<WorldRecord> _file;
 
@@ -525,6 +528,8 @@ namespace HunterSystem.Game
             var packed = Pack(world.MapBits);
             w.Write(packed.Length);
             w.Write(packed);
+            w.Write(world.TownDevelopment.Count);
+            foreach (var pair in System.Linq.Enumerable.OrderBy(world.TownDevelopment, p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Flush();
             return stream.ToArray();
         }
@@ -571,6 +576,8 @@ namespace HunterSystem.Game
                     if (length < 0 || length > bytes.Length) throw new FormatException("Impossible map size.");
                     world.MapBits = Unpack(r.ReadBytes(length));
                 } // an older world: one clear each, at least
+                if (version >= 8)
+                    for (int i = 0, n = Count(); i < n; i++) world.TownDevelopment[r.ReadString()] = r.ReadInt32();
                 return world;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

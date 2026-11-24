@@ -281,6 +281,7 @@ namespace HunterSystem.Game
             Host.World.SetSeenStoryScenes(HostWorld.SeenStoryScenes); // so a scene plays once per world
             Host.World.SetFoundGates(HostWorld.FoundGates); // the overworld's found gates and open regions are the host's world's (ticket 38)
             Host.World.SetOpenRegions(HostWorld.OpenRegions);
+            Host.World.SetTownDevelopment(HostWorld.TownDevelopment); // how far the towns have grown (ticket 91)
             Host.World.SetMap(HostWorld.MapBits, HostWorld.FoundPlaces); // the revealed map (ticket 136); an old world has only its start
             if (HostWorld.Day > 0) Host.World.SetWorldTime(HostWorld.Day, HostWorld.TickOfDay); // the clock carries on (ticket 141)
             Host.World.SetWorldRank(HostWorld.Rank); // a host already past it is promoted again on the first tick, one rank at a time
@@ -640,6 +641,7 @@ namespace HunterSystem.Game
                     HostWorld.TickOfDay = Host.World.TickOfDay;
                     HostWorld.MapBits = Host.World.RevealedBits();
                     HostWorld.FoundPlaces = Host.World.FoundPlaces.ToList();
+                    HostWorld.TownDevelopment = Host.World.TownDevelopment.ToDictionary(p => p.Key, p => p.Value);
                 }
                 new WorldSaves(_saveRoot).Save(HostWorld);
             }

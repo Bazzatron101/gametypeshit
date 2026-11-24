@@ -20,6 +20,9 @@ namespace HunterSystem.Simulation
         public PlaceKind Kind { get; set; }
         public Vec3 Position { get; set; }
 
+        /// <summary>The region the town stands in (ticket 91); null takes the region of the nearest gate site.</summary>
+        public string Region { get; set; }
+
         /// <summary>The settlement's own radius: a place is found when a hunter comes within it.</summary>
         public float Radius { get; set; }
     }

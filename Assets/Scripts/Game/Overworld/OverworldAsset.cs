@@ -65,6 +65,8 @@ namespace HunterSystem.Game
             public TownStyle style;
             public SettlementTrade trade;
 
+            [Tooltip("The region the town stands in (ticket 91). Empty takes the region of the nearest gate")] public string region;
+
             /// <summary>How the place is named to players: "Pinewatch, a lumber village".</summary>
             public string Title
             {
@@ -291,6 +293,7 @@ namespace HunterSystem.Game
                 overworld.Places.Add(new PlaceSite
                 {
                     Id = settlement.label, Name = settlement.label, Position = new Vec3(settlement.centre.x, 0f, settlement.centre.z), Radius = settlement.radius,
+                    Region = string.IsNullOrEmpty(settlement.region) ? null : settlement.region,
                     Kind = settlement.style == TownStyle.Castle ? PlaceKind.Castle : settlement.style == TownStyle.GuildTown ? PlaceKind.Town : PlaceKind.Village,
                 });
             }

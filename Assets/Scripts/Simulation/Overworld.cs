@@ -29,6 +29,9 @@ namespace HunterSystem.Simulation
         public float MapWidth { get; set; }
         public float MapDepth { get; set; }
 
+        /// <summary>How towns develop as gates are cleared and the story moves on (ticket 91).</summary>
+        public TownDevelopmentDefinition TownDevelopment { get; set; } = new TownDevelopmentDefinition();
+
         /// <summary>Settlements to find (ticket 136).</summary>
         public List<PlaceSite> Places { get; } = new List<PlaceSite>();
 

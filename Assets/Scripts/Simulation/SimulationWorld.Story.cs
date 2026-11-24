@@ -64,6 +64,7 @@ namespace HunterSystem.Simulation
             {
                 if (scene?.Id == null || _seenStoryScenes.Contains(scene.Id) || !Triggered(scene)) continue;
                 _seenStoryScenes.Add(scene.Id);
+                DevelopEverywhere(TownRules.PointsPerStoryScene); // the story moving on develops every town (ticket 91)
                 _events.Add(new StorySceneStarted(tick, scene.Id));
             }
         }

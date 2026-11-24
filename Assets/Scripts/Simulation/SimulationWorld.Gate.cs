@@ -706,7 +706,11 @@ namespace HunterSystem.Simulation
             {
                 _gate.ClearAnnounced = true;
                 EndBossRooms(tick);
-                if (!_clearedGates.Contains(_gate.Definition.Id)) _clearedGates.Add(_gate.Definition.Id);
+                if (!_clearedGates.Contains(_gate.Definition.Id))
+                {
+                    _clearedGates.Add(_gate.Definition.Id);
+                    DevelopRegion(_config.Overworld?.SiteOf(_gate.Definition.Id)?.Region, TownRules.PointsPerClear); // the towns of its region grow (ticket 91)
+                }
                 _clearCounts[_gate.Definition.Id] = ClearCountOf(_gate.Definition.Id) + 1;
                 _events.Add(new GateCleared(tick, _gate.Definition.Id));
                 GrantClearRewards(tick);

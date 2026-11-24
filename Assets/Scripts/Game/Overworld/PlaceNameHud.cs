@@ -32,6 +32,9 @@ namespace HunterSystem.Game
             if (place != null && place != _inside && _started)
             {
                 _message = place.Title;
+                var level = world.TownLevel(place.label); // how far the town has grown, and what the war still shows (ticket 91)
+                var damage = world.TownWarDamagePercent(place.label);
+                _message += $"  (level {level}{(damage > 0 ? $", {damage}% war damage" : "")})";
                 _until = Time.unscaledTime + ShowSeconds;
             }
             _inside = place;

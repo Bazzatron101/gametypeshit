@@ -141,6 +141,8 @@ namespace HunterSystem.Simulation
             foreach (var pair in _clearCounts.OrderBy(p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(_seenStoryScenes.Count);
             foreach (var id in _seenStoryScenes) w.Write(id);
+            w.Write(_townPoints.Count);
+            foreach (var pair in _townPoints) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(_foundGates.Count);
             foreach (var id in _foundGates) w.Write(id);
             w.Write(_openRegions.Count);
@@ -208,6 +210,7 @@ namespace HunterSystem.Simulation
             foreach (var pair in parsed.ClearCounts) _clearCounts[pair.Key] = pair.Value;
             _seenStoryScenes.Clear();
             _seenStoryScenes.AddRange(parsed.SeenStoryScenes);
+            SetTownDevelopment(parsed.TownPoints);
             _foundGates.Clear();
             _foundGates.AddRange(parsed.FoundGates);
             _openRegions.Clear();
@@ -512,6 +515,7 @@ namespace HunterSystem.Simulation
             public readonly List<string> ClearedGates = new List<string>();
             public readonly Dictionary<string, int> ClearCounts = new Dictionary<string, int>();
             public readonly List<string> SeenStoryScenes = new List<string>();
+            public readonly Dictionary<string, int> TownPoints = new Dictionary<string, int>();
             public readonly List<string> FoundGates = new List<string>();
             public readonly List<string> OpenRegions = new List<string>();
             public ParsedMap Map;
@@ -639,6 +643,7 @@ namespace HunterSystem.Simulation
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.ClearedGates.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.ClearCounts[r.ReadString()] = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.SeenStoryScenes.Add(r.ReadString());
+            for (int i = 0, n = ReadCount(r); i < n; i++) parsed.TownPoints[r.ReadString()] = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.FoundGates.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.OpenRegions.Add(r.ReadString());
             parsed.WorldRank = r.ReadInt32();
