@@ -39,6 +39,14 @@ namespace HunterSystem.Simulation
         /// <summary>How many crafts it takes to move the odds from the base to <see cref="CraftedWeights"/>; they move in a straight line and then stay.</summary>
         public int CraftsForFullExperience { get; set; } = 100;
 
+        /// <summary>
+        /// What the smith charges to make a piece at a chosen rarity (ticket 131): the recipe's fee times <see cref="SmithFeeMultiplier"/> is the Common price,
+        /// and Rare and Epic cost <see cref="SmithRareMultiplier"/> and <see cref="SmithEpicMultiplier"/> times that. The smith never makes Legendary.
+        /// </summary>
+        public int SmithFeeMultiplier { get; set; } = 5;
+        public int SmithRareMultiplier { get; set; } = 5;
+        public int SmithEpicMultiplier { get; set; } = 25;
+
         /// <summary>A forge score under this ruins the piece (ticket 130; the minigame is ticket 146).</summary>
         public int RuinScoreBelow { get; set; } = 25;
 
@@ -71,6 +79,8 @@ namespace HunterSystem.Simulation
                     throw new ArgumentException($"Rarity odds: the {(Rarity)i} weight must be from 1 to 1,000,000.");
             if (CraftedWeights == null || CraftedWeights.Length != TierCount || CraftedWeights.Any(w => w < 0) || CraftedWeights.Sum() < 1)
                 throw new ArgumentException($"Rarity odds: CraftedWeights must have {TierCount} entries, none negative.");
+            if (SmithFeeMultiplier < 0 || SmithRareMultiplier < 1 || SmithEpicMultiplier < SmithRareMultiplier)
+                throw new ArgumentException("Rarity odds: the smith's multipliers must be positive, Epic at least Rare.");
             if (CraftsForFullExperience < 1 || RuinScoreBelow < 0 || RuinScoreBelow > 100)
                 throw new ArgumentException("Rarity odds: CraftsForFullExperience must be at least 1 and RuinScoreBelow 0 to 100.");
             if (StatPercent == null || StatPercent.Length != TierCount || StatPercent.Any(p => p < 1))

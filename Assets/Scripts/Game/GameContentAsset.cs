@@ -92,8 +92,10 @@ namespace HunterSystem.Game
             [Min(0)] public int craftedCommon, craftedRare, craftedEpic, craftedLegendary;
             [Min(0)] public int craftsForFullExperience;
             [Range(0, 100)] public int ruinScoreBelow;
+            [Header("Paying the smith (ticket 131): the Common price is the recipe fee times this; Rare and Epic are these times the Common price")]
+            [Min(0)] public int smithFeeMultiplier, smithRareMultiplier, smithEpicMultiplier;
 
-            public static RarityOdds Default => new RarityOdds { common = 60, rare = 28, epic = 10, legendary = 2, rankBonusPercent = 25, luckBonusPercent = 2, statCommon = 100, statRare = 140, statEpic = 190, statLegendary = 260, craftedCommon = 25, craftedRare = 30, craftedEpic = 25, craftedLegendary = 20, craftsForFullExperience = 100, ruinScoreBelow = 25 };
+            public static RarityOdds Default => new RarityOdds { common = 60, rare = 28, epic = 10, legendary = 2, rankBonusPercent = 25, luckBonusPercent = 2, statCommon = 100, statRare = 140, statEpic = 190, statLegendary = 260, craftedCommon = 25, craftedRare = 30, craftedEpic = 25, craftedLegendary = 20, craftsForFullExperience = 100, ruinScoreBelow = 25, smithFeeMultiplier = 5, smithRareMultiplier = 5, smithEpicMultiplier = 25 };
 
             public RarityOddsDefinition ToDefinition()
             {
@@ -107,6 +109,8 @@ namespace HunterSystem.Game
                     CraftedWeights = odds.craftedCommon + odds.craftedRare + odds.craftedEpic + odds.craftedLegendary > 0 ? new[] { odds.craftedCommon, odds.craftedRare, odds.craftedEpic, odds.craftedLegendary } : new[] { 25, 30, 25, 20 },
                     CraftsForFullExperience = odds.craftsForFullExperience > 0 ? odds.craftsForFullExperience : 100,
                     RuinScoreBelow = odds.craftsForFullExperience > 0 ? odds.ruinScoreBelow : 25,
+                    SmithFeeMultiplier = odds.smithRareMultiplier > 0 ? odds.smithFeeMultiplier : 5, SmithRareMultiplier = odds.smithRareMultiplier > 0 ? odds.smithRareMultiplier : 5,
+                    SmithEpicMultiplier = odds.smithEpicMultiplier > 0 ? odds.smithEpicMultiplier : 25,
                 };
             }
         }

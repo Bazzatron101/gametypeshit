@@ -65,6 +65,13 @@ namespace HunterSystem.Game
             else _camera.EndMenu(this, recapture: true);
         }
 
+        /// <summary>Pays the smith to make a recipe at a set rarity (Common, Rare or Epic).</summary>
+        public void Pay(string recipeId, Rarity rarity)
+        {
+            var me = _runner != null ? _runner.LocalPlayerId : null;
+            if (me.HasValue) _runner.RequestSale(me.Value, SimulationWorld.SmithCommand(recipeId, rarity));
+        }
+
         /// <summary>Crafts a recipe with a forge score.</summary>
         public void Craft(string recipeId, int score = NeutralScore)
         {
@@ -93,9 +100,16 @@ namespace HunterSystem.Game
                 var piece = world.GearById(recipe.OutputGearId);
                 var needs = string.Join(", ", recipe.Materials.Select(m => $"{m.Count} {world.MaterialById(m.MaterialId)?.Name} ({world.MaterialCount(me.Value, m.MaterialId)})"));
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{piece?.Name}  ({piece?.Slot})   needs {needs}, {recipe.Fee} gold", _label, GUILayout.Width(560));
-                GUI.enabled = state.Gold >= recipe.Fee && recipe.Materials.All(m => world.MaterialCount(me.Value, m.MaterialId) >= m.Count);
-                if (GUILayout.Button("Craft", _button, GUILayout.Height(34))) Craft(recipe.Id);
+                GUILayout.Label($"{piece?.Name}  ({piece?.Slot})   needs {needs}, {recipe.Fee} gold", _label, GUILayout.Width(300));
+                var haveMaterials = recipe.Materials.All(m => world.MaterialCount(me.Value, m.MaterialId) >= m.Count);
+                GUI.enabled = state.Gold >= recipe.Fee && haveMaterials;
+                if (GUILayout.Button("Craft", _button, GUILayout.Height(40), GUILayout.Width(56))) Craft(recipe.Id);
+                foreach (var rarity in SimulationWorld.SmithRarities) // or pay the smith for a set rarity (ticket 131)
+                {
+                    var price = world.SmithPrice(recipe, rarity);
+                    GUI.enabled = state.Gold >= price && haveMaterials;
+                    if (GUILayout.Button($"Smith: {rarity}\n{price} gold", _button, GUILayout.Height(40), GUILayout.Width(92))) Pay(recipe.Id, rarity);
+                }
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
             }

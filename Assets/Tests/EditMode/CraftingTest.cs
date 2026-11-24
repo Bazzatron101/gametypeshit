@@ -222,6 +222,56 @@ namespace HunterSystem.Tests
             Assert.That(Run(), Is.EqualTo(Run()));
         }
 
+        // --- Paying the smith (ticket 131) ---------------------------------------------------------
+
+        [TestCase(Rarity.Common, 500)]
+        [TestCase(Rarity.Rare, 2500)]
+        [TestCase(Rarity.Epic, 12500)]
+        public void PayingTheSmithMakesThePieceAtExactlyTheChosenRarityForTheScaledPrice(Rarity rarity, int price)
+        {
+            var world = World(gold: 20000);
+            Assert.That(world.SmithPrice(world.GearRecipeById("blade-recipe"), rarity), Is.EqualTo(price), "fee 100 x 5 for Common, x5 for Rare, x25 for Epic");
+
+            var events = Step(world, SimulationWorld.SmithCommand("blade-recipe", rarity));
+
+            var made = events.OfType<ItemCrafted>().Single();
+            Assert.That(world.GearById(made.GearId).Rarity, Is.EqualTo(rarity));
+            var state = world.GetPlayer(P);
+            Assert.That(state.Gold, Is.EqualTo(20000 - price));
+            Assert.That(state.Materials["iron"], Is.EqualTo(9), "the materials too");
+            Assert.That(state.CraftCount, Is.EqualTo(0), "the smith's work is not the hunter's experience");
+        }
+
+        [Test]
+        public void TheSmithNeverMakesLegendaryAndRefusesWhenShort()
+        {
+            var world = World(gold: 1000000);
+            Assert.That(world.SmithPrice(world.GearRecipeById("blade-recipe"), Rarity.Legendary), Is.Negative);
+            Assert.That(Step(world, SimulationWorld.SmithCommand("blade-recipe", Rarity.Legendary)).OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(world.GetPlayer(P).Gold, Is.EqualTo(1000000));
+
+            var poor = World(gold: 499);
+            Assert.That(Step(poor, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "one gold short");
+            var noWood = World(gold: 20000, wood: 0);
+            Assert.That(Step(noWood, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "and the materials are needed too");
+            var away = World(at: HubCentre + new Vec3(-8f, 0f, 0f), gold: 20000);
+            Assert.That(Step(away, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(World(gold: 20000), "smith:blade-recipe:Mythic").OfType<ItemCrafted>(), Is.Empty);
+        }
+
+        [Test]
+        public void ThePricesFollowTheConfiguredMultipliers()
+        {
+            var config = Config();
+            config.RarityOdds.SmithFeeMultiplier = 2;
+            config.RarityOdds.SmithRareMultiplier = 3;
+            config.RarityOdds.SmithEpicMultiplier = 10;
+            var world = new SimulationWorld(config);
+            var recipe = world.GearRecipeById("blade-recipe");
+
+            Assert.That(new[] { Rarity.Common, Rarity.Rare, Rarity.Epic }.Select(r => world.SmithPrice(recipe, r)), Is.EqualTo(new[] { 200, 600, 2000 }));
+        }
+
         [Test]
         public void ABadRecipeIsRefused()
         {
