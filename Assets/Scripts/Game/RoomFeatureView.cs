@@ -67,6 +67,7 @@ namespace HunterSystem.Game
         private void Build(SimulationWorld world)
         {
             Materials();
+            Dress(world);
             foreach (var placed in world.Gate.Layout.Features)
             {
                 var f = placed.Feature;
@@ -114,6 +115,15 @@ namespace HunterSystem.Game
                 var height = Mathf.Max(0.05f, rise.HeightAt(new Vec3(x, 0f, z)));
                 Piece(PrimitiveType.Cube, name + $" step {i}", new Vector3(x, height / 2f, z), new Vector3(alongZ ? across : length / steps, height, alongZ ? length / steps : across), _raised);
             }
+        }
+
+        /// <summary>The gate's theme kit colours for the features (ticket 77), or the plain ones.</summary>
+        private void Dress(SimulationWorld world)
+        {
+            var kit = _runner.Content != null ? _runner.Content.ThemeKitById(world.Gate.Definition.ThemeId) : null;
+            _stone.color = kit != null ? kit.Cover : new Color(0.45f, 0.45f, 0.5f);
+            _raised.color = kit != null ? kit.Raised : new Color(0.55f, 0.5f, 0.42f);
+            _chest.color = kit != null ? kit.Chest : new Color(0.7f, 0.5f, 0.2f);
         }
 
         private void Update()

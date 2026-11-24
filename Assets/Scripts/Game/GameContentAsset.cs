@@ -25,6 +25,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
         [SerializeField, Tooltip("The forge minigame's numbers (ticket 146); empty uses the built-in first pass")] private ForgeTuningAsset forgeTuning;
+        [SerializeField, Tooltip("Dungeon theme kits (ticket 77): the look a gate can name")] private GateThemeKitAsset[] themeKits = new GateThemeKitAsset[0];
         [SerializeField, Tooltip("Gear recipes (ticket 130)")] private GearRecipeAsset[] gearRecipes = new GearRecipeAsset[0];
         [SerializeField, Tooltip("Smiths who craft gear (ticket 130)")] private SmithAsset[] smiths = new SmithAsset[0];
         [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
@@ -127,6 +128,13 @@ namespace HunterSystem.Game
         public IReadOnlyList<FusionAsset> Fusions => fusions;
         public IReadOnlyList<MealRecipeAsset> MealRecipes => mealRecipes;
         public IReadOnlyList<GearRecipeAsset> GearRecipes => gearRecipes;
+        public IReadOnlyList<GateThemeKitAsset> ThemeKits => themeKits;
+
+        /// <summary>The theme kit with this id, or null (ticket 77).</summary>
+        public GateThemeKitAsset ThemeKitById(string kitId) => string.IsNullOrEmpty(kitId) ? null : System.Array.Find(themeKits ?? new GateThemeKitAsset[0], k => k != null && k.Id == kitId);
+
+        /// <summary>For editor tooling (ticket 77).</summary>
+        public void SetThemeKits(GateThemeKitAsset[] kits) => themeKits = kits ?? new GateThemeKitAsset[0];
         public ForgeTuningAsset ForgeTuning => forgeTuning;
 
         /// <summary>For editor tooling (ticket 146).</summary>

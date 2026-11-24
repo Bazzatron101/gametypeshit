@@ -105,6 +105,7 @@ namespace HunterSystem.Game
         [SerializeField, Min(0f), Tooltip("Co-op: seconds after the whole party is down before everyone returns at the latest checkpoint")] private float wipeDelaySeconds = 3f;
         [SerializeField, Tooltip("The clear reward: each player draws one they do not have yet")] private ModifierDefinitionAsset[] rewardPool = new ModifierDefinitionAsset[0];
         [SerializeField, Tooltip("Gear in the same reward pool (ticket 23). Each piece must also be in the game content's gear list.")] private GearDefinitionAsset[] gearPool = new GearDefinitionAsset[0];
+        [SerializeField, Tooltip("The theme kit that dresses this gate (ticket 77): floors, walls, doorways, features and props. Empty is the plain look")] private GateThemeKitAsset themeKit;
         [SerializeField, Tooltip("Scrolls this gate can drop (ticket 114), a fixed list. Each must also be in the game content's scrolls")] private ScrollDefinitionAsset[] scrollPool = new ScrollDefinitionAsset[0];
         [SerializeField, Tooltip("Quest reward (ticket 115): the scroll each class gets the first time a hunter clears this gate. A class with no scroll gets nothing. The developer picks these.")]
         private ClassScroll[] classScrolls = new ClassScroll[0];
@@ -126,6 +127,10 @@ namespace HunterSystem.Game
         public string Id => id;
         public string DisplayName => displayName;
         public string Rank => rank;
+        public GateThemeKitAsset ThemeKit => themeKit;
+
+        /// <summary>For editor tooling (ticket 77): names the gate's theme kit.</summary>
+        public void SetThemeKit(GateThemeKitAsset kit) => themeKit = kit;
         [System.Serializable]
         public struct ClassScroll
         {
@@ -191,7 +196,7 @@ namespace HunterSystem.Game
         {
             var gate = new GateDefinition
             {
-                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, Level = level, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
+                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, ThemeId = themeKit != null ? themeKit.Id : null, Level = level, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
                 EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
             if (carriesRankUpQuest)

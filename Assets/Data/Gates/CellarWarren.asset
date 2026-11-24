@@ -72,6 +72,7 @@ MonoBehaviour:
   wipeDelaySeconds: 3
   rewardPool: []
   gearPool: []
+  themeKit: {fileID: 11400000, guid: ccdd5eb7fcb5dc1439a3beb98a609037, type: 2}
   scrollPool:
   - {fileID: 11400000, guid: 06867712c26cdde4bb59643f70a2b982, type: 2}
   - {fileID: 11400000, guid: 7a5fb963524c5b045935b21915b757c5, type: 2}
@@ -113,6 +114,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6393388b09b26574a9e023cea3d153b9, type: 2}
   - {fileID: 11400000, guid: 79ec141f18c045340aa2bfae3609c731, type: 2}
   - {fileID: 11400000, guid: 4471f073cb6bc404eacd0a4fb3d43dd6, type: 2}
+  classScrolls: []
   raid:
     isRaid: 0
     crystal: {fileID: 0}

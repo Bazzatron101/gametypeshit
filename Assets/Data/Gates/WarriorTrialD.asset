@@ -65,6 +65,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8d7f52e4a7a38da4195ded7bbc7bbe54, type: 2}
   gearPool:
   - {fileID: 11400000, guid: 19e827a3ff089fd40b7295a8de73a9c3, type: 2}
+  themeKit: {fileID: 0}
   scrollPool:
   - {fileID: 11400000, guid: 48414281f50e3214d85dc8099d444bf1, type: 2}
   - {fileID: 11400000, guid: 0316c482da050044c919ce5ff90fdc6d, type: 2}
