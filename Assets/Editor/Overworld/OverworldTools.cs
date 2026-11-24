@@ -544,12 +544,13 @@ namespace HunterSystem.Editor
                     Centre = centre,
                     Radius = marker.Radius,
                     Style = style,
-                    SquareRadius = isTown ? environment.squareRadius : marker.Castle ? Mathf.Max(environment.squareRadius * 0.6f, 10f) : environment.squareRadius * 0.6f, // a keep needs room
+                    SquareRadius = isTown ? environment.squareRadius : marker.Castle ? Mathf.Max(environment.squareRadius * 0.6f, 12f) : environment.squareRadius * 0.6f, // a keep needs room
                     RoadClearance = environment.roadClearance,
                     Gap = environment.buildingGap,
                     HeightAt = heightAt,
                     Buildable = buildable,
                     Trade = trade,
+                    WallRadius = style == TownStyle.Castle ? CastleWalls.RadiusFor(marker.Radius) : 0f, // a castle is walled (ticket 88)
                 };
                 if (roads.Count > 0) site.DistanceToRoad = DistanceToRoad;
                 if (isTown) site.KeepClear.Add((centre + board, 4f));
@@ -569,6 +570,11 @@ namespace HunterSystem.Editor
 
                 // The small things that make it lived in (ticket 87): lamps, stalls, crates, signs, fences.
                 var round = grounds.Pieces.Select(p => p.Placement).ToList();
+
+                // A castle's curtain wall, towers and gatehouses (ticket 88).
+                var walls = CastleWalls.Plan(site, layout, kinds);
+                foreach (var piece in walls.Pieces) planned.Buildings.Add(Stand(piece.Placement, piece.Height, region));
+                round.AddRange(walls.Pieces.Select(p => p.Placement));
 
                 // Farmland round a village or castle (ticket 86): fields, farmhouses, barns, a mill, fenced pastures.
                 var farm = FarmFields.Plan(site, layout, kinds, trade, round);

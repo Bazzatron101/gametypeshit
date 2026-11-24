@@ -99,7 +99,7 @@ namespace HunterSystem.Editor
             // Villages and castle towns get buildings from the bake (ticket 49), inside their flattened squares.
             foreach (var place in ContinentLayout.Settlements)
                 Marker((place.Castle ? "Castle: " : "Village: ") + place.Name, at(place.Pixel))
-                    .Set(OverworldMarkerKind.Village, markerRegion: ContinentLayout.RegionNear(place.Pixel), markerRadius: place.Castle ? 58f : 48f, // bigger places (ticket 84)
+                    .Set(OverworldMarkerKind.Village, markerRegion: ContinentLayout.RegionNear(place.Pixel), markerRadius: place.Castle ? 66f : 48f, // bigger places (ticket 84)
                         markerLabel: place.Name, isCastle: place.Castle, markerTrade: place.Trade); // a trade set by hand, or worked out at bake (ticket 85)
 
             var gates = AssetDatabase.FindAssets("t:GateDefinitionAsset")

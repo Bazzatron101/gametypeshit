@@ -81,13 +81,24 @@ namespace HunterSystem.Game
             public float MaxRise = 1.5f;
             /// <summary>What the place lives by (ticket 85): adds its trade's buildings to the wanted ones.</summary>
             public SettlementTrade Trade;
+            /// <summary>A castle's curtain wall (ticket 88): the town stands inside it, its main streets run out through it, and cottages stand outside. 0 for no wall.</summary>
+            public float WallRadius;
         }
+
+        /// <summary>How far inside a wall a building's corners must stay: the wall's thickness and a lane's width.</summary>
+        public const float WallMargin = 3.5f;
+
+        /// <summary>
+        /// How far the town's own buildings and lanes reach: the whole of <see cref="Site.Radius"/>, or inside the wall. The wall
+        /// is an octagon, so what counts is the middle of a side (the apothem), not the corners.
+        /// </summary>
+        public static float InnerReach(Site site) => site.WallRadius > 0f ? Mathf.Min(site.Radius, site.WallRadius * 0.9238f - WallMargin) : site.Radius;
 
         /// <summary>The roles a style asks for, in order of importance; houses fill what space is left (ticket 84).</summary>
         private static string[] Wanted(TownStyle style) => style switch
         {
             TownStyle.GuildTown => new[] { "hall", "inn", "shop", "well", "market", "chapel", "smithy", "stables", "warehouse", "workshop" },
-            TownStyle.Castle => new[] { "keep", "tower", "tower", "tower", "tower", "inn", "market", "chapel", "smithy", "stables", "warehouse" },
+            TownStyle.Castle => new[] { "keep", "inn", "market", "chapel", "smithy", "stables", "warehouse" }, // its towers stand in the wall (ticket 88)
             _ => new[] { "inn", "well", "chapel", "smithy", "stables", "barn", "workshop" },
         };
 
@@ -145,7 +156,27 @@ namespace HunterSystem.Game
             var leftover = 0;
             foreach (var kind in forStreets)
                 if (TryPlace(site, kind, placed, streets, PreferredAngle(kind.Role, site.Style, seed, 100 + leftover++), firstRingOnly: false) == false && kind.Role == "house") break;
+            if (site.WallRadius > 0f) HousesOutsideTheWall(site, layout, kinds, seed);
             return layout;
+        }
+
+        /// <summary>Cottages and farms (ticket 88) round the outside of a castle's wall, between it and the town's reach, doors to the square.</summary>
+        private static void HousesOutsideTheWall(Site site, Layout layout, IReadOnlyList<Kind> kinds, int seed)
+        {
+            var outside = new Site
+            {
+                Centre = site.Centre, Radius = site.Radius, Style = site.Style, SquareRadius = site.WallRadius + 3f, DistanceToRoad = site.DistanceToRoad,
+                RoadClearance = site.RoadClearance, Gap = site.Gap, HeightAt = site.HeightAt, Buildable = site.Buildable, MaxRise = site.MaxRise, Trade = site.Trade,
+            };
+            outside.KeepClear.AddRange(site.KeepClear);
+            var roles = new[] { "house", "farmhouse", "house", "house", "barn", "house", "farmhouse", "house", "house", "barn" };
+            for (var i = 0; i < roles.Length; i++)
+            {
+                var kind = First(kinds, roles[i]);
+                if (!kind.HasValue) continue;
+                var angle = EnvironmentScatter.Unit(EnvironmentScatter.Hash(seed, 88, i, 0)) * 2f * Mathf.PI;
+                TryPlace(outside, kind.Value, layout.Buildings, layout.Streets, angle, firstRingOnly: false);
+            }
         }
 
         // --- Streets (ticket 83) --------------------------------------------------------------------
@@ -206,13 +237,15 @@ namespace HunterSystem.Game
             {
                 var dir = (main.To - main.From).normalized;
                 var left = new Vector2(-dir.y, dir.x);
-                for (var d = site.SquareRadius + 12f; d < site.Radius - 10f; d += 18f)
+                // A walled town has less room, so its lanes start sooner and sit closer (ticket 88).
+                var walled = site.WallRadius > 0f;
+                for (var d = site.SquareRadius + (walled ? 6f : 12f); d < InnerReach(site) - (walled ? 8f : 10f); d += walled ? 12f : 18f)
                 foreach (var side in new[] { -1f, 1f })
                 {
                     var from = site.Centre + dir * d;
                     var laneDir = left * side;
                     var length = 28f;
-                    while (length > 8f && (from + laneDir * length - site.Centre).magnitude > site.Radius - 2f) length -= 2f;
+                    while (length > 8f && (from + laneDir * length - site.Centre).magnitude > InnerReach(site) - 2f) length -= 2f;
                     if (length <= 8f) continue;
                     var to = from + laneDir * length;
                     var crosses = false;
@@ -236,14 +269,26 @@ namespace HunterSystem.Game
                 fronts.Add((street, side, street.Main ? 0f : 3f)); // a lane's first metres are the main street's frontage
             var active = new List<int>();
             for (var i = 0; i < fronts.Count; i++) active.Add(i);
+            // A kind that fits on no frontage left (a big stable in a small walled town) is set aside for the leftover pass,
+            // rather than holding up everything behind it (ticket 88).
+            var closed = new HashSet<int>();
+            var setAside = new List<Kind>();
 
-            while (queue.Count > 0 && active.Count > 0)
+            while (queue.Count > 0)
             {
+                if (closed.Count >= active.Count)
+                {
+                    setAside.Add(queue[0]);
+                    queue.RemoveAt(0);
+                    closed.Clear();
+                    continue;
+                }
                 // The free frontage nearest the square.
-                var pick = active[0];
+                var pick = -1;
                 var best = float.MaxValue;
                 foreach (var i in active)
                 {
+                    if (closed.Contains(i)) continue;
                     var f = fronts[i];
                     var at = Vector2.Lerp(f.street.From, f.street.To, Mathf.Clamp01(f.s / Mathf.Max(0.01f, (f.street.To - f.street.From).magnitude)));
                     var d = (at - site.Centre).sqrMagnitude;
@@ -254,7 +299,7 @@ namespace HunterSystem.Game
                 var length = (street.To - street.From).magnitude;
                 if (s + kind.Footprint.x > length)
                 {
-                    active.Remove(pick);
+                    closed.Add(pick); // this kind is too long for what is left of it; a shorter one may still fit
                     continue;
                 }
                 var dir = (street.To - street.From) / length;
@@ -265,6 +310,7 @@ namespace HunterSystem.Game
                 if (Accept(site, kind, layout.Buildings, layout.Streets, centre, yaw, ignoreSquare: false))
                 {
                     queue.RemoveAt(0);
+                    closed.Clear();
                     fronts[pick] = (street, side, s + kind.Footprint.x + site.Gap);
                 }
                 else
@@ -272,6 +318,7 @@ namespace HunterSystem.Game
                     fronts[pick] = (street, side, s + 2f);
                 }
             }
+            queue.AddRange(setAside);
         }
 
         public static float DistanceToSegment(Vector2 p, Vector2 a, Vector2 b)
@@ -321,7 +368,9 @@ namespace HunterSystem.Game
             }
 
             var depth = Mathf.Max(kind.Footprint.x, kind.Footprint.y);
-            for (var ring = site.SquareRadius + depth / 2f + site.Gap; ring + depth / 2f <= site.Radius; ring += depth + site.Gap)
+            // A walled town is short of room, so it tries its rings closer together than a free one's (ticket 88).
+            var ringStep = site.WallRadius > 0f ? (depth + site.Gap) / 4f : depth + site.Gap;
+            for (var ring = site.SquareRadius + depth / 2f + site.Gap; ring + depth / 2f <= InnerReach(site); ring += ringStep)
             {
                 var step = Mathf.Clamp(1f / ring, 0.01f, 0.2f); // about a metre along the ring
                 for (var t = 0f; t < 2f * Mathf.PI; t += step)
@@ -350,8 +399,9 @@ namespace HunterSystem.Game
         {
             var candidate = new Placement(kind.Id, at, yaw, kind.Footprint);
             var corners = Corners(candidate, 0f);
+            var reach = InnerReach(site);
             foreach (var c in corners)
-                if ((c - site.Centre).sqrMagnitude > site.Radius * site.Radius) return false;
+                if ((c - site.Centre).sqrMagnitude > reach * reach) return false;
 
             // Off roads, on buildable and flat enough ground: the corners, the edge middles and the centre.
             var samples = new List<Vector2>(corners) { at };

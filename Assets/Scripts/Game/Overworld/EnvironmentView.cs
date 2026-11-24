@@ -157,7 +157,9 @@ namespace HunterSystem.Game
                 var chunkKey = ((long)cx << 32) ^ (uint)cz;
                 if (!group.Chunks.TryGetValue(chunkKey, out var chunk))
                     group.Chunks[chunkKey] = chunk = new PropChunk { Centre = new Vector3((cx + 0.5f) * ChunkSize, 0f, (cz + 0.5f) * ChunkSize) };
-                chunk.Building.Add(Matrix4x4.TRS(b.position, Quaternion.Euler(0f, b.yaw, 0f), Vector3.one));
+                // A piece made longer or shorter than its kind (a run of wall, ticket 88) is stretched along its length to its footprint.
+                var stretch = kind.footprint.x > 0.01f && b.footprint.x > 0.01f ? b.footprint.x / kind.footprint.x : 1f;
+                chunk.Building.Add(Matrix4x4.TRS(b.position, Quaternion.Euler(0f, b.yaw, 0f), new Vector3(stretch, 1f, 1f)));
             }
             foreach (var group in _townProps.Values)
                 foreach (var chunk in group.Chunks.Values)

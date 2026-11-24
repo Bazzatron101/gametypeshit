@@ -124,7 +124,7 @@ namespace HunterSystem.Editor
                 Building("long-house", "house", new Vector2(8f, 5f), Save("LongHouse", House(8f, 5f, 3f, 2.2f)), M("Timber", "Thatch", "Door", "Plaster")),
                 Building("well", "well", new Vector2(2.4f, 2.4f), Save("Well", Well()), M("Stone", "Tiles", "Timber")),
                 Building("tower", "tower", new Vector2(5.5f, 5.5f), Save("Tower", Tower()), M("Stone", "Slate")),
-                Building("keep", "keep", new Vector2(11f, 11f), Save("Keep", Keep()), M("Stone", "Slate", "Door", "Banner")),
+                Building("keep", "keep", new Vector2(14f, 14f), Save("Keep", Keep()), M("Stone", "Slate", "Door", "Banner")), // bigger: seen from far off (ticket 88)
                 // More kinds, with a purpose (ticket 84).
                 Building("two-storey-house", "house", new Vector2(6f, 6f), Save("TwoStoreyHouse", House(6f, 6f, 5.5f, 2.4f)), M("Plaster", "Tiles", "Door", "Timber")),
                 Building("small-cottage", "house", new Vector2(4.5f, 4f), Save("SmallCottage", House(4.5f, 4f, 2.4f, 1.7f)), M("Plaster", "Thatch", "Door", "Timber")),
@@ -158,6 +158,11 @@ namespace HunterSystem.Editor
                 Small("sign", TownProps.Sign, new Vector2(1f, 0.4f), Save("Sign", Sign()), M("Timber", "Banner")),
                 Small("bench", TownProps.Bench, new Vector2(1.7f, 0.6f), Save("Bench", Bench()), M("Timber", "Stone")),
                 Small("washing-line", TownProps.WashingLine, new Vector2(3f, 0.4f), Save("WashingLine", WashingLine()), M("Timber", "Iron", "Whitewash")),
+                // A castle's curtain wall (ticket 88): the pieces block; the lintel over a gate is walked under.
+                Small("wall-segment", CastleWalls.Segment, new Vector2(6f, CastleWalls.Thickness), Save("WallSegment", WallSegment()), M("Stone", "Slate"), walkable: false),
+                Small("wall-tower", CastleWalls.Tower, new Vector2(6f, 6f), Save("WallTower", WallTower()), M("Stone", "Slate"), walkable: false),
+                Small("gate-tower", CastleWalls.GateTower, new Vector2(4f, 5.5f), Save("GateTower", GateTower()), M("Stone", "Slate"), walkable: false),
+                Small("gate-arch", CastleWalls.Arch, new Vector2(7.2f, 3f), Save("GateArch", GateArch()), M("Stone", "Iron")),
                 // Farmland round villages and castles (ticket 86): fields are walked through; the house, barn and mill block.
                 Field("wheat-field", FarmFields.Wheat, new Vector2(18f, 12f), Save("WheatField", FieldRows(18f, 12f, 0.7f, 1)), M("Soil", "Wheat")),
                 Field("vegetable-field", FarmFields.Vegetables, new Vector2(12f, 10f), Save("VegetableField", FieldRows(12f, 10f, 0.3f, 1)), M("Soil", "Crop")),
@@ -202,6 +207,7 @@ namespace HunterSystem.Editor
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
                     have.walkable |= made.walkable;
                     have.instanced |= made.instanced; // small props (ticket 87)
+                    if (have.id == "keep" && have.footprint == new Vector2(11f, 11f)) have.footprint = made.footprint; // the bigger keep (ticket 88)
                 });
                 environment.regionLooks = Merge(environment.regionLooks, looks, l => l.region, (have, made) => { if (have.swaps == null || have.swaps.Length == 0) have.swaps = made.swaps; });
                 EditorUtility.SetDirty(environment);
@@ -519,22 +525,77 @@ namespace HunterSystem.Editor
             return kit.Build();
         }
 
+        /// <summary>A run of curtain wall along X, six metres: a stone wall with a walkway behind a row of merlons on its outer (+Z) face.</summary>
+        private static Mesh WallSegment()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-3f, 0f, -1.5f), new Vector3(3f, 5f, 1.5f));
+            kit.Box(1, new Vector3(-3f, 5f, -1.5f), new Vector3(3f, 5.12f, 1.5f)); // the walkway's slate
+            for (var i = 0; i < 4; i++)
+                kit.Box(0, new Vector3(-3f + 0.2f + i * 1.5f, 5.12f, 0.7f), new Vector3(-3f + 1.0f + i * 1.5f, 6.1f, 1.5f));
+            return kit.Build();
+        }
+
+        /// <summary>A corner or mid-run wall tower: a round stone drum above the wall with a battlemented top and a slate cap.</summary>
+        private static Mesh WallTower()
+        {
+            var kit = new MeshKit(2);
+            kit.Prism(0, Vector3.zero, 3.1f, 2.8f, 8f, 8);
+            for (var i = 0; i < 8; i++)
+            {
+                var a = i * Mathf.PI / 4f;
+                var c = new Vector3(Mathf.Cos(a) * 2.7f, 8f, Mathf.Sin(a) * 2.7f);
+                kit.Box(0, c - new Vector3(0.45f, 0f, 0.45f), c + new Vector3(0.45f, 1f, 0.45f));
+            }
+            kit.Cone(1, new Vector3(0f, 8f, 0f), 2.2f, 2.6f, 8);
+            return kit.Build();
+        }
+
+        /// <summary>One of a gatehouse's two towers: a tall square tower with a slate roof (the road runs between a pair).</summary>
+        private static Mesh GateTower()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-2f, 0f, -2.75f), new Vector3(2f, 8.5f, 2.75f));
+            for (var i = 0; i < 3; i++)
+            {
+                kit.Box(0, new Vector3(-2f + 0.1f + i * 1.3f, 8.5f, 2.0f), new Vector3(-2f + 0.9f + i * 1.3f, 9.4f, 2.75f));
+                kit.Box(0, new Vector3(-2f + 0.1f + i * 1.3f, 8.5f, -2.75f), new Vector3(-2f + 0.9f + i * 1.3f, 9.4f, -2.0f));
+            }
+            kit.Gable(1, 4.2f, 5.7f, 8.5f, 2.2f);
+            return kit.Build();
+        }
+
+        /// <summary>The lintel over a gate: a stone beam and an iron portcullis raised above head height; the way under it is walked.</summary>
+        private static Mesh GateArch()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-3.6f, 4.4f, -1.5f), new Vector3(3.6f, 7f, 1.5f));
+            for (var x = -3f; x <= 3.01f; x += 1f) kit.Box(1, new Vector3(x - 0.06f, 3.6f, -0.06f), new Vector3(x + 0.06f, 4.4f, 0.06f));
+            return kit.Build();
+        }
+
         private static Mesh Keep()
         {
             var kit = new MeshKit(4);
-            kit.Box(0, new Vector3(-5.5f, 0f, -5.5f), new Vector3(5.5f, 9f, 5.5f));
-            for (var i = 0; i < 6; i++) // battlements round the top
+            kit.Box(0, new Vector3(-6.5f, 0f, -6.5f), new Vector3(6.5f, 14f, 6.5f));
+            for (var i = 0; i < 7; i++) // battlements round the top
             {
-                var t = -5.5f + 0.4f + i * 2f;
-                kit.Box(0, new Vector3(t, 9f, 5f), new Vector3(t + 1f, 10.2f, 5.5f));
-                kit.Box(0, new Vector3(t, 9f, -5.5f), new Vector3(t + 1f, 10.2f, -5f));
-                kit.Box(0, new Vector3(5f, 9f, t), new Vector3(5.5f, 10.2f, t + 1f));
-                kit.Box(0, new Vector3(-5.5f, 9f, t), new Vector3(-5f, 10.2f, t + 1f));
+                var t = -6.5f + 0.4f + i * 1.8f;
+                kit.Box(0, new Vector3(t, 14f, 6f), new Vector3(t + 1f, 15.3f, 6.5f));
+                kit.Box(0, new Vector3(t, 14f, -6.5f), new Vector3(t + 1f, 15.3f, -6f));
+                kit.Box(0, new Vector3(6f, 14f, t), new Vector3(6.5f, 15.3f, t + 1f));
+                kit.Box(0, new Vector3(-6.5f, 14f, t), new Vector3(-6f, 15.3f, t + 1f));
             }
-            kit.Prism(0, new Vector3(0f, 9f, 0f), 2f, 2f, 4f, 8);
-            kit.Cone(1, new Vector3(0f, 13f, 0f), 2.5f, 3f, 8);
-            kit.Box(2, new Vector3(-1.3f, 0f, 5.45f), new Vector3(1.3f, 3.2f, 5.6f));
-            kit.Box(3, new Vector3(-0.6f, 5f, 5.5f), new Vector3(0.6f, 8f, 5.6f));
+            foreach (var x in new[] { -6.5f, 6.5f }) // a round turret at each corner, taller than the keep
+            foreach (var z in new[] { -6.5f, 6.5f })
+            {
+                kit.Prism(0, new Vector3(x, 0f, z), 1.9f, 1.6f, 18f, 8);
+                kit.Cone(1, new Vector3(x, 18f, z), 2.3f, 3.2f, 8);
+            }
+            kit.Prism(0, new Vector3(0f, 14f, 0f), 3.2f, 2.8f, 5f, 8);
+            kit.Cone(1, new Vector3(0f, 19f, 0f), 3.7f, 4.2f, 8);
+            kit.Box(2, new Vector3(-1.6f, 0f, 6.45f), new Vector3(1.6f, 4f, 6.6f));
+            kit.Box(3, new Vector3(-0.7f, 7f, 6.5f), new Vector3(0.7f, 11f, 6.6f));
             return kit.Build();
         }
 

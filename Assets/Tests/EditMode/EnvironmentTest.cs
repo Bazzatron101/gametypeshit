@@ -347,14 +347,14 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void ACastleTownHasAKeepInTheMiddleAndTowersRoundIt()
+        public void ACastleTownHasAKeepInTheMiddleAndItsTowersStandInTheWall()
         {
             var site = Town(TownStyle.Castle);
             site.KeepClear.Clear(); // only the guild town has the board
             var placed = TownPlanner.Plan(site, Kinds);
 
             Assert.That(placed.Single(p => p.Id == "keep").Centre, Is.EqualTo(new Vector2(100f, 100f)));
-            Assert.That(placed.Count(p => p.Id == "tower"), Is.EqualTo(4));
+            Assert.That(placed.Count(p => p.Id == "tower"), Is.EqualTo(0), "the towers are the wall's now (ticket 88)");
         }
 
         [Test]

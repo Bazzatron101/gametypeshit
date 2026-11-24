@@ -376,7 +376,7 @@ MonoBehaviour:
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
     - {fileID: 2100000, guid: 315251477419dd143a2da2239fbeff7f, type: 2}
     - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
-    footprint: {x: 11, y: 11}
+    footprint: {x: 14, y: 14}
     role: keep
     walkable: 0
     instanced: 0
@@ -785,6 +785,46 @@ MonoBehaviour:
     role: windmill
     walkable: 0
     instanced: 0
+    drawDistance: 220
+  - id: wall-segment
+    mesh: {fileID: 4300000, guid: 62de55bca4deab44294ddabbbb6752d5, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
+    footprint: {x: 6, y: 3}
+    role: wall-segment
+    walkable: 0
+    instanced: 1
+    drawDistance: 220
+  - id: wall-tower
+    mesh: {fileID: 4300000, guid: 36e2643bdc83a014f813f37f4d41d80a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
+    footprint: {x: 6, y: 6}
+    role: wall-tower
+    walkable: 0
+    instanced: 1
+    drawDistance: 220
+  - id: gate-tower
+    mesh: {fileID: 4300000, guid: 801c67d962123254d9eadbc62e6f9105, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
+    footprint: {x: 4, y: 5.5}
+    role: gate-tower
+    walkable: 0
+    instanced: 1
+    drawDistance: 220
+  - id: gate-arch
+    mesh: {fileID: 4300000, guid: c1a9c899e1766014d891971ae65720c9, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    footprint: {x: 7.2, y: 3}
+    role: gate-arch
+    walkable: 1
+    instanced: 1
     drawDistance: 220
   regionLooks:
   - region: greenmarch
