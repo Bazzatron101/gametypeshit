@@ -13,26 +13,26 @@ namespace HunterSystem.Tests
         private static SkillDefinition Slash => new SkillDefinition
         {
             Id = "rending-slash", Name = "Rending Slash", Effect = SkillEffectKind.Cone, Damage = 30, Range = 3f, ArcDegrees = 160f,
-            CooldownSeconds = 4f, UnlockLevel = 1, Tags = new[] { "melee", "physical" },
+            CooldownSeconds = 4f, Tags = new[] { "melee", "physical" },
         };
 
         private static SkillDefinition Slam => new SkillDefinition
         {
             Id = "ground-slam", Name = "Ground Slam", Effect = SkillEffectKind.Area, Damage = 20, Radius = 3.5f,
-            CooldownSeconds = 6f, UnlockLevel = 1, Tags = new[] { "melee", "area" },
+            CooldownSeconds = 6f, Tags = new[] { "melee", "area" },
         };
 
         private static SkillDefinition Bolt => new SkillDefinition
         {
             Id = "fire-bolt", Name = "Fire Bolt", Effect = SkillEffectKind.Projectile, Damage = 25, Range = 12f, Radius = 0.5f,
-            ProjectileSpeed = 15f, CooldownSeconds = 2f, UnlockLevel = 1, ScalingStat = Stat.Intelligence,
+            ProjectileSpeed = 15f, CooldownSeconds = 2f, ScalingStat = Stat.Intelligence,
             Tags = new[] { "fire", "projectile", "magic" },
         };
 
         private static SkillDefinition Burst => new SkillDefinition
         {
             Id = "flame-burst", Name = "Flame Burst", Effect = SkillEffectKind.Area, Damage = 35, Radius = 4f,
-            CooldownSeconds = 8f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "area", "magic" },
+            CooldownSeconds = 8f, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "area", "magic" },
         };
 
         private static SimulationConfig Config(params SkillDefinition[] skills) => new SimulationConfig
@@ -74,8 +74,12 @@ namespace HunterSystem.Tests
 
         private static SimulationWorld World(SimulationConfig config = null)
         {
-            var sim = new SimulationWorld(config ?? Config());
-            sim.AddPlayer(P1, Vec3.Zero); // faces +Z
+            config = config ?? Config();
+            var sim = new SimulationWorld(config);
+            // Skills come from scrolls now (ticket 113): the player here arrives knowing the first three, on the bar in order.
+            var known = new CharacterRecord { Level = 1 };
+            foreach (var skill in config.Skills.Take(3)) { known.SkillBar[known.KnownSkills.Count] = skill.Id; known.KnownSkills.Add(skill.Id); }
+            sim.AddPlayer(P1, Vec3.Zero, known); // faces +Z
             return sim;
         }
 
@@ -261,40 +265,17 @@ namespace HunterSystem.Tests
             Assert.That(events.OfType<SkillUsed>(), Is.Empty);
         }
 
-        // --- Unlocks ----------------------------------------------------------------------
+        // --- Learning ---------------------------------------------------------------------
 
         [Test]
-        public void SkillUnlocksAtItsLevelIntoTheFirstEmptySlot()
+        public void ALearnedSkillGoesIntoTheFirstEmptySlotAndIsUsableRightAway()
         {
             var sim = World();
-
-            var events = GainXp(sim, 50); // level 2
-            Assert.That(events.OfType<SkillUnlocked>(), Is.Empty);
-            Assert.That(sim.GetPlayer(P1).SkillSlots[3].Skill, Is.Null);
-
-            events = GainXp(sim, 100); // level 3
+            sim.TeachSkill(P1, "flame-burst");
+            var events = RunTo(sim, 1);
 
             var unlocked = events.OfType<SkillUnlocked>().Single();
             Assert.That((unlocked.Player, unlocked.Skill.Id, unlocked.Slot), Is.EqualTo((P1, "flame-burst", (int?)3)));
-            Assert.That(sim.GetPlayer(P1).SkillSlots[3].Skill.Id, Is.EqualTo("flame-burst"));
-        }
-
-        [Test]
-        public void JumpingPastAnUnlockLevelStillUnlocksTheSkill()
-        {
-            var sim = World();
-
-            var events = GainXp(sim, 400); // level 1 to 4 in one go
-
-            Assert.That(sim.GetPlayer(P1).Level, Is.EqualTo(4));
-            Assert.That(events.OfType<SkillUnlocked>().Select(e => e.Skill.Id), Is.EqualTo(new[] { "flame-burst" }));
-        }
-
-        [Test]
-        public void UnlockedSkillIsUsableRightAway()
-        {
-            var sim = World();
-            GainXp(sim, 150);
             var enemy = sim.SpawnEnemy(Dummy(), new Vec3(0f, 0f, -3f)); // behind: the area reaches it anyway
 
             RunTo(sim, sim.Tick + 1, _ => UseSlot(3));
@@ -303,16 +284,43 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void UnlockWithAFullBarIsOwnedButUnslotted()
+        public void LevellingUpTeachesNoSkills()
+        {
+            var sim = World();
+
+            var events = GainXp(sim, 400);
+
+            Assert.That(sim.GetPlayer(P1).Level, Is.EqualTo(4));
+            Assert.That(events.OfType<SkillUnlocked>(), Is.Empty);
+            Assert.That(sim.GetPlayer(P1).KnownSkills.Select(s => s.Id), Is.EqualTo(new[] { "rending-slash", "ground-slam", "fire-bolt" }));
+        }
+
+        [Test]
+        public void ANewPlayerKnowsNoSkills()
+        {
+            var sim = new SimulationWorld(Config());
+            sim.AddPlayer(P1, Vec3.Zero);
+
+            Assert.That(sim.GetPlayer(P1).KnownSkills, Is.Empty);
+            Assert.That(sim.GetPlayer(P1).SkillSlots.Select(s => s.Skill), Has.All.Null);
+        }
+
+        [Test]
+        public void LearningWithAFullBarIsOwnedButUnslotted()
         {
             var extra = Enumerable.Range(0, 6).Select(i => new SkillDefinition
             {
-                Id = $"starter-{i}", Name = $"Starter {i}", Effect = SkillEffectKind.Area, Damage = 1, Radius = 1f, CooldownSeconds = 1f, UnlockLevel = 1,
+                Id = $"starter-{i}", Name = $"Starter {i}", Effect = SkillEffectKind.Area, Damage = 1, Radius = 1f, CooldownSeconds = 1f,
             }).ToList();
             extra.Add(Burst);
-            var sim = World(Config(extra.ToArray()));
+            var config = Config(extra.ToArray());
+            var sim = new SimulationWorld(config);
+            var known = new CharacterRecord { Level = 1 };
+            for (var i = 0; i < 6; i++) { known.SkillBar[i] = $"starter-{i}"; known.KnownSkills.Add($"starter-{i}"); }
+            sim.AddPlayer(P1, Vec3.Zero, known);
+            sim.TeachSkill(P1, "flame-burst");
 
-            var events = GainXp(sim, 150);
+            var events = RunTo(sim, 1);
 
             var unlocked = events.OfType<SkillUnlocked>().Single();
             Assert.That(unlocked.Slot, Is.Null, "no free slot on the bar");
@@ -362,7 +370,6 @@ namespace HunterSystem.Tests
         private static IEnumerable<TestCaseData> InvalidSkills()
         {
             TestCaseData Case(string name, Action<SkillDefinition> breakIt) => new TestCaseData(breakIt).SetName(name);
-            yield return Case("Skill unlocking above the level cap is rejected", s => s.UnlockLevel = 11);
             yield return Case("Skill with no name is rejected", s => s.Name = " ");
             yield return Case("Negative cooldown is rejected", s => s.CooldownSeconds = -1f);
             yield return Case("Negative damage is rejected", s => s.Damage = -5);
@@ -381,17 +388,6 @@ namespace HunterSystem.Tests
             breakIt(broken);
 
             Assert.Throws<ArgumentException>(() => new SimulationWorld(Config(broken, Slam)));
-        }
-
-        [Test]
-        public void MoreStartersThanSlotsIsRejected()
-        {
-            var starters = Enumerable.Range(0, SimulationWorld.SkillSlotCount + 1).Select(i => new SkillDefinition
-            {
-                Id = $"starter-{i}", Name = $"Starter {i}", Effect = SkillEffectKind.Area, Damage = 1, Radius = 1f, CooldownSeconds = 1f, UnlockLevel = 1,
-            }).ToArray();
-
-            Assert.Throws<ArgumentException>(() => new SimulationWorld(Config(starters)));
         }
 
         [Test]

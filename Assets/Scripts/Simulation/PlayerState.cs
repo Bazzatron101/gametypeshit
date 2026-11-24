@@ -129,6 +129,9 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, one entry per copy.</summary>
         public readonly IReadOnlyList<LootDefinition> Duplicates;
 
+        /// <summary>Scrolls held, not yet read (ticket 113).</summary>
+        public readonly IReadOnlyList<ScrollDefinition> Scrolls;
+
         /// <summary>Every piece of gear the character has, worn or not, in the order found (ticket 23).</summary>
         public readonly IReadOnlyList<GearDefinition> Bag;
 
@@ -171,8 +174,10 @@ namespace HunterSystem.Simulation
             PlayerStats gearStats = default, SpeciesDefinition species = null, PlayerStats speciesStats = default, float flightHeight = 0f, int mana = 0, int maxMana = 0, IReadOnlyDictionary<string, int> materials = null,
             IReadOnlyList<GearDefinition> storedGear = null, IReadOnlyDictionary<string, int> storedMaterials = null,
             IReadOnlyDictionary<string, int> potions = null, int potionCooldownTicks = 0,
-            IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100)
+            IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100,
+            IReadOnlyList<ScrollDefinition> scrolls = null)
         {
+            Scrolls = scrolls ?? System.Array.Empty<ScrollDefinition>();
             CampDamagePercent = campDamagePercent;
             Food = food ?? new Dictionary<string, int>();
             CampKits = campKits ?? System.Array.Empty<CampKitState>();

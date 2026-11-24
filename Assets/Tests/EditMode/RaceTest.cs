@@ -33,7 +33,7 @@ namespace HunterSystem.Tests
             ScalingStat = Stat.Intelligence, Tags = tags,
         };
 
-        private static SimulationConfig Config(SkillDefinition skill) => new SimulationConfig { TickRate = 60, Skills = new[] { skill } };
+        private static SimulationConfig Config(SkillDefinition skill) => new SimulationConfig { KnowEverySkillAtStart = true, TickRate = 60, Skills = new[] { skill } };
 
         /// <summary>One burst hitting a raceless enemy and one of <paramref name="race"/> side by side: what each took.</summary>
         private static (DamageDealt plain, DamageDealt raced) BurstBoth(RaceDefinition race, params string[] tags)
@@ -90,7 +90,7 @@ namespace HunterSystem.Tests
         [Test]
         public void APlainAttackHasNoTagsSoNoRaceChangesIt()
         {
-            var world = new SimulationWorld(new SimulationConfig { TickRate = 60 });
+            var world = new SimulationWorld(new SimulationConfig { KnowEverySkillAtStart = true, TickRate = 60 });
             world.AddPlayer(P, Vec3.Zero);
             var goblin = world.SpawnEnemy(Dummy(Goblins()), new Vec3(0f, 0f, 1f));
             world.DamageEnemy(goblin, P, 40);
@@ -127,7 +127,7 @@ namespace HunterSystem.Tests
         // --- The content check -------------------------------------------------------------------
 
         private static SimulationConfig GateWith(RaceDefinition race) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             Gates = new[]
             {

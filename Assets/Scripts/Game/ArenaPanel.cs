@@ -103,6 +103,13 @@ namespace HunterSystem.Game
             foreach (var skill in Content.Skills.Where(s => s != null)) _runner.World.TeachSkill(Player, skill.Id);
         }
 
+        /// <summary>Puts every scroll in the game in the player's hands (ticket 113); reading them is up to the player.</summary>
+        public void GiveEveryScroll()
+        {
+            foreach (var scroll in Content.Scrolls)
+                if (scroll != null) _runner.World.GiveScroll(Player, scroll.Id);
+        }
+
         /// <summary>Puts a known skill (or nothing) in a bar slot, as a loadout command.</summary>
         public void AssignSlot(int slot, string skillId) => _runner.RequestSkillAssignment(Player, new SkillAssignment(slot, skillId));
 
@@ -223,6 +230,7 @@ namespace HunterSystem.Game
 
             GUILayout.Label("Skill bar (click a slot to cycle known skills)", _header);
             if (GUILayout.Button("Teach every skill")) TeachAllSkills();
+            if (GUILayout.Button("Give every scroll")) GiveEveryScroll();
             for (var slot = 0; slot < SimulationWorld.SkillSlotCount; slot++)
             {
                 var current = state.SkillSlots[slot].Skill;

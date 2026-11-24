@@ -15,9 +15,9 @@ namespace HunterSystem.Tests
     {
         private static readonly PlayerId P1 = new PlayerId(1);
 
-        private static SkillDefinition Skill(string id, int unlockLevel = 1, float cooldown = 4f) => new SkillDefinition
+        private static SkillDefinition Skill(string id, float cooldown = 4f) => new SkillDefinition
         {
-            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 10, Radius = 3f, CooldownSeconds = cooldown, UnlockLevel = unlockLevel,
+            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 10, Radius = 3f, CooldownSeconds = cooldown, 
             Tags = new[] { "area" },
         };
 
@@ -28,7 +28,7 @@ namespace HunterSystem.Tests
             {
                 LevelCap = 10, XpToNextLevel = new[] { 50, 100, 150, 200, 250, 300, 350, 400, 450 }, FreePointsPerLevel = 3, StartingStatValue = 10,
             },
-            Skills = new[] { Skill("a"), Skill("b"), Skill("c"), Skill("late", unlockLevel: 5), Skill("later", unlockLevel: 8) },
+            Skills = new[] { Skill("a"), Skill("b"), Skill("c"), Skill("late"), Skill("later") },
         };
 
         private static readonly Dictionary<PlayerId, PlayerCommand> NoInput = new Dictionary<PlayerId, PlayerCommand>();
@@ -38,7 +38,9 @@ namespace HunterSystem.Tests
         private static SimulationWorld World()
         {
             var sim = new SimulationWorld(Config());
-            sim.AddPlayer(P1, Vec3.Zero);
+            var known = new CharacterRecord { Level = 1 }; // a, b and c are known; the other two come by scroll (ticket 113)
+            foreach (var id in new[] { "a", "b", "c" }) { known.SkillBar[known.KnownSkills.Count] = id; known.KnownSkills.Add(id); }
+            sim.AddPlayer(P1, Vec3.Zero, known);
             return sim;
         }
 
@@ -59,7 +61,7 @@ namespace HunterSystem.Tests
             Assert.That(state.Level, Is.EqualTo(5));
             Assert.That(state.UnspentStatPoints, Is.EqualTo(12));
             Assert.That(sim.Events.OfType<PlayerLeveledUp>().Select(e => e.NewLevel), Is.EqualTo(new[] { 2, 3, 4, 5 }));
-            Assert.That(sim.Events.OfType<SkillUnlocked>().Single().Skill.Id, Is.EqualTo("late"), "level 5 unlock fired");
+            Assert.That(sim.Events.OfType<SkillUnlocked>(), Is.Empty, "levels teach no skills");
         }
 
         [Test]

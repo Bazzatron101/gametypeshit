@@ -28,6 +28,7 @@ namespace HunterSystem.Simulation
             for (var i = 0; i < SkillSlotCount; i++) record.SkillBar[i] = player.SkillSlots[i]?.Id;
             record.Modifiers.AddRange(player.Modifiers);
             record.Gold = player.Gold;
+            record.Scrolls.AddRange(player.Scrolls.Select(s => s.Id));
             record.Duplicates.AddRange(player.Duplicates.Select(d => d.Id));
             foreach (var pair in player.Materials) record.Materials[pair.Key] = pair.Value;
             foreach (var pair in player.GatheredAt) record.GatheredAt[pair.Key] = pair.Value;
@@ -136,6 +137,10 @@ namespace HunterSystem.Simulation
                 record.Specialties.Clear(); // specialties and trials belong to their class
                 record.PassedTrials.Clear();
             }
+            // The arena's class swap leaves behind the skills of the class it came from (a scroll teaches the new class's).
+            record.KnownSkills.RemoveAll(s => _config.Skills.FirstOrDefault(k => k.Id == s) is { ClassId: { } skillClass } && skillClass != chosen.Id);
+            for (var i = 0; i < record.SkillBar.Length; i++)
+                if (record.SkillBar[i] != null && !record.KnownSkills.Contains(record.SkillBar[i])) record.SkillBar[i] = null;
             record.ClassId = chosen.Id;
             if (GearById(chosen.StartingWeaponId) is { } weapon)
             {
@@ -191,13 +196,10 @@ namespace HunterSystem.Simulation
                 var skill = player.KnownSkills.FirstOrDefault(s => s.Id == character.SkillBar[slot]);
                 if (skill != null && Array.IndexOf(player.SkillSlots, skill) < 0) player.SkillSlots[slot] = skill;
             }
-            // Only its class's skills (and shared ones): a skill it knew from another class, or from before classes, is dropped.
-            player.KnownSkills.RemoveAll(s => !IsForClass(s, player));
-            for (var slot = 0; slot < SkillSlotCount; slot++)
-                if (player.SkillSlots[slot] != null && !IsForClass(player.SkillSlots[slot], player)) player.SkillSlots[slot] = null;
-            // ...plus anything its level should have that it does not (skills added to the game since it was saved).
-            foreach (var skill in _config.Skills)
-                if (skill.UnlockLevel <= player.Level && !player.KnownSkills.Contains(skill) && IsForClass(skill, player)) Learn(player, skill);
+            // A character keeps every skill it knows (ticket 113); new skills now come only from scrolls.
+            player.Scrolls.Clear();
+            foreach (var scrollId in character.Scrolls ?? Enumerable.Empty<string>())
+                if (ScrollById(scrollId) is { } held) player.Scrolls.Add(held);
 
             player.Modifiers.Clear();
             foreach (var modifier in character.Modifiers ?? Enumerable.Empty<ModifierDefinition>())

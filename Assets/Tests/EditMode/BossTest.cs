@@ -40,7 +40,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(params GateDefinition[] gates) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMoveSpeed = 5f,
             PlayerMaxHealth = 1000,

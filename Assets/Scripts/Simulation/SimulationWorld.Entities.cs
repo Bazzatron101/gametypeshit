@@ -63,6 +63,9 @@ namespace HunterSystem.Simulation
             /// <summary>Gold from selling duplicates.</summary>
             public int Gold;
 
+            /// <summary>Scrolls held, not yet read (ticket 113).</summary>
+            public readonly List<ScrollDefinition> Scrolls = new List<ScrollDefinition>();
+
             /// <summary>Rewards drawn again once the pool was owned, one entry per copy, to sell.</summary>
             public readonly List<LootDefinition> Duplicates = new List<LootDefinition>();
 

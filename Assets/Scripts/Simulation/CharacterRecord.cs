@@ -56,6 +56,9 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, by item id, one entry per copy.</summary>
         public List<string> Duplicates = new List<string>();
 
+        /// <summary>Scrolls held, by id, one entry per scroll (ticket 113).</summary>
+        public List<string> Scrolls = new List<string>();
+
         /// <summary>Crafting materials by id with how many (ticket 127).</summary>
         public Dictionary<string, int> Materials = new Dictionary<string, int>();
 
@@ -113,8 +116,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits.</summary>
-        public const byte Version = 13;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls.</summary>
+        public const byte Version = 14;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -154,7 +157,7 @@ namespace HunterSystem.Simulation
         /// <summary>Encodes as version 12 did, without food and camping kits.</summary>
         public static byte[] EncodeVersion12ForTests(CharacterRecord c) => Encode(c, 12);
 
-        private static byte[] Encode(CharacterRecord c, byte version)
+        public static byte[] Encode(CharacterRecord c, byte version)
         {
             if (c == null) throw new ArgumentNullException(nameof(c));
             using var stream = new MemoryStream();
@@ -233,6 +236,11 @@ namespace HunterSystem.Simulation
                 w.Write(c.StoredMaterials.Count);
                 foreach (var pair in c.StoredMaterials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             }
+            if (version >= 14)
+            {
+                w.Write(c.Scrolls.Count);
+                foreach (var id in c.Scrolls) w.Write(id ?? "");
+            }
             w.Flush();
             return stream.ToArray();
         }
@@ -306,6 +314,8 @@ namespace HunterSystem.Simulation
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.StoredGear.Add(r.ReadString());
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.StoredMaterials[r.ReadString()] = r.ReadInt32();
                 }
+                if (version >= 14)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.Scrolls.Add(r.ReadString());
                 return c;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

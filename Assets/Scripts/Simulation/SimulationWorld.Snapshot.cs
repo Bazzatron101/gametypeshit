@@ -282,6 +282,8 @@ namespace HunterSystem.Simulation
             w.Write(p.Gold);
             w.Write(p.Duplicates.Count);
             foreach (var d in p.Duplicates) w.Write(d.Id);
+            w.Write(p.Scrolls.Count);
+            foreach (var s in p.Scrolls) w.Write(s.Id);
             w.Write(p.Materials.Count);
             foreach (var pair in p.Materials.OrderBy(m => m.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(p.CampDamagePercent);
@@ -700,6 +702,11 @@ namespace HunterSystem.Simulation
             {
                 var id = r.ReadString();
                 p.Duplicates.Add(LootById(id) ?? throw new FormatException($"The snapshot names item '{id}', which no gate in this world drops."));
+            }
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var scrollId = r.ReadString();
+                p.Scrolls.Add(ScrollById(scrollId) ?? throw new FormatException($"The snapshot names scroll '{scrollId}', which this world does not have."));
             }
             for (int i = 0, n = ReadCount(r); i < n; i++)
             {

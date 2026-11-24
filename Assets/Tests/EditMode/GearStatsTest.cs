@@ -53,7 +53,7 @@ namespace HunterSystem.Tests
         private static GearDefinition[] AllGear() => new[] { Plate, Helm, PlainHelm, Boots, Gauntlets, Charm, Anchor };
 
         private static SimulationConfig Config(GearDefinition[] gear = null) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMaxHealth = 1000,
             SoftLockOn = new SoftLockOnDefinition { Enabled = false },

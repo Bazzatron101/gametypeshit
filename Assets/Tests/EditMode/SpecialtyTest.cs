@@ -32,7 +32,7 @@ namespace HunterSystem.Tests
 
         private static SkillDefinition Skill(string id, string classId, int unlock = 1, string specialty = null) => new SkillDefinition
         {
-            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 50, Radius = 4f, CooldownSeconds = 1f, UnlockLevel = unlock,
+            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 50, Radius = 4f, CooldownSeconds = 1f, 
             ClassId = classId, SpecialtyId = specialty, Tags = new[] { SkillTags.Melee, SkillTags.Physical },
         };
 
@@ -68,7 +68,7 @@ namespace HunterSystem.Tests
         }
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             Progression = new ProgressionDefinition
             {
@@ -266,28 +266,16 @@ namespace HunterSystem.Tests
         // --- The picks ---------------------------------------------------------------------------------
 
         [Test]
-        public void APickBringsItsSkillsAtTheirLevels()
+        public void APickTeachesNoSkillsItsScrollsDo()
         {
             var world = Vanguard(level: BRankLevel);
-            Assert.That(Known(world, P), Has.Member("smash"), "the D skill, at once");
             Clear(world, "warrior-trial-b");
 
             var events = Pick(world, "berserker");
 
             Assert.That(events.OfType<SpecialtyChosen>().Select(e => e.SpecialtyId), Is.EqualTo(new[] { "berserker" }));
-            Assert.That(events.OfType<SkillUnlocked>().Select(e => e.Skill.Id), Is.EqualTo(new[] { "cleave" }), "the skill the hunter's level has reached, at once");
-            Assert.That(Known(world, P), Has.No.Member("earthsplitter"), "a level-9 skill");
-
-            world.RaiseToLevel(P, 9);
-            var later = Step(world);
-            Assert.That(later.OfType<SkillUnlocked>().Select(e => e.Skill.Id), Is.EqualTo(new[] { "earthsplitter" }), "learned at its level, like any skill");
-        }
-
-        [Test]
-        public void WithoutTheSpecialtiesTheirSkillsAreNeverLearned()
-        {
-            var world = World(level: 12);
-            Assert.That(Known(world, P), Is.EqualTo(new[] { "slam" }), "a Warrior past every unlock level, with no specialty");
+            Assert.That(events.OfType<SkillUnlocked>(), Is.Empty, "ticket 113: a pick no longer teaches skills");
+            Assert.That(Known(world, P), Has.No.Member("cleave"));
         }
 
         [Test]
@@ -368,7 +356,6 @@ namespace HunterSystem.Tests
             var later = new SimulationWorld(Config());
             later.AddPlayer(P, later.HubJoinPosition(P), saved);
             Assert.That(Picks(later, P), Is.EqualTo(new[] { "vanguard", "berserker" }));
-            Assert.That(Known(later, P), Is.SupersetOf(new[] { "smash", "cleave", "earthsplitter" }));
         }
 
         [Test]

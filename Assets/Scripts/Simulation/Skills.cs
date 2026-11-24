@@ -41,9 +41,6 @@ namespace HunterSystem.Simulation
         /// <summary>Mana spent each time the skill is used (ticket 118), before modifiers. Weapon attacks cost nothing.</summary>
         public int ManaCost { get; set; }
 
-        /// <summary>The level at which the skill is learned. 1 means a starter skill.</summary>
-        public int UnlockLevel { get; set; } = 1;
-
         /// <summary>The class that learns this skill, or null for one every character learns.</summary>
         public string ClassId { get; set; }
 
@@ -118,19 +115,16 @@ namespace HunterSystem.Simulation
         /// <summary>At full charge: +100 doubles the base damage. Scales with the charge.</summary>
         public int ChargedDamagePercent { get; set; }
 
-        /// <summary>
-        /// The level at which the charge becomes available. Below <see cref="UnlockLevel"/> it simply
-        /// comes with the skill.
-        /// </summary>
+        /// <summary>The level at which the charge becomes available (the skill itself comes from a scroll, ticket 113).</summary>
         public int ChargeUnlockLevel { get; set; } = 1;
 
         public bool CanCharge => ChargeSeconds > 0f;
 
-        /// <summary>The level at which this skill's charge is usable: never before the skill itself.</summary>
-        public int EffectiveChargeLevel => Math.Max(UnlockLevel, ChargeUnlockLevel);
+        /// <summary>The level at which this skill's charge is usable.</summary>
+        public int EffectiveChargeLevel => ChargeUnlockLevel;
 
-        /// <summary>True if the charge arrives on its own at <paramref name="level"/>, after the skill was learned (worth announcing).</summary>
-        public bool ChargeUnlocksSeparatelyAt(int level) => CanCharge && ChargeUnlockLevel > UnlockLevel && ChargeUnlockLevel == level;
+        /// <summary>True if the charge arrives on its own at <paramref name="level"/> (worth announcing, for a skill already known).</summary>
+        public bool ChargeUnlocksSeparatelyAt(int level) => CanCharge && ChargeUnlockLevel > 1 && ChargeUnlockLevel == level;
 
         public bool HasTag(string tag) => Tags != null && Tags.Contains(tag, StringComparer.OrdinalIgnoreCase);
 

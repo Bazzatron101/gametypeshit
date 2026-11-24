@@ -23,7 +23,7 @@ namespace HunterSystem.Tests
         private static readonly SkillDefinition Bolt = new SkillDefinition
         {
             Id = "bolt", Name = "Bolt", Effect = SkillEffectKind.Projectile, Damage = 25, Range = 30f, Radius = 0.5f, ProjectileSpeed = 20f,
-            CooldownSeconds = 1f, Tags = new[] { "projectile", "fire" }, UnlockLevel = 2,
+            CooldownSeconds = 1f, Tags = new[] { "projectile", "fire" }, 
         };
 
         private static readonly ModifierDefinition Ember = new ModifierDefinition
@@ -32,7 +32,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(params SkillDefinition[] skills) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             Progression = new ProgressionDefinition
             {
@@ -119,18 +119,17 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void SkillsTheGameNoLongerHasAreDroppedAndNewOnesForItsLevelAreLearned()
+        public void SkillsTheGameNoLongerHasAreDroppedAndNoneAreAddedForLevel()
         {
             var record = PlayedWorld().CaptureCharacter(P); // knows slam and bolt, level 3
 
-            var shield = new SkillDefinition { Id = "shield", Name = "Shield", Effect = SkillEffectKind.Area, Radius = 2f, UnlockLevel = 3 };
+            var shield = new SkillDefinition { Id = "shield", Name = "Shield", Effect = SkillEffectKind.Area, Radius = 2f };
             var next = new SimulationWorld(Config(Slam, shield)); // bolt removed from the game, shield added at level 3
             next.AddPlayer(P, Vec3.Zero, record);
 
             var player = next.GetPlayer(P);
-            Assert.That(player.KnownSkills.Select(s => s.Id), Is.EquivalentTo(new[] { "slam", "shield" }));
+            Assert.That(player.KnownSkills.Select(s => s.Id), Is.EquivalentTo(new[] { "slam" }), "a new skill comes only by scroll (ticket 113)");
             Assert.That(player.SkillSlots.Select(s => s.Skill?.Id), Has.No.Member("bolt"));
-            Assert.That(player.SkillSlots.Select(s => s.Skill?.Id), Has.Member("shield"), "a new skill goes on the bar");
         }
 
         [Test]

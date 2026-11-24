@@ -545,11 +545,6 @@ namespace HunterSystem.Tests
             }
             foreach (var id in new[] { "warrior", "rogue", "archer", "wizard", "monk", "cleric", "warlock", "summoner" })
                 Assert.That(config.Classes.Single(c => c.Id == id).Specialties.Where(world.IsSpecialtyBuilt).Count(), Is.EqualTo(6), $"{id}: ticket 54 fills the whole tree");
-            foreach (var skill in config.Skills.Where(s => s.SpecialtyId != null))
-            {
-                var tier = config.SpecialtyById(skill.SpecialtyId).Rank;
-                Assert.That(progression.RankIndexAt(skill.UnlockLevel), Is.GreaterThanOrEqualTo(progression.RankIndexOf(tier)), $"{skill.Name}: a {tier}-rank specialty's skill comes at {tier}-rank or later");
-            }
         }
 
         [Test]
@@ -632,6 +627,22 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void EverySkillHasOneScrollLockedToItsClassOrSpecialty()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            new SimulationWorld(config); // names a real skill, class and specialty, or the world refuses to start
+
+            foreach (var skill in config.Skills)
+            {
+                var scrolls = config.Scrolls.Where(s => s.SkillId == skill.Id).ToArray();
+                Assert.That(scrolls.Length, Is.EqualTo(1), $"{skill.Name}: one scroll teaches it");
+                if (skill.SpecialtyId != null) Assert.That(scrolls[0].SpecialtyIds, Is.EqualTo(new[] { skill.SpecialtyId }), $"{skill.Name}: locked to its specialty");
+                else if (skill.ClassId != null) Assert.That(scrolls[0].ClassIds, Is.EqualTo(new[] { skill.ClassId }), $"{skill.Name}: locked to its class");
+            }
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();
@@ -641,8 +652,7 @@ namespace HunterSystem.Tests
             foreach (var c in config.Classes)
             {
                 var kit = config.Skills.Where(s => s.ClassId == c.Id).ToArray();
-                Assert.That(kit.Count(s => s.UnlockLevel == 1), Is.GreaterThanOrEqualTo(1), $"{c.Id} starts with a skill");
-                Assert.That(kit.Length, Is.GreaterThanOrEqualTo(4), $"{c.Id} has skills to unlock");
+                Assert.That(kit.Length, Is.GreaterThanOrEqualTo(4), $"{c.Id} has skills to learn");
                 Assert.That(c.StatsPerLevel.Sum(), Is.GreaterThan(0), $"{c.Id} gains stats each level");
             }
             // Magic belongs to the caster classes (ticket 58 changed ADR 0012's "the Wizard's alone").

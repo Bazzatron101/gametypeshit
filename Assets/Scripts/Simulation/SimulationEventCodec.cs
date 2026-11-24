@@ -39,7 +39,7 @@ namespace HunterSystem.Simulation
         }
 
         // What a reward is, in GateRewardGranted.
-        private const byte NoReward = 0, ModifierReward = 1, GearReward = 2;
+        private const byte NoReward = 0, ModifierReward = 1, GearReward = 2, ScrollReward = 3;
 
         public static byte[] Encode(IEnumerable<SimulationEvent> events)
         {
@@ -198,6 +198,7 @@ namespace HunterSystem.Simulation
                         case null: w.Write(NoReward); break;
                         case ModifierDefinition m: w.Write(ModifierReward); SimulationWorld.WriteModifier(w, m); break;
                         case GearDefinition gear: w.Write(GearReward); w.Write(gear.Id); break;
+                        case ScrollDefinition scroll: w.Write(ScrollReward); w.Write(scroll.Id); break;
                         default: throw new NotSupportedException($"No encoding for a {g.Reward.GetType().Name} reward.");
                     }
                     w.Write(g.IsDuplicate);
@@ -390,6 +391,7 @@ namespace HunterSystem.Simulation
                         NoReward => null,
                         ModifierReward => SimulationWorld.ReadModifier(r),
                         GearReward => GearById(config, r.ReadString()),
+                        ScrollReward => (config.Scrolls ?? Array.Empty<ScrollDefinition>()).FirstOrDefault(s => s != null && s.Id == r.ReadString()) ?? throw new FormatException("Unknown scroll."),
                         _ => throw new FormatException("Unknown kind of reward."),
                     };
                     var duplicate = r.ReadBoolean();

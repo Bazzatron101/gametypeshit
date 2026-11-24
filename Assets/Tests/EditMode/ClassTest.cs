@@ -32,9 +32,9 @@ namespace HunterSystem.Tests
             return stats;
         }
 
-        private static SkillDefinition Skill(string id, string classId, int unlock = 1) => new SkillDefinition
+        private static SkillDefinition Skill(string id, string classId) => new SkillDefinition
         {
-            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 5, Radius = 2f, UnlockLevel = unlock, ClassId = classId,
+            Id = id, Name = id, Effect = SkillEffectKind.Area, Damage = 5, Radius = 2f, ClassId = classId,
         };
 
         private static SimulationConfig Config() => new SimulationConfig
@@ -47,8 +47,8 @@ namespace HunterSystem.Tests
             Classes = new[] { Warrior, Wizard, Rogue },
             Skills = new[]
             {
-                Skill("rending-slash", "warrior"), Skill("ground-slam", "warrior"), Skill("whirlwind", "warrior", unlock: 3),
-                Skill("fireball", "wizard"), Skill("flame-burst", "wizard", unlock: 3),
+                Skill("rending-slash", "warrior"), Skill("ground-slam", "warrior"), Skill("whirlwind", "warrior"),
+                Skill("fireball", "wizard"), Skill("flame-burst", "wizard"),
                 Skill("twin-fangs", "rogue"),
                 Skill("first-aid", null), // shared: every class
             },
@@ -72,22 +72,15 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void ACharacterStartsWithItsClassesSkillsAndTheSharedOnes()
-        {
-            Assert.That(Known(WorldWith(NewCharacter("warrior"))), Is.EquivalentTo(new[] { "rending-slash", "ground-slam", "first-aid" }));
-            Assert.That(Known(WorldWith(NewCharacter("wizard"))), Is.EquivalentTo(new[] { "fireball", "first-aid" }), "a wizard starts with just its fireball");
-            Assert.That(WorldWith(NewCharacter("wizard")).GetPlayer(P).Class.Id, Is.EqualTo("wizard"));
-        }
-
-        [Test]
-        public void LevellingUpUnlocksOnlyTheClassesOwnSkills()
+        public void ACharacterStartsWithNoSkillsAndLevellingTeachesNone()
         {
             var world = WorldWith(NewCharacter("warrior"));
+            Assert.That(Known(world), Is.Empty);
+            Assert.That(world.GetPlayer(P).Class.Id, Is.EqualTo("warrior"));
 
             LevelTo(world, 3);
 
-            Assert.That(Known(world), Has.Member("whirlwind"));
-            Assert.That(Known(world), Has.No.Member("flame-burst"));
+            Assert.That(Known(world), Is.Empty);
         }
 
         [Test]
@@ -149,7 +142,7 @@ namespace HunterSystem.Tests
         {
             var world = WorldWith(CharacterRecord.New());
 
-            Assert.That(Known(world), Is.EquivalentTo(new[] { "first-aid" }));
+            Assert.That(Known(world), Is.Empty, "no scrolls, no skills");
             Assert.That(world.GetPlayer(P).Class, Is.Null);
         }
 
@@ -167,7 +160,7 @@ namespace HunterSystem.Tests
             Assert.That(player.Stats[Stat.Intelligence], Is.EqualTo(14), "four levels of wizard intelligence");
             Assert.That(player.Stats[Stat.Strength], Is.EqualTo(12), "its own choices stay");
             Assert.That(player.UnspentStatPoints, Is.EqualTo(2));
-            Assert.That(Known(world), Is.SupersetOf(new[] { "fireball", "flame-burst" }), "and the skills its level has reached");
+            Assert.That(Known(world), Is.Empty, "skills come by scroll");
             Assert.Throws<InvalidOperationException>(() => chosen.WithClass(Warrior, Config().Progression), "the choice is permanent");
         }
 
@@ -189,7 +182,7 @@ namespace HunterSystem.Tests
             var world = WorldWith(NewCharacter("necromancer"));
 
             Assert.That(world.GetPlayer(P).Class, Is.Null);
-            Assert.That(Known(world), Is.EquivalentTo(new[] { "first-aid" }));
+            Assert.That(Known(world), Is.Empty);
         }
 
         [Test]
@@ -209,6 +202,7 @@ namespace HunterSystem.Tests
         {
             // Level 4: three levels of the Warrior's Strength and Vitality, and one point placed in Luck.
             var warrior = new CharacterRecord { ClassId = "warrior", Level = 4, Stats = Stats(str: 13, agi: 10, vit: 13, intel: 10, sense: 10, luck: 11) };
+            warrior.KnownSkills.AddRange(new[] { "rending-slash", "first-aid" });
             var world = WorldWith(warrior);
 
             world.ChangeClassForTesting(P, "wizard");
@@ -219,7 +213,7 @@ namespace HunterSystem.Tests
             Assert.That(player.Stats[Stat.Strength], Is.EqualTo(10), "the Warrior's stats are gone");
             Assert.That(player.Stats[Stat.Intelligence], Is.EqualTo(13), "the Wizard's are given for the same levels");
             Assert.That(player.Stats[Stat.Luck], Is.EqualTo(11), "placed points stay");
-            Assert.That(Known(world), Is.EquivalentTo(new[] { "fireball", "flame-burst", "first-aid" }), "the Wizard's skills up to its level");
+            Assert.That(Known(world), Is.EquivalentTo(new[] { "first-aid" }), "the Warrior's skills are left behind, the shared one stays");
         }
 
         [Test]
@@ -228,16 +222,6 @@ namespace HunterSystem.Tests
             var world = WorldWith(NewCharacter("warrior"));
 
             Assert.Throws<ArgumentException>(() => world.ChangeClassForTesting(P, "bard"));
-        }
-
-        [Test]
-        public void ContentChecksEachClassesStartersFitTheBar()
-        {
-            var config = Config();
-            config.Skills = config.Skills.Concat(Enumerable.Range(0, 5).Select(i => Skill("extra-" + i, "warrior"))).ToArray();
-
-            var e = Assert.Throws<ArgumentException>(() => new SimulationWorld(config));
-            Assert.That(e.Message, Does.Contain("warrior"));
         }
 
         [Test]

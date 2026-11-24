@@ -57,11 +57,12 @@ namespace HunterSystem.Tests
             yield return Load("Greybox");
             var runner = Runner;
             runner.World.RaiseToLevel(LocalPlayer, 5);
+            runner.World.TeachSkill(LocalPlayer, "rending-slash"); // learned from a scroll (ticket 113)
             runner.World.GiveGear(LocalPlayer, "goblin-cleaver"); // a Warrior's weapon: the greybox hunter is a Warrior (ticket 61)
             runner.World.GiveGear(LocalPlayer, "cinder-hood");
             yield return new WaitForSeconds(0.1f);
             var known = runner.World.GetPlayer(LocalPlayer).KnownSkills;
-            Assert.That(known, Is.Not.Empty, "a level-5 character knows a skill");
+            Assert.That(known, Is.Not.Empty, "a character who read a scroll knows a skill");
             var lastSlot = SimulationWorld.SkillSlotCount - 1;
             runner.RequestSkillAssignment(LocalPlayer, new SkillAssignment(lastSlot, known[0].Id));
             runner.RequestEquip(LocalPlayer, "goblin-cleaver");

@@ -17,7 +17,7 @@ namespace HunterSystem.Tests
         private static readonly PlayerId P = new PlayerId(1);
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60, PlayerMoveSpeed = 5f, PlayerMaxHealth = 1000,
             SprintSpeedPercent = 160, JumpHeight = 0.9f, JumpSeconds = 0.6f,
         };

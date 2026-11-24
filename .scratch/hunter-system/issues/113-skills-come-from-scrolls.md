@@ -6,7 +6,7 @@
 
 **Blocked by:** none (112 can land in either order)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (open the arena, press "Give every scroll", press I and read a scroll; try giving one to a bot teammate or a second player)
 
 ## Decided
 
@@ -20,15 +20,15 @@
 
 ## To build
 
-- [ ] `ScrollDefinition : LootDefinition` with `SkillId`, `ClassIds`, `SpecialtyIds`; asset, content list and config entry
-- [ ] `CanRead(player, scroll)`: class or specialty match, skill not known
-- [ ] Commands: read a scroll from the bag; give a scroll to a player id. Both validated on the host (scroll in bag, target present and able to read it)
-- [ ] Remove `UnlockLevel` (and its validation and level-up learning) and the starter-skills content check; new characters start with an empty skill bar
-- [ ] Bag shows scrolls with who can read them, a Read button, and a Give list of party members who can read it
-- [ ] `CharacterRecord` keeps held scrolls (by id); known skills are kept as today. Bump `Version`
-- [ ] The builder makes one scroll per non-weapon skill: specialty skills locked to their specialty, other class skills to their class; placeholder icons labelled "AI"
-- [ ] Content check: every scroll names a real skill, classes and specialties
-- [ ] Tests: read a scroll; refuse a locked one; refuse a known skill; specialty-locked scroll read by that specialty; give to a party member who can read it; refuse a give to one who can't; new character has no skills; old save keeps its skills
+- [x] `ScrollDefinition : LootDefinition` with `SkillId`, `ClassIds`, `SpecialtyIds`; asset, content list and config entry
+- [x] `CanRead(player, scroll)`: class or specialty match, skill not known
+- [x] Commands: read a scroll from the bag; give a scroll to a player id. Both validated on the host (scroll in bag, target present and able to read it)
+- [x] Remove `UnlockLevel` (and its validation and level-up learning) and the starter-skills content check; new characters start with an empty skill bar
+- [x] Bag shows scrolls with who can read them, a Read button, and a Give list of party members who can read it
+- [x] `CharacterRecord` keeps held scrolls (by id); known skills are kept as today. Bump `Version`
+- [x] The builder makes one scroll per non-weapon skill: specialty skills locked to their specialty, other class skills to their class; placeholder icons labelled "AI"
+- [x] Content check: every scroll names a real skill, classes and specialties
+- [x] Tests: read a scroll; refuse a locked one; refuse a known skill; specialty-locked scroll read by that specialty; give to a party member who can read it; refuse a give to one who can't; new character has no skills; old save keeps its skills
 
 ## Where to work
 
@@ -46,3 +46,12 @@ Many existing tests assume starter skills (for example `ClassPickerSceneTest` ex
 ## Out of scope
 
 - Where scrolls drop (ticket 114) and quest scrolls (115). Until those land, scrolls come only from tests and the arena (give the arena panel a "give every scroll" button).
+
+## Comments
+
+**2026-11-24 (agent):** Built. `ScrollDefinition` (`Simulation/Scrolls.cs`) with `CanRead`; `SimulationConfig.Scrolls`; `Player.Scrolls`; scrolls are kept in the character save (version 14), in snapshots and in the reward event. Read and give go through the existing command text channel (`read-scroll:<id>`, `give-scroll:<player>:<id>`) rather than new `PlayerCommand` fields, as the chest and shop commands do. `UnlockLevel` is gone, so are level-up learning, starter skills and the starter content checks; a pick no longer teaches skills; a new character knows nothing; old saves keep what they knew. A scroll the hunter cannot read, already holds, or knows the skill of counts as a duplicate when drawn (it sells). The builder makes one scroll per skill (`scroll-<skill id>`), locked to the specialty for specialty skills, else to the class. The bag screen (I) lists scrolls with Read and Give-to buttons; the arena has "Give every scroll".
+- Decided: bot teammates do not read scrolls. `CompanionParty.TeachClassSkills` gives them their class skills (those with a scroll, not specialty ones) in skill order, one more at levels 1, 3, 5, 10, 15, 20, so experienced teammates still fight better.
+- Decided: `SimulationConfig.KnowEverySkillAtStart` (off in the game) lets tests start a player with every skill; the arena's class swap now drops the old class's skills.
+- Tests changed: ClassTest (starts with no skills; class swap; classless), SpecialtyTest (a pick teaches nothing), SimulationSkillsTest (learning tests; removed the starter and unlock-level cases), SimulationChargeTest, SimulationArenaControlsTest, CharacterRecordTest, GearTest, CompanionTest, CompanionHealingTest, ContentValidationTest (removed the unlock-level checks), PlayMode: ArenaChargeTest, ArenaTest, CharacterSaveSceneTest, ClassPickerSceneTest, GreyboxModifiersTest, GreyboxSkillsTest. New: ScrollTest and a content check that every skill has one scroll.
+- Not done: no placeholder scroll icons (scrolls show as text). Not checked by hand: how the bag screen looks. `CharacterCodec.Encode(record, version)` is now public so a test can write an old version.
+- Both suites pass (EditMode 1120, PlayMode 52).

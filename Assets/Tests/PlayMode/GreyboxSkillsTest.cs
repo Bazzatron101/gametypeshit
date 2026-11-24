@@ -28,11 +28,11 @@ namespace HunterSystem.Tests
         }
 
         [Test]
-        public void TheStarterSkillAssetsFillTheBar()
+        public void ANewWizardHasAnEmptyBar()
         {
             var names = _runner.World.GetPlayer(LocalPlayer).SkillSlots.Select(s => s.Skill?.Name).ToArray();
 
-            Assert.That(names, Is.EqualTo(new[] { "Fireball", null, null, null, null, null }), "a new wizard has its one weak spell");
+            Assert.That(names, Is.EqualTo(new string[6]), "skills come by scroll (ticket 113)");
         }
 
         [UnityTest]
@@ -40,6 +40,9 @@ namespace HunterSystem.Tests
         {
             var effects = Object.FindAnyObjectByType<SkillEffectsView>();
             Assert.That(effects, Is.Not.Null, "Greybox scene needs the skill visuals");
+            _runner.World.TeachSkill(LocalPlayer, "fire-bolt"); // the Fireball scroll, read (ticket 113)
+            yield return null;
+            yield return null;
             _runner.SetCommandSource(LocalPlayer, new ConstantCommandSource(new PlayerCommand(0f, 0f, useSkillSlot: 0)));
 
             var used = false;

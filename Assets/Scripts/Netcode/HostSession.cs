@@ -160,6 +160,7 @@ namespace HunterSystem.Netcode
             }
             if (character.SpeciesId == null) character.SpeciesId = CompanionParty.SpeciesFor(character.ClassId, _config); // a teammate from before species (ticket 81)
             World.AddPlayer(id, _spawnPoint(id), character);
+            CompanionParty.TeachClassSkills(World, id, _config);
             _companions.Add((id, new CompanionBrain(record, seed) { Leader = LocalPlayerId }));
             return id;
         }

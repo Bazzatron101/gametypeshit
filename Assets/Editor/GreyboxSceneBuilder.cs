@@ -141,33 +141,33 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "rending-slash", Name = "Rending Slash", ClassId = "warrior", Effect = SkillEffectKind.Cone, Damage = 30, Range = 3f, ArcDegrees = 160f,
-                CooldownSeconds = 4f, UnlockLevel = 1, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 4f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
                 ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "ground-slam", Name = "Ground Slam", ClassId = "warrior", Effect = SkillEffectKind.Area, Damage = 20, Radius = 3.5f,
-                CooldownSeconds = 6f, UnlockLevel = 1, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
                 ChargeSeconds = 1f, ChargedSizePercent = 100, ChargeUnlockLevel = 1,
             },
             // Rogue
             new SkillDefinition
             {
                 Id = "twin-fangs", Name = "Twin Fangs", ClassId = "rogue", Effect = SkillEffectKind.Cone, Damage = 22, Range = 2.2f, ArcDegrees = 90f,
-                CooldownSeconds = 2.5f, UnlockLevel = 1, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 2.5f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
                 ChargeSeconds = 0.6f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             // Archer
             new SkillDefinition
             {
                 Id = "quick-shot", Name = "Quick Shot", ClassId = "archer", Effect = SkillEffectKind.Projectile, Damage = 16, Range = 14f, Radius = 0.4f,
-                ProjectileSpeed = 24f, CooldownSeconds = 1.5f, UnlockLevel = 1, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
+                ProjectileSpeed = 24f, CooldownSeconds = 1.5f, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
             },
             new SkillDefinition
             {
                 // Before classes this was a level-5 Strength skill for everyone; it is the Archer's heavy shot now.
                 Id = "hunters-javelin", Name = "Hunter's Javelin", ClassId = "archer", Effect = SkillEffectKind.Projectile, Damage = 30, Range = 16f, Radius = 0.6f,
-                ProjectileSpeed = 22f, CooldownSeconds = 5f, UnlockLevel = 1, ScalingStat = Stat.Agility,
+                ProjectileSpeed = 22f, CooldownSeconds = 5f, ScalingStat = Stat.Agility,
                 Tags = new[] { "projectile", "physical" },
                 ChargeSeconds = 1f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
@@ -176,72 +176,72 @@ namespace HunterSystem.Editor
             {
                 // The wizard's only starter, and weak: magic grows with the wizard (it was Fire Bolt before classes).
                 Id = "fire-bolt", Name = "Fireball", ClassId = "wizard", Effect = SkillEffectKind.Projectile, Damage = 18, Range = 12f, Radius = 0.5f,
-                ProjectileSpeed = 15f, CooldownSeconds = 2f, UnlockLevel = 1, ScalingStat = Stat.Intelligence,
+                ProjectileSpeed = 15f, CooldownSeconds = 2f, ScalingStat = Stat.Intelligence,
                 Tags = new[] { "fire", "projectile", "magic" },
             },
             // Unlocks, by level
             new SkillDefinition
             {
                 Id = "shadow-flurry", Name = "Shadow Flurry", ClassId = "rogue", Effect = SkillEffectKind.Area, Damage = 28, Radius = 2.5f,
-                CooldownSeconds = 7f, UnlockLevel = 3, ScalingStat = Stat.Agility, Tags = new[] { "melee", "area", "physical" },
+                CooldownSeconds = 7f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "area", "physical" },
             },
             new SkillDefinition
             {
                 Id = "arrow-rain", Name = "Arrow Rain", ClassId = "archer", Effect = SkillEffectKind.Area, Damage = 26, Radius = 4f,
-                CooldownSeconds = 8f, UnlockLevel = 3, ScalingStat = Stat.Agility, Tags = new[] { "area", "physical" },
+                CooldownSeconds = 8f, ScalingStat = Stat.Agility, Tags = new[] { "area", "physical" },
                 ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "flame-burst", Name = "Flame Burst", ClassId = "wizard", Effect = SkillEffectKind.Area, Damage = 35, Radius = 4f,
-                CooldownSeconds = 8f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "area", "magic" },
+                CooldownSeconds = 8f, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "area", "magic" },
                 ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "shield-bash", Name = "Shield Bash", ClassId = "warrior", Effect = SkillEffectKind.Cone, Damage = 35, Range = 2f, ArcDegrees = 90f,
-                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
             },
             new SkillDefinition
             {
                 Id = "throwing-knives", Name = "Throwing Knives", ClassId = "rogue", Effect = SkillEffectKind.Projectile, Damage = 25, Range = 10f, Radius = 0.4f,
-                ProjectileSpeed = 20f, CooldownSeconds = 4f, UnlockLevel = 5, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
+                ProjectileSpeed = 20f, CooldownSeconds = 4f, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
             },
             new SkillDefinition
             {
                 Id = "arcane-orb", Name = "Arcane Orb", ClassId = "wizard", Effect = SkillEffectKind.Projectile, Damage = 45, Range = 12f, Radius = 1.2f,
-                ProjectileSpeed = 9f, CooldownSeconds = 6f, UnlockLevel = 8, ScalingStat = Stat.Intelligence, Tags = new[] { "projectile", "magic", "lightning" }, // ticket 97
+                ProjectileSpeed = 9f, CooldownSeconds = 6f, ScalingStat = Stat.Intelligence, Tags = new[] { "projectile", "magic", "lightning" }, // ticket 97
                 ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "whirlwind", Name = "Whirlwind", ClassId = "warrior", Effect = SkillEffectKind.Area, Damage = 30, Radius = 3.2f,
-                CooldownSeconds = 7f, UnlockLevel = 10, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
+                CooldownSeconds = 7f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "area", "physical" },
                 ChargeSeconds = 1.2f, ChargedSizePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "eviscerate", Name = "Eviscerate", ClassId = "rogue", Effect = SkillEffectKind.Cone, Damage = 60, Range = 2.5f, ArcDegrees = 60f,
-                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 9f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
                 ChargeSeconds = 0.8f, ChargedDamagePercent = 100, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "volley", Name = "Volley", ClassId = "archer", Effect = SkillEffectKind.Cone, Damage = 40, Range = 10f, ArcDegrees = 40f,
-                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
+                CooldownSeconds = 9f, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
                 ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "inferno-wave", Name = "Inferno Wave", ClassId = "wizard", Effect = SkillEffectKind.Cone, Damage = 45, Range = 6f, ArcDegrees = 70f,
-                CooldownSeconds = 10f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "magic" },
+                CooldownSeconds = 10f, ScalingStat = Stat.Intelligence, Tags = new[] { "fire", "magic" },
                 ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 5,
             },
             new SkillDefinition
             {
                 // The capstone: no charge, it is already enormous.
                 Id = "monarchs-decree", Name = "Monarch's Decree", ClassId = "wizard", Effect = SkillEffectKind.Area, Damage = 80, Radius = 6f,
-                CooldownSeconds = 20f, UnlockLevel = 20, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
+                CooldownSeconds = 20f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
             },
 
             // Monk (ticket 55): two starters, then a skill at 3, 5, 10 and 15.
@@ -258,24 +258,24 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "flurry-of-fists", Name = "Flurry of Fists", ClassId = "monk", Effect = SkillEffectKind.Area, Damage = 26, Radius = 2.5f,
-                CooldownSeconds = 6f, UnlockLevel = 3, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical", "area" },
             },
             new SkillDefinition
             {
                 // Reach for a fighter with none: a wave of force, not magic.
                 Id = "force-wave", Name = "Force Wave", ClassId = "monk", Effect = SkillEffectKind.Projectile, Damage = 28, Range = 10f, Radius = 0.7f, ProjectileSpeed = 16f,
-                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Agility, Tags = new[] { "projectile", "physical" },
             },
             new SkillDefinition
             {
                 Id = "hundred-palms", Name = "Hundred Palms", ClassId = "monk", Effect = SkillEffectKind.Cone, Damage = 55, Range = 3f, ArcDegrees = 120f,
-                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 9f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical" },
                 ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "dragons-descent", Name = "Dragon's Descent", ClassId = "monk", Effect = SkillEffectKind.Area, Damage = 60, Radius = 4f,
-                CooldownSeconds = 12f, UnlockLevel = 15, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 12f, ScalingStat = Stat.Agility, Tags = new[] { "melee", "physical", "area" },
             },
 
             // Cleric (ticket 56): smites scale with Intelligence, heals with Sense. Mending Light flies to an ally; Sanctuary heals everyone near, the Cleric too.
@@ -292,23 +292,23 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "holy-nova", Name = "Holy Nova", ClassId = "cleric", Effect = SkillEffectKind.Area, Damage = 30, Radius = 3.5f,
-                CooldownSeconds = 7f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area" , "holy" },
+                CooldownSeconds = 7f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "area" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "sanctuary", Name = "Sanctuary", ClassId = "cleric", Effect = SkillEffectKind.Area, Damage = 0, Healing = 28, Radius = 5f,
-                CooldownSeconds = 14f, UnlockLevel = 5, ScalingStat = Stat.Sense, Tags = new[] { "magic", "area" , "holy" },
+                CooldownSeconds = 14f, ScalingStat = Stat.Sense, Tags = new[] { "magic", "area" , "holy" },
             },
             new SkillDefinition
             {
                 Id = "judgement", Name = "Judgement", ClassId = "cleric", Effect = SkillEffectKind.Cone, Damage = 50, Range = 6f, ArcDegrees = 50f,
-                CooldownSeconds = 9f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, Tags = new[] { "magic" , "holy" },
+                CooldownSeconds = 9f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic" , "holy" },
                 ChargeSeconds = 1f, ChargedDamagePercent = 80, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "radiant-lance", Name = "Radiant Lance", ClassId = "cleric", Effect = SkillEffectKind.Projectile, Damage = 55, Range = 16f, Radius = 0.6f, ProjectileSpeed = 20f, Pierces = true,
-                CooldownSeconds = 10f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" , "holy" },
+                CooldownSeconds = 10f, ScalingStat = Stat.Intelligence, Tags = new[] { "magic", "projectile" , "holy" },
             },
 
             // Warlock (ticket 58): every spell drains life, healing the Warlock for part of what it deals.
@@ -325,23 +325,23 @@ namespace HunterSystem.Editor
             new SkillDefinition
             {
                 Id = "hex-nova", Name = "Hex Nova", ClassId = "warlock", Effect = SkillEffectKind.Area, Damage = 28, Radius = 3f,
-                CooldownSeconds = 7f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, LifeStealPercent = 25, Tags = new[] { "magic", "area" },
+                CooldownSeconds = 7f, ScalingStat = Stat.Intelligence, LifeStealPercent = 25, Tags = new[] { "magic", "area" },
             },
             new SkillDefinition
             {
                 Id = "soul-siphon", Name = "Soul Siphon", ClassId = "warlock", Effect = SkillEffectKind.Projectile, Damage = 32, Range = 12f, Radius = 0.6f, ProjectileSpeed = 15f,
-                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Intelligence, LifeStealPercent = 40, Tags = new[] { "magic", "projectile", "lightning" }, // ticket 97
+                CooldownSeconds = 6f, ScalingStat = Stat.Intelligence, LifeStealPercent = 40, Tags = new[] { "magic", "projectile", "lightning" }, // ticket 97
             },
             new SkillDefinition
             {
                 Id = "abyssal-wave", Name = "Abyssal Wave", ClassId = "warlock", Effect = SkillEffectKind.Cone, Damage = 48, Range = 6f, ArcDegrees = 70f,
-                CooldownSeconds = 10f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, LifeStealPercent = 15, Tags = new[] { "magic" },
+                CooldownSeconds = 10f, ScalingStat = Stat.Intelligence, LifeStealPercent = 15, Tags = new[] { "magic" },
                 ChargeSeconds = 1f, ChargedSizePercent = 60, ChargeUnlockLevel = 1,
             },
             new SkillDefinition
             {
                 Id = "void-rupture", Name = "Void Rupture", ClassId = "warlock", Effect = SkillEffectKind.Area, Damage = 65, Radius = 5f,
-                CooldownSeconds = 14f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, LifeStealPercent = 20, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
+                CooldownSeconds = 14f, ScalingStat = Stat.Intelligence, LifeStealPercent = 20, Tags = new[] { "magic", "area", "lightning" }, // ticket 97
             },
 
             // Summoner (ticket 57): summons hit with Intelligence and stand up with Sense; a summoner keeps at most three.
@@ -349,7 +349,7 @@ namespace HunterSystem.Editor
             {
                 Id = "call-imp", Name = "Call Imp", ClassId = "summoner", Effect = SkillEffectKind.Summon, Damage = 9, SummonHealth = 60, SummonLifetimeSeconds = 20f,
                 SummonAttackRange = 1.5f, SummonAttackSeconds = 0.9f, SummonMoveSpeed = 4.5f, SummonCount = 1,
-                CooldownSeconds = 8f, UnlockLevel = 1, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
+                CooldownSeconds = 8f, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
             },
             new SkillDefinition
             {
@@ -360,24 +360,24 @@ namespace HunterSystem.Editor
             {
                 Id = "call-wolves", Name = "Call Wolves", ClassId = "summoner", Effect = SkillEffectKind.Summon, Damage = 7, SummonHealth = 45, SummonLifetimeSeconds = 15f,
                 SummonAttackRange = 1.5f, SummonAttackSeconds = 0.8f, SummonMoveSpeed = 6f, SummonCount = 2,
-                CooldownSeconds = 12f, UnlockLevel = 3, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
+                CooldownSeconds = 12f, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
             },
             new SkillDefinition
             {
                 Id = "soul-burst", Name = "Soul Burst", ClassId = "summoner", Effect = SkillEffectKind.Area, Damage = 28, Radius = 3.5f,
-                CooldownSeconds = 7f, UnlockLevel = 5, ScalingStat = Stat.Intelligence, Tags = new[] { "summon", "area" },
+                CooldownSeconds = 7f, ScalingStat = Stat.Intelligence, Tags = new[] { "summon", "area" },
             },
             new SkillDefinition
             {
                 Id = "call-golem", Name = "Call Golem", ClassId = "summoner", Effect = SkillEffectKind.Summon, Damage = 22, SummonHealth = 250, SummonLifetimeSeconds = 25f,
                 SummonAttackRange = 2f, SummonAttackSeconds = 1.6f, SummonMoveSpeed = 3f, SummonCount = 1,
-                CooldownSeconds = 22f, UnlockLevel = 10, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
+                CooldownSeconds = 22f, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
             },
             new SkillDefinition
             {
                 Id = "call-wraith", Name = "Call Wraith", ClassId = "summoner", Effect = SkillEffectKind.Summon, Damage = 26, SummonHealth = 110, SummonLifetimeSeconds = 20f,
                 SummonAttackRange = 6f, SummonAttackSeconds = 1.2f, SummonMoveSpeed = 5f, SummonCount = 1,
-                CooldownSeconds = 16f, UnlockLevel = 15, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
+                CooldownSeconds = 16f, ScalingStat = Stat.Intelligence, Tags = new[] { "summon" },
             },
 
             // The Warrior's Vanguard specialty (ticket 26, D-rank tier): learned only by Vanguards, from the start of D-rank.
@@ -385,7 +385,7 @@ namespace HunterSystem.Editor
             {
                 // A heavy two-handed blow straight ahead: the Vanguard leads the charge into the first enemy.
                 Id = "overhead-smash", Name = "Overhead Smash", ClassId = "warrior", SpecialtyId = "vanguard", Effect = SkillEffectKind.Cone, Damage = 55, Range = 3f, ArcDegrees = 90f,
-                CooldownSeconds = 6f, UnlockLevel = 5, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
+                CooldownSeconds = 6f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical" },
             },
 
             // The Warrior's Berserker specialty (ticket 26, B-rank tier, under the Vanguard): learned only by Berserkers, from the start of B-rank.
@@ -393,13 +393,13 @@ namespace HunterSystem.Editor
             {
                 // A huge, short-cooldown swing: the Berserker stands in the crowd and keeps swinging.
                 Id = "cleave", Name = "Cleave", ClassId = "warrior", SpecialtyId = "berserker", Effect = SkillEffectKind.Cone, Damage = 65, Range = 3.5f, ArcDegrees = 220f,
-                CooldownSeconds = 4f, UnlockLevel = 13, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 4f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
             },
             new SkillDefinition
             {
                 // Hold to wind up a quake that empties the room around the Berserker.
                 Id = "earthsplitter", Name = "Earthsplitter", ClassId = "warrior", SpecialtyId = "berserker", Effect = SkillEffectKind.Area, Damage = 80, Radius = 4.5f,
-                CooldownSeconds = 11f, UnlockLevel = 13, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
+                CooldownSeconds = 11f, ScalingStat = Stat.Strength, Tags = new[] { "melee", "physical", "area" },
                 ChargeSeconds = 1.2f, ChargedSizePercent = 60, ChargedDamagePercent = 80,
             },
         };
@@ -732,6 +732,14 @@ namespace HunterSystem.Editor
             foreach (var shop in content.Shops)
                 if (shop != null && shop.Id == "guild-exchange" && shop.Stock.Count == 0) { shop.SetStock(new[] { manaPotion }); EditorUtility.SetDirty(shop); } // ticket 142
             content.SetStorages(WithEveryProjectAsset(content.Storages, new[] { GetOrCreateGuildChest(hub) }));
+            content.SetScrolls(WithEveryProjectAsset(content.Scrolls, skills.Select(skill =>
+            {
+                // One scroll per class and specialty skill (ticket 113): a specialty's skills lock to that specialty, the rest to their class.
+                var lockedClass = skill.Class != null ? new[] { skill.Class } : new ClassDefinitionAsset[0];
+                var lockedSpecialty = skill.Specialty != null ? new[] { skill.Specialty } : new string[0];
+                return GetOrCreate<ScrollDefinitionAsset>("Scrolls", "Scroll of " + skill.DisplayName, a => a.Set("scroll-" + skill.Id, "Scroll of " + skill.DisplayName,
+                    "Read it to learn " + skill.DisplayName + ".", skill, skill.Specialty != null ? new ClassDefinitionAsset[0] : lockedClass, lockedSpecialty, 50));
+            })));
             content.SetMaterials(WithEveryProjectAsset(content.Materials, MaterialData.Select(m =>
                 GetOrCreate<MaterialDefinitionAsset>("Materials", m.name, a => a.Set(m.id, m.name, m.tier, m.value, m.text)))));
             content.ReplaceContent(tuning, progression,
@@ -804,17 +812,6 @@ namespace HunterSystem.Editor
                 asset.MultiplyStatsPerLevel(5); // 94 levels / 19 levels, about 5
                 EditorUtility.SetDirty(asset);
             }
-            foreach (var guid in AssetDatabase.FindAssets("t:SkillDefinitionAsset"))
-            {
-                var asset = AssetDatabase.LoadAssetAtPath<SkillDefinitionAsset>(AssetDatabase.GUIDToAssetPath(guid));
-                var unlock = asset.UnlockLevel;
-                var charge = asset.ChargeUnlockLevel;
-                if (unlock > ProgressionDefinition.GameLevelCap || (asset.Specialty != null && unlock >= 16)) unlock = ProgressionDefinition.RemapOldLevelByBand(unlock);
-                if (charge > 1) charge = ProgressionDefinition.RemapOldLevelByBand(charge);
-                if (unlock == asset.UnlockLevel && charge == asset.ChargeUnlockLevel) continue;
-                asset.SetUnlockLevels(unlock, charge);
-                EditorUtility.SetDirty(asset);
-            }
             AssetDatabase.SaveAssets();
         }
 
@@ -857,7 +854,7 @@ namespace HunterSystem.Editor
             if (asset.Class == null && characterClass != null && asset.Id == data.Id)
             {
                 asset.SetClass(characterClass);
-                if (RetunedForClasses.Contains(data.Id)) asset.SetForClasses(data.Name, data.UnlockLevel, data.ScalingStat, data.Damage);
+                if (RetunedForClasses.Contains(data.Id)) asset.SetForClasses(data.Name, data.ScalingStat, data.Damage);
                 EditorUtility.SetDirty(asset);
             }
             return asset;

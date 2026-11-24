@@ -28,6 +28,9 @@ namespace HunterSystem.Tests
             var effects = Object.FindAnyObjectByType<SkillEffectsView>();
             Assert.That(toggles, Is.Not.Null, "Greybox scene needs the modifier toggles");
             yield return null; // let Start run
+            runner.World.TeachSkill(LocalPlayer, "fire-bolt"); // the Fireball scroll, read (ticket 113)
+            yield return null;
+            yield return null;
 
             var splitShot = Enumerable.Range(0, toggles.Count).Single(i => toggles[i].Id == "split-shot");
             Assert.That(toggles.Toggle(splitShot), Is.True, "Split Shot will be on");

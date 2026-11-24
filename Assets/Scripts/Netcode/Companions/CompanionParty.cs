@@ -120,6 +120,27 @@ namespace HunterSystem.Netcode
         /// which it places by its role. Its skills for those levels are learned when it joins the world.
         /// A teammate at or above the level is returned as it is.
         /// </summary>
+        /// <summary>The levels at which a teammate gains one more of its class's skills (it does not read scrolls, ticket 113).</summary>
+        private static readonly int[] SkillLevels = { 1, 3, 5, 10, 15, 20 };
+
+        /// <summary>
+        /// A teammate does not read scrolls (ticket 113): it knows as many of its class's skills as its level has reached
+        /// (the game's skill order, those a scroll exists for, never a specialty's), so a higher-level teammate fights with more.
+        /// </summary>
+        public static void TeachClassSkills(SimulationWorld world, PlayerId id, SimulationConfig config)
+        {
+            var player = world.GetPlayer(id);
+            var allowed = SkillLevels.Count(level => player.Level >= level);
+            foreach (var skill in config.Skills)
+            {
+                if (allowed == 0) break;
+                if (!config.Scrolls.Any(sc => sc.SkillId == skill.Id && sc.SpecialtyIds.Length == 0 && (sc.ClassIds.Length == 0 || Array.IndexOf(sc.ClassIds, player.Class?.Id) >= 0))) continue;
+                if (player.KnownSkills.Any(k => k.Id == skill.Id)) { allowed--; continue; }
+                world.TeachSkill(id, skill.Id);
+                allowed--;
+            }
+        }
+
         public static CharacterRecord CaughtUp(CharacterRecord character, int level, SimulationConfig config)
         {
             if (character == null) throw new ArgumentNullException(nameof(character));

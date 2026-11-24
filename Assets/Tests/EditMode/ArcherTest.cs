@@ -24,7 +24,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(params SkillDefinition[] skills) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60, PlayerMoveSpeed = 5f, PlayerMaxHealth = 1000, Skills = skills,
         };
 

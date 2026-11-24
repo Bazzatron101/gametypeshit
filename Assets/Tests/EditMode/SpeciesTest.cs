@@ -30,7 +30,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMaxHealth = 1000,
             SoftLockOn = new SoftLockOnDefinition { Enabled = false },

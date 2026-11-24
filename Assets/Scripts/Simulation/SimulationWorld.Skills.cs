@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -45,7 +45,6 @@ namespace HunterSystem.Simulation
                 Require(!string.IsNullOrWhiteSpace(skill.Name), "has no Name.");
                 Require(skill.Tags != null, "Tags must not be null (use an empty list).");
                 foreach (var tag in skill.Tags) Require(knownTags.Contains(tag), $"tag '{tag}' is not a known tag.");
-                Require(skill.UnlockLevel >= 1 && skill.UnlockLevel <= levelCap, $"UnlockLevel {skill.UnlockLevel} is outside 1 to the level cap ({levelCap}).");
                 Require(skill.CooldownSeconds >= 0f, "CooldownSeconds is negative.");
                 Require(skill.Damage >= 0, "Damage is negative.");
                 Require(skill.Range >= 0f, "Range is negative.");
@@ -85,17 +84,6 @@ namespace HunterSystem.Simulation
                     $"its class '{skill.ClassId}' is not one of the game's classes.");
             }
 
-            if (weaponHits) return;
-            // Each class starts with its own starters plus the shared ones, and they must fit the bar.
-            var shared = skills.Count(s => s.UnlockLevel <= 1 && s.ClassId == null);
-            if (shared > SkillSlotCount)
-                throw new ArgumentException($"{shared} shared starter skills cannot fit on a {SkillSlotCount}-slot bar.", nameof(skills));
-            foreach (var c in classes ?? Array.Empty<ClassDefinition>())
-            {
-                var starters = shared + skills.Count(s => s.UnlockLevel <= 1 && s.ClassId == c.Id);
-                if (starters > SkillSlotCount)
-                    throw new ArgumentException($"Class '{c.Id}': {starters} starter skills cannot fit on a {SkillSlotCount}-slot bar.", nameof(skills));
-            }
         }
 
         private IReadOnlyList<SkillSlotState> SkillBarSnapshot(Player player)
@@ -110,29 +98,6 @@ namespace HunterSystem.Simulation
                 slots[i] = new SkillSlotState(skill, ready, cooldown, IsChargeUnlocked(player, skill));
             }
             return slots;
-        }
-
-        /// <summary>Starters are known from the first tick, quietly: there is nothing to announce yet.</summary>
-        private void LearnStarterSkills(Player player)
-        {
-            foreach (var skill in _config.Skills)
-                if (skill.UnlockLevel <= 1 && IsForClass(skill, player)) Learn(player, skill);
-        }
-
-        /// <summary>A skill this player's class learns: its own class's, or a shared one. A specialty's skills only with that specialty.</summary>
-        private static bool IsForClass(SkillDefinition skill, Player player) =>
-            (skill.ClassId == null || skill.ClassId == player.Class?.Id) &&
-            (skill.SpecialtyId == null || player.Specialties.Any(s => s.Id == skill.SpecialtyId)); // a specialty's skills come only with it (ticket 26)
-
-        /// <summary>Learns every skill whose unlock level is <paramref name="level"/>, announcing each.</summary>
-        private void UnlockSkillsForLevel(Player player, int level, int tick)
-        {
-            foreach (var skill in _config.Skills)
-            {
-                if (skill.UnlockLevel != level || player.KnownSkills.Contains(skill) || !IsForClass(skill, player)) continue;
-                var slot = Learn(player, skill);
-                _events.Add(new SkillUnlocked(tick, player.Id, skill, slot));
-            }
         }
 
         /// <summary>Adds the skill to the known list and the first empty bar slot. Returns that slot, or null if the bar is full.</summary>

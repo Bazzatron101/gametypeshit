@@ -61,7 +61,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMoveSpeed = 5f,
             SoftLockOn = new SoftLockOnDefinition { Enabled = false }, // exact aim, so geometry is predictable

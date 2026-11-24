@@ -493,6 +493,12 @@ namespace HunterSystem.Game
         /// <summary>Sells one duplicate at the store the player stands at (the store's menu).</summary>
         public void RequestSale(PlayerId id, string itemId) => BufferFor(id).QueueSale(itemId);
 
+        /// <summary>Reads a held scroll, learning its skill (the bag screen, ticket 113).</summary>
+        public void RequestReadScroll(PlayerId id, string scrollId) => BufferFor(id).QueueSale(SimulationWorld.ReadScrollCommand(scrollId));
+
+        /// <summary>Hands a held scroll to a party member who can read it (the bag screen, ticket 113).</summary>
+        public void RequestGiveScroll(PlayerId id, PlayerId to, string scrollId) => BufferFor(id).QueueSale(SimulationWorld.GiveScrollCommand(to, scrollId));
+
         /// <summary>Wears a piece from the player's bag (the gear panel).</summary>
         public void RequestEquip(PlayerId id, string gearId) => BufferFor(id).QueueEquip(gearId);
 

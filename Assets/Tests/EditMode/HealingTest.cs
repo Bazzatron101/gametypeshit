@@ -37,7 +37,7 @@ namespace HunterSystem.Tests
 
         private static SimulationWorld World(params SkillDefinition[] skills)
         {
-            var world = new SimulationWorld(new SimulationConfig { TickRate = 60, Skills = skills });
+            var world = new SimulationWorld(new SimulationConfig { KnowEverySkillAtStart = true, TickRate = 60, Skills = skills });
             world.AddPlayer(Cleric, Vec3.Zero);
             return world;
         }
@@ -163,7 +163,7 @@ namespace HunterSystem.Tests
         [Test]
         public void TheHealCrossesTheWire()
         {
-            var config = new SimulationConfig { Skills = new[] { HealBolt } };
+            var config = new SimulationConfig { KnowEverySkillAtStart = true, Skills = new[] { HealBolt } };
             var healed = new PlayerHealed(7, Ally, 30, 90, Cleric, HealBolt);
             var back = (PlayerHealed)SimulationEventCodec.Decode(SimulationEventCodec.Encode(new SimulationEvent[] { healed }), config).Single();
             Assert.That((back.Player, back.Amount, back.Health, back.Healer, back.Skill.Id), Is.EqualTo((Ally, 30, 90, Cleric, "mend")));

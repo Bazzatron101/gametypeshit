@@ -38,7 +38,7 @@ namespace HunterSystem.Tests
 
         private static SimulationWorld World(params SkillDefinition[] skills)
         {
-            var world = new SimulationWorld(new SimulationConfig { TickRate = 60, Skills = skills });
+            var world = new SimulationWorld(new SimulationConfig { KnowEverySkillAtStart = true, TickRate = 60, Skills = skills });
             world.AddPlayer(Bot, Vec3.Zero);
             return world;
         }
@@ -141,7 +141,10 @@ namespace HunterSystem.Tests
             content.ApplyTo(config);
             var world = new SimulationWorld(config);
             world.AddPlayer(Ally, Vec3.Zero, new CharacterRecord { IsNew = true, ClassId = "warrior" });
-            world.AddPlayer(Bot, Vec3.Zero, new CharacterRecord { IsNew = true, ClassId = "cleric" });
+            var heal = config.Skills.First(s => s.ClassId == "cleric" && s.Heals);
+            var cleric = new CharacterRecord { ClassId = "cleric", Level = 1, KnownSkills = { heal.Id } };
+            cleric.SkillBar[0] = heal.Id;
+            world.AddPlayer(Bot, Vec3.Zero, cleric);
             world.StartGate(content.Gates[0].Id);
             Assert.That(world.GetPlayer(Bot).SkillSlots.Any(s => s.Skill != null && s.Skill.Heals), Is.True, "a new Cleric starts with a heal");
 

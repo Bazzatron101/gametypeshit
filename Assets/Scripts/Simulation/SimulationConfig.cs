@@ -80,6 +80,15 @@ namespace HunterSystem.Simulation
         /// <summary>Every piece of gear in the game (ticket 23). Gear is named by id in saves and snapshots, so host and clients must hold the same list; gates' pools name pieces from it.</summary>
         public IReadOnlyList<GearDefinition> Gear { get; set; } = Array.Empty<GearDefinition>();
 
+        /// <summary>
+        /// Every new player starts knowing every skill of their class and every shared one (no scroll to read). Off in the game, where
+        /// skills come only from scrolls (ticket 113); the test arena and tests turn it on to try skills without finding them first.
+        /// </summary>
+        public bool KnowEverySkillAtStart { get; set; }
+
+        /// <summary>Every scroll in the game (ticket 113), each teaching one skill to the classes and specialties it is locked to.</summary>
+        public IReadOnlyList<ScrollDefinition> Scrolls { get; set; } = Array.Empty<ScrollDefinition>();
+
         /// <summary>The crafting materials (ticket 127).</summary>
         /// <summary>How close a hunter stands to gather at a spot (ticket 128), in metres.</summary>
         public float GatherReach { get; set; } = 2.5f;

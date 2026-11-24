@@ -23,6 +23,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Camping gear (ticket 119)")] private CampingGearAsset[] campingGear = new CampingGearAsset[0];
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
+        [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
         [SerializeField, Tooltip("Every crafting material (ticket 127)")] private MaterialDefinitionAsset[] materials = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("Every piece of gear (ticket 23); gates' gear pools name pieces from here")] private GearDefinitionAsset[] gear = new GearDefinitionAsset[0];
         [SerializeField] private EnemyDefinitionAsset[] enemies = new EnemyDefinitionAsset[0];
@@ -99,6 +100,7 @@ namespace HunterSystem.Game
         public IReadOnlyList<ModifierDefinitionAsset> Modifiers => modifiers;
         public IReadOnlyList<GearDefinitionAsset> Gear => gear;
         public IReadOnlyList<MaterialDefinitionAsset> Materials => materials;
+        public IReadOnlyList<ScrollDefinitionAsset> Scrolls => scrolls;
         public IReadOnlyList<StorageAsset> Storages => storages;
         public IReadOnlyList<PotionAsset> Potions => potions;
         public IReadOnlyList<FoodAsset> Foods => foods;
@@ -116,6 +118,9 @@ namespace HunterSystem.Game
 
         /// <summary>For editor tooling: the chests (ticket 144).</summary>
         public void SetStorages(StorageAsset[] assets) => storages = assets ?? new StorageAsset[0];
+
+        /// <summary>For editor tooling: the scrolls list (ticket 113).</summary>
+        public void SetScrolls(ScrollDefinitionAsset[] assets) => scrolls = assets ?? new ScrollDefinitionAsset[0];
 
         /// <summary>For editor tooling: the materials list (ticket 127).</summary>
         public void SetMaterials(MaterialDefinitionAsset[] assets) => materials = assets ?? new MaterialDefinitionAsset[0];
@@ -166,6 +171,7 @@ namespace HunterSystem.Game
                 gearList.Add(asset.ToDefinition(gearDefinitions));
             }
             config.Gear = gearList.ToArray();
+            config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();
             config.RarityOdds = rarityOdds.ToDefinition();
 

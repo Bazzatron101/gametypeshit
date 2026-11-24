@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9eb8d855d68a7b4c9640d21820105ec, type: 3}
+  m_Name: ScrollofCinderNova
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
+  id: scroll-cinder-nova
+  displayName: Scroll of Cinder Nova
+  description: Read it to learn Cinder Nova.
+  skill: {fileID: 11400000, guid: 928089ea3e5f73e43a93a7d857e8c627, type: 2}
+  classes: []
+  specialties:
+  - ashbringer
+  sellValue: 50

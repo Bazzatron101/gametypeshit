@@ -10,7 +10,6 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Stable, unique id. Saves and modifiers refer to it; do not rename lightly.")] private string id = "";
         [SerializeField] private string displayName = "";
         [SerializeField, Min(0f)] private float cooldownSeconds = 5f;
-        [SerializeField, Min(1), Tooltip("1 = a starter skill")] private int unlockLevel = 1;
         [SerializeField, Tooltip("The class that learns it; empty = every class")] private ClassDefinitionAsset characterClass;
         [SerializeField, Tooltip("A specialty id from the class's specialties (ticket 26): only hunters with that specialty learn it. Empty = the whole class")] private string specialty = "";
         [SerializeField, Tooltip("Free-form tags for modifiers, e.g. fire, projectile, melee, area")] private string[] tags = new string[0];
@@ -40,7 +39,7 @@ namespace HunterSystem.Game
         [SerializeField, Min(0), Tooltip("At full charge: +100 doubles the radius, cone reach or projectile hit radius")] private int chargedSizePercent;
         [SerializeField, Min(0), Tooltip("At full charge: +100 doubles the damage")] private int chargedDamagePercent;
         [SerializeField, Min(0), Tooltip("Mana spent each time the skill is used (ticket 118)")] private int manaCost;
-        [SerializeField, Min(1), Tooltip("Level at which the charge unlocks (never before the skill itself)")] private int chargeUnlockLevel = 1;
+        [SerializeField, Min(1), Tooltip("Level at which the charge unlocks (the skill itself comes from a scroll)")] private int chargeUnlockLevel = 1;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -52,7 +51,6 @@ namespace HunterSystem.Game
             Id = id,
             Name = displayName,
             CooldownSeconds = cooldownSeconds,
-            UnlockLevel = unlockLevel,
             ClassId = characterClass != null ? characterClass.Id : null,
             SpecialtyId = string.IsNullOrWhiteSpace(specialty) ? null : specialty,
             Tags = (string[])tags.Clone(),
@@ -80,20 +78,12 @@ namespace HunterSystem.Game
         };
 
         /// <summary>For editor tooling: the class that learns this skill.</summary>
-        public int UnlockLevel => unlockLevel;
         public int ChargeUnlockLevel => chargeUnlockLevel;
         public int ManaCost => manaCost;
         public float CooldownSeconds => cooldownSeconds;
 
         /// <summary>For editor tooling (ticket 118).</summary>
         public void SetManaCost(int cost) => manaCost = cost;
-
-        /// <summary>For editor tooling (ticket 112): puts the unlock and charge levels where the lower level cap needs them.</summary>
-        public void SetUnlockLevels(int unlock, int chargeUnlock)
-        {
-            unlockLevel = unlock;
-            chargeUnlockLevel = chargeUnlock;
-        }
 
         /// <summary>For editor tooling (ticket 97): adds a tag the skill does not have yet. Returns whether it was added.</summary>
         public bool AddTag(string tag)
@@ -109,10 +99,9 @@ namespace HunterSystem.Game
         public void SetClass(ClassDefinitionAsset value) => characterClass = value;
 
         /// <summary>For editor tooling: moving an existing skill when classes arrived (ticket 24).</summary>
-        public void SetForClasses(string name, int unlock, Stat scaling, int baseDamage)
+        public void SetForClasses(string name, Stat scaling, int baseDamage)
         {
             displayName = name;
-            unlockLevel = unlock;
             scalingStat = scaling;
             damage = baseDamage;
         }
@@ -123,7 +112,6 @@ namespace HunterSystem.Game
             id = d.Id;
             displayName = d.Name;
             cooldownSeconds = d.CooldownSeconds;
-            unlockLevel = d.UnlockLevel;
             specialty = d.SpecialtyId ?? "";
             tags = (string[])d.Tags.Clone();
             scalingStat = d.ScalingStat;

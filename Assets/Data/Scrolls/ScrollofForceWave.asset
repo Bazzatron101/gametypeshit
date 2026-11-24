@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9eb8d855d68a7b4c9640d21820105ec, type: 3}
+  m_Name: ScrollofForceWave
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
+  id: scroll-force-wave
+  displayName: Scroll of Force Wave
+  description: Read it to learn Force Wave.
+  skill: {fileID: 11400000, guid: d373eafbee4623c4587cd4ae6c6bd850, type: 2}
+  classes:
+  - {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
+  specialties: []
+  sellValue: 50

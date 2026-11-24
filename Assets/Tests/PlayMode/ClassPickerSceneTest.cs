@@ -45,7 +45,7 @@ namespace HunterSystem.Tests
             var player = _runner.World.GetPlayer(LocalPlayer);
             Assert.That(picker.IsOpen, Is.False);
             Assert.That(player.Class.Id, Is.EqualTo("wizard"));
-            Assert.That(player.KnownSkills.Select(s => s.Name), Is.EqualTo(new[] { "Fireball" }), "a wizard starts with just its Fireball");
+            Assert.That(player.KnownSkills.Select(s => s.Name), Is.Empty, "a new wizard knows no skills: they come by scroll (ticket 113)");
             Assert.That(new CharacterSaves(_saves).LoadOrNew().ClassId, Is.EqualTo("wizard"), "saved at once");
             Assert.That(_runner.World.Tick, Is.GreaterThan(tick), "and play starts");
         }

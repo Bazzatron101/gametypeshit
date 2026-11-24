@@ -141,7 +141,6 @@ namespace HunterSystem.Tests
             Assert.That(wizard.Level, Is.EqualTo(8));
             Assert.That(wizard.Stats[Stat.Intelligence], Is.EqualTo(config.Progression.StartingStatValue + config.ClassById("wizard").StatPerLevel((int)Stat.Intelligence) * 7), "the class's Intelligence for seven levels");
             Assert.That(wizard.UnspentStatPoints, Is.EqualTo(config.Progression.FreePointsPerLevel * 7), "and the free points, for its role to place");
-            Assert.That(wizard.KnownSkills.Select(s => s.Id), Has.Member("arcane-orb"), "the level-8 spell");
         }
 
         // --- In the first gate -------------------------------------------------------------
@@ -177,12 +176,14 @@ namespace HunterSystem.Tests
             var world = run.World;
             var leaderId = new PlayerId(1);
             world.AddPlayer(leaderId, Vec3.Zero, new CharacterRecord { IsNew = true, ClassId = leaderClass });
+            CompanionParty.TeachClassSkills(world, leaderId, config);
             var party = CompanionParty.NewParty(leaderClass, config);
             for (var i = 0; i < party.Count; i++)
             {
                 var id = new PlayerId(i + 2);
                 party[i].Experience = experience(i);
                 world.AddPlayer(id, Vec3.Zero, party[i].Character);
+                CompanionParty.TeachClassSkills(world, id, config);
                 run.Teammates[id] = new CompanionBrain(party[i], seed: 7919 * (i + 1) + 104729 * seed) { Leader = leaderId };
             }
             world.StartGate(content.Gates[0].Id);

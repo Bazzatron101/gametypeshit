@@ -16,7 +16,7 @@ namespace HunterSystem.Tests
         private static readonly PlayerId Me = new PlayerId(1);
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMoveSpeed = 5f,
             Progression = new ProgressionDefinition

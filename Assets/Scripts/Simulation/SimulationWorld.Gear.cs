@@ -148,6 +148,7 @@ namespace HunterSystem.Simulation
         private static bool Owns(Player player, LootDefinition item) => item switch
         {
             GearDefinition gear => player.Bag.Any(g => g.Id == gear.Id),
+            ScrollDefinition scroll => !CanRead(player, scroll) || player.Scrolls.Any(s => s.Id == scroll.Id), // one that cannot be read, or is held already, is a duplicate (ticket 113)
             _ => player.Modifiers.Any(m => m.Id == item.Id),
         };
 

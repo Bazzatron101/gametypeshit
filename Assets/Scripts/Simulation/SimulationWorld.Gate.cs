@@ -379,6 +379,10 @@ namespace HunterSystem.Simulation
             {
                 GainGear(player, gear, tick);
             }
+            else if (reward is ScrollDefinition scroll)
+            {
+                player.Scrolls.Add(scroll);
+            }
             else if (reward is ModifierDefinition modifier)
             {
                 player.Modifiers.Add(modifier);

@@ -32,7 +32,7 @@ namespace HunterSystem.Tests
         {
             var content = AssetDatabase.FindAssets("t:GameContentAsset")
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GameContentAsset>(AssetDatabase.GUIDToAssetPath(guid))).Single();
-            var config = new SimulationConfig();
+            var config = new SimulationConfig { KnowEverySkillAtStart = true };
             content.ApplyTo(config);
             return config;
         }

@@ -41,21 +41,21 @@ namespace HunterSystem.Editor
         }
 
         private static SkillDefinition Cone(string id, string name, string classId, string specialty, int unlock, Stat stat, int damage, float range, float arc, float cooldown, params string[] tags) =>
-            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, UnlockLevel = unlock, ScalingStat = stat, Effect = SkillEffectKind.Cone,
+            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, ScalingStat = stat, Effect = SkillEffectKind.Cone,
                 Damage = damage, Range = range, ArcDegrees = arc, CooldownSeconds = cooldown, Tags = tags };
 
         private static SkillDefinition Area(string id, string name, string classId, string specialty, int unlock, Stat stat, int damage, float radius, float cooldown, params string[] tags) =>
-            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, UnlockLevel = unlock, ScalingStat = stat, Effect = SkillEffectKind.Area,
+            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, ScalingStat = stat, Effect = SkillEffectKind.Area,
                 Damage = damage, Radius = radius, CooldownSeconds = cooldown, Tags = tags };
 
         private static SkillDefinition Bolt(string id, string name, string classId, string specialty, int unlock, Stat stat, int damage, float range, float radius, float cooldown, bool pierces, params string[] tags) =>
-            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, UnlockLevel = unlock, ScalingStat = stat, Effect = SkillEffectKind.Projectile,
+            new SkillDefinition { Id = id, Name = name, ClassId = classId, SpecialtyId = specialty, ScalingStat = stat, Effect = SkillEffectKind.Projectile,
                 Damage = damage, Range = range, Radius = radius, ProjectileSpeed = 18f, Pierces = pierces, CooldownSeconds = cooldown, Tags = tags };
 
         private static SkillDefinition Call(string id, string name, string specialty, int unlock, int damage, int health, float lifetime, float range, float attackSeconds, float speed, int count, float cooldown) =>
             new SkillDefinition
             {
-                Id = id, Name = name, ClassId = "summoner", SpecialtyId = specialty, UnlockLevel = unlock, ScalingStat = Stat.Intelligence, Effect = SkillEffectKind.Summon,
+                Id = id, Name = name, ClassId = "summoner", SpecialtyId = specialty, ScalingStat = Stat.Intelligence, Effect = SkillEffectKind.Summon,
                 Damage = damage, SummonHealth = health, SummonLifetimeSeconds = lifetime, SummonAttackRange = range, SummonAttackSeconds = attackSeconds,
                 SummonMoveSpeed = speed, SummonCount = count, CooldownSeconds = cooldown, Tags = new[] { SkillTags.Summon },
             };
@@ -322,7 +322,7 @@ namespace HunterSystem.Editor
         /// <summary>A specialty's description: its flavour, its passives, and its skills with their levels.</summary>
         private static string Describe(SpecialtyData s) =>
             $"{s.Flavour} {string.Join(" ", s.Passives.Select(p => char.ToUpperInvariant(Describe(p)[0]) + Describe(p).Substring(1) + "."))} " +
-            $"New {(s.Skills.Length == 1 ? "skill" : "skills")}: {string.Join(", ", s.Skills.Select(k => $"{k.Name} (level {k.UnlockLevel})"))}.";
+            $"Scroll {(s.Skills.Length == 1 ? "skill" : "skills")}: {string.Join(", ", s.Skills.Select(k => k.Name))}.";
 
         /// <summary>
         /// Fills a class's tree on its asset, once: a class with no tree gets all of it, its trials, and the reward pool; a class whose

@@ -16,7 +16,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(float refill = 0f) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60, PlayerMaxMana = 100, OutOfGateRefillSeconds = refill, ReviveHealthPercent = 50,
             StatEffects = new StatEffectsDefinition { ManaPerIntelligence = 10 },
             Skills = new[] { Nova },

@@ -56,7 +56,7 @@ namespace HunterSystem.Tests
         private static readonly ModifierDefinition Ember = new ModifierDefinition { Id = "ember", Name = "Ember", AppliesToTag = "fire", DamagePercent = 10 };
 
         private static SimulationConfig Config() => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMaxHealth = 1000,
             SoftLockOn = new SoftLockOnDefinition { Enabled = false },
@@ -478,6 +478,7 @@ namespace HunterSystem.Tests
                 var world = new SimulationWorld(config);
                 world.AddPlayer(P1, Vec3.Zero, new CharacterRecord { IsNew = true, ClassId = "wizard" });
                 foreach (var id in worn) world.GiveGear(P1, id, equip: true);
+                world.TeachSkill(P1, "fire-bolt");
                 Step(world);
                 Assert.That(worn.All(id => world.GetPlayer(P1).Worn.Any(g => g?.Id == id)), Is.True, "every piece asked for is worn");
 

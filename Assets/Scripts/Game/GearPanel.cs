@@ -106,6 +106,25 @@ namespace HunterSystem.Game
             var rations = state.Food.Sum(f => f.Value * (world.FoodById(f.Key)?.Rations ?? 0));
             GUILayout.Label($"Rations: {rations}", _small);
             foreach (var kit in state.CampKits) GUILayout.Label($"{world.CampingGearById(kit.Id)?.Name ?? kit.Id}: {kit.Condition}%", _small);
+            GUILayout.Label("Scrolls", _heading); // ticket 113: read one to learn its skill, or hand it to a party member
+            if (state.Scrolls.Count == 0) GUILayout.Label("None. Gates and quests give scrolls.", _small);
+            for (var i = 0; i < state.Scrolls.Count; i++)
+            {
+                var scroll = state.Scrolls[i];
+                var readable = world.CanRead(me.Value, scroll);
+                GUILayout.BeginHorizontal();
+                GUILayout.Label($"{scroll.Name}  <size=11>{ScrollWho(scroll, readable)}</size>", _label);
+                GUI.enabled = readable;
+                if (GUILayout.Button("Read", _button, GUILayout.Width(60))) _runner.RequestReadScroll(me.Value, scroll.Id);
+                GUI.enabled = true;
+                foreach (var other in world.PlayerIds)
+                {
+                    if (other == me.Value || !world.CanRead(other, scroll)) continue;
+                    var name = world.GetPlayer(other).Name;
+                    if (GUILayout.Button("Give to " + (string.IsNullOrEmpty(name) ? "player " + other.Value : name), _button)) _runner.RequestGiveScroll(me.Value, other, scroll.Id);
+                }
+                GUILayout.EndHorizontal();
+            }
             GUILayout.Label("Materials", _heading); // ticket 127: stacks, with how many
             if (state.Materials.Count == 0) GUILayout.Label("None yet.", _small);
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
@@ -190,6 +209,14 @@ namespace HunterSystem.Game
         {
             _runner.RequestEquip(me, gear.Id);
             if (_pickedId == gear.Id) _pickedId = null;
+        }
+
+        /// <summary>Who can read a scroll, in words: its classes and specialties, or "anyone", and whether this hunter can.</summary>
+        private string ScrollWho(ScrollDefinition scroll, bool readable)
+        {
+            var who = scroll.ClassIds.Select(ClassName).Concat(scroll.SpecialtyIds).ToList();
+            var text = who.Count == 0 ? "any class" : string.Join(", ", who);
+            return text + (readable ? "" : " (you cannot read it)");
         }
 
         private string ClassName(string id)

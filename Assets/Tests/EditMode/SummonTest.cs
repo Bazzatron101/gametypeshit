@@ -24,7 +24,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(SkillDefinition skill) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             Skills = new[] { skill },
             Gates = new[] { new GateDefinition { Id = "room", Name = "room", Rooms = { new RoomDefinition { Width = 10f, Length = 10f } } } },
@@ -181,15 +181,15 @@ namespace HunterSystem.Tests
         {
             var bad = Imp();
             bad.SummonHealth = 0;
-            Assert.Throws<ArgumentException>(() => new SimulationWorld(new SimulationConfig { Skills = new[] { bad } }));
+            Assert.Throws<ArgumentException>(() => new SimulationWorld(new SimulationConfig { KnowEverySkillAtStart = true, Skills = new[] { bad } }));
             var many = Imp(count: 4);
-            Assert.Throws<ArgumentException>(() => new SimulationWorld(new SimulationConfig { Skills = new[] { many } }));
+            Assert.Throws<ArgumentException>(() => new SimulationWorld(new SimulationConfig { KnowEverySkillAtStart = true, Skills = new[] { many } }));
         }
 
         [Test]
         public void SummonEventsCrossTheWire()
         {
-            var config = new SimulationConfig { Skills = new[] { Imp() } };
+            var config = new SimulationConfig { KnowEverySkillAtStart = true, Skills = new[] { Imp() } };
             var events = new SimulationEvent[]
             {
                 new SummonAppeared(3, 7, P, Imp(), new Vec3(1f, 0f, 2f)),

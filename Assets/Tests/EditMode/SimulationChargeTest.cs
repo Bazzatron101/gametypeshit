@@ -38,7 +38,7 @@ namespace HunterSystem.Tests
         };
 
         private static SimulationConfig Config(params SkillDefinition[] skills) => new SimulationConfig
-        {
+        { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMoveSpeed = 5f,
             ChargeMoveSpeedPercent = 40,
@@ -298,11 +298,16 @@ namespace HunterSystem.Tests
             var early = new SkillDefinition
             {
                 Id = "early", Name = "Early", Effect = SkillEffectKind.Area, Damage = 10, Radius = 2f, CooldownSeconds = 1f, Tags = new[] { "area" },
-                UnlockLevel = 3, ChargeSeconds = 1f, ChargedSizePercent = 50, ChargeUnlockLevel = 2,
+                ChargeSeconds = 1f, ChargedSizePercent = 50, ChargeUnlockLevel = 2,
             };
-            var sim = World(Config(SlashSkill, early));
-
+            var config = Config(SlashSkill, early);
+            config.KnowEverySkillAtStart = false;
+            var sim = World(config);
+            sim.TeachSkill(P1, SlashSkill.Id);
             sim.RaiseToLevel(P1, 3);
+            sim.Step(NoInput);
+
+            sim.TeachSkill(P1, "early"); // learned after its charge level: the charge comes with it
             sim.Step(NoInput);
 
             Assert.That(sim.Events.OfType<SkillUnlocked>().Single().Skill.Id, Is.EqualTo("early"));

@@ -42,8 +42,10 @@ namespace HunterSystem.Tests
         [UnityTest]
         public IEnumerator HoldingGroundSlamChargesItAndLettingGoFiresABiggerSlam()
         {
+            _runner.World.TeachSkill(LocalPlayer, "rending-slash"); // skills come by scroll (ticket 113); this saves finding two
+            _runner.World.TeachSkill(LocalPlayer, "ground-slam");
             _panel.LevelTo(6); // Ground Slam's charge unlocks at 6
-            yield return Until(() => Player.Level == 6);
+            yield return Until(() => Player.Level == 6 && Player.KnownSkills.Count == 2);
             Assert.That(Player.SkillSlots[1].ChargeUnlocked, Is.True, "Ground Slam (key 2) can charge");
 
             _runner.SetCommandSource(LocalPlayer, new ConstantCommandSource(new PlayerCommand(0f, 0f, useSkillSlot: 1, heldSkillSlots: 1 << 1)));
@@ -64,17 +66,5 @@ namespace HunterSystem.Tests
             Assert.That(slam.Radius, Is.GreaterThan(3.5f * 1.4f), "bigger than the uncharged 3.5 m");
         }
 
-        [UnityTest]
-        public IEnumerator TheNewSkillsUnlockAtTheirLevels()
-        {
-            _panel.LevelTo(20);
-            yield return Until(() => Player.Level == 20);
-
-            // The test character is a Warrior: its own unlocks, and none of the other classes'.
-            Assert.That(Player.KnownSkills.Select(s => s.Id), Is.SupersetOf(new[] { "shield-bash", "whirlwind" }));
-            Assert.That(Player.KnownSkills.Select(s => s.Id).Intersect(new[] { "inferno-wave", "monarchs-decree", "eviscerate", "volley" }), Is.Empty);
-            var unlockLevels = _runner.Content.Skills.ToDictionary(s => s.Id, s => s.ToDefinition().UnlockLevel);
-            Assert.That((unlockLevels["shield-bash"], unlockLevels["whirlwind"]), Is.EqualTo((5, 10)));
-        }
     }
 }

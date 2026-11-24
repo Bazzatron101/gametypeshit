@@ -108,12 +108,6 @@ namespace HunterSystem.Simulation
 
             player.Specialties.Add(specialty);
             _events.Add(new SpecialtyChosen(tick, player.Id, specialty.Id));
-            foreach (var skill in _config.Skills.Where(s => s.SpecialtyId == specialty.Id && s.UnlockLevel <= player.Level).OrderBy(s => s.UnlockLevel))
-            {
-                if (player.KnownSkills.Contains(skill) || !IsForClass(skill, player)) continue;
-                var slot = Learn(player, skill);
-                _events.Add(new SkillUnlocked(tick, player.Id, skill, slot));
-            }
         }
 
         /// <summary>
