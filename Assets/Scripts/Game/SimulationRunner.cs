@@ -217,6 +217,7 @@ namespace HunterSystem.Game
             if (GetComponent<SpeciesPicker>() == null) gameObject.AddComponent<SpeciesPicker>(); // a hunter's species, before the class (ticket 81)
             if (GetComponent<SpecialtyPicker>() == null) gameObject.AddComponent<SpecialtyPicker>(); // the pick after a class's trial (ticket 26)
             if (GetComponent<CampPanel>() == null) gameObject.AddComponent<CampPanel>(); // the camp vote at stairs (ticket 120)
+            if (GetComponent<RoomFeatureView>() == null) gameObject.AddComponent<RoomFeatureView>(); // cover, traps, chests, ledges (ticket 76)
             if (GetComponent<HazardView>() == null) gameObject.AddComponent<HazardView>(); // sickness clouds and puddles (ticket 96)
             if (GetComponent<SummonView>() == null) gameObject.AddComponent<SummonView>(); // summons drawn where they stand (ticket 57)
             if (FindAnyObjectByType<OnlineViews>() == null) gameObject.AddComponent<OnlineViews>(); // offline, it draws the overworld's roaming monsters (ticket 43)

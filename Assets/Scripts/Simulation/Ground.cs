@@ -124,6 +124,40 @@ namespace HunterSystem.Simulation
         public float ReachAlong(Vec3 origin, Vec3 direction, float range) => range;
     }
 
+    /// <summary>A raised floor (ticket 76): a ledge of one height, or stairs that climb along one side.</summary>
+    public readonly struct GroundRise
+    {
+        public readonly RoomRect Rect;
+        public readonly float Height;
+
+        /// <summary>Stairs climb toward this side; null for a flat ledge.</summary>
+        public readonly RoomSide? Toward;
+
+        public GroundRise(RoomRect rect, float height, RoomSide? toward)
+        {
+            Rect = rect;
+            Height = height;
+            Toward = toward;
+        }
+
+        public float HeightAt(Vec3 p)
+        {
+            if (!Rect.Contains(p)) return 0f;
+            if (!Toward.HasValue) return Height;
+            var width = Math.Max(1e-4f, Rect.MaxX - Rect.MinX);
+            var depth = Math.Max(1e-4f, Rect.MaxZ - Rect.MinZ);
+            float t;
+            switch (Toward.Value)
+            {
+                case RoomSide.North: t = (p.Z - Rect.MinZ) / depth; break;
+                case RoomSide.South: t = (Rect.MaxZ - p.Z) / depth; break;
+                case RoomSide.East: t = (p.X - Rect.MinX) / width; break;
+                default: t = (Rect.MaxX - p.X) / width; break;
+            }
+            return Height * Math.Min(1f, Math.Max(0f, t));
+        }
+    }
+
     /// <summary>
     /// Flat floors at height 0 inside walls: the hub's one room, or a gate's rooms. Rooms share edges,
     /// so the ways between them stay open. Anyone off every floor is put back on the nearest one.
@@ -140,16 +174,56 @@ namespace HunterSystem.Simulation
 
         public IReadOnlyList<RoomRect> Rooms { get; }
 
-        public float HeightAt(Vec3 p) => 0f;
+        /// <summary>Pillars and low walls (ticket 76): nobody stands in them and shots stop at them.</summary>
+        public List<(Vec3 centre, float radius)> Pillars { get; } = new List<(Vec3, float)>();
+
+        /// <summary>Raised floors and stairs (ticket 76).</summary>
+        public List<GroundRise> Rises { get; } = new List<GroundRise>();
+
+        /// <summary>The tallest step anyone walks up without jumping, in metres.</summary>
+        public const float StepUp = 0.6f;
+
+        private bool HasFeatures => Pillars.Count > 0 || Rises.Count > 0;
+
+        public float HeightAt(Vec3 p)
+        {
+            var height = 0f;
+            foreach (var rise in Rises) height = Math.Max(height, rise.HeightAt(p));
+            return height;
+        }
 
         public GroundKind KindAt(Vec3 p)
         {
+            foreach (var pillar in Pillars)
+                if (Math.Abs(p.X - pillar.centre.X) < pillar.radius && Math.Abs(p.Z - pillar.centre.Z) < pillar.radius &&
+                    (p.X - pillar.centre.X) * (p.X - pillar.centre.X) + (p.Z - pillar.centre.Z) * (p.Z - pillar.centre.Z) <= pillar.radius * pillar.radius) return GroundKind.Blocked;
             foreach (var room in Rooms) if (room.Contains(p)) return GroundKind.Walkable;
             return GroundKind.Blocked;
         }
 
-        /// <summary>The nearest point on some room's floor to <paramref name="to"/>: walls only push out, so where it came from does not matter.</summary>
-        public Vec3 Confine(Vec3 from, Vec3 to) => Nearest(to);
+        /// <summary>Whether someone whose feet are at <paramref name="feetY"/> can stand at <paramref name="p"/>: on a floor, out of the pillars, and not above a step too tall to climb.</summary>
+        private bool CanStand(Vec3 p, float feetY) => KindAt(p) == GroundKind.Walkable && feetY + StepUp >= HeightAt(p);
+
+        /// <summary>
+        /// The nearest point on some room's floor to <paramref name="to"/>: walls only push out, so where it came from does not matter. With
+        /// pillars or raised floors (ticket 76) the move also stops at them, sliding along an edge; a jump high enough gets up a ledge.
+        /// </summary>
+        public Vec3 Confine(Vec3 from, Vec3 to)
+        {
+            var target = Nearest(to);
+            // The height that counts is where the mover stood before this move: a jump's arc is worked out from the ground at the new spot, so it would lift
+            // someone over a ledge's side the moment they touched it.
+            var feet = from.Y;
+            if (!HasFeatures || CanStand(target, feet) || !CanStand(from, from.Y)) return target; // someone already inside a pillar may move freely
+            var alongX = Nearest(new Vec3(to.X, to.Y, from.Z));
+            var alongZ = Nearest(new Vec3(from.X, to.Y, to.Z));
+            var canX = Math.Abs(to.X - from.X) > 0f && CanStand(alongX, feet);
+            var canZ = Math.Abs(to.Z - from.Z) > 0f && CanStand(alongZ, feet);
+            if (canX && canZ) return Math.Abs(to.X - from.X) >= Math.Abs(to.Z - from.Z) ? alongX : alongZ;
+            if (canX) return alongX;
+            if (canZ) return alongZ;
+            return new Vec3(from.X, to.Y, from.Z);
+        }
 
         /// <summary>The nearest point that is on some room's floor: <paramref name="p"/> itself when it is on one.</summary>
         public Vec3 Nearest(Vec3 p)

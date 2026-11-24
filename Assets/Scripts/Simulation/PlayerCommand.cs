@@ -16,6 +16,10 @@ namespace HunterSystem.Simulation
         public PlayerCommand WithAllocateStat(Stat? stat) =>
             new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, stat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
 
+        /// <summary>This command with a different move (a bot steering round a trap, ticket 76), everything else the same.</summary>
+        public PlayerCommand WithMove(float moveX, float moveZ) =>
+            new PlayerCommand(moveX, moveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
+
         /// <summary>This command with a piece of gear to wear (or none).</summary>
         public PlayerCommand WithEquipGear(string gearId) =>
             new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, gearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);

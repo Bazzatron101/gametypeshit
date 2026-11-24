@@ -131,6 +131,9 @@ namespace HunterSystem.Simulation
         /// <summary>The rooms' and doorways' floors as ground (ticket 37): flat, and walled round the outside.</summary>
         public FloorGround Ground { get; }
 
+        /// <summary>The rooms' features placed in the world (ticket 76): pillars, traps, chests, ledges and stairs, in room order.</summary>
+        public IReadOnlyList<PlacedFeature> Features { get; }
+
         /// <summary>Per room: how many doorways from the entrance.</summary>
         public IReadOnlyList<int> Steps { get; }
 
@@ -162,6 +165,24 @@ namespace HunterSystem.Simulation
             Checkpoints = checkpoints.OrderBy(c => Steps[c.Room]).ThenBy(c => c.Room).ToList(); // a stable order: the same everywhere
 
             Ground = new FloorGround(Rooms.Concat(doorways.Where(d => d.Floor.MaxX - d.Floor.MinX > Tolerance && d.Floor.MaxZ - d.Floor.MinZ > Tolerance).Select(d => d.Floor)).ToList());
+            var features = new List<PlacedFeature>();
+            for (var room = 0; room < definition.Rooms.Count; room++)
+            {
+                var def = definition.Rooms[room];
+                for (var index = 0; index < def.Features.Count; index++)
+                {
+                    var feature = def.Features[index];
+                    var at = Rooms[room].Centre + Turn(def.Turned, feature.Offset);
+                    var (w, d) = def.Turned ? (feature.Depth, feature.Width) : (feature.Width, feature.Depth);
+                    var rect = new RoomRect(at.X - w / 2f, at.X + w / 2f, at.Z - d / 2f, at.Z + d / 2f);
+                    var toward = TurnSide(def.Turned, feature.RiseToward);
+                    features.Add(new PlacedFeature(room, index, feature, at, rect, toward));
+                    if (feature.Kind == RoomFeatureKind.Cover) Ground.Pillars.Add((at, feature.Radius));
+                    else if (feature.Kind == RoomFeatureKind.Ledge) Ground.Rises.Add(new GroundRise(rect, feature.Height, null));
+                    else if (feature.Kind == RoomFeatureKind.Stairs) Ground.Rises.Add(new GroundRise(rect, feature.Height, toward));
+                }
+            }
+            Features = features;
             var first = Rooms[0];
             Entrance = new Vec3(first.Centre.X, 0f, first.MinZ + Math.Min(EntranceInset, (first.MaxZ - first.MinZ) / 2f));
         }
@@ -189,6 +210,9 @@ namespace HunterSystem.Simulation
             GateCheck.AddRulesProblems(definition, problems);
             return new GateSketch(definition, placed, doorways, problems);
         }
+
+        /// <summary>A side turned with its room: a quarter turn clockwise seen from above sends north to east, east to south, south to west, west to north.</summary>
+        internal static RoomSide TurnSide(bool turned, RoomSide side) => !turned ? side : (RoomSide)(((int)side + 1) % 4);
 
         /// <summary>A place given from a room's centre, turned with the room (a quarter turn clockwise seen from above).</summary>
         internal static Vec3 Turn(bool turned, Vec3 offset) => turned ? new Vec3(offset.Z, offset.Y, -offset.X) : offset;
@@ -460,6 +484,7 @@ namespace HunterSystem.Simulation
         internal static void AddRulesProblems(GateDefinition gate, List<GateProblem> problems)
         {
             if (!gate.Rooms.Any(r => r.HasCheckpoint)) problems.Add(new GateProblem("it has no checkpoint"));
+            SimulationWorld.AddFeatureProblems(gate, problems);
             for (var i = 0; i < gate.Rooms.Count; i++)
             {
                 if (!gate.Rooms[i].Spawns.Any(s => s.Enemy.Boss != null)) continue;

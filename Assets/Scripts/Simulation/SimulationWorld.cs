@@ -349,7 +349,7 @@ namespace HunterSystem.Simulation
                 commands.TryGetValue(player.Id, out var cmd);
                 player.Aim = cmd.HasAim ? cmd.AimDirection : (Vec3?)null;
                 player.AimRise = cmd.HasAim ? cmd.AimRise : 0f;
-                if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId) && !TryScrollCommand(player, cmd.SellItemId, tick) && !TryFuseCommand(player, cmd.SellItemId, tick) && !TryCookCommand(player, cmd.SellItemId) && !TryMealVote(player, cmd.SellItemId, tick) && !TryCraftCommand(player, cmd.SellItemId, tick) && !TryReadPage(player, cmd.SellItemId)) TrySell(player, cmd.SellItemId, tick);
+                if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId) && !TryScrollCommand(player, cmd.SellItemId, tick) && !TryFuseCommand(player, cmd.SellItemId, tick) && !TryCookCommand(player, cmd.SellItemId) && !TryMealVote(player, cmd.SellItemId, tick) && !TryCraftCommand(player, cmd.SellItemId, tick) && !TryReadPage(player, cmd.SellItemId) && !TryOpenChest(player, cmd.SellItemId, tick)) TrySell(player, cmd.SellItemId, tick);
                 player.Sprinting = false;
 
                 // No fighting from the saddle (ticket 42): starting an attack, a skill or a dodge puts the rider on foot first.
@@ -408,6 +408,7 @@ namespace HunterSystem.Simulation
             }
             UpdatePulls(tick); // a siren's song (ticket 98)
             UpdateHazards(tick); // sickness clouds and puddles (ticket 96)
+            UpdateTraps(tick); // floor traps (ticket 76)
             UpdateProjectiles(tick);
             UpdateEnemyShots(tick); // ticket 64
             UpdateSummons(tick);

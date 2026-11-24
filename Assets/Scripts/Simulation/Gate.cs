@@ -37,6 +37,9 @@ namespace HunterSystem.Simulation
         /// <summary>Ore veins in this room (ticket 129), from the room's centre: press E to mine 2 to 4 ore of the gate's rank, once per game day per hunter.</summary>
         public List<Vec3> Veins { get; } = new List<Vec3>();
 
+        /// <summary>Cover, traps, chests, ledges and stairs in this room (ticket 76), each from the room's centre.</summary>
+        public List<RoomFeature> Features { get; } = new List<RoomFeature>();
+
         /// <summary>A side room (ticket 73): it need not be cleared for a gate without a boss to be cleared.</summary>
         public bool IsSideRoom { get; set; }
 

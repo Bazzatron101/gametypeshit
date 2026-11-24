@@ -129,7 +129,7 @@ namespace HunterSystem.Netcode
             }
             else
             {
-                action = Act(world, me, self, tick);
+                action = AvoidTraps(world, self, Act(world, me, self, tick)); // floor traps (ticket 76)
                 if (self.UnspentStatPoints > 0) action = action.WithAllocateStat(_statPlan[_nextStat++ % _statPlan.Length]);
                 if (CompanionRoles.GearToWear(Role, self) is { } gear) action = action.WithEquipGear(gear);
             }
@@ -297,6 +297,35 @@ namespace HunterSystem.Netcode
             }
             if (!hold) command = Command(Vec3.Zero, light: true, aim: Yaw(self.Position, at));
             return true;
+        }
+
+        /// <summary>
+        /// A trap about to hurt or hurting (ticket 76) is no place to stand or to walk into: a teammate inside one gets out the short way, and one
+        /// whose next steps run into one turns aside and goes round it. A resting trap is walked over.
+        /// </summary>
+        public static PlayerCommand AvoidTraps(SimulationWorld world, PlayerState self, PlayerCommand action)
+        {
+            if (!world.HasGate) return action;
+            foreach (var trap in world.Traps())
+            {
+                if (!trap.IsLive) continue;
+                var away = Flat(self.Position - trap.Position);
+                var distance = away.Length;
+                if (distance < trap.Radius + 0.4f)
+                {
+                    var outward = distance > 1e-3f ? away * (1f / distance) : new Vec3(1f, 0f, 0f);
+                    return action.WithMove(outward.X, outward.Z); // out of it, the short way
+                }
+                var ahead = self.Position + new Vec3(action.MoveX, 0f, action.MoveZ) * 1.8f;
+                if (Flat(ahead - trap.Position).Length < trap.Radius + 0.6f && (action.MoveX != 0f || action.MoveZ != 0f))
+                {
+                    var side = new Vec3(-away.Z, 0f, away.X); // along its edge, the way round
+                    var along = side.Length > 1e-3f ? side * (1f / side.Length) : new Vec3(1f, 0f, 0f);
+                    if (along.X * action.MoveX + along.Z * action.MoveZ < 0f) along = along * -1f;
+                    return action.WithMove(along.X, along.Z);
+                }
+            }
+            return action;
         }
 
         private PlayerCommand Command(Vec3 move, bool light = false, bool dodge = false, bool heavy = false, int? skillSlot = null, bool sprint = false, float? aim = null) =>

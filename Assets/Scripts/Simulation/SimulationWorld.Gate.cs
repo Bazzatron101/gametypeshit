@@ -74,6 +74,9 @@ namespace HunterSystem.Simulation
             /// <summary>Ticks the party has been awake in the gate since the entrance or the last camp (ticket 121).</summary>
             public int AwakeTicks;
 
+            /// <summary>Chests opened on this floor of this run, by room, chest and hunter (ticket 76): each hunter opens each once.</summary>
+            public readonly HashSet<(int room, int index, int player)> OpenedChests = new HashSet<(int, int, int)>();
+
             /// <summary>The open camp vote at this floor's stairs, or null (ticket 120).</summary>
             public CampVote Camp;
 
@@ -876,6 +879,8 @@ namespace HunterSystem.Simulation
             }
             w.Write(floor.CheckpointActivated.Length);
             foreach (var activated in floor.CheckpointActivated) w.Write(activated);
+            w.Write(floor.OpenedChests.Count);
+            foreach (var chest in floor.OpenedChests.OrderBy(c => c.room).ThenBy(c => c.index).ThenBy(c => c.player)) { w.Write(chest.room); w.Write(chest.index); w.Write(chest.player); }
         }
 
         /// <summary>Reads a gate run without touching this world's state; the caller swaps it in once the whole snapshot has parsed.</summary>
@@ -966,6 +971,7 @@ namespace HunterSystem.Simulation
             if (checkpoints != layout.Checkpoints.Count) throw new FormatException("The gate has a different number of checkpoints here.");
             run.CheckpointActivated = new bool[checkpoints];
             for (var c = 0; c < checkpoints; c++) run.CheckpointActivated[c] = r.ReadBoolean();
+            for (int i = 0, n = ReadCount(r); i < n; i++) run.OpenedChests.Add((r.ReadInt32(), r.ReadInt32(), r.ReadInt32()));
         }
     }
 }

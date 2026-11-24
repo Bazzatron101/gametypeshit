@@ -181,6 +181,30 @@ namespace HunterSystem.Editor
                 if (r.width > 40f && r.height > 24f) GUI.Label(r, text, label);
             }
 
+            foreach (var feature in picture.Features) // cover, traps, chests, ledges and stairs (ticket 76)
+            {
+                switch (feature.Kind)
+                {
+                    case RoomFeatureKind.Cover:
+                        Handles.color = new Color(0.6f, 0.6f, 0.65f);
+                        Handles.DrawSolidDisc(Point(feature.At), Vector3.forward, Mathf.Max(3f, feature.Radius * scale));
+                        break;
+                    case RoomFeatureKind.Trap:
+                        Handles.color = new Color(0.95f, 0.3f, 0.2f);
+                        Handles.DrawWireDisc(Point(feature.At), Vector3.forward, Mathf.Max(4f, feature.Radius * scale));
+                        Handles.DrawLine(Point(feature.At) + new Vector3(-4f, -4f), Point(feature.At) + new Vector3(4f, 4f));
+                        Handles.DrawLine(Point(feature.At) + new Vector3(-4f, 4f), Point(feature.At) + new Vector3(4f, -4f));
+                        break;
+                    case RoomFeatureKind.Chest:
+                        EditorGUI.DrawRect(new Rect(Point(feature.At).x - 4f, Point(feature.At).y - 3f, 8f, 6f), new Color(0.95f, 0.8f, 0.2f));
+                        break;
+                    default: // a ledge or stairs: an outline in tan, stairs with a line across them
+                        var fr = Local(ScreenRect(feature.Rect));
+                        Handles.DrawSolidRectangleWithOutline(fr, new Color(0.7f, 0.6f, 0.4f, 0.25f), new Color(0.8f, 0.7f, 0.45f));
+                        if (feature.Kind == RoomFeatureKind.Stairs) Handles.DrawLine(new Vector3(fr.x, fr.center.y), new Vector3(fr.xMax, fr.center.y));
+                        break;
+                }
+            }
             foreach (var checkpoint in picture.Checkpoints)
             {
                 Handles.color = CheckpointColor;

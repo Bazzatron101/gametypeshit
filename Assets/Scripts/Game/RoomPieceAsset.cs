@@ -18,6 +18,27 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("From the room's centre, in metres")] private Vector3 checkpointOffset;
         [SerializeField, Tooltip("Ore veins in this room (ticket 129), from the room's centre, in metres")] private Vector3[] veins = new Vector3[0];
 
+        [System.Serializable]
+        public struct Feature
+        {
+            public RoomFeatureKind kind;
+            [Tooltip("From the room's centre, in metres")] public Vector3 offset;
+            [Min(0.1f), Tooltip("Cover: the pillar's radius. Trap: the area it covers")] public float radius;
+            [Tooltip("Ledge and stairs: across X and along Z before the room turns")] public float width, depth;
+            [Tooltip("Ledge: how high it stands. Stairs: how high they climb")] public float height;
+            [Tooltip("Stairs climb toward this side")] public RoomSide riseToward;
+            public TrapKind trap;
+            [Tooltip("Trap: seconds at rest, of warning, and of hurting")] public float restSeconds, warnSeconds, armedSeconds;
+            [Min(1), Tooltip("Trap: damage each half second while it hurts, to hunters and enemies")] public int damage;
+        }
+
+        [SerializeField, Tooltip("Cover, traps, chests, ledges and stairs in this room (ticket 76)")] private Feature[] features = new Feature[0];
+
+        public System.Collections.Generic.IReadOnlyList<Feature> Features => features ?? new Feature[0];
+
+        /// <summary>For editor tooling (ticket 76).</summary>
+        public void SetFeatures(Feature[] list) => features = list ?? new Feature[0];
+
         public System.Collections.Generic.IReadOnlyList<Vector3> Veins => veins ?? new Vector3[0];
 
         /// <summary>For editor tooling (ticket 129).</summary>
@@ -51,6 +72,12 @@ namespace HunterSystem.Game
                 CheckpointOffset = new Vec3(checkpointOffset.x, 0f, checkpointOffset.z),
             };
             foreach (var vein in veins ?? new Vector3[0]) room.Veins.Add(new Vec3(vein.x, 0f, vein.z));
+            foreach (var f in features ?? new Feature[0])
+                room.Features.Add(new RoomFeature
+                {
+                    Kind = f.kind, Offset = new Vec3(f.offset.x, 0f, f.offset.z), Radius = f.radius, Width = f.width, Depth = f.depth, Height = f.height, RiseToward = f.riseToward,
+                    Trap = f.trap, RestSeconds = f.restSeconds, WarnSeconds = f.warnSeconds, ArmedSeconds = f.armedSeconds, Damage = f.damage,
+                });
             if (encounter != null) encounter.AddTo(room, enemies);
             return room;
         }

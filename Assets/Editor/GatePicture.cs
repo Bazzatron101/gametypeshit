@@ -51,6 +51,19 @@ namespace HunterSystem.Editor
 
         public List<Room> Rooms { get; } = new List<Room>();
         public List<RoomRect> Doorways { get; } = new List<RoomRect>();
+        /// <summary>A room feature (ticket 76), where it stands once the room is placed and turned.</summary>
+        public struct FeatureMark
+        {
+            public RoomFeatureKind Kind;
+            public Vec3 At;
+            public float Radius;
+
+            /// <summary>The floor a ledge or stairs cover.</summary>
+            public RoomRect Rect;
+        }
+
+        public List<FeatureMark> Features { get; } = new List<FeatureMark>();
+
         public List<Mark> Spawns { get; } = new List<Mark>();
         public List<Mark> Bosses { get; } = new List<Mark>();
         public List<Vec3> Checkpoints { get; } = new List<Vec3>();
@@ -122,6 +135,12 @@ namespace HunterSystem.Editor
                         Color = spawn.Enemy.Race != null ? RaceAsset.ColorOf(spawn.Enemy.Race) : NoRace,
                     };
                     (spawn.Enemy.Boss != null ? picture.Bosses : picture.Spawns).Add(mark);
+                }
+                foreach (var feature in definition.Rooms[i].Features)
+                {
+                    var at = sketch.InRoom(i, feature.Offset);
+                    var (w, d) = definition.Rooms[i].Turned ? (feature.Depth, feature.Width) : (feature.Width, feature.Depth);
+                    picture.Features.Add(new FeatureMark { Kind = feature.Kind, At = at, Radius = feature.Radius, Rect = new RoomRect(at.X - w / 2f, at.X + w / 2f, at.Z - d / 2f, at.Z + d / 2f) });
                 }
                 if (definition.Rooms[i].HasCheckpoint) picture.Checkpoints.Add(room.Rect.Nearest(sketch.InRoom(i, definition.Rooms[i].CheckpointOffset)));
             }
