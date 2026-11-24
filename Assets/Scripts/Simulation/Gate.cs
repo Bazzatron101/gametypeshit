@@ -116,7 +116,7 @@ namespace HunterSystem.Simulation
         public int BossEnrageAtHealthPercent { get; set; }
     }
 
-    public sealed class GateDefinition
+    public sealed partial class GateDefinition
     {
         public string Id { get; set; }
         public string Name { get; set; }

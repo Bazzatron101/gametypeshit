@@ -74,6 +74,7 @@ namespace HunterSystem.Editor
         }
 
         private int _floor;
+        private uint _seed; // which roll of a shuffled gate is drawn (ticket 78)
 
         private void OnGUI()
         {
@@ -102,7 +103,14 @@ namespace HunterSystem.Editor
             if (_floor >= gate.FloorCount) _floor = 0;
             if (gate.FloorCount > 1) // ticket 117: one floor at a time
                 _floor = GUILayout.Toolbar(_floor, Enumerable.Range(1, gate.FloorCount).Select(f => $"Floor {f}").ToArray());
-            try { picture = GatePicture.Of(gate, _floor); }
+            if (gate.Shuffled)
+                using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+                {
+                    GUILayout.Label($"Shuffled gate: layout for seed {_seed}", EditorStyles.miniLabel);
+                    if (GUILayout.Button("Roll another layout", EditorStyles.toolbarButton, GUILayout.Width(130f))) _seed = (uint)new System.Random().Next(1, int.MaxValue);
+                    if (GUILayout.Button("Sample (seed 0)", EditorStyles.toolbarButton, GUILayout.Width(100f))) _seed = 0u;
+                }
+            try { picture = GatePicture.Of(gate, _floor, gate.Shuffled ? _seed : (uint?)null); }
             catch (System.Exception e)
             {
                 EditorGUILayout.HelpBox($"This gate cannot be drawn: {e.Message}", MessageType.Error);

@@ -92,6 +92,31 @@ namespace HunterSystem.Game
             [Tooltip("From that room's centre, in metres")] public Vector3 stairsOffset;
         }
 
+        [Header("Shuffled gate (ticket 78)")]
+        [SerializeField, Tooltip("A farming gate builds a new layout from the pieces below every run. Leave off for a story gate, whose rooms above stay fixed. A shuffled gate's own room list is not used.")] private bool shuffled;
+        [SerializeField, Tooltip("The room the party arrives in")] private RoomEntry shuffleEntrance;
+        [SerializeField, Tooltip("The last room, with the boss")] private RoomEntry shuffleBoss;
+        [SerializeField, Tooltip("The rooms the middle and the side rooms are drawn from. The same one may come up twice.")] private RoomEntry[] shufflePool = new RoomEntry[0];
+        [SerializeField, Min(3), Tooltip("How many rooms in all, entrance, boss and side rooms included")] private int shuffleMinRooms = 4;
+        [SerializeField, Min(3)] private int shuffleMaxRooms = 6;
+        [SerializeField, Min(0), Tooltip("Side rooms (dead ends) at most")] private int shuffleMaxBranches = 1;
+        [SerializeField, Min(0), Tooltip("A checkpoint every this many rooms along the way through; 0 for none beyond the entrance's")] private int shuffleCheckpointEvery = 3;
+
+        public bool Shuffled => shuffled;
+
+        /// <summary>For editor tooling and tests (ticket 78): makes this a shuffled gate.</summary>
+        public void SetShuffle(RoomEntry entrance, RoomEntry boss, RoomEntry[] pool, int minRooms, int maxRooms, int maxBranches, int checkpointEvery)
+        {
+            shuffled = true;
+            shuffleEntrance = entrance;
+            shuffleBoss = boss;
+            shufflePool = pool ?? new RoomEntry[0];
+            shuffleMinRooms = minRooms;
+            shuffleMaxRooms = maxRooms;
+            shuffleMaxBranches = maxBranches;
+            shuffleCheckpointEvery = checkpointEvery;
+        }
+
         [Header("Floors (ticket 117)")]
         [SerializeField, Tooltip("The first floor's stairs down: the room it is in (-1 for the last room), when the gate has floors below")] private int stairsRoom = -1;
         [SerializeField, Tooltip("From that room's centre, in metres")] private Vector3 stairsOffset;
@@ -235,10 +260,33 @@ namespace HunterSystem.Game
                 gate.RewardPool.Add(scroll.ToDefinition(scrolls));
             }
             if (raid.isRaid) gate.Raid = RaidDefinition(enemies);
+            if (shuffled) // a shuffled gate keeps a sample layout (seed 0) for the board and the checks; each run rolls its own (ticket 78)
+            {
+                gate.Rooms.Clear();
+                gate.Doorways.Clear();
+                gate.Shuffle = new ShuffleDefinition
+                {
+                    Entrance = ShuffleRoom(shuffleEntrance, enemies), Boss = ShuffleRoom(shuffleBoss, enemies),
+                    MinRooms = shuffleMinRooms, MaxRooms = Mathf.Max(shuffleMinRooms, shuffleMaxRooms), MaxBranches = shuffleMaxBranches, CheckpointEvery = shuffleCheckpointEvery,
+                };
+                foreach (var entry in shufflePool ?? new RoomEntry[0]) if (entry.room != null) gate.Shuffle.Pool.Add(ShuffleRoom(entry, enemies));
+                var sample = gate.Rolled(0u);
+                gate.Rooms.AddRange(sample.Rooms);
+                gate.Doorways.AddRange(sample.Doorways);
+            }
             return gate;
         }
 
         /// <summary>Fills <paramref name="target"/> with the rooms and doorways of <paramref name="entries"/>, numbering rooms as the simulation does.</summary>
+        private static RoomDefinition ShuffleRoom(RoomEntry entry, Dictionary<ScriptableObject, EnemyDefinition> enemies)
+        {
+            if (entry.room == null) return null;
+            var room = entry.room.ToDefinition(entry.encounter, enemies);
+            room.Turned = entry.turned;
+            room.IsSideRoom = entry.sideRoom;
+            return room;
+        }
+
         private void FillFloor(GateDefinition target, IReadOnlyList<RoomEntry> entries, Dictionary<ScriptableObject, EnemyDefinition> enemies)
         {
             var indexOf = new Dictionary<string, int>();

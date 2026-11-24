@@ -74,6 +74,9 @@ namespace HunterSystem.Simulation
             /// <summary>Ticks the party has been awake in the gate since the entrance or the last camp (ticket 121).</summary>
             public int AwakeTicks;
 
+            /// <summary>The seed this run's layout was rolled from (ticket 78); 0 for a fixed gate.</summary>
+            public uint Seed;
+
             /// <summary>Chests opened on this floor of this run, by room, chest and hunter (ticket 76): each hunter opens each once.</summary>
             public readonly HashSet<(int room, int index, int player)> OpenedChests = new HashSet<(int, int, int)>();
 
@@ -88,6 +91,9 @@ namespace HunterSystem.Simulation
         }
 
         private GateRun _gate;
+
+        /// <summary>How many shuffled runs the host has started: part of what makes each run's seed new (ticket 78).</summary>
+        private int _runsStarted;
 
         public bool HasGate => _gate != null;
 
@@ -113,7 +119,18 @@ namespace HunterSystem.Simulation
             foreach (var id in _enemyIds.ToList()) DespawnEnemy(id);
             ClearSummons();
             ClearEnemyShots();
-            _gate = NewFloors(definition);
+            // A shuffled gate (ticket 78) rolls a new layout every run: the host rolls the seed, and snapshots carry it so everyone builds the same one.
+            var seed = 0u;
+            var layout = definition;
+            if (definition.Shuffle != null)
+            {
+                var gateHash = 0u;
+                foreach (var c in definition.Id) gateHash = gateHash * 31u + c;
+                seed = GateShuffler.Hash(GateShuffler.Hash((uint)Tick, (uint)_runsStarted++), gateHash) | 1u;
+                layout = definition.Rolled(seed);
+            }
+            _gate = NewFloors(layout);
+            _gate.Seed = seed;
             _gate.TakingQuest = takeRankUpQuest && IsRankUpQuestOffered(gateId);
             if (_config.Overworld != null) _gate.XpPercent = XpPercentFor(definition);
             foreach (var player in _players)
@@ -825,6 +842,7 @@ namespace HunterSystem.Simulation
             w.Write(_gate != null);
             if (_gate == null) return;
             w.Write(_gate.Definition.Id);
+            w.Write(_gate.Seed);
             w.Write(_gate.FloorIndex);
             w.Write(_gate.Attempt);
             w.Write(_gate.WipeAtTick);
@@ -890,6 +908,8 @@ namespace HunterSystem.Simulation
             var id = r.ReadString();
             var definition = _config.Gates.FirstOrDefault(g => g.Id == id)
                              ?? throw new FormatException($"The snapshot names gate '{id}', which this world does not have.");
+            var seed = r.ReadUInt32();
+            if (seed != 0u && definition.Shuffle != null) definition = definition.Rolled(seed); // the same layout the host rolled (ticket 78)
             var floorIndex = r.ReadInt32();
             var attempt = r.ReadInt32();
             var wipeAt = r.ReadInt32();
@@ -934,6 +954,7 @@ namespace HunterSystem.Simulation
             }
             var current = floors[floorIndex];
             current.Attempt = attempt;
+            current.Seed = seed;
             current.WipeAtTick = wipeAt;
             current.ClearAnnounced = cleared;
             current.ReturnAtTick = returnAt;

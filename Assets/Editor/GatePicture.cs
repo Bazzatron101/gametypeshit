@@ -91,7 +91,7 @@ namespace HunterSystem.Editor
             }
         }
 
-        public static GatePicture Of(GateDefinitionAsset asset, int floor = 0)
+        public static GatePicture Of(GateDefinitionAsset asset, int floor = 0, uint? seed = null)
         {
             var picture = new GatePicture();
             if (asset == null) return picture;
@@ -100,12 +100,19 @@ namespace HunterSystem.Editor
 
             // The simulation numbers rooms as ToDefinition does: entries with no piece are skipped.
             var entries = asset.RoomsOf(floor).Where(e => e.room != null).ToList();
+            if (asset.Shuffled) entries = new List<GateDefinitionAsset.RoomEntry>(); // a shuffled gate has no list of its own: the roll below is what is drawn
             if (entries.Count == 0)
             {
                 picture.Problems.Add("it has no rooms");
                 return picture;
             }
             var definition = asset.ToDefinition(new Dictionary<ScriptableObject, EnemyDefinition>()).FloorAt(floor);
+            if (asset.Shuffled)
+            {
+                var template = asset.ToDefinition(new Dictionary<ScriptableObject, EnemyDefinition>());
+                definition = template.Rolled(seed ?? 0u); // ticket 78: the layout a seed gives; the window's button tries another
+                entries = definition.Rooms.Select(r => new GateDefinitionAsset.RoomEntry { turned = r.Turned, sideRoom = r.IsSideRoom, label = r.Label }).ToList();
+            }
             var sketch = GateLayout.Sketch(definition);
             picture.IsStraightLine = definition.Doorways.Count == 0;
             picture.CheckpointRadius = definition.CheckpointRadius;
