@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77506096079f477409e9c97fac403075, type: 3}
+  m_Name: IronwallCuirassRecipe
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearRecipeAsset
+  id: recipe-ironwall-cuirass
+  output: {fileID: 11400000, guid: 2228e71c15121c24caef5048997054ee, type: 2}
+  materials:
+  - material: {fileID: 11400000, guid: cc77c936ed322dc4eb7099b801974c98, type: 2}
+    count: 3
+  - material: {fileID: 11400000, guid: 7235ebdf0ee5a664b99b17d1a4736aa4, type: 2}
+    count: 2
+  - material: {fileID: 11400000, guid: a61ead4b9c8c9dc428df49a39751d202, type: 2}
+    count: 1
+  - material: {fileID: 11400000, guid: 4693c68f8c36134438212e61e397bcde, type: 2}
+    count: 1
+  fee: 300
+  foundOnly: 0

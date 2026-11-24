@@ -80,7 +80,41 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>A piece of gear by id, or null if the game has none by that id.</summary>
-        public GearDefinition GearById(string id) => id != null && _gearById.TryGetValue(id, out var gear) ? gear : null;
+        public GearDefinition GearById(string id)
+        {
+            if (id == null) return null;
+            if (_gearById.TryGetValue(id, out var gear)) return gear;
+            var hash = id.LastIndexOf('#');
+            if (hash <= 0 || !_gearById.TryGetValue(id.Substring(0, hash), out var piece)) return null;
+            if (!Enum.TryParse<Rarity>(id.Substring(hash + 1), out var rarity) || !Enum.IsDefined(typeof(Rarity), rarity) || rarity == piece.Rarity) return null;
+            return _gearById[id] = MakeVariant(piece, rarity);
+        }
+
+        /// <summary>The id of the copy of <paramref name="piece"/> at <paramref name="rarity"/>: the piece's own id at its own rarity.</summary>
+        public static string GearVariantId(GearDefinition piece, Rarity rarity) => rarity == piece.Rarity ? piece.Id : piece.Id + "#" + rarity;
+
+        /// <summary>The copy of a piece at another rarity (ticket 130): the same piece with its stat bonuses scaled to that tier; its modifiers only at its own tier or above.</summary>
+        public GearDefinition GearVariant(GearDefinition piece, Rarity rarity) => GearById(GearVariantId(piece, rarity));
+
+        private GearDefinition MakeVariant(GearDefinition piece, Rarity rarity)
+        {
+            var odds = _config.RarityOdds;
+            var from = odds.StatPercent[(int)piece.Rarity];
+            var to = odds.StatPercent[(int)rarity];
+            var copy = new GearDefinition
+            {
+                Id = GearVariantId(piece, rarity), Name = piece.Name, Description = piece.Description, Slot = piece.Slot, Rarity = rarity,
+                ClassIds = piece.ClassIds, Tags = piece.Tags, LightAttack = piece.LightAttack, HeavyAttack = piece.HeavyAttack,
+                SellValue = Math.Max(1, (int)((long)piece.SellValue * to / from)),
+            };
+            if (rarity >= piece.Rarity) copy.Modifiers.AddRange(piece.Modifiers);
+            foreach (var bonus in piece.StatBonuses)
+            {
+                var scaled = (int)Math.Round((double)bonus.Amount * to / from, MidpointRounding.AwayFromZero);
+                copy.StatBonuses.Add(new StatBonus(bonus.Stat, scaled == 0 ? Math.Sign(bonus.Amount) : scaled));
+            }
+            return copy;
+        }
 
         /// <summary>
         /// Puts a piece into the player's bag (a test arena, a reward). It takes effect at the start of

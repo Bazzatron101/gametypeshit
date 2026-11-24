@@ -24,6 +24,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
+        [SerializeField, Tooltip("Gear recipes (ticket 130)")] private GearRecipeAsset[] gearRecipes = new GearRecipeAsset[0];
+        [SerializeField, Tooltip("Smiths who craft gear (ticket 130)")] private SmithAsset[] smiths = new SmithAsset[0];
         [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
         [SerializeField, Tooltip("Inn kitchens (ticket 134)")] private KitchenAsset[] kitchens = new KitchenAsset[0];
         [SerializeField, Tooltip("Scroll fusions (ticket 132)")] private FusionAsset[] fusions = new FusionAsset[0];
@@ -84,8 +86,14 @@ namespace HunterSystem.Game
             [Min(1), Tooltip("Weight of one Legendary item")] public int legendary;
             [Min(0), Tooltip("Per rank the gate is above E: each tier above Common weighs this many percent more, per tier")] public int rankBonusPercent;
             [Min(0), Tooltip("Per Luck point above the start: each tier above Common weighs this many percent more, per tier")] public int luckBonusPercent;
+            [Header("A copy's stats by tier (ticket 130): what a piece's bonuses are worth at each tier, in percent")]
+            [Min(0)] public int statCommon, statRare, statEpic, statLegendary;
+            [Header("Crafting yourself (ticket 130): the odds after enough crafts, the crafts it takes, and the score that ruins a piece")]
+            [Min(0)] public int craftedCommon, craftedRare, craftedEpic, craftedLegendary;
+            [Min(0)] public int craftsForFullExperience;
+            [Range(0, 100)] public int ruinScoreBelow;
 
-            public static RarityOdds Default => new RarityOdds { common = 60, rare = 28, epic = 10, legendary = 2, rankBonusPercent = 25, luckBonusPercent = 2 };
+            public static RarityOdds Default => new RarityOdds { common = 60, rare = 28, epic = 10, legendary = 2, rankBonusPercent = 25, luckBonusPercent = 2, statCommon = 100, statRare = 140, statEpic = 190, statLegendary = 260, craftedCommon = 25, craftedRare = 30, craftedEpic = 25, craftedLegendary = 20, craftsForFullExperience = 100, ruinScoreBelow = 25 };
 
             public RarityOddsDefinition ToDefinition()
             {
@@ -94,6 +102,11 @@ namespace HunterSystem.Game
                 {
                     BaseWeights = new[] { odds.common, odds.rare, odds.epic, odds.legendary },
                     RankBonusPercent = odds.rankBonusPercent, LuckBonusPercent = odds.luckBonusPercent,
+                    // Fields an asset from before ticket 130 never set read as 0: they take the defaults.
+                    StatPercent = new[] { odds.statCommon > 0 ? odds.statCommon : 100, odds.statRare > 0 ? odds.statRare : 140, odds.statEpic > 0 ? odds.statEpic : 190, odds.statLegendary > 0 ? odds.statLegendary : 260 },
+                    CraftedWeights = odds.craftedCommon + odds.craftedRare + odds.craftedEpic + odds.craftedLegendary > 0 ? new[] { odds.craftedCommon, odds.craftedRare, odds.craftedEpic, odds.craftedLegendary } : new[] { 25, 30, 25, 20 },
+                    CraftsForFullExperience = odds.craftsForFullExperience > 0 ? odds.craftsForFullExperience : 100,
+                    RuinScoreBelow = odds.craftsForFullExperience > 0 ? odds.ruinScoreBelow : 25,
                 };
             }
         }
@@ -108,6 +121,15 @@ namespace HunterSystem.Game
         public IReadOnlyList<ScrollDefinitionAsset> Scrolls => scrolls;
         public IReadOnlyList<FusionAsset> Fusions => fusions;
         public IReadOnlyList<MealRecipeAsset> MealRecipes => mealRecipes;
+        public IReadOnlyList<GearRecipeAsset> GearRecipes => gearRecipes;
+        public IReadOnlyList<SmithAsset> Smiths => smiths;
+
+        /// <summary>For editor tooling (ticket 130).</summary>
+        public void SetCrafting(GearRecipeAsset[] recipeAssets, SmithAsset[] smithAssets)
+        {
+            gearRecipes = recipeAssets ?? new GearRecipeAsset[0];
+            smiths = smithAssets ?? new SmithAsset[0];
+        }
         public IReadOnlyList<KitchenAsset> Kitchens => kitchens;
 
         /// <summary>For editor tooling (ticket 134).</summary>
@@ -197,6 +219,8 @@ namespace HunterSystem.Game
             var scrollDefinitions = new Dictionary<ScrollDefinitionAsset, ScrollDefinition>();
             config.Scrolls = (scrolls ?? new ScrollDefinitionAsset[0]).Where(s => s != null).Select(s => s.ToDefinition(scrollDefinitions)).ToArray();
             config.ScrollChancePercent = scrollChancePercent;
+            config.GearRecipes = (gearRecipes ?? new GearRecipeAsset[0]).Where(r => r != null).Select(r => r.ToDefinition()).ToArray();
+            config.Smiths = (smiths ?? new SmithAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.MealRecipes = (mealRecipes ?? new MealRecipeAsset[0]).Where(r => r != null).Select(r => r.ToDefinition()).ToArray();
             config.Kitchens = (kitchens ?? new KitchenAsset[0]).Where(k => k != null).Select(k => k.ToDefinition()).ToArray();
             config.Fusions = (fusions ?? new FusionAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();

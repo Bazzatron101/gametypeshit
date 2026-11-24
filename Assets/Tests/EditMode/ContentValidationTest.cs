@@ -715,6 +715,23 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void EveryPieceHasARecipeAndEveryCraftingMaterialIsUsed()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            new SimulationWorld(config);
+
+            foreach (var piece in config.Gear)
+                Assert.That(config.GearRecipes.Any(r => r.OutputGearId == piece.Id), Is.True, $"{piece.Name} has a recipe");
+            var used = config.GearRecipes.SelectMany(r => r.Materials).Select(m => m.MaterialId).ToHashSet();
+            foreach (var material in config.Materials.Where(m => !m.IsIngredient))
+                Assert.That(used, Does.Contain(material.Id), $"{material.Name} is used by a recipe");
+            var taught = config.Smiths.SelectMany(s => s.RecipeIds).ToHashSet();
+            foreach (var recipe in config.GearRecipes)
+                Assert.That(recipe.FoundOnly || taught.Contains(recipe.Id), Is.True, $"{recipe.Id}: a smith teaches it, or it is found only");
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();

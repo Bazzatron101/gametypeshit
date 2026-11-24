@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace HunterSystem.Simulation
 {
@@ -25,6 +26,21 @@ namespace HunterSystem.Simulation
 
         /// <summary>Base weight of one item of each tier, Common first. 60/28/10/2 by default.</summary>
         public int[] BaseWeights { get; set; } = { 60, 28, 10, 2 };
+
+        /// <summary>
+        /// What a piece's stat bonuses are worth at each tier (ticket 130), as a percentage, Common first. A copy made at another tier than the
+        /// piece was authored at has its bonuses scaled by this tier's share of the authored tier's.
+        /// </summary>
+        public int[] StatPercent { get; set; } = { 100, 140, 190, 260 };
+
+        /// <summary>What crafting yourself comes to after <see cref="CraftsForFullExperience"/> crafts (ticket 130): the weight of each tier, Common first, 25/30/25/20 by default. It starts at <see cref="BaseWeights"/>.</summary>
+        public int[] CraftedWeights { get; set; } = { 25, 30, 25, 20 };
+
+        /// <summary>How many crafts it takes to move the odds from the base to <see cref="CraftedWeights"/>; they move in a straight line and then stay.</summary>
+        public int CraftsForFullExperience { get; set; } = 100;
+
+        /// <summary>A forge score under this ruins the piece (ticket 130; the minigame is ticket 146).</summary>
+        public int RuinScoreBelow { get; set; } = 25;
 
         /// <summary>For each rank the gate is above the first (E), every tier above Common weighs this many percent more per tier.</summary>
         public int RankBonusPercent { get; set; } = 25;
@@ -53,6 +69,12 @@ namespace HunterSystem.Simulation
             for (var i = 0; i < TierCount; i++)
                 if (BaseWeights[i] < 1 || BaseWeights[i] > 1_000_000)
                     throw new ArgumentException($"Rarity odds: the {(Rarity)i} weight must be from 1 to 1,000,000.");
+            if (CraftedWeights == null || CraftedWeights.Length != TierCount || CraftedWeights.Any(w => w < 0) || CraftedWeights.Sum() < 1)
+                throw new ArgumentException($"Rarity odds: CraftedWeights must have {TierCount} entries, none negative.");
+            if (CraftsForFullExperience < 1 || RuinScoreBelow < 0 || RuinScoreBelow > 100)
+                throw new ArgumentException("Rarity odds: CraftsForFullExperience must be at least 1 and RuinScoreBelow 0 to 100.");
+            if (StatPercent == null || StatPercent.Length != TierCount || StatPercent.Any(p => p < 1))
+                throw new ArgumentException($"Rarity odds: StatPercent must have {TierCount} entries, each at least 1.");
             if (RankBonusPercent < 0 || LuckBonusPercent < 0)
                 throw new ArgumentException("Rarity odds: the rank and Luck bonuses cannot be negative.");
         }

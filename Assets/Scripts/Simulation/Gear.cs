@@ -25,6 +25,12 @@ namespace HunterSystem.Simulation
     {
         public const int SlotCount = 6;
 
+        /// <summary>
+        /// The authored piece this copy is of (ticket 130). A copy made at another rarity than the piece's own has the id
+        /// <c>piece#Rarity</c> (see <see cref="SimulationWorld.GearById"/>); this is the part before the #.
+        /// </summary>
+        public string BaseId { get { var i = Id.IndexOf('#'); return i < 0 ? Id : Id.Substring(0, i); } }
+
         public GearSlot Slot { get; set; }
 
         /// <summary>How rare the piece is (ticket 61). It weighs the clear draw and colours its name.</summary>

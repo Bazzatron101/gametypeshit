@@ -72,7 +72,7 @@ namespace HunterSystem.Game
         /// <summary>A plain shape for a piece with no look yet, in a colour from its id so two pieces differ.</summary>
         private static void StandIn(GearDefinition gear, GameObject parent, Material material)
         {
-            var colour = Color.HSVToRGB(Hash(gear.Id) % 360 / 360f, 0.55f, 0.8f);
+            var colour = Color.HSVToRGB(Hash(gear.BaseId) % 360 / 360f, 0.55f, 0.8f);
             void Part(PrimitiveType shape, Vector3 position, Vector3 scale)
             {
                 var r = GreyboxVisuals.CreateVisual(parent, shape, "Stand-in", position, scale, material);

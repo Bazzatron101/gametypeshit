@@ -129,6 +129,10 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, one entry per copy.</summary>
         public readonly IReadOnlyList<LootDefinition> Duplicates;
 
+        /// <summary>The gear recipes found, and the crafts made (tickets 145 and 130).</summary>
+        public readonly IReadOnlyList<string> KnownGearRecipes;
+        public readonly int CraftCount;
+
         /// <summary>The meal eaten at the last camp or the entrance (ticket 135): its name, how much of its buff the servings gave, and what it adds to each stat.</summary>
         public readonly string MealName;
         public readonly int MealPercent;
@@ -189,8 +193,11 @@ namespace HunterSystem.Simulation
             IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100,
             IReadOnlyList<ScrollDefinition> scrolls = null, IReadOnlyList<string> foundFusions = null,
             IReadOnlyList<string> knownRecipes = null, int mealsCooked = 0,
-            string mealName = null, int mealPercent = 0, PlayerStats mealStats = default)
+            string mealName = null, int mealPercent = 0, PlayerStats mealStats = default,
+            IReadOnlyList<string> knownGearRecipes = null, int craftCount = 0)
         {
+            KnownGearRecipes = knownGearRecipes ?? System.Array.Empty<string>();
+            CraftCount = craftCount;
             MealName = mealName;
             MealPercent = mealPercent;
             MealStats = mealStats;

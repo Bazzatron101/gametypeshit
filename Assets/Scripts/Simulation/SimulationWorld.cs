@@ -73,6 +73,7 @@ namespace HunterSystem.Simulation
             IndexAndValidateScrolls();
             ValidateFusions();
             ValidateCooking();
+            ValidateCrafting();
             ValidateElites(config); // first: the enemy checks below build each elite's enemy
             ValidateEnemies(config);
             TickDelta = 1f / config.TickRate;
@@ -142,7 +143,7 @@ namespace HunterSystem.Simulation
                 mana: ManaOf(p), maxMana: ComputeMaxMana(p), materials: new Dictionary<string, int>(p.Materials),
                 storedGear: p.StoredGear.ToArray(), storedMaterials: new Dictionary<string, int>(p.StoredMaterials),
                 potions: new Dictionary<string, int>(p.PotionStacks), potionCooldownTicks: Math.Max(0, p.PotionReadyAtTick - (Tick + 1)),
-                food: new Dictionary<string, int>(p.FoodStacks), campKits: p.CampKits.Select(k => new CampKitState(k.Id, k.Condition)).ToArray(), campDamagePercent: p.CampDamagePercent, scrolls: p.Scrolls.ToArray(), foundFusions: p.FoundFusions.ToArray(), knownRecipes: p.KnownRecipes.ToArray(), mealsCooked: p.MealsCooked, mealName: p.MealName, mealPercent: p.MealPercent, mealStats: new PlayerStats(p.MealStats));
+                food: new Dictionary<string, int>(p.FoodStacks), campKits: p.CampKits.Select(k => new CampKitState(k.Id, k.Condition)).ToArray(), campDamagePercent: p.CampDamagePercent, scrolls: p.Scrolls.ToArray(), foundFusions: p.FoundFusions.ToArray(), knownRecipes: p.KnownRecipes.ToArray(), mealsCooked: p.MealsCooked, mealName: p.MealName, mealPercent: p.MealPercent, mealStats: new PlayerStats(p.MealStats), knownGearRecipes: p.KnownGearRecipes.ToArray(), craftCount: p.CraftCount);
         }
 
         private PlayerStats SpeciesStatsOf(Player p)
@@ -347,7 +348,7 @@ namespace HunterSystem.Simulation
                 commands.TryGetValue(player.Id, out var cmd);
                 player.Aim = cmd.HasAim ? cmd.AimDirection : (Vec3?)null;
                 player.AimRise = cmd.HasAim ? cmd.AimRise : 0f;
-                if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId) && !TryScrollCommand(player, cmd.SellItemId, tick) && !TryFuseCommand(player, cmd.SellItemId, tick) && !TryCookCommand(player, cmd.SellItemId) && !TryMealVote(player, cmd.SellItemId, tick)) TrySell(player, cmd.SellItemId, tick);
+                if (cmd.SellItemId != null && !TryCampVote(player, cmd.SellItemId, tick) && !TryDrink(player, cmd.SellItemId, tick) && !TryBuy(player, cmd.SellItemId) && !TryRepair(player, cmd.SellItemId) && !TryMine(player, cmd.SellItemId, tick) && !TryGather(player, cmd.SellItemId, tick) && !TryStorageCommand(player, cmd.SellItemId) && !TryScrollCommand(player, cmd.SellItemId, tick) && !TryFuseCommand(player, cmd.SellItemId, tick) && !TryCookCommand(player, cmd.SellItemId) && !TryMealVote(player, cmd.SellItemId, tick) && !TryCraftCommand(player, cmd.SellItemId, tick)) TrySell(player, cmd.SellItemId, tick);
                 player.Sprinting = false;
 
                 // No fighting from the saddle (ticket 42): starting an attack, a skill or a dodge puts the rider on foot first.

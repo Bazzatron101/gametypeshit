@@ -113,6 +113,8 @@ namespace HunterSystem.Simulation
                 FoundFusions = new List<string>(FoundFusions ?? new List<string>()),
                 KnownRecipes = new List<string>(KnownRecipes ?? new List<string>()),
                 MealsCooked = MealsCooked,
+                KnownGearRecipes = new List<string>(KnownGearRecipes ?? new List<string>()),
+                CraftCount = CraftCount,
                 Gear = new List<string>(Gear ?? new List<string>()),
                 Worn = (string[])(Worn ?? new string[GearDefinition.SlotCount]).Clone(),
             };

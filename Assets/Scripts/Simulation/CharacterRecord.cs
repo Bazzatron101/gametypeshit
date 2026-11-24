@@ -56,6 +56,10 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, by item id, one entry per copy.</summary>
         public List<string> Duplicates = new List<string>();
 
+        /// <summary>The gear recipes the character has found (ticket 145) and the crafts they have made (ticket 130).</summary>
+        public List<string> KnownGearRecipes = new List<string>();
+        public int CraftCount;
+
         /// <summary>The meal recipes the character has learned (ticket 134), and the servings they have cooked.</summary>
         public List<string> KnownRecipes = new List<string>();
         public int MealsCooked;
@@ -126,8 +130,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had. Version 16: and the fusions found. Version 17: and the recipes known and meals cooked.</summary>
-        public const byte Version = 17;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had. Version 16: and the fusions found. Version 17: and the recipes known and meals cooked. Version 18: and the gear recipes found and crafts made.</summary>
+        public const byte Version = 18;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -267,6 +271,12 @@ namespace HunterSystem.Simulation
                 foreach (var id in c.KnownRecipes) w.Write(id ?? "");
                 w.Write(c.MealsCooked);
             }
+            if (version >= 18)
+            {
+                w.Write(c.KnownGearRecipes.Count);
+                foreach (var id in c.KnownGearRecipes) w.Write(id ?? "");
+                w.Write(c.CraftCount);
+            }
             w.Flush();
             return stream.ToArray();
         }
@@ -350,6 +360,11 @@ namespace HunterSystem.Simulation
                 {
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.KnownRecipes.Add(r.ReadString());
                     c.MealsCooked = r.ReadInt32();
+                }
+                if (version >= 18)
+                {
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.KnownGearRecipes.Add(r.ReadString());
+                    c.CraftCount = r.ReadInt32();
                 }
                 return c;
             }

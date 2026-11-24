@@ -105,7 +105,7 @@ namespace HunterSystem.Simulation
         public IReadOnlyList<ShopDefinition> Shops => _config.Shops ?? Array.Empty<ShopDefinition>();
 
         /// <summary>A droppable item by id, or null if no gate drops it.</summary>
-        public LootDefinition LootById(string id) => id != null && _lootById.TryGetValue(id, out var item) ? item : ScrollById(id);
+        public LootDefinition LootById(string id) => id != null && _lootById.TryGetValue(id, out var item) ? item : (LootDefinition)ScrollById(id) ?? GearById(id); // a copy of a piece at another rarity is loot too (ticket 130)
 
         /// <summary>The store this player stands at, or null. Never inside a gate. The first listed wins if two overlap.</summary>
         public ShopDefinition ShopInReach(PlayerId id)

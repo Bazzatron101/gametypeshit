@@ -36,7 +36,7 @@ namespace HunterSystem.Simulation
             RaidShieldRaised, RaidCrystalsRegrew, RaidShieldBroken, RaidFinalPhase, RaidShelterMarked, RaidBlastLanded,
             EnemyCastStarted, EnemyHealed, EnemyBuffed,
             FloorChanged, CampMade,
-            FusionAttempted,
+            FusionAttempted, ItemCrafted,
         }
 
         // What a reward is, in GateRewardGranted.
@@ -160,6 +160,9 @@ namespace HunterSystem.Simulation
                     break;
                 case CampMade c:
                     Head(w, Code.CampMade, e); w.Write(c.RationsUsed); w.Write(c.RationsNeeded); w.Write(c.KitCondition); w.Write(c.RestorePercent); w.Write(c.DamagePercent);
+                    break;
+                case ItemCrafted x:
+                    Head(w, Code.ItemCrafted, e); w.Write(x.Player.Value); w.Write(x.RecipeId ?? ""); SimulationWorld.WriteNullable(w, x.GearId);
                     break;
                 case FusionAttempted x:
                     Head(w, Code.FusionAttempted, e); w.Write(x.Player.Value); SimulationWorld.WriteNullable(w, x.ResultScrollId);
@@ -371,6 +374,7 @@ namespace HunterSystem.Simulation
                 case Code.PlayerRevived: return new PlayerRevived(tick, Player(), r.ReadInt32(), r.ReadInt32());
                 case Code.GateWiped: return new GateWiped(tick, r.ReadInt32());
                 case Code.CampMade: return new CampMade(tick, r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32());
+                case Code.ItemCrafted: return new ItemCrafted(tick, Player(), r.ReadString(), SimulationWorld.ReadNullable(r));
                 case Code.FusionAttempted: return new FusionAttempted(tick, Player(), SimulationWorld.ReadNullable(r));
                 case Code.FloorChanged: return new FloorChanged(tick, r.ReadInt32());
                 case Code.GateRestarted: return new GateRestarted(tick, r.ReadInt32());

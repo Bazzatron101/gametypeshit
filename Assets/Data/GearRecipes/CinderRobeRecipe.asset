@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77506096079f477409e9c97fac403075, type: 3}
+  m_Name: CinderRobeRecipe
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearRecipeAsset
+  id: recipe-cinder-robe
+  output: {fileID: 11400000, guid: e7eb20fa4be042d8904e994503b46784, type: 2}
+  materials:
+  - material: {fileID: 11400000, guid: e5175da6cb74a924c82a9ebd480c1075, type: 2}
+    count: 3
+  - material: {fileID: 11400000, guid: 8dc02fd768b62104b9721835917fcf15, type: 2}
+    count: 2
+  - material: {fileID: 11400000, guid: 58e544e6e9a74e24b97209c9ce713f8b, type: 2}
+    count: 1
+  - material: {fileID: 11400000, guid: 993855da268716e4baf4220b50a04676, type: 2}
+    count: 1
+  fee: 120
+  foundOnly: 0

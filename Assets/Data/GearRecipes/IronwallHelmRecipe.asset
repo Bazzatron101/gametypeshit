@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77506096079f477409e9c97fac403075, type: 3}
+  m_Name: IronwallHelmRecipe
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearRecipeAsset
+  id: recipe-ironwall-helm
+  output: {fileID: 11400000, guid: a505d2644b833ad40aa97de8e4da7118, type: 2}
+  materials:
+  - material: {fileID: 11400000, guid: e5175da6cb74a924c82a9ebd480c1075, type: 2}
+    count: 2
+  - material: {fileID: 11400000, guid: 8dc02fd768b62104b9721835917fcf15, type: 2}
+    count: 1
+  fee: 50
+  foundOnly: 0
