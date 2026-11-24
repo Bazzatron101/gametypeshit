@@ -29,7 +29,7 @@ MonoBehaviour:
     knownFromStart: 0
   hasTown: 1
   townCentre: {x: -400, y: 10.17733, z: -100}
-  townRadius: 40
+  townRadius: 80
   roads:
   - halfWidth: 4
     points:
@@ -43,133 +43,1532 @@ MonoBehaviour:
   streets:
   - halfWidth: 3
     points:
-    - {x: -388.40887, y: 10.541827, z: -96.89417}
-    - {x: -363.29483, y: 11.008871, z: -90.16488}
+    - {x: -385.5111, y: 10.623722, z: -96.117714}
+    - {x: -324.65778, y: 10.666639, z: -79.81212}
   - halfWidth: 3
     points:
-    - {x: -411.59113, y: 10.170299, z: -103.10583}
-    - {x: -436.70517, y: 10.170299, z: -109.83513}
+    - {x: -414.4889, y: 10.170299, z: -103.882286}
+    - {x: -475.34222, y: 9.918009, z: -120.18789}
   - halfWidth: 2
     points:
-    - {x: -376.81778, y: 10.831912, z: -93.78834}
-    - {x: -369.57083, y: 10.170299, z: -120.83426}
+    - {x: -379.71555, y: 10.771106, z: -94.564804}
+    - {x: -372.46863, y: 10.170299, z: -121.61073}
   - halfWidth: 2
     points:
-    - {x: -376.81778, y: 10.831912, z: -93.78834}
-    - {x: -384.06473, y: 10.170299, z: -66.74242}
+    - {x: -379.71555, y: 10.771106, z: -94.564804}
+    - {x: -386.96246, y: 10.170299, z: -67.518875}
   - halfWidth: 2
     points:
-    - {x: -423.18222, y: 10.170299, z: -106.21167}
-    - {x: -430.42917, y: 10.170299, z: -79.16575}
+    - {x: -368.12445, y: 10.966737, z: -91.45898}
+    - {x: -360.87753, y: 10.170299, z: -118.5049}
   - halfWidth: 2
     points:
-    - {x: -423.18222, y: 10.170299, z: -106.21167}
-    - {x: -415.93527, y: 10.170299, z: -133.25758}
+    - {x: -368.12445, y: 10.966737, z: -91.45898}
+    - {x: -375.37137, y: 10.168122, z: -64.413055}
+  - halfWidth: 2
+    points:
+    - {x: -420.28445, y: 10.170299, z: -105.4352}
+    - {x: -427.5314, y: 10.170299, z: -78.38928}
+  - halfWidth: 2
+    points:
+    - {x: -420.28445, y: 10.170299, z: -105.4352}
+    - {x: -413.0375, y: 10.170299, z: -132.48112}
+  - halfWidth: 2
+    points:
+    - {x: -431.87555, y: 10.170299, z: -108.54103}
+    - {x: -439.1225, y: 10.169618, z: -81.49511}
+  - halfWidth: 2
+    points:
+    - {x: -431.87555, y: 10.170299, z: -108.54103}
+    - {x: -424.6286, y: 10.169744, z: -135.58696}
   landmarks:
   - label: Lookout Hill
     position: {x: -180, y: 52.837063, z: 160}
+  settlements:
+  - label: Guild town
+    centre: {x: -400, y: 10.17733, z: -100}
+    radius: 80
+    style: 0
+    trade: 0
+    region: 
   bridges: []
   buildings:
   - kindId: guild-hall
-    position: {x: -400, y: 10.170299, z: -79}
+    position: {x: -400, y: 10.170299, z: -76}
     yaw: 180
     footprint: {x: 12, y: 9}
     region: greenmarch
+    walkable: 0
   - kindId: inn
-    position: {x: -417.623, y: 10.170299, z: -91.65249}
-    yaw: 115.34561
+    position: {x: -416.33044, y: 10.170299, z: -84.52206}
+    yaw: 133.4648
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: shop
-    position: {x: -383.68274, y: 10.170299, z: -107.59911}
-    yaw: -65.02815
+    position: {x: -383.43637, y: 10.170299, z: -112.909134}
+    yaw: -52.068375
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: well
-    position: {x: -400, y: 10.170299, z: -108.4}
+    position: {x: -407.42462, y: 10.170299, z: -107.42462}
     yaw: 0
     footprint: {x: 2.4, y: 2.4}
     region: greenmarch
+    walkable: 0
   - kindId: market-hall
-    position: {x: -393.97415, y: 10.170299, z: -118.5456}
+    position: {x: -393.04712, y: 10.170299, z: -121.39877}
     yaw: -18.000008
     footprint: {x: 9, y: 7}
     region: greenmarch
+    walkable: 0
   - kindId: chapel
-    position: {x: -410.0141, y: 10.170299, z: -117.88764}
-    yaw: 29.24157
+    position: {x: -406.36414, y: 10.170299, z: -122.62184}
+    yaw: 15.712741
     footprint: {x: 6, y: 11}
     region: greenmarch
+    walkable: 0
   - kindId: smithy
-    position: {x: -431.66068, y: 10.170299, z: -99.68363}
+    position: {x: -435.9541, y: 10.168067, z: -118.43372}
     yaw: 74.99997
     footprint: {x: 7, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: stables
-    position: {x: -426.26016, y: 10.170299, z: -117.90681}
-    yaw: 74.99996
+    position: {x: -423.3624, y: 10.170299, z: -117.13033}
+    yaw: -105.00003
     footprint: {x: 11, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: warehouse
-    position: {x: -372.67917, y: 10.170299, z: -80.25608}
-    yaw: -105.00003
+    position: {x: -441.7082, y: 10.167656, z: -100.82292}
+    yaw: 74.99997
     footprint: {x: 10, y: 8}
     region: greenmarch
+    walkable: 0
   - kindId: workshop
-    position: {x: -385.33093, y: 10.170299, z: -85.199036}
-    yaw: 74.99997
+    position: {x: -365.04648, y: 10.168664, z: -79.76385}
+    yaw: -104.99998
     footprint: {x: 7, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: long-house
-    position: {x: -367.65756, y: 10.170299, z: -104.79245}
+    position: {x: -376.76703, y: 10.170299, z: -82.3867}
+    yaw: 75.00003
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -428.927, y: 10.170299, z: -96.36293}
     yaw: -105.00003
     footprint: {x: 8, y: 5}
     region: greenmarch
-  - kindId: long-house
-    position: {x: -433.89536, y: 10.170299, z: -89.412}
-    yaw: 74.99997
-    footprint: {x: 8, y: 5}
-    region: greenmarch
+    walkable: 0
   - kindId: house
-    position: {x: -376.40167, y: 10.170299, z: -118.52347}
-    yaw: 74.99997
+    position: {x: -370.81418, y: 10.170299, z: -104.603}
+    yaw: 75.00003
     footprint: {x: 6, y: 5}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -388.97174, y: 10.170299, z: -70.64545}
+    position: {x: -367.56158, y: 10.170299, z: -117.70771}
+    yaw: -104.99997
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -358.7401, y: 10.166736, z: -101.36777}
+    yaw: -104.99998
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -419.06186, y: 10.170299, z: -131.24834}
+    yaw: 74.99997
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -380.9381, y: 10.170299, z: -68.75167}
+    yaw: -104.99997
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -432.43842, y: 10.168726, z: -82.29231}
     yaw: 74.99997
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -414.08914, y: 10.170299, z: -76.9675}
-    yaw: 148.5456
+    position: {x: -433.4953, y: 10.167714, z: -127.610016}
+    yaw: 74.99997
     footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: small-cottage
-    position: {x: -393.30054, y: 10.170299, z: -131.54646}
-    yaw: -11.989688
-    footprint: {x: 4.5, y: 4}
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -367.53992, y: 10.168354, z: -68.52628}
+    yaw: -104.99998
+    footprint: {x: 6, y: 6}
     region: greenmarch
-  - kindId: small-cottage
-    position: {x: -382.3913, y: 10.170299, z: -127.01845}
-    yaw: -33.093445
-    footprint: {x: 4.5, y: 4}
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -355.89313, y: 10.168675, z: -111.99296}
+    yaw: -104.99998
+    footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: cottage
-    position: {x: -402.11456, y: 10.170299, z: -133.4332}
-    yaw: 3.6189885
+    position: {x: -443.25305, y: 10.167701, z: -88.29591}
+    yaw: 74.99997
     footprint: {x: 5, y: 4.5}
     region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -380.00586, y: 10.170299, z: -122.36592}
+    yaw: -41.795296
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -412.79276, y: 10.170299, z: -72.31254}
+    yaw: 155.20113
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -386.5697, y: 10.170299, z: -129.59521}
+    yaw: -24.408556
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -409.26837, y: 10.170299, z: -65.21355}
-    yaw: 165.08089
+    position: {x: -398.67944, y: 10.170299, z: -134.47472}
+    yaw: -2.193639
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
   - kindId: two-storey-house
-    position: {x: -398.49847, y: 10.170299, z: -64.03133}
-    yaw: -177.60954
+    position: {x: -423.53955, y: 10.170299, z: -71.77852}
+    yaw: 140.16849
     footprint: {x: 6, y: 6}
     region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -394.84937, y: 10.170299, z: -64.622986}
+    yaw: -171.71635
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -415.07056, y: 10.168046, z: -64.572205}
+    yaw: 156.9557
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -381.60944, y: 10.167308, z: -136.92357}
+    yaw: -26.476572
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -411.0704, y: 10.167043, z: -139.73674}
+    yaw: 15.567502
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -373.90588, y: 10.169163, z: -128.30807}
+    yaw: -42.669586
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -391.84818, y: 10.166932, z: -143.23827}
+    yaw: -10.676816
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -405.3995, y: 10.167025, z: -56.836414}
+    yaw: 172.86967
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -394, y: 10.167139, z: -56.41101}
+    yaw: -172.16252
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -368.76154, y: 10.168944, z: -134.78105}
+    yaw: -41.928455
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -382.47565, y: 10.166753, z: -59.09588}
+    yaw: -156.8085
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: long-house
+    position: {x: -416.7895, y: 10.167356, z: -56.368866}
+    yaw: 158.95302
+    footprint: {x: 8, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -436.81827, y: 10.167681, z: -72.84347}
+    yaw: 126.41186
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: two-storey-house
+    position: {x: -431.94083, y: 10.16681, z: -64.17007}
+    yaw: 138.2844
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: cottage
+    position: {x: -361.7362, y: 10.169049, z: -126.422165}
+    yaw: -55.3739
+    footprint: {x: 5, y: 4.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -401.95703, y: 10.168156, z: -147.96008}
+    yaw: 2.3366852
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: small-cottage
+    position: {x: -424.08487, y: 10.167694, z: -141.95306}
+    yaw: 29.859753
+    footprint: {x: 4.5, y: 4}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -330.25012, y: 10.168849, z: -102.64468}
+    yaw: -87.82858
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: farmhouse
+    position: {x: -359.86856, y: 10.15224, z: -157.71965}
+    yaw: -34.810196
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -359.36697, y: 10.166683, z: -43.246166}
+    yaw: -144.39915
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -456.0536, y: 10.165664, z: -58.4063}
+    yaw: 126.5767
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: barn
+    position: {x: -340.7135, y: 10.166705, z: -60.391903}
+    yaw: -123.74608
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -464.121, y: 10.165651, z: -127.57786}
+    yaw: 66.727905
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: farmhouse
+    position: {x: -468.96857, y: 10.157729, z: -86.38291}
+    yaw: 101.16878
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -459.69763, y: 10.166294, z: -136.16953}
+    yaw: 58.789215
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: house
+    position: {x: -335.4547, y: 10.167347, z: -126.56967}
+    yaw: -67.625786
+    footprint: {x: 6, y: 5}
+    region: greenmarch
+    walkable: 0
+  - kindId: barn
+    position: {x: -349.86853, y: 10.165329, z: -49.299633}
+    yaw: -135.32327
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -351.76413, y: 10.166937, z: -62.987305}
+    yaw: 30.000011
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -371.91406, y: 10.166636, z: -51.35373}
+    yaw: 30.000011
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -356.8545, y: 10.166636, z: -60.048374}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -361.8391, y: 10.166636, z: -57.170517}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -366.8237, y: 10.166747, z: -54.29266}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -377.00443, y: 10.167908, z: -48.414803}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -381.989, y: 10.167954, z: -45.53694}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -386.97363, y: 10.167338, z: -42.659084}
+    yaw: 30.000011
+    footprint: {x: 5.805714, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -392.064, y: 10.166864, z: -39.720154}
+    yaw: -14.999995
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -414.53833, y: 10.167884, z: -45.742134}
+    yaw: -14.999995
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -397.74158, y: 10.166652, z: -41.241455}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -403.30118, y: 10.166792, z: -42.731144}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -408.86078, y: 10.166743, z: -44.220833}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -420.2159, y: 10.166741, z: -47.26344}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -425.7755, y: 10.168393, z: -48.753128}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -431.3351, y: 10.168655, z: -50.242817}
+    yaw: -14.999995
+    footprint: {x: 5.80572, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -437.0127, y: 10.167736, z: -51.76412}
+    yaw: -60.000004
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -448.64627, y: 10.167047, z: -71.91406}
+    yaw: -60.000004
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -439.95163, y: 10.169001, z: -56.854492}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -442.82947, y: 10.167769, z: -61.839092}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -445.70734, y: 10.168546, z: -66.82369}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -451.5852, y: 10.167215, z: -77.00444}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -454.46307, y: 10.167118, z: -81.98904}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -457.3409, y: 10.168984, z: -86.97363}
+    yaw: -60.000004
+    footprint: {x: 5.805718, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -460.27985, y: 10.168493, z: -92.06401}
+    yaw: -104.99998
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-tower
+    position: {x: -455.70724, y: 10.167231, z: -109.12917}
+    yaw: -104.99998
+    footprint: {x: 4, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-tower
+    position: {x: -452.8085, y: 10.169862, z: -119.94755}
+    yaw: -104.99998
+    footprint: {x: 4, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-arch
+    position: {x: -454.25787, y: 10.166636, z: -114.53836}
+    yaw: -104.99998
+    footprint: {x: 11.2, y: 3}
+    region: greenmarch
+    walkable: 1
+  - kindId: wall-segment
+    position: {x: -458.95697, y: 10.169711, z: -97.001045}
+    yaw: -104.99998
+    footprint: {x: 4.272384, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -457.86414, y: 10.168453, z: -101.07955}
+    yaw: -104.99998
+    footprint: {x: 4.272384, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -456.7713, y: 10.166946, z: -105.158066}
+    yaw: -104.99998
+    footprint: {x: 4.272384, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -451.74445, y: 10.168382, z: -123.91865}
+    yaw: -104.99998
+    footprint: {x: 4.272382, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -450.6516, y: 10.1684885, z: -127.997154}
+    yaw: -104.99998
+    footprint: {x: 4.272382, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -449.55878, y: 10.166636, z: -132.07567}
+    yaw: -104.99998
+    footprint: {x: 4.272382, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -448.2359, y: 10.166644, z: -137.0127}
+    yaw: -150.00003
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -428.08594, y: 10.167509, z: -148.64627}
+    yaw: -150.00003
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -443.1455, y: 10.167089, z: -139.95163}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -438.16092, y: 10.167063, z: -142.82948}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -433.17633, y: 10.167492, z: -145.70734}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -422.99554, y: 10.166757, z: -151.5852}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -418.01096, y: 10.167188, z: -154.46306}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -413.02637, y: 10.167066, z: -157.34091}
+    yaw: -150.00003
+    footprint: {x: 5.8057227, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -407.93597, y: 10.167043, z: -160.27985}
+    yaw: 164.99998
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -385.46164, y: 10.168378, z: -154.25786}
+    yaw: 164.99998
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -402.2584, y: 10.168858, z: -158.75854}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -396.6988, y: 10.167567, z: -157.26886}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -391.13922, y: 10.167386, z: -155.77916}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -379.78406, y: 10.167064, z: -152.73656}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -374.2245, y: 10.167111, z: -151.24686}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -368.6649, y: 10.166696, z: -149.75717}
+    yaw: 164.99998
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -362.9873, y: 10.166897, z: -148.23587}
+    yaw: 120.00001
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -351.35373, y: 10.16669, z: -128.08594}
+    yaw: 120.00001
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -360.04837, y: 10.168446, z: -143.1455}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -357.17053, y: 10.166907, z: -138.1609}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -354.29266, y: 10.166813, z: -133.1763}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -348.4148, y: 10.167279, z: -122.99556}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -345.53693, y: 10.167357, z: -118.01096}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -342.6591, y: 10.168639, z: -113.02637}
+    yaw: 120.00001
+    footprint: {x: 5.805715, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-tower
+    position: {x: -339.72015, y: 10.166636, z: -107.936}
+    yaw: 74.999985
+    footprint: {x: 6, y: 6}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-tower
+    position: {x: -343.78152, y: 10.193888, z: -92.778755}
+    yaw: 74.999985
+    footprint: {x: 4, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-tower
+    position: {x: -347.70273, y: 10.18585, z: -78.144554}
+    yaw: 74.999985
+    footprint: {x: 4, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: gate-arch
+    position: {x: -345.74213, y: 10.436556, z: -85.461655}
+    yaw: 74.999985
+    footprint: {x: 15.150442, y: 3}
+    region: greenmarch
+    walkable: 1
+  - kindId: wall-segment
+    position: {x: -341.18845, y: 10.168841, z: -102.456314}
+    yaw: 74.999985
+    footprint: {x: 5.395967, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -342.57208, y: 10.168, z: -97.29251}
+    yaw: 74.999985
+    footprint: {x: 5.395967, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -348.9122, y: 10.168094, z: -73.6308}
+    yaw: 74.999985
+    footprint: {x: 5.3959684, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: wall-segment
+    position: {x: -350.29584, y: 10.167017, z: -68.46699}
+    yaw: 74.999985
+    footprint: {x: 5.3959684, y: 3}
+    region: greenmarch
+    walkable: 0
+  - kindId: lamp-post
+    position: {x: -445.43268, y: 10.168121, z: -115.90065}
+    yaw: -15.000002
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -460.81915, y: 10.168285, z: -112.56945}
+    yaw: 165
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -472.4786, y: 10.023544, z: -123.14758}
+    yaw: -15.000002
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -375.91003, y: 10.74198, z: -98.721504}
+    yaw: -104.99997
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -377.30942, y: 10.170299, z: -113.590324}
+    yaw: 75.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -383.52106, y: 10.637101, z: -90.408104}
+    yaw: 75.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -382.12167, y: 10.170299, z: -75.53928}
+    yaw: -104.99997
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -364.31894, y: 10.897386, z: -95.61568}
+    yaw: -104.99998
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -365.71832, y: 10.170299, z: -110.4845}
+    yaw: 75.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -371.92996, y: 10.837781, z: -87.30228}
+    yaw: 75.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -370.53058, y: 10.170299, z: -72.43346}
+    yaw: -104.99998
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -424.08997, y: 10.170299, z: -101.2785}
+    yaw: 74.99997
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -422.6906, y: 10.170299, z: -86.40968}
+    yaw: -105.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -416.47894, y: 10.170299, z: -109.5919}
+    yaw: -105.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -417.8783, y: 10.170299, z: -124.460724}
+    yaw: 74.99997
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -435.68106, y: 10.170299, z: -104.38433}
+    yaw: 74.99997
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -434.2817, y: 10.170299, z: -89.51552}
+    yaw: -105.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: lamp-post
+    position: {x: -428.07004, y: 10.170299, z: -112.69773}
+    yaw: -105.00003
+    footprint: {x: 0.5, y: 0.5}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -399.01678, y: 10.170299, z: -87.739365}
+    yaw: -175.41504
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -410.1264, y: 10.170299, z: -93.01818}
+    yaw: 124.58498
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -412.24286, y: 10.170299, z: -98.81583}
+    yaw: 95.52467
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -400.98322, y: 10.170299, z: -112.260635}
+    yaw: 4.5849686
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -389.8736, y: 10.170299, z: -106.98182}
+    yaw: -55.415047
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: market-stall
+    position: {x: -393.18518, y: 10.171129, z: -89.760445}
+    yaw: -146.35475
+    footprint: {x: 3.2, y: 2.2}
+    region: greenmarch
+    walkable: 1
+  - kindId: fountain
+    position: {x: -400, y: 10.170299, z: -106.75}
+    yaw: 0.000002504478
+    footprint: {x: 4.6, y: 4.6}
+    region: greenmarch
+    walkable: 0
+  - kindId: bench
+    position: {x: -404.90906, y: 10.170299, z: -94.3298}
+    yaw: 139.11511
+    footprint: {x: 1.7, y: 0.6}
+    region: greenmarch
+    walkable: 1
+  - kindId: bench
+    position: {x: -407.3873, y: 10.170299, z: -101.295296}
+    yaw: 80.05482
+    footprint: {x: 1.7, y: 0.6}
+    region: greenmarch
+    walkable: 1
+  - kindId: bench
+    position: {x: -396.78122, y: 10.174359, z: -106.77417}
+    yaw: -25.415026
+    footprint: {x: 1.7, y: 0.6}
+    region: greenmarch
+    walkable: 1
+  - kindId: bench
+    position: {x: -393.9683, y: 10.248073, z: -104.45743}
+    yaw: -53.5356
+    footprint: {x: 1.7, y: 0.6}
+    region: greenmarch
+    walkable: 1
+  - kindId: sign
+    position: {x: -416.24768, y: 10.170299, z: -90.24946}
+    yaw: 133.4648
+    footprint: {x: 1, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -419.21426, y: 10.170299, z: -89.09109}
+    yaw: 133.4648
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: sign
+    position: {x: -387.79526, y: 10.170299, z: -112.80835}
+    yaw: -52.068375
+    footprint: {x: 1, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -386.48218, y: 10.170299, z: -115.35312}
+    yaw: -52.068375
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: crate
+    position: {x: -380.39056, y: 10.170299, z: -110.46515}
+    yaw: -51.068375
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: crate
+    position: {x: -384.94412, y: 10.170299, z: -116.55182}
+    yaw: -37.068375
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -388.331, y: 10.170299, z: -118.76237}
+    yaw: -18.000008
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: crate
+    position: {x: -387.628, y: 10.170299, z: -120.926025}
+    yaw: -18.000008
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -436.1977, y: 10.170299, z: -114.0473}
+    yaw: 74.99997
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -425.7174, y: 10.170299, z: -111.23911}
+    yaw: -105.00003
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: cart
+    position: {x: -421.68863, y: 10.170299, z: -124.34289}
+    yaw: -15.0000305
+    footprint: {x: 1.8, y: 2.8}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -442.05023, y: 10.1683, z: -94.909966}
+    yaw: 74.99997
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: crate
+    position: {x: -441.36615, y: 10.167788, z: -106.73588}
+    yaw: 85.99997
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: crate
+    position: {x: -444.56165, y: 10.167892, z: -95.5829}
+    yaw: 79.99997
+    footprint: {x: 0.9, y: 0.9}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -364.65802, y: 10.655354, z: -84.11144}
+    yaw: -104.99998
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: washing-line
+    position: {x: -364.13254, y: 10.170144, z: -116.7889}
+    yaw: -104.99997
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -419.75922, y: 10.168828, z: -135.21396}
+    yaw: -15.000074
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -421.64862, y: 10.170299, z: -128.1627}
+    yaw: 165
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -433.19183, y: 10.170299, z: -86.53177}
+    yaw: -15.000053
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -431.685, y: 10.169184, z: -78.05286}
+    yaw: 164.99994
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -435.21063, y: 10.168708, z: -78.99755}
+    yaw: 164.99994
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: washing-line
+    position: {x: -351.73965, y: 10.168371, z: -110.880035}
+    yaw: -104.99998
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -447.45163, y: 10.168435, z: -86.7292}
+    yaw: 74.99994
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -446.10574, y: 10.167968, z: -91.752014}
+    yaw: 74.99994
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -379.5935, y: 10.170299, z: -127.22847}
+    yaw: -41.79529
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -378.45834, y: 10.170299, z: -117.49507}
+    yaw: -131.79536
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -384.792, y: 10.170299, z: -121.41333}
+    yaw: 138.20471
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -383.2862, y: 10.170299, z: -125.29839}
+    yaw: 48.204647
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -424.1053, y: 10.16843, z: -66.52072}
+    yaw: 140.16853
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -428.61047, y: 10.168538, z: -70.27852}
+    yaw: 140.16853
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -422.97382, y: 10.170299, z: -77.036316}
+    yaw: -39.831467
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -418.46863, y: 10.170299, z: -73.27852}
+    yaw: -39.831467
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -420.16064, y: 10.170299, z: -68.960175}
+    yaw: -129.83138
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -390.27972, y: 10.1677065, z: -61.347176}
+    yaw: -171.71634
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -398.29523, y: 10.168992, z: -60.180176}
+    yaw: -171.71634
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -400.19302, y: 10.170299, z: -63.844986}
+    yaw: 98.28367
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -399.419, y: 10.170299, z: -67.8988}
+    yaw: 8.283668
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -391.4035, y: 10.170299, z: -69.065796}
+    yaw: 8.283668
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -420.324, y: 10.167506, z: -62.568756}
+    yaw: 156.95566
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -409.8171, y: 10.170299, z: -66.57565}
+    yaw: -23.044348
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -410.10147, y: 10.167975, z: -62.458412}
+    yaw: -113.0445
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -383.4959, y: 10.166636, z: -142.22014}
+    yaw: -26.476572
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -378.6623, y: 10.167241, z: -139.81265}
+    yaw: -26.476572
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -375.61667, y: 10.166985, z: -136.84338}
+    yaw: -116.47653
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -377.93497, y: 10.166951, z: -132.18878}
+    yaw: -116.47653
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -386.9734, y: 10.170299, z: -135.23824}
+    yaw: 153.52344
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -386.44305, y: 10.16767, z: -139.33105}
+    yaw: 63.52347
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -369.52032, y: 10.166636, z: -129.22963}
+    yaw: -42.669388
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -375.53656, y: 10.166919, z: -132.29324}
+    yaw: 47.330498
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -403.035, y: 10.167049, z: -52.10634}
+    yaw: 172.86966
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -408.8563, y: 10.169077, z: -52.83455}
+    yaw: 172.86966
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -409.76547, y: 10.166636, z: -57.382572}
+    yaw: 82.869865
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -407.764, y: 10.1699705, z: -61.56649}
+    yaw: -7.1303396
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -401.94272, y: 10.17009, z: -60.83828}
+    yaw: -7.1303396
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -401.03354, y: 10.166636, z: -56.290257}
+    yaw: -97.13014
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: washing-line
+    position: {x: -393.4818, y: 10.168459, z: -52.646507}
+    yaw: -172.16252
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -369.16867, y: 10.167791, z: -140.3888}
+    yaw: -41.928486
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -365.15118, y: 10.170279, z: -136.7805}
+    yaw: -41.928486
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -363.0067, y: 10.167708, z: -133.1071}
+    yaw: -131.92847
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -432.67914, y: 10.1675415, z: -58.93372}
+    yaw: 138.28448
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -437.05835, y: 10.167484, z: -62.837597}
+    yaw: 138.28448
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -435.22525, y: 10.167611, z: -67.09798}
+    yaw: 48.284286
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -431.2025, y: 10.167854, z: -69.40642}
+    yaw: -41.715508
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -426.8233, y: 10.167845, z: -65.50253}
+    yaw: -41.715508
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -428.6564, y: 10.166836, z: -61.242157}
+    yaw: -131.71571
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: washing-line
+    position: {x: -425.72787, y: 10.166636, z: -144.81497}
+    yaw: 29.859753
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -326.46408, y: 10.177562, z: -105.72367}
+    yaw: -87.82852
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -326.2418, y: 10.17613, z: -99.86121}
+    yaw: -87.82852
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -330.0834, y: 10.168849, z: -98.24783}
+    yaw: -177.82861
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -334.03616, y: 10.166792, z: -99.56568}
+    yaw: 92.17148
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -334.25845, y: 10.167548, z: -105.42814}
+    yaw: 92.17148
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -330.41684, y: 10.167432, z: -107.04152}
+    yaw: 2.1713924
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -457.43756, y: 10.132332, z: -53.726654}
+    yaw: 126.57666
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -460.93347, y: 10.131024, z: -58.437935}
+    yaw: 126.57666
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -458.67554, y: 10.1676445, z: -61.93976}
+    yaw: 36.576748
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -454.66962, y: 10.166636, z: -63.085945}
+    yaw: -53.423325
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -451.1737, y: 10.168357, z: -58.374664}
+    yaw: -53.423325
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -453.43164, y: 10.1669655, z: -54.872837}
+    yaw: -143.42323
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: barrel
+    position: {x: -344.5308, y: 10.167456, z: -56.568203}
+    yaw: -123.74608
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: cart
+    position: {x: -337.44922, y: 10.168464, z: -65.90798}
+    yaw: -33.74608
+    footprint: {x: 1.8, y: 2.8}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -333.68173, y: 10.163744, z: -61.376556}
+    yaw: -123.74601
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -335.43158, y: 10.157338, z: -58.757305}
+    yaw: -123.74601
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -337.18146, y: 10.150303, z: -56.138058}
+    yaw: -123.74601
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -338.9313, y: 10.144044, z: -53.518806}
+    yaw: -123.74601
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -343.11148, y: 10.165637, z: -54.41735}
+    yaw: 146.25388
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -347.51846, y: 10.166636, z: -57.36157}
+    yaw: 146.25388
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -342.4957, y: 10.166762, z: -67.265}
+    yaw: 56.25399
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: washing-line
+    position: {x: -467.61182, y: 10.137882, z: -129.07922}
+    yaw: 66.727905
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: washing-line
+    position: {x: -331.9408, y: 10.18538, z: -128.01616}
+    yaw: -67.625786
+    footprint: {x: 3, y: 0.4}
+    region: greenmarch
+    walkable: 1
+  - kindId: barrel
+    position: {x: -354.37552, y: 10.167066, z: -46.31981}
+    yaw: -135.32327
+    footprint: {x: 0.85, y: 0.85}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -342.7822, y: 10.140299, z: -48.853058}
+    yaw: -135.32321
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -345.0221, y: 10.140388, z: -46.63827}
+    yaw: -135.32321
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -347.26202, y: 10.13747, z: -44.42349}
+    yaw: -135.32321
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -349.50192, y: 10.136927, z: -42.208702}
+    yaw: -135.32321
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -353.41675, y: 10.165547, z: -43.927876}
+    yaw: 134.67679
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -357.14322, y: 10.168419, z: -47.69663}
+    yaw: 134.67679
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -350.23514, y: 10.166636, z: -56.390564}
+    yaw: 44.676792
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -344.4571, y: 10.16517, z: -52.787014}
+    yaw: -45.32321
+    footprint: {x: 3, y: 1.5}
+    region: greenmarch
+    walkable: 0
   startingRegions:
   - greenmarch
   entranceRadius: 3

@@ -44,7 +44,7 @@ namespace HunterSystem.Tests
         private static IEnumerable<TownPlanner.Placement> Blockers(CastleWalls.Result walls) => walls.Pieces.Where(p => Blocks(p.Role)).Select(p => p.Placement);
 
         /// <summary>Whether a walker starting outside the wall can reach the keep's spot, over a metre grid, with the wall (and the extra blocks) in the way.</summary>
-        private static bool CanGetIn(TownPlanner.Site site, IEnumerable<TownPlanner.Placement> blockers)
+        internal static bool CanGetIn(TownPlanner.Site site, IEnumerable<TownPlanner.Placement> blockers)
         {
             var blocks = blockers.ToList();
             const float cell = 1f;
@@ -78,7 +78,7 @@ namespace HunterSystem.Tests
         private static IEnumerable<TownPlanner.Placement> ShutGates(CastleWalls.Result walls) =>
             walls.Gates.Select(g =>
             {
-                var out2 = (g.At - Vector2.zero).normalized;
+                var out2 = (g.At - Vector2.zero).normalized; // (g.At is on the wall itself)
                 return new TownPlanner.Placement("gate-shut", g.At, Mathf.Atan2(out2.x, out2.y) * Mathf.Rad2Deg, new Vector2(g.HalfGap * 2f + 2f, 3.5f));
             });
 
@@ -122,14 +122,13 @@ namespace HunterSystem.Tests
                 if (site.DistanceToRoad(p.x, p.y) > 0f) continue;
                 crossings++;
                 Assert.That(blockers.Any(b => TownPlanner.Contains(b.Centre, b.Yaw, b.Footprint, p.x, p.y)), Is.False, $"the road at {p} runs through a wall");
-                Assert.That(walls.Gates.Any(g => (g.At - p).magnitude <= g.HalfGap + 1.5f), Is.True, $"the road at {p} has no gate");
+                Assert.That(walls.Gates.Any(g => Vector2.Angle(p - site.Centre, g.At - site.Centre) * Mathf.Deg2Rad * walls.Radius <= g.HalfGap + 1.5f), Is.True, $"the road at {p} has no gate");
             }
             Assert.That(crossings, Is.GreaterThan(10));
             foreach (var street in town.Streets.Where(s => s.Main))
             {
                 var dir = (street.To - street.From).normalized;
-                var at = site.Centre + dir * walls.Radius;
-                Assert.That(walls.Gates.Any(g => (g.At - at).magnitude <= g.HalfGap + 4f), Is.True, "every main street meets the wall at a gate");
+                Assert.That(walls.Gates.Any(g => Vector2.Angle(dir, g.At - site.Centre) * Mathf.Deg2Rad * walls.Radius <= g.HalfGap + 4f), Is.True, "every main street meets the wall at a gate");
             }
             foreach (var b in blockers)
                 foreach (var corner in TownPlanner.Corners(b, 0f).Append(b.Centre))

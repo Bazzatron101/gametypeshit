@@ -32,9 +32,9 @@ MonoBehaviour:
       kind: 4
       points:
       - {x: -4152.64, y: 765.78754}
-      radius: 45
+      radius: 72
       height: 0
-      blend: 25
+      blend: 30
     - label: 'Square: North-west castle (the best guild''s seat)'
       kind: 4
       points:

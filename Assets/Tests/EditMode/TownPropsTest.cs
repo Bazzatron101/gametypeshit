@@ -172,7 +172,7 @@ namespace HunterSystem.Tests
                 var kind = environment.buildings.FirstOrDefault(b => b != null && b.role == role);
                 Assert.That(kind, Is.Not.Null, $"a '{role}' prop");
                 Assert.That(kind.instanced, Is.True, $"{kind.id} is drawn instanced");
-                Assert.That(kind.walkable, Is.EqualTo(role != TownProps.Fence), $"{kind.id}: only fences block");
+                Assert.That(kind.walkable, Is.EqualTo(role != TownProps.Fence && role != TownProps.Fountain), $"{kind.id}: only fences and the fountain block");
                 Assert.That(kind.materials.All(m => m != null && m.enableInstancing), Is.True, $"{kind.id}'s materials allow instancing");
                 Assert.That(AssetDatabase.GetLabels(kind.mesh), Has.Member(EnvironmentArtSetup.AiLabel), $"{kind.id}'s mesh is labelled AI");
             }

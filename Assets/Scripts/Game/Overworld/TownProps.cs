@@ -14,9 +14,9 @@ namespace HunterSystem.Game
     public static class TownProps
     {
         public const string Lamp = "lamp", Stall = "stall", Cart = "cart", Crate = "crate", Barrel = "barrel", Sign = "sign",
-            Bench = "bench", WashingLine = "washing-line", Fence = "fence";
+            Bench = "bench", WashingLine = "washing-line", Fence = "fence", Fountain = "fountain";
 
-        public static readonly string[] Roles = { Lamp, Stall, Cart, Crate, Barrel, Sign, Bench, WashingLine, Fence };
+        public static readonly string[] Roles = { Lamp, Stall, Cart, Crate, Barrel, Sign, Bench, WashingLine, Fence, Fountain };
 
         /// <summary>Whether a kind's role is one of these small props (drawn instanced, not laid out as a building).</summary>
         public static bool IsProp(string role)
@@ -111,15 +111,17 @@ namespace HunterSystem.Game
             var start = EnvironmentScatter.Unit(EnvironmentScatter.Hash(seed, 3, 0, 0)) * 2f * Mathf.PI;
             for (var i = 0; i < stalls; i++)
                 OnTheRing(site, start + i * 2f * Mathf.PI / stalls, site.SquareRadius * 0.82f, Stall, put);
+            // The guild town's fountain stands in the square opposite the board, off the middle where players arrive (ticket 89).
+            if (site.Style == TownStyle.GuildTown) OnTheRing(site, -Mathf.PI / 2f, site.SquareRadius * 0.45f, Fountain, put);
             for (var i = 0; i < benches; i++)
                 OnTheRing(site, start + Mathf.PI / stalls + i * 2f * Mathf.PI / benches, site.SquareRadius * 0.5f, Bench, put);
         }
 
         private static void OnTheRing(TownPlanner.Site site, float angle, float radius, string role, TryPut put)
         {
-            for (var step = 0; step < 6; step++) // a little round the ring if the first spot is taken
+            for (var step = 0; step < 24; step++) // round the ring from the first spot until one is free (a road may come across it)
             {
-                var a = angle + step * 0.18f;
+                var a = angle + (step % 2 == 0 ? 1f : -1f) * (step / 2) * 0.27f;
                 var at = site.Centre + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
                 var yaw = Mathf.Atan2(-Mathf.Cos(a), -Mathf.Sin(a)) * Mathf.Rad2Deg; // facing the middle
                 if (put(role, at, yaw)) return;

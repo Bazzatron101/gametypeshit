@@ -89,7 +89,7 @@ namespace HunterSystem.Editor
 
             var stamps = new List<HeightStamp>
             {
-                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 45f, 0f, 25f, W(ContinentLayout.GuildTown.Pixel)),
+                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 72f, 0f, 30f, W(ContinentLayout.GuildTown.Pixel)),
             };
             stamps.AddRange(ContinentLayout.Settlements.Select(p => Stamp("Square: " + p.Name, HeightStampKind.Flatten, p.Castle ? 45f : 35f, 0f, 20f, W(p.Pixel)) /* bigger places, ticket 84 */));
             source.heights.stamps = stamps;

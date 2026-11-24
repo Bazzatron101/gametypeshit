@@ -116,7 +116,7 @@ namespace HunterSystem.Game
         };
 
         /// <summary>Houses on top of the wanted buildings: a village comes to about 10 to 20 buildings, a town 30 to 60 (ticket 84).</summary>
-        public static int MaxHouses(TownStyle style) => style == TownStyle.GuildTown ? 34 : style == TownStyle.Castle ? 18 : 12;
+        public static int MaxHouses(TownStyle style) => style == TownStyle.GuildTown ? 44 : style == TownStyle.Castle ? 18 : 12; // the guild town: 40 to 60 buildings in all (ticket 89)
 
         /// <summary>Roles that face the square rather than a street.</summary>
         private static bool OnTheSquare(string role) => role == "hall" || role == "inn" || role == "shop" || role == "market" || role == "chapel";

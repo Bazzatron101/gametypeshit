@@ -77,6 +77,7 @@ namespace HunterSystem.Editor
             ["Fish"] = new Color(0.7f, 0.74f, 0.78f),
             ["Hull"] = new Color(0.45f, 0.3f, 0.18f),
             // Farmland (ticket 86).
+            ["Water"] = new Color(0.3f, 0.55f, 0.8f),
             ["Soil"] = new Color(0.4f, 0.28f, 0.17f),
             ["Wheat"] = new Color(0.87f, 0.73f, 0.28f),
             ["Crop"] = new Color(0.3f, 0.54f, 0.2f),
@@ -170,7 +171,8 @@ namespace HunterSystem.Editor
                 Field("pasture", FarmFields.Pasture, new Vector2(22f, 16f), Save("Pasture", PastureField()), M("Grass", "Whitewash")),
                 Building("farmhouse", FarmFields.Farmhouse, new Vector2(7f, 5.5f), Save("Farmhouse", House(7f, 5.5f, 3f, 2.4f)), M("Timber", "Thatch", "Door", "Plaster")),
                 Building("windmill", FarmFields.Windmill, new Vector2(5.5f, 5.5f), Save("Windmill", Windmill()), M("Plaster", "Thatch", "Timber")),
-                Small("fence", TownProps.Fence, new Vector2(3f, 1.2f), Save("Fence", Fence()), M("Timber"), walkable: false), // blocks, as a footprint does
+                Small("fountain", TownProps.Fountain, new Vector2(4.6f, 4.6f), Save("Fountain", FountainMesh()), M("Stone", "Water"), walkable: false), // the guild town's square (ticket 89)
+                Small("fence", TownProps.Fence, new Vector2(3f, 1.5f), Save("Fence", Fence()), M("Timber"), walkable: false), // blocks, as a footprint does
             };
 
             // A look per region (ticket 84): the same buildings in each region's own materials.
@@ -208,6 +210,7 @@ namespace HunterSystem.Editor
                     have.walkable |= made.walkable;
                     have.instanced |= made.instanced; // small props (ticket 87)
                     if (have.id == "keep" && have.footprint == new Vector2(11f, 11f)) have.footprint = made.footprint; // the bigger keep (ticket 88)
+                    if (have.id == "fence" && have.footprint.y < 1.5f) have.footprint = made.footprint; // thick enough to block the ground's cells (ticket 89)
                 });
                 environment.regionLooks = Merge(environment.regionLooks, looks, l => l.region, (have, made) => { if (have.swaps == null || have.swaps.Length == 0) have.swaps = made.swaps; });
                 EditorUtility.SetDirty(environment);
@@ -880,6 +883,18 @@ namespace HunterSystem.Editor
             foreach (var x in new[] { -1.4f, 1.4f }) kit.Box(0, new Vector3(x - 0.05f, 0f, -0.05f), new Vector3(x + 0.05f, 2f, 0.05f));
             kit.Box(1, new Vector3(-1.4f, 1.85f, -0.015f), new Vector3(1.4f, 1.88f, 0.015f));
             foreach (var x in new[] { -0.9f, -0.1f, 0.7f }) kit.Box(2, new Vector3(x - 0.3f, 1.15f, -0.02f), new Vector3(x + 0.3f, 1.85f, 0.02f));
+            return kit.Build();
+        }
+
+        /// <summary>A fountain: a round stone basin of water (submesh 1) with a pillar and a bowl in the middle.</summary>
+        private static Mesh FountainMesh()
+        {
+            var kit = new MeshKit(2);
+            kit.Prism(0, Vector3.zero, 2.3f, 2.3f, 0.7f, 10);
+            kit.Prism(1, new Vector3(0f, 0.7f, 0f), 2.0f, 2.0f, 0.04f, 10);
+            kit.Prism(0, new Vector3(0f, 0.7f, 0f), 0.35f, 0.25f, 1.6f, 8);
+            kit.Prism(0, new Vector3(0f, 2.2f, 0f), 1.0f, 0.8f, 0.25f, 8);
+            kit.Prism(1, new Vector3(0f, 2.45f, 0f), 0.85f, 0.85f, 0.03f, 8);
             return kit.Build();
         }
 

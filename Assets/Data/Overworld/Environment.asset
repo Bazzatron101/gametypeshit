@@ -717,7 +717,7 @@ MonoBehaviour:
     mesh: {fileID: 4300000, guid: 453151a6098f388439bff1373b778cf7, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
-    footprint: {x: 3, y: 1.2}
+    footprint: {x: 3, y: 1.5}
     role: fence
     walkable: 0
     instanced: 1
@@ -824,6 +824,16 @@ MonoBehaviour:
     footprint: {x: 7.2, y: 3}
     role: gate-arch
     walkable: 1
+    instanced: 1
+    drawDistance: 220
+  - id: fountain
+    mesh: {fileID: 4300000, guid: 0dfc29fc9e3497f479aff9ff5df7fa42, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: 9f1dc27afd8051e4db3842c2a5090d59, type: 2}
+    footprint: {x: 4.6, y: 4.6}
+    role: fountain
+    walkable: 0
     instanced: 1
     drawDistance: 220
   regionLooks:

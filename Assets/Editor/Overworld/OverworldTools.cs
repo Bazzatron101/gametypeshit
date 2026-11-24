@@ -544,13 +544,13 @@ namespace HunterSystem.Editor
                     Centre = centre,
                     Radius = marker.Radius,
                     Style = style,
-                    SquareRadius = isTown ? environment.squareRadius : marker.Castle ? Mathf.Max(environment.squareRadius * 0.6f, 12f) : environment.squareRadius * 0.6f, // a keep needs room
+                    SquareRadius = isTown ? environment.squareRadius * 1.25f : marker.Castle ? Mathf.Max(environment.squareRadius * 0.6f, 12f) : environment.squareRadius * 0.6f, // a keep needs room
                     RoadClearance = environment.roadClearance,
                     Gap = environment.buildingGap,
                     HeightAt = heightAt,
                     Buildable = buildable,
                     Trade = trade,
-                    WallRadius = style == TownStyle.Castle ? CastleWalls.RadiusFor(marker.Radius) : 0f, // a castle is walled (ticket 88)
+                    WallRadius = style == TownStyle.Castle || isTown ? CastleWalls.RadiusFor(marker.Radius) : 0f, // a castle is walled (ticket 88), and so is the guild town (ticket 89)
                 };
                 if (roads.Count > 0) site.DistanceToRoad = DistanceToRoad;
                 if (isTown) site.KeepClear.Add((centre + board, 4f));

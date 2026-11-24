@@ -93,7 +93,7 @@ namespace HunterSystem.Editor
                 return go.AddComponent<OverworldMarker>();
             }
 
-            Marker("Town: guild town", PatchTown).Set(OverworldMarkerKind.Town, markerRadius: 40f, markerLabel: "Guild town");
+            Marker("Town: guild town", PatchTown).Set(OverworldMarkerKind.Town, markerRadius: 80f, markerLabel: "Guild town"); // as big as the continent's, with a wall (ticket 89)
             Marker("Gate: Goblin Warren", new Vector3(-120f, 0f, -45f)).Set(OverworldMarkerKind.Gate, GetOrCreateGoblinWarren(DemoModifierData.Select(GetOrCreateModifier).ToArray()), "greenmarch", known: true);
             Marker("Gate: Thornwood Hollow", new Vector3(360f, 0f, 330f)).Set(OverworldMarkerKind.Gate, GetOrCreateThornwoodHollow(), "greenmarch", known: false);
             Marker("Landmark: Lookout Hill", new Vector3(-180f, 0f, 160f)).Set(OverworldMarkerKind.Landmark, markerLabel: "Lookout Hill");
@@ -119,7 +119,13 @@ namespace HunterSystem.Editor
         private static OverworldSourceAsset GetOrCreatePatchSource()
         {
             var source = AssetDatabase.LoadAssetAtPath<OverworldSourceAsset>(PatchSourcePath);
-            if (source != null) return source;
+            if (source != null)
+            {
+                // The town grew (ticket 89): its flattened square must reach the wall. A larger square set by hand is kept.
+                foreach (var stamp in source.heights.stamps)
+                    if (stamp.label == "Town square" && stamp.radius < 72f) { stamp.radius = 72f; EditorUtility.SetDirty(source); }
+                return source;
+            }
             EnsureFolder("Assets", "Data");
             EnsureFolder(DataFolder, "Overworld");
             source = ScriptableObject.CreateInstance<OverworldSourceAsset>();
@@ -140,7 +146,7 @@ namespace HunterSystem.Editor
                     Stamp("Spine pass", HeightStampKind.Pass, 30f, 10f, 60f, new Vector2(230f, 80f)),
                     Stamp("South sea", HeightStampKind.Sea, 60f, 12f, 0f, new Vector2(-500f, -330f), new Vector2(500f, -330f)),
                     Stamp("Climbable face", HeightStampKind.Climbable, 14f, 0f, 0f, new Vector2(203f, 300f), new Vector2(203f, 360f)),
-                    Stamp("Town square", HeightStampKind.Flatten, 40f, 0f, 20f, new Vector2(PatchTown.x, PatchTown.z)),
+                    Stamp("Town square", HeightStampKind.Flatten, 72f, 0f, 30f, new Vector2(PatchTown.x, PatchTown.z)),
                     Stamp("East road", HeightStampKind.Flatten, 4f, 0f, 6f, RoadPoints.Select(p => new Vector2(p.x, p.z)).ToArray()),
                 },
             };

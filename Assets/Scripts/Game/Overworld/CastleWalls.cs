@@ -75,6 +75,7 @@ namespace HunterSystem.Game
             }
 
             var towerHalf = tower.Value.Footprint.x / 2f;
+            var onTheWall = new Vector2?[result.Gates.Count]; // where each gate really stands: on a flat side, a little inside the circle
             for (var i = 0; i < corners.Length; i++)
             {
                 var from = corners[i];
@@ -88,10 +89,12 @@ namespace HunterSystem.Game
 
                 // The gates on this side, with the stretch each takes up, in metres along it.
                 var blocked = new List<(float from, float to)>();
-                foreach (var gate in result.Gates)
+                for (var g = 0; g < result.Gates.Count; g++)
                 {
+                    var gate = result.Gates[g];
                     if (!RayHitsSide(site.Centre, gate.At - site.Centre, from, d, length, out var s)) continue;
                     var at = from + d * s;
+                    onTheWall[g] = at;
                     var half = gate.HalfGap + gateTower.Value.Footprint.x;
                     blocked.Add((s - half, s + half));
                     var gateYaw = yaw;
@@ -111,6 +114,8 @@ namespace HunterSystem.Game
                 }
                 Run(result, segment.Value, tower.Value, from, d, start, length - towerHalf, yaw);
             }
+            for (var g = 0; g < onTheWall.Length; g++)
+                if (onTheWall[g].HasValue) result.Gates[g] = new Gate(onTheWall[g].Value, result.Gates[g].HalfGap);
             return result;
         }
 

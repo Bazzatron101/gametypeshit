@@ -95,7 +95,7 @@ namespace HunterSystem.Editor
             }
 
             Marker("Town: " + ContinentLayout.GuildTown.Name, at(ContinentLayout.GuildTown.Pixel))
-                .Set(OverworldMarkerKind.Town, markerRadius: 60f, markerLabel: ContinentLayout.GuildTown.Name);
+                .Set(OverworldMarkerKind.Town, markerRadius: 80f, markerLabel: ContinentLayout.GuildTown.Name); // a bigger town with a wall (ticket 89)
             // Villages and castle towns get buildings from the bake (ticket 49), inside their flattened squares.
             foreach (var place in ContinentLayout.Settlements)
                 Marker((place.Castle ? "Castle: " : "Village: ") + place.Name, at(place.Pixel))
