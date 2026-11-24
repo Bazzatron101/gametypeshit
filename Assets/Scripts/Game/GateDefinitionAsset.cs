@@ -106,6 +106,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("The clear reward: each player draws one they do not have yet")] private ModifierDefinitionAsset[] rewardPool = new ModifierDefinitionAsset[0];
         [SerializeField, Tooltip("Gear in the same reward pool (ticket 23). Each piece must also be in the game content's gear list.")] private GearDefinitionAsset[] gearPool = new GearDefinitionAsset[0];
         [SerializeField, Tooltip("Scrolls this gate can drop (ticket 114), a fixed list. Each must also be in the game content's scrolls")] private ScrollDefinitionAsset[] scrollPool = new ScrollDefinitionAsset[0];
+        [SerializeField, Tooltip("Quest reward (ticket 115): the scroll each class gets the first time a hunter clears this gate. A class with no scroll gets nothing. The developer picks these.")]
+        private ClassScroll[] classScrolls = new ClassScroll[0];
         [SerializeField, Tooltip("Leave off for a normal gate")] private RaidSettings raid;
 
         [Header("Rank-up quest (ticket 109)")]
@@ -124,6 +126,22 @@ namespace HunterSystem.Game
         public string Id => id;
         public string DisplayName => displayName;
         public string Rank => rank;
+        [System.Serializable]
+        public struct ClassScroll
+        {
+            public ClassDefinitionAsset characterClass;
+            public ScrollDefinitionAsset scroll;
+        }
+
+        /// <summary>The quest reward table, one entry per class (the scroll may be empty until the developer picks it).</summary>
+        public IReadOnlyList<ClassScroll> ClassScrolls => classScrolls;
+
+        /// <summary>For editor tooling (ticket 115): gives the gate a quest reward table with every class and no scrolls, if it has none.</summary>
+        public void SetEmptyQuestTable(IEnumerable<ClassDefinitionAsset> classes)
+        {
+            if (classScrolls != null && classScrolls.Length > 0) return;
+            classScrolls = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(classes, c => new ClassScroll { characterClass = c }));
+        }
         public IReadOnlyList<ScrollDefinitionAsset> ScrollPool => scrollPool;
 
         /// <summary>For editor tooling (ticket 114): sets the gate's scroll list.</summary>
@@ -204,6 +222,8 @@ namespace HunterSystem.Game
                 if (piece == null) { Debug.LogWarning($"{name}: an empty entry in the gear pool was skipped.", this); continue; }
                 gate.RewardPool.Add(piece.ToDefinition(gear));
             }
+            foreach (var entry in classScrolls ?? new ClassScroll[0])
+                if (entry.characterClass != null && entry.scroll != null) gate.ClassScrollIds[entry.characterClass.Id] = entry.scroll.Id;
             foreach (var scroll in scrollPool ?? new ScrollDefinitionAsset[0])
             {
                 if (scroll == null) { Debug.LogWarning($"{name}: an empty entry in the scroll pool was skipped.", this); continue; }

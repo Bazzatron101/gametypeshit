@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls; 109: Promotions come from quests
 
-**Status:** ready-for-agent (the mechanism). Each quest's scroll per class is the developer's to pick.
+**Status:** ready-for-human (the mechanism is built; open each rank-up quest and class trial gate asset, and pick a scroll for each class in its "Class Scrolls" list)
 
 ## Decided
 
@@ -19,12 +19,12 @@
 
 ## To build
 
-- [ ] `QuestRewardDefinition` (or a field on the quest/gate data): class id → scroll id, empty by default
-- [ ] On a quest clear, each player present without that quest's reward yet gets their class's scroll; the character records the quest id
-- [ ] `CharacterRecord` keeps the received quest-reward ids. Bump `Version`
-- [ ] Builder: every rank-up quest, special quest and trial has a table with all eight classes, entries left empty, and a comment "developer picks"
-- [ ] A content report (not a failing check) listing empty entries, so the developer can see what's left to pick
-- [ ] Tests (with a test table): two classes clearing the same quest get their own scrolls; a second clear gives none; a guest keeps theirs
+- [x] `QuestRewardDefinition` (or a field on the quest/gate data): class id → scroll id, empty by default
+- [x] On a quest clear, each player present without that quest's reward yet gets their class's scroll; the character records the quest id
+- [x] `CharacterRecord` keeps the received quest-reward ids. Bump `Version`
+- [x] Builder: every rank-up quest, special quest and trial has a table with all eight classes, entries left empty, and a comment "developer picks"
+- [x] A content report (not a failing check) listing empty entries, so the developer can see what's left to pick
+- [x] Tests (with a test table): two classes clearing the same quest get their own scrolls; a second clear gives none; a guest keeps theirs
 
 ## Where to work
 
@@ -35,3 +35,10 @@
 ## For the developer
 
 Fill each quest's table (one scroll per class) once scrolls exist; until then those quests give no scroll.
+
+## Comments
+
+**2026-11-24 (agent):** Built the mechanism, tables empty. `GateDefinition.ClassScrollIds` (class id to scroll id); on a clear, each hunter present whose class has a non-empty entry and who has not had this gate's reward gets that scroll (as a duplicate if they cannot read it), once per character. The character keeps the gate ids in `QuestRewards` (character save version 15, and snapshots). A gate asset has a `Class Scrolls` list (class, scroll); the builder gives every rank-up quest gate and every class trial gate a row per class with no scroll, once. `ContentValidationTest.ListTheQuestScrollsStillToPick` prints what is left to pick (it never fails on empty entries). The world refuses a table naming an unknown class or scroll.
+- Decided: any gate can have a table, not only quest gates. The "investigation gates' special quests" are not built yet (no such gate exists in the content), so they get a table when they do.
+- Tests: `QuestScrollTest` (two classes get their own scrolls, empty or missing entry gives nothing, a second clear gives none and the character remembers, a guest keeps theirs in their own save, a known skill is a duplicate, bad tables refused).
+- Both suites pass (EditMode 1134, PlayMode 52).

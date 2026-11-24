@@ -29,6 +29,7 @@ namespace HunterSystem.Simulation
             record.Modifiers.AddRange(player.Modifiers);
             record.Gold = player.Gold;
             record.Scrolls.AddRange(player.Scrolls.Select(s => s.Id));
+            record.QuestRewards.AddRange(player.QuestRewards);
             record.Duplicates.AddRange(player.Duplicates.Select(d => d.Id));
             foreach (var pair in player.Materials) record.Materials[pair.Key] = pair.Value;
             foreach (var pair in player.GatheredAt) record.GatheredAt[pair.Key] = pair.Value;
@@ -197,6 +198,9 @@ namespace HunterSystem.Simulation
                 if (skill != null && Array.IndexOf(player.SkillSlots, skill) < 0) player.SkillSlots[slot] = skill;
             }
             // A character keeps every skill it knows (ticket 113); new skills now come only from scrolls.
+            player.QuestRewards.Clear();
+            foreach (var gateId in character.QuestRewards ?? Enumerable.Empty<string>())
+                if (!player.QuestRewards.Contains(gateId)) player.QuestRewards.Add(gateId);
             player.Scrolls.Clear();
             foreach (var scrollId in character.Scrolls ?? Enumerable.Empty<string>())
                 if (ScrollById(scrollId) is { } held) player.Scrolls.Add(held);

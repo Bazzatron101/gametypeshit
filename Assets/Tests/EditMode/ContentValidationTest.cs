@@ -658,6 +658,19 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void ListTheQuestScrollsStillToPick()
+        {
+            // Not a failure (ticket 115): a list for the developer of every quest and class still without its scroll.
+            var content = Content();
+            var tables = content.Gates.Where(g => g != null && g.ClassScrolls.Count > 0).ToList();
+            var empty = tables.SelectMany(g => g.ClassScrolls.Where(e => e.scroll == null).Select(e => $"{g.DisplayName}: {(e.characterClass != null ? e.characterClass.DisplayName : "(no class)")}")).ToList();
+            TestContext.WriteLine($"{empty.Count} quest scrolls still to pick, across {tables.Count} quests:\n" + string.Join("\n", empty));
+            Assert.That(tables.Count, Is.GreaterThan(0), "the rank-up quests and trials have their tables");
+            foreach (var g in tables)
+                Assert.That(g.ClassScrolls.Select(e => e.characterClass).Distinct().Count(), Is.EqualTo(content.Classes.Count(c => c != null)), $"{g.DisplayName}: a row for every class");
+        }
+
+        [Test]
         public void EveryClassHasItsOwnKit()
         {
             var config = new SimulationConfig();

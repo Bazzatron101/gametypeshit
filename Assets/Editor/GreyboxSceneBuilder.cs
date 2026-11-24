@@ -754,6 +754,7 @@ namespace HunterSystem.Editor
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
             GiveGatesTheirScrolls(content);
+            GiveQuestsTheirRewardTables(content);
             EditorUtility.SetDirty(content);
             AssetDatabase.SaveAssets();
             // Saving re-imports the asset; hand back the reloaded object, or scene references to it come out empty.
@@ -790,6 +791,21 @@ namespace HunterSystem.Editor
                     EditorUtility.SetDirty(gate);
                     break;
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ticket 115: every rank-up quest gate and every class trial gets a quest reward table with all the classes and no scrolls, a
+        /// blank for the developer to fill ("developer picks"). Done once: a gate with a table keeps it.
+        /// </summary>
+        private static void GiveQuestsTheirRewardTables(GameContentAsset content)
+        {
+            var trialIds = new HashSet<string>(content.Classes.Where(c => c != null).SelectMany(c => c.TrialGates).Where(g => g != null).Select(g => g.Id));
+            foreach (var gate in content.Gates)
+            {
+                if (gate == null || !(gate.CarriesRankUpQuest || trialIds.Contains(gate.Id))) continue;
+                gate.SetEmptyQuestTable(content.Classes.Where(c => c != null));
+                EditorUtility.SetDirty(gate);
             }
         }
 

@@ -128,6 +128,12 @@ namespace HunterSystem.Simulation
         /// </summary>
         public RankUpQuestDefinition RankUpQuest { get; set; }
 
+        /// <summary>
+        /// The quest reward (ticket 115): class id to scroll id. Each hunter who clears the gate for the first time gets the scroll for their
+        /// class. A class with no entry, or an empty one, gets nothing; the developer picks each scroll.
+        /// </summary>
+        public Dictionary<string, string> ClassScrollIds { get; } = new Dictionary<string, string>();
+
         /// <summary>The level this gate is tuned to (ticket 116), inside its rank's band: its enemies' health and damage come from the per-level table. 0 means the first level of its rank.</summary>
         public int Level { get; set; }
 

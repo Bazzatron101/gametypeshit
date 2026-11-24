@@ -56,6 +56,9 @@ namespace HunterSystem.Simulation
         /// <summary>Duplicates to sell, by item id, one entry per copy.</summary>
         public List<string> Duplicates = new List<string>();
 
+        /// <summary>The ids of the quest gates whose class scroll the character has had (ticket 115).</summary>
+        public List<string> QuestRewards = new List<string>();
+
         /// <summary>Scrolls held, by id, one entry per scroll (ticket 113).</summary>
         public List<string> Scrolls = new List<string>();
 
@@ -116,8 +119,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls.</summary>
-        public const byte Version = 14;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had.</summary>
+        public const byte Version = 15;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -241,6 +244,11 @@ namespace HunterSystem.Simulation
                 w.Write(c.Scrolls.Count);
                 foreach (var id in c.Scrolls) w.Write(id ?? "");
             }
+            if (version >= 15)
+            {
+                w.Write(c.QuestRewards.Count);
+                foreach (var id in c.QuestRewards) w.Write(id ?? "");
+            }
             w.Flush();
             return stream.ToArray();
         }
@@ -316,6 +324,8 @@ namespace HunterSystem.Simulation
                 }
                 if (version >= 14)
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.Scrolls.Add(r.ReadString());
+                if (version >= 15)
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) c.QuestRewards.Add(r.ReadString());
                 return c;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

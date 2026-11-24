@@ -48,6 +48,13 @@ namespace HunterSystem.Simulation
                 _scrollById[scroll.Id] = scroll;
             }
             foreach (var gate in _config.Gates ?? Array.Empty<GateDefinition>())
+            foreach (var pair in gate.ClassScrollIds)
+            {
+                if (_config.ClassById(pair.Key) == null) throw new ArgumentException($"Gate '{gate.Id}': its quest reward names class '{pair.Key}', which is not one of the game's classes.", nameof(_config));
+                if (!string.IsNullOrEmpty(pair.Value) && !_scrollById.ContainsKey(pair.Value))
+                    throw new ArgumentException($"Gate '{gate.Id}': its quest reward for '{pair.Key}' names scroll '{pair.Value}', which is not in the game's scroll list.", nameof(_config));
+            }
+            foreach (var gate in _config.Gates ?? Array.Empty<GateDefinition>())
             foreach (var scroll in gate.RewardPool.OfType<ScrollDefinition>())
                 if (!_scrollById.TryGetValue(scroll.Id ?? "", out var known) || known != scroll)
                     throw new ArgumentException($"Gate '{gate.Id}' drops scroll '{scroll.Id}', which is not in the game's scroll list.", nameof(_config));

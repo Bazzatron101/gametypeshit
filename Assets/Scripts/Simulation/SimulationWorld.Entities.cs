@@ -63,6 +63,9 @@ namespace HunterSystem.Simulation
             /// <summary>Gold from selling duplicates.</summary>
             public int Gold;
 
+            /// <summary>The gates whose class scroll this hunter has had (ticket 115): a quest gives it once per character.</summary>
+            public readonly List<string> QuestRewards = new List<string>();
+
             /// <summary>Scrolls held, not yet read (ticket 113).</summary>
             public readonly List<ScrollDefinition> Scrolls = new List<ScrollDefinition>();
 

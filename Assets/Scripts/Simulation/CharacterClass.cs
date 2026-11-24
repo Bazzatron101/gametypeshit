@@ -109,6 +109,7 @@ namespace HunterSystem.Simulation
                 Gold = Gold,
                 Duplicates = new List<string>(Duplicates ?? new List<string>()),
                 Scrolls = new List<string>(Scrolls ?? new List<string>()),
+                QuestRewards = new List<string>(QuestRewards ?? new List<string>()),
                 Gear = new List<string>(Gear ?? new List<string>()),
                 Worn = (string[])(Worn ?? new string[GearDefinition.SlotCount]).Clone(),
             };

@@ -315,6 +315,8 @@ namespace HunterSystem.Simulation
             foreach (var s in p.Specialties) w.Write(s.Id);
             w.Write(p.PassedTrials.Count);
             foreach (var rank in p.PassedTrials) w.Write(rank);
+            w.Write(p.QuestRewards.Count);
+            foreach (var gateId in p.QuestRewards) w.Write(gateId);
         }
 
         private static void WriteEnemyDefinition(BinaryWriter w, EnemyDefinition d, List<EnemyDefinition> table)
@@ -769,6 +771,7 @@ namespace HunterSystem.Simulation
                 p.Specialties.Add(_config.SpecialtyById(specialtyId) ?? throw new FormatException($"The snapshot names specialty '{specialtyId}', which this game does not have."));
             }
             for (int i = 0, n = ReadCount(r); i < n; i++) p.PassedTrials.Add(r.ReadString());
+            for (int i = 0, n = ReadCount(r); i < n; i++) p.QuestRewards.Add(r.ReadString());
             return p;
         }
 
