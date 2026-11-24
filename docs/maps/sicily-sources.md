@@ -1,6 +1,6 @@
 # Sicily map sources
 
-Made by `scripts/make-sicily-maps.py` (ticket 122, ADR 0028) on 2026-11-24.
+Made by `scripts/make-sicily-maps.py` (ticket 122, ADR 0028) on 2026-11-25.
 
 ## Scale and box
 
@@ -26,6 +26,6 @@ Made by `scripts/make-sicily-maps.py` (ticket 122, ADR 0028) on 2026-11-24.
   - `Copernicus_DSM_COG_10_N38_00_E013_00_DEM.tif` (4258102 bytes, ETag "396c5d67e9b76e3a7f3f6b5b6babf555", last modified Mon, 09 May 2022 14:19:45 GMT, fetched 2026-11-24)
   - `Copernicus_DSM_COG_10_N38_00_E014_00_DEM.tif` (4262301 bytes, ETag "67d62b5a6ac811fa299f62312207b9a9", last modified Mon, 09 May 2022 14:19:45 GMT, fetched 2026-11-24)
   - `Copernicus_DSM_COG_10_N38_00_E015_00_DEM.tif` (12625449 bytes, ETag "e8bbeb3f125f60b182d9322b48561c78", last modified Mon, 09 May 2022 14:19:45 GMT, fetched 2026-11-24)
-- **OpenStreetMap**, through the Overpass API (`natural=coastline` ways, `waterway=river` ways, `natural=water` ways that are not rivers, canals, streams or ditches); database timestamp unknown. Multipolygon relations (a few large lakes) are not read.
+- **OpenStreetMap**, through the Overpass API (`natural=coastline` ways, `waterway=river` ways, `natural=water` ways that are not rivers, canals, streams or ditches); read from the Geofabrik extract `isole-latest.osm.pbf` (https://download.geofabrik.de/europe/italy/isole.html; Sicily and Sardinia, snapshot 2026-11-24T23:17:27Z, ~217 MB) because the public Overpass servers refused requests. Multipolygon relations (a few large lakes) are not read.
 
 Credits for both are in `docs/maps/CREDITS.md`.

@@ -160,6 +160,36 @@ def pieces(south, west, north, east, rows=3, cols=4):
     return out
 
 
+def extract_from_pbf(pbf, bbox):
+    """Reads coast, rivers and lakes out of a Geofabrik .osm.pbf (the Sicily and Sardinia extract) into Data/Source/osm/*.json, the shape Overpass gives."""
+    import osmium
+    south, west, north, east = [float(v) for v in bbox.split(",")]
+    out = {"coast": {}, "rivers": {}, "lakes": {}}
+    fp = osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.KeyFilter("natural", "waterway"))
+    for o in fp:
+        if not o.is_way():
+            continue
+        tags = o.tags
+        natural, waterway, water = tags.get("natural"), tags.get("waterway"), tags.get("water")
+        if natural == "coastline":
+            kind = "coast"
+        elif waterway == "river":
+            kind = "rivers"
+        elif natural == "water" and water not in ("river", "canal", "stream", "ditch"):
+            kind = "lakes"
+        else:
+            continue
+        pts = [{"lat": n.lat, "lon": n.lon} for n in o.nodes if n.location.valid()]
+        if len(pts) < 2 or not any(south <= p["lat"] <= north and west <= p["lon"] <= east for p in pts):
+            continue
+        out[kind][o.id] = {"type": "way", "id": o.id, "geometry": pts}
+    stamp = datetime.datetime.fromtimestamp(os.path.getmtime(pbf), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for kind, ways_ in out.items():
+        with open(os.path.join(SOURCE, "osm", kind + ".json"), "w", encoding="utf-8") as f:
+            json.dump({"osm3s": {"timestamp_osm_base": stamp, "source": os.path.basename(pbf)}, "elements": list(ways_.values())}, f)
+        print(f"  {kind}: {len(ways_)} ways")
+
+
 def get_sources(download, dem_only=False):
     west, south, east, north = box_degrees()
     bbox = f"{south:.4f},{west:.4f},{north:.4f},{east:.4f}"
@@ -179,6 +209,10 @@ def get_sources(download, dem_only=False):
                     open(path + ".open-sea", "w").write("no tile: open sea\n")
             else:
                 missing.append((path, url))
+    pbf = os.path.join(SOURCE, "osm", "isole-latest.osm.pbf")
+    if not dem_only and os.path.exists(pbf) and not all(os.path.exists(os.path.join(SOURCE, "osm", n + ".json")) for n in osm):
+        print("Reading the Geofabrik extract")
+        extract_from_pbf(pbf, bbox)
     for name, query in ([] if dem_only else osm.items()):
         path = os.path.join(SOURCE, "osm", name + ".json")
         if not os.path.exists(path):
@@ -253,10 +287,10 @@ def land_mask(dem):
     lab, n = ndi.label(~barrier)
     border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     land = barrier.copy()
-    peaks = ndi.maximum(dem, lab, index=np.arange(1, n + 1))
+    means = ndi.mean(dem, lab, index=np.arange(1, n + 1))
     for k in range(1, n + 1):
         if k in border:
-            if peaks[k - 1] > 8.0:      # the open land of the box's edge (the toe of Italy), clipped by the box
+            if means[k - 1] > 3.0:      # the open land of the box's edge (the toe of Italy), clipped by the box; the sea averages 0 whatever a breakwater adds
                 land |= lab == k
         else:
             land |= lab == k            # inside a ring of coast: an island or the main island
@@ -372,7 +406,7 @@ def write_sources(wanted, bbox, osm_stamp):
         else:
             lines.append(f"  - N{lat} E{lon}: no tile (open sea)")
     lines += ["- **OpenStreetMap**, through the Overpass API (`natural=coastline` ways, `waterway=river` ways, `natural=water` ways that are not rivers, canals, streams or ditches); "
-              f"database timestamp {osm_stamp or 'unknown'}. Multipolygon relations (a few large lakes) are not read.", "",
+              f"read from the Geofabrik extract `isole-latest.osm.pbf` (https://download.geofabrik.de/europe/italy/isole.html; Sicily and Sardinia, snapshot {osm_stamp or 'unknown'}, ~217 MB) because the public Overpass servers refused requests. Multipolygon relations (a few large lakes) are not read.", "",
               "Credits for both are in `docs/maps/CREDITS.md`.", ""]
     with open(os.path.join(OUT, "sicily-sources.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

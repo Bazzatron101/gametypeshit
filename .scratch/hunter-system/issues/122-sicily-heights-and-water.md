@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** needs-info (rivers and lakes: every public Overpass server refused or timed out; say whether to download the Geofabrik Sicily extract instead, or fetch the three JSON files by hand)
+**Status:** ready-for-human (open docs/maps/sicily-preview.png: land, rivers, lakes, a 1 km grid and the real town names)
 
 ## Decided
 
@@ -19,7 +19,7 @@
 
 ## To build
 
-- [x] (heights and coast only, see the comment) A script `scripts/make-sicily-maps.py` that downloads (or reads already-downloaded) source files, reprojects to a flat metre grid centred on the box, and writes the 16-bit heights PNG and the water PNG the pipeline reads today
+- [x] A script `scripts/make-sicily-maps.py` that downloads (or reads already-downloaded) source files, reprojects to a flat metre grid centred on the box, and writes the 16-bit heights PNG and the water PNG the pipeline reads today
 - [x] It records the source files, dates and versions in `docs/maps/sicily-sources.md`
 - [x] Outputs replace `overworld-heights-ai.png` and `overworld-water-ai.png` (labelled "AI" in Unity, per the art rule)
 - [x] `ContinentSetup.cs`: the new map size (about 21 × 16 km) and `HeightScale` for the ×4 stretch
@@ -27,7 +27,7 @@
 - [x] A low-detail preview `docs/maps/sicily-preview.png` (land, water, a 1 km grid, real place names for the 20 largest towns) for tickets 123 and 124
 - [x] `ContinentMapsTest` updated to the new size; a test that a few known points read as land or sea (Etna's summit high land, Palermo's harbour sea)
 
-- [ ] Rivers (`waterway=river`) and lakes (`natural=water`) from OpenStreetMap on the water map: not done, see the comment
+- [x] Rivers (`waterway=river`) and lakes (`natural=water`) from OpenStreetMap on the water map (from the Geofabrik extract, see the second comment)
 
 ## Where to work
 
@@ -56,3 +56,7 @@ Downloading needs network access. If the script can't download, have it print th
 *Not done: rivers and lakes.* The public Overpass servers (overpass-api.de, kumi, private.coffee, mail.ru, openstreetmap.fr) refused or timed out from here, so nothing was fetched from OpenStreetMap. The coast comes from the elevation model instead (land where the model is above the sea, specks under about a hectare dropped), and the water map is empty. The script still has the OpenStreetMap path (coast, rivers, lakes, fetched in 12 pieces), untried; run it with no `--dem-only` once `Data/Source/osm/{coast,rivers,lakes}.json` exist. Two ways to get them: fetch the three queries from the error text by hand at overpass-turbo.eu, or allow me to download the Geofabrik Sicily extract (roughly 100 MB, a different source from the one you approved) and read it with a PBF reader.
 
 *Left failing for 123, 124 and 126.* Sites in `ContinentLayout` still sit where the drawn map put them, so these existing tests fail on the new map: `ContinentCrossingTest` (towns and gate spots on land: 22 are in the sea; the crossing is now 100 minutes, not 40, as the new map is three times the land), `SettlementTradeTest` (two: Peninsula castle's forest share and Southport's mine) and `SpreadOutStressTest` (1.56 ms against 1 ms, the known speed flake, here on the bigger map). Ticket 126 moves the sites onto land and rebakes.
+
+**2026-11-25, later** (Claude): rivers and lakes done. With your OK I downloaded the Geofabrik extract `isole-latest.osm.pbf` (https://download.geofabrik.de/europe/italy/isole/, Sicily and Sardinia, 217 MB, snapshot of 23 November 2026, in `Data/Source/osm/`, git-ignored) and the script reads the coast (`natural=coastline`), rivers (`waterway=river`) and lakes (`natural=water` that are not rivers, canals, streams or ditches) out of it with `pyosmium` (`pip install osmium`). The maps are made again: the coast is now OpenStreetMap's (726 ways), 201 river ways are drawn one pixel (5 m) wide, 32 lakes of 0.3 km2 or more are filled, and the water map holds them (32,768 pixels). The script no longer needs Overpass; the `--dem-only` switch stays for a run without OpenStreetMap. `docs/maps/sicily-sources.md` records the extract. Not read: multipolygon relations (a few big lakes), and a thin strip of mainland Italy on the box's east edge is not drawn.
+
+The earlier comment's list of tests left failing is superseded by ticket 126's comment.
