@@ -37,6 +37,12 @@ namespace HunterSystem.Simulation
         /// <summary>Ore veins in this room (ticket 129), from the room's centre: press E to mine 2 to 4 ore of the gate's rank, once per game day per hunter.</summary>
         public List<Vec3> Veins { get; } = new List<Vec3>();
 
+        /// <summary>The shape of the floor inside the box (ticket 75): the whole box, a circle, or the union of <see cref="Parts"/>.</summary>
+        public RoomShape Shape { get; set; }
+
+        /// <summary>For <see cref="RoomShape.Parts"/>: the rectangles that make the floor (an L, alcoves, a T), from the centre.</summary>
+        public List<RoomPart> Parts { get; } = new List<RoomPart>();
+
         /// <summary>Cover, traps, chests, ledges and stairs in this room (ticket 76), each from the room's centre.</summary>
         public List<RoomFeature> Features { get; } = new List<RoomFeature>();
 

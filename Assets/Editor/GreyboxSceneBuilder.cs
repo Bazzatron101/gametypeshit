@@ -757,6 +757,7 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Scenes, scenes),
                 scaling,
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
+            MakeShapedRooms(); // ticket 75
             MakeCrafting(content, hub); // ticket 130
             MakeCooking(content, hub); // ticket 134
             StockTheMarket(content); // ticket 133: the materials are in the list by now

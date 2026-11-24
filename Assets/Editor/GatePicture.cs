@@ -29,6 +29,9 @@ namespace HunterSystem.Editor
             public bool Placed;
 
             public bool SideRoom;
+
+            /// <summary>The floor inside the box when it is not the whole box (ticket 75): the parts, or a circle. Null for a plain rectangle.</summary>
+            public RoomFloor Shaped;
             public bool Turned;
 
             /// <summary>Some content check problem is about this room.</summary>
@@ -117,6 +120,7 @@ namespace HunterSystem.Editor
                     Index = i, Name = definition.Rooms[i].Label, Rect = placed ?? default, Placed = placed.HasValue,
                     SideRoom = entries[i].sideRoom, Turned = entries[i].turned, HasProblem = troubled.Contains(i),
                     Piece = entries[i].room, Encounter = entries[i].encounter,
+                    Shaped = placed.HasValue && definition.Rooms[i].Shape != RoomShape.Rectangle ? GateLayout.FloorOf(definition.Rooms[i], placed.Value) : null,
                 });
             }
             picture.LineUpUnplaced(definition);

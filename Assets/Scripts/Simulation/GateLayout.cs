@@ -91,7 +91,7 @@ namespace HunterSystem.Simulation
     /// A doorway between two rooms already placed (a loop) must line up with them.</item>
     /// </list>
     /// </summary>
-    public sealed class GateLayout
+    public sealed partial class GateLayout
     {
         /// <summary>How far inside the first room the party appears.</summary>
         private const float EntranceInset = 2f;
@@ -164,7 +164,11 @@ namespace HunterSystem.Simulation
             }
             Checkpoints = checkpoints.OrderBy(c => Steps[c.Room]).ThenBy(c => c.Room).ToList(); // a stable order: the same everywhere
 
-            Ground = new FloorGround(Rooms.Concat(doorways.Where(d => d.Floor.MaxX - d.Floor.MinX > Tolerance && d.Floor.MaxZ - d.Floor.MinZ > Tolerance).Select(d => d.Floor)).ToList());
+            BuildFloors(definition, doorways);
+            var floorRects = Floors.Where(f => !f.IsRound).SelectMany(f => f.Rects)
+                .Concat(Aprons)
+                .Concat(doorways.Where(d => d.Floor.MaxX - d.Floor.MinX > Tolerance && d.Floor.MaxZ - d.Floor.MinZ > Tolerance).Select(d => d.Floor)).ToList();
+            Ground = new FloorGround(floorRects, Floors.Where(f => f.IsRound).Select(f => (f.Centre, f.Radius)).ToList());
             var features = new List<PlacedFeature>();
             for (var room = 0; room < definition.Rooms.Count; room++)
             {
@@ -344,6 +348,7 @@ namespace HunterSystem.Simulation
             if (definition.Doorways.Count == 0)
             {
                 PlaceInALine(rooms, placed, doorways);
+                AddShapeProblems(definition, placed, doorways, problems);
                 return placed;
             }
 
@@ -399,6 +404,7 @@ namespace HunterSystem.Simulation
                 if (Math.Max(apartX, apartZ) < WallThickness - Tolerance)
                     problems.Add(new GateProblem(apartX < 0f && apartZ < 0f ? $"{Name(i)} and {Name(j)} overlap" : $"{Name(i)} and {Name(j)} are too close: they need a {WallThickness} m wall between them", i, j));
             }
+            AddShapeProblems(definition, placed, doorways, problems);
             return placed;
         }
 

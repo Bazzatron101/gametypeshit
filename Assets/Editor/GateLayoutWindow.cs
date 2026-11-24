@@ -171,6 +171,16 @@ namespace HunterSystem.Editor
                 var fill = !room.Placed ? UnplacedFill : room.SideRoom ? SideRoomFill : RoomFill;
                 var edge = room.Index == _hovered ? HoverEdge : room.HasProblem ? ProblemEdge : RoomEdge;
                 Handles.DrawSolidRectangleWithOutline(r, fill, edge);
+                if (room.Shaped != null) // the floor inside the box (ticket 75), over a dimmed box
+                {
+                    EditorGUI.DrawRect(r, new Color(0f, 0f, 0f, 0.35f));
+                    if (room.Shaped.IsRound)
+                    {
+                        Handles.color = fill;
+                        Handles.DrawSolidDisc(Point(room.Shaped.Centre), Vector3.forward, room.Shaped.Radius * scale);
+                    }
+                    else foreach (var part in room.Shaped.Rects) Handles.DrawSolidRectangleWithOutline(Local(ScreenRect(part)), fill, edge);
+                }
                 if (room.HasProblem) Handles.DrawSolidRectangleWithOutline(new Rect(r.x + 1f, r.y + 1f, r.width - 2f, r.height - 2f), Color.clear, edge);
 
                 var text = room.Name;

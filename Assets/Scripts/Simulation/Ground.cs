@@ -166,13 +166,17 @@ namespace HunterSystem.Simulation
     {
         private const float StepLength = 0.1f;
 
-        public FloorGround(IReadOnlyList<RoomRect> rooms)
+        public FloorGround(IReadOnlyList<RoomRect> rooms, IReadOnlyList<(Vec3 centre, float radius)> circles = null)
         {
             Rooms = rooms ?? throw new ArgumentNullException(nameof(rooms));
-            if (rooms.Count == 0) throw new ArgumentException("Floor ground needs at least one room.", nameof(rooms));
+            Circles = circles ?? Array.Empty<(Vec3, float)>();
+            if (rooms.Count == 0 && Circles.Count == 0) throw new ArgumentException("Floor ground needs at least one room.", nameof(rooms));
         }
 
         public IReadOnlyList<RoomRect> Rooms { get; }
+
+        /// <summary>Round floors (ticket 75): a centre and a radius each.</summary>
+        public IReadOnlyList<(Vec3 centre, float radius)> Circles { get; }
 
         /// <summary>Pillars and low walls (ticket 76): nobody stands in them and shots stop at them.</summary>
         public List<(Vec3 centre, float radius)> Pillars { get; } = new List<(Vec3, float)>();
@@ -198,6 +202,8 @@ namespace HunterSystem.Simulation
                 if (Math.Abs(p.X - pillar.centre.X) < pillar.radius && Math.Abs(p.Z - pillar.centre.Z) < pillar.radius &&
                     (p.X - pillar.centre.X) * (p.X - pillar.centre.X) + (p.Z - pillar.centre.Z) * (p.Z - pillar.centre.Z) <= pillar.radius * pillar.radius) return GroundKind.Blocked;
             foreach (var room in Rooms) if (room.Contains(p)) return GroundKind.Walkable;
+            foreach (var circle in Circles)
+                if ((p.X - circle.centre.X) * (p.X - circle.centre.X) + (p.Z - circle.centre.Z) * (p.Z - circle.centre.Z) <= circle.radius * circle.radius) return GroundKind.Walkable;
             return GroundKind.Blocked;
         }
 
@@ -234,6 +240,18 @@ namespace HunterSystem.Simulation
             {
                 if (room.Contains(p)) return p;
                 var nearest = room.Nearest(p);
+                var distance = (nearest - p).Length;
+                if (distance >= bestDistance) continue;
+                best = nearest;
+                bestDistance = distance;
+            }
+            foreach (var circle in Circles)
+            {
+                var dx = p.X - circle.centre.X;
+                var dz = p.Z - circle.centre.Z;
+                var length = (float)Math.Sqrt(dx * dx + dz * dz);
+                if (length <= circle.radius) return p;
+                var nearest = new Vec3(circle.centre.X + dx / length * circle.radius, p.Y, circle.centre.Z + dz / length * circle.radius);
                 var distance = (nearest - p).Length;
                 if (distance >= bestDistance) continue;
                 best = nearest;

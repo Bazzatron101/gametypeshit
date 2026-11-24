@@ -92,6 +92,12 @@ namespace HunterSystem.Game
             {
                 var room = rooms[i];
                 var centre = room.Centre;
+                var floor = layout.Floors[i];
+                if (floor.IsRound || floor.Rects.Count > 1 || (floor.Rects.Count == 1 && !SameRect(floor.Rects[0], room))) // a shaped room (ticket 75)
+                {
+                    BuildShapedRoom(layout, i, floor);
+                    continue;
+                }
                 Box($"Room {i} floor", new Vector3(centre.X, FloorLift - 0.05f, centre.Z), new Vector3(room.MaxX - room.MinX, 0.1f, room.MaxZ - room.MinZ), floorMaterial);
 
                 // Each side is walled except where a doorway opens it (in a straight-line gate: where the next room's width overlaps).
@@ -153,6 +159,46 @@ namespace HunterSystem.Game
         /// One side of a room, from <paramref name="from"/> to <paramref name="to"/> along it, with a gap for each doorway in
         /// that side. <paramref name="at"/> turns a distance along the side into a point on the ground (X, Z).
         /// </summary>
+        private static bool SameRect(RoomRect a, RoomRect b) =>
+            Mathf.Abs(a.MinX - b.MinX) < 1e-3f && Mathf.Abs(a.MaxX - b.MaxX) < 1e-3f && Mathf.Abs(a.MinZ - b.MinZ) < 1e-3f && Mathf.Abs(a.MaxZ - b.MaxZ) < 1e-3f;
+
+        /// <summary>A room that is not its whole box (ticket 75): a floor for each part or a disc, and its outline as walls with the doorways left open.</summary>
+        private void BuildShapedRoom(GateLayout layout, int room, RoomFloor floor)
+        {
+            if (floor.IsRound)
+                Disc($"Room {room} floor", new Vector3(floor.Centre.X, FloorLift - 0.05f, floor.Centre.Z), floor.Radius, floorMaterial);
+            else
+                for (var p = 0; p < floor.Rects.Count; p++)
+                {
+                    var r = floor.Rects[p];
+                    Box($"Room {room} floor part {p}", new Vector3((r.MinX + r.MaxX) / 2f, FloorLift - 0.05f, (r.MinZ + r.MaxZ) / 2f), new Vector3(r.MaxX - r.MinX, 0.1f, r.MaxZ - r.MinZ), floorMaterial);
+                }
+            foreach (var apron in layout.Aprons)
+                Box($"Room {room} doorway apron", new Vector3((apron.MinX + apron.MaxX) / 2f, FloorLift - 0.05f, (apron.MinZ + apron.MaxZ) / 2f), new Vector3(apron.MaxX - apron.MinX, 0.1f, apron.MaxZ - apron.MinZ), floorMaterial);
+            var n = 0;
+            foreach (var wall in layout.WallPieces(room)) SlantWall($"Room {room} wall {n++}", wall.x1, wall.z1, wall.x2, wall.z2);
+        }
+
+        private void Disc(string discName, Vector3 position, float radius, Material material)
+        {
+            var disc = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            disc.name = discName;
+            Destroy(disc.GetComponent<Collider>());
+            disc.transform.SetParent(_root, worldPositionStays: false);
+            disc.transform.position = position;
+            disc.transform.localScale = new Vector3(radius * 2f, 0.05f, radius * 2f);
+            disc.GetComponent<Renderer>().sharedMaterial = material;
+        }
+
+        /// <summary>A wall piece at any angle: a box along it.</summary>
+        private void SlantWall(string wallName, float fromX, float fromZ, float toX, float toZ)
+        {
+            var length = Mathf.Sqrt((toX - fromX) * (toX - fromX) + (toZ - fromZ) * (toZ - fromZ));
+            if (length < 1e-3f) return;
+            Box(wallName, new Vector3((fromX + toX) / 2f, WallHeight / 2f, (fromZ + toZ) / 2f), new Vector3(length + WallThickness * 0.5f, WallHeight, WallThickness), wallMaterial);
+            _root.GetChild(_root.childCount - 1).rotation = Quaternion.Euler(0f, -Mathf.Atan2(toZ - fromZ, toX - fromX) * Mathf.Rad2Deg, 0f);
+        }
+
         private void SideWall(string wallName, GateLayout layout, int room, RoomSide side, float from, float to, System.Func<float, Vector2> at)
         {
             var openings = new List<(float from, float to)>();

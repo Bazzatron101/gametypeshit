@@ -14,6 +14,14 @@ namespace HunterSystem.Game
     {
         [SerializeField, Min(1f), Tooltip("Across the gate's direction of travel, in metres")] private float width = 10f;
         [SerializeField, Min(1f), Tooltip("Along the gate's direction of travel, in metres")] private float length = 10f;
+        [SerializeField, Tooltip("The floor inside the box (ticket 75): the whole box, a circle as wide as its shorter side, or the union of the parts below")] private RoomShape shape;
+        [System.Serializable]
+        public struct Part
+        {
+            [Tooltip("From the room's centre, in metres")] public Vector3 offset;
+            [Min(0.5f)] public float width, length;
+        }
+        [SerializeField, Tooltip("For a Parts room: the rectangles that make the floor (an L, alcoves, a T); width and length above are the box round them")] private Part[] parts = new Part[0];
         [SerializeField] private bool hasCheckpoint;
         [SerializeField, Tooltip("From the room's centre, in metres")] private Vector3 checkpointOffset;
         [SerializeField, Tooltip("Ore veins in this room (ticket 129), from the room's centre, in metres")] private Vector3[] veins = new Vector3[0];
@@ -50,6 +58,16 @@ namespace HunterSystem.Game
         [SerializeField, HideInInspector] private BossDefinitionAsset boss;
         [SerializeField, HideInInspector] private Vector3 bossOffset;
 
+        public RoomShape Shape => shape;
+        public System.Collections.Generic.IReadOnlyList<Part> Parts => parts ?? new Part[0];
+
+        /// <summary>For editor tooling (ticket 75).</summary>
+        public void SetShape(RoomShape value, Part[] floorParts = null)
+        {
+            shape = value;
+            parts = floorParts ?? new Part[0];
+        }
+
         public float Width => width;
         public float Length => length;
         public bool HasCheckpoint => hasCheckpoint;
@@ -70,7 +88,9 @@ namespace HunterSystem.Game
                 Length = length,
                 HasCheckpoint = hasCheckpoint,
                 CheckpointOffset = new Vec3(checkpointOffset.x, 0f, checkpointOffset.z),
+                Shape = shape,
             };
+            foreach (var part in parts ?? new Part[0]) room.Parts.Add(new RoomPart { Offset = new Vec3(part.offset.x, 0f, part.offset.z), Width = part.width, Length = part.length });
             foreach (var vein in veins ?? new Vector3[0]) room.Veins.Add(new Vec3(vein.x, 0f, vein.z));
             foreach (var f in features ?? new Feature[0])
                 room.Features.Add(new RoomFeature
