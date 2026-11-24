@@ -24,6 +24,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Potions (ticket 142)")] private PotionAsset[] potions = new PotionAsset[0];
         [SerializeField, Tooltip("Chests where a hunter keeps items (ticket 144)")] private StorageAsset[] storages = new StorageAsset[0];
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
+        [SerializeField, Tooltip("The forge minigame's numbers (ticket 146); empty uses the built-in first pass")] private ForgeTuningAsset forgeTuning;
         [SerializeField, Tooltip("Gear recipes (ticket 130)")] private GearRecipeAsset[] gearRecipes = new GearRecipeAsset[0];
         [SerializeField, Tooltip("Smiths who craft gear (ticket 130)")] private SmithAsset[] smiths = new SmithAsset[0];
         [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
@@ -126,6 +127,10 @@ namespace HunterSystem.Game
         public IReadOnlyList<FusionAsset> Fusions => fusions;
         public IReadOnlyList<MealRecipeAsset> MealRecipes => mealRecipes;
         public IReadOnlyList<GearRecipeAsset> GearRecipes => gearRecipes;
+        public ForgeTuningAsset ForgeTuning => forgeTuning;
+
+        /// <summary>For editor tooling (ticket 146).</summary>
+        public void SetForgeTuning(ForgeTuningAsset asset) => forgeTuning = asset;
         public IReadOnlyList<SmithAsset> Smiths => smiths;
 
         /// <summary>For editor tooling (ticket 130).</summary>

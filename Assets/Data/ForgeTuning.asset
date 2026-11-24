@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcb368495e89614da2507d2b0af3911, type: 3}
+  m_Name: ForgeTuning
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ForgeTuningAsset
+  lowRanks:
+    strikes: 4
+    secondHeat: 0
+    perfectMs: 60
+    goodMs: 140
+  midRanks:
+    strikes: 6
+    secondHeat: 0
+    perfectMs: 45
+    goodMs: 110
+  highRanks:
+    strikes: 8
+    secondHeat: 1
+    perfectMs: 35
+    goodMs: 90
+  heatFullMs: 2000
+  heatTargetPermille: 700
+  sweepMs: 1400
+  quenchMs: 3000
+  quenchTargetPermille: 750
+  popMs: 600

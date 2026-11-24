@@ -275,6 +275,7 @@ MonoBehaviour:
   storages:
   - {fileID: 11400000, guid: 1c5b0e8555d196c45a0ac4250b9fa84c, type: 2}
   scrollChancePercent: 33
+  forgeTuning: {fileID: 11400000, guid: 06cadd21c8eff4848b061e7b4efc8dcd, type: 2}
   gearRecipes:
   - {fileID: 11400000, guid: 2d18b98195ca1414eae757413d35d56a, type: 2}
   - {fileID: 11400000, guid: 9ffe8c42b41ca8442a1365859967b4fa, type: 2}
@@ -684,6 +685,9 @@ MonoBehaviour:
     craftedLegendary: 20
     craftsForFullExperience: 100
     ruinScoreBelow: 25
+    smithFeeMultiplier: 5
+    smithRareMultiplier: 5
+    smithEpicMultiplier: 25
   species:
   - id: kangaroo
     displayName: Kangaroo

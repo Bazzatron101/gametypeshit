@@ -6,7 +6,7 @@
 
 **Blocked by:** 130: Craft your own gear at the blacksmith (this ticket produces the score 130's craft command takes)
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (at the anvil block press Craft on a recipe and play the forge: hold Space or the left mouse button to heat, press on the strikes and the quench; say if it feels too easy or too hard)
 
 ## Decided
 
@@ -32,13 +32,13 @@
 
 ## To build
 
-- [ ] A pure scoring class with no Unity dependencies (for example `ForgeRun`): given the stage plan for a rank and a list of input times, it returns each moment's grade and the final score. All timing in milliseconds as whole numbers
-- [ ] `ForgeTuningAsset` holding the table above and the bar speeds
-- [ ] The forge screen (IMGUI, like the other panels): the glow bar, the sweeping strike bar, the quench bar; Perfect/Good/Miss pops after each moment; a running score; an end screen with the score and what it does to the odds (or "Ruined" under 25)
-- [ ] Clicking Craft on ticket 130's screen opens the forge; at the end it sends the craft command with the score; Cancel before the quench closes it with nothing spent
-- [ ] Simple placeholder visuals (an anvil, glowing bar, sparks on Perfect) labelled "AI"; a sound hook on each moment (silent for now)
-- [ ] EditMode tests for the scoring class: all hits at centre score 100; all misses 0; a Good at the window edge; the rank table gives 4, 6 and 8 strikes and the A–S second heat; averaging and rounding down
-- [ ] A PlayMode test: the forge opens from the crafting screen, a scripted run of inputs ends with the expected score in the craft command
+- [x] A pure scoring class with no Unity dependencies (for example `ForgeRun`): given the stage plan for a rank and a list of input times, it returns each moment's grade and the final score. All timing in milliseconds as whole numbers
+- [x] `ForgeTuningAsset` holding the table above and the bar speeds
+- [x] The forge screen (IMGUI, like the other panels): the glow bar, the sweeping strike bar, the quench bar; Perfect/Good/Miss pops after each moment; a running score; an end screen with the score and what it does to the odds (or "Ruined" under 25)
+- [x] Clicking Craft on ticket 130's screen opens the forge; at the end it sends the craft command with the score; Cancel before the quench closes it with nothing spent
+- [x] Simple placeholder visuals (an anvil, glowing bar, sparks on Perfect) labelled "AI"; a sound hook on each moment (silent for now)
+- [x] EditMode tests for the scoring class: all hits at centre score 100; all misses 0; a Good at the window edge; the rank table gives 4, 6 and 8 strikes and the A–S second heat; averaging and rounding down
+- [x] A PlayMode test: the forge opens from the crafting screen, a scripted run of inputs ends with the expected score in the craft command
 
 ## Where to work
 
@@ -50,3 +50,10 @@
 ## For the developer
 
 The windows and stage counts are a first pass. Play a few crafts at each rank and say if it feels too easy or too hard; they are all on `ForgeTuningAsset`.
+
+## Comments
+
+**2026-11-24 (agent):** Built. `Forge.cs` in `Game/` has the scoring with no Unity in it: `ForgePlan` (strikes, second heat, Perfect and Good windows, the bars' timings), `ForgeRun` (stages in order, grade from an error in milliseconds, 100/60/0 points, the score as the average rounded down) and `ForgeSession`, a whole-millisecond run fed time and whether the one key is held. Heat: hold to raise the glow, the moment is the release, graded by the glow's distance from the mark at the bar's speed. Strike: the marker crosses the bar in 1.4 s and the press is graded against the middle. Quench: the metal cools over 3 s and the press is graded against the mark. A moment never pressed is a Miss; a Perfect, Good or Miss pops for 0.6 s. `ForgeTuningAsset` (made by the builder, set on the content asset) holds the table: E to D 4 strikes, 60 and 140 ms; C to B 6 strikes, 45 and 110; A to S 8 strikes, a second heat before the quench, 35 and 90. The crafting screen's Craft now opens the forge; at the end it sends the craft command with the score (ticket 130 does the rest: odds, ruin under 25) and shows an end screen with the score, what it does to the odds, or "Ruined" plainly. Cancel (the button or Escape) works until the quench starts and spends nothing. The smith buttons skip it. `MomentGraded` is the silent sound hook. A Perfect flashes the screen gold; the bars are drawn with plain rectangles, so there is no art file to label.
+- Decided: "recipe rank" is read from the piece's rarity (Common and Rare are E to D, Epic C to B, Legendary A to S), as recipes carry no rank. The heat and quench windows are the same milliseconds as the strikes' (the bars' speeds turn distances into time), so Perfect and Good feel alike at each rank. Heat gives up after 6 s of not pressing.
+- Tests: `ForgeRunTest` (centre scores 100, misses 0, windows inclusive and a Good worth 60, average rounded down, the rank table gives 4, 6 and 8 strikes and the second heat at the top, a perfectly played run scores 100 at every rank, no input scores 0 in under 45 s, a late press, cancelling until the quench, the sound hook) and `ForgeSceneTest` (Craft opens the forge, a perfect scripted run puts 100 in the craft command and makes a piece, no input is a ruin that still counts and keeps the fee, cancelling spends nothing). EditMode 1207 and PlayMode 55 pass.
+- Not checked by hand: how it plays and looks, and the real mouse and key input (the tests drive the run with scripted time). The numbers are a first pass, all on `ForgeTuning.asset`.

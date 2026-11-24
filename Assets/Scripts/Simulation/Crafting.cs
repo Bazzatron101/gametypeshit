@@ -86,6 +86,9 @@ namespace HunterSystem.Simulation
             return GearRecipes.Where(r => r != null && (smith.RecipeIds.Contains(r.Id) || player.KnownGearRecipes.Contains(r.Id))).ToList();
         }
 
+        /// <summary>A forge score under this ruins the piece (ticket 130).</summary>
+        public int RuinScoreBelow => _config.RarityOdds.RuinScoreBelow;
+
         /// <summary>How many crafts this hunter has made (ruined ones too).</summary>
         public int CraftCount(PlayerId id) => FindPlayer(id).CraftCount;
 

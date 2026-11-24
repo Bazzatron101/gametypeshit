@@ -55,6 +55,7 @@ namespace HunterSystem.Editor
                 var centre = hub.ToDefinition().Centre;
                 a.Set("guild-smith", "Guild Smith", new Vector3(centre.X + 7f, 0f, centre.Z - 5f), 2.5f, taught);
             });
+            if (content.ForgeTuning == null) content.SetForgeTuning(GetOrCreateSingle<ForgeTuningAsset>(DataFolder + "/ForgeTuning.asset")); // ticket 146
             content.SetCrafting(WithEveryProjectAsset(content.GearRecipes, recipes), WithEveryProjectAsset(content.Smiths, new[] { smith }));
         }
     }
