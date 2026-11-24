@@ -475,7 +475,8 @@ namespace HunterSystem.Editor
                 EditorUtility.SetDirty(race);
             }
             var veinRooms = new Dictionary<string, Vector3> { ["EntranceHall"] = new Vector3(-3.5f, 0f, 3f), ["GoblinDen"] = new Vector3(5f, 0f, -6f),
-                ["GuardRoom"] = new Vector3(-6f, 0f, -7f), ["ProvingGround"] = new Vector3(-6f, 0f, -8f), ["RaidBarracks"] = new Vector3(-8f, 0f, -8f) };
+                ["GuardRoom"] = new Vector3(-6f, 0f, -7f), ["ProvingGround"] = new Vector3(-6f, 0f, -8f), ["RaidBarracks"] = new Vector3(-8f, 0f, -8f),
+                ["WarrenDen"] = new Vector3(5f, 0f, -6f), ["WarrenGuardRoom"] = new Vector3(-6f, 0f, -7f), ["HollowDen"] = new Vector3(5f, 0f, -6f) }; // ticket 79: the rebuilt rooms keep their veins
             foreach (var guid in AssetDatabase.FindAssets("t:RoomPieceAsset"))
             {
                 var piece = AssetDatabase.LoadAssetAtPath<RoomPieceAsset>(AssetDatabase.GUIDToAssetPath(guid));
@@ -693,6 +694,7 @@ namespace HunterSystem.Editor
             });
             var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers), GetOrCreateCellarWarren() }.Concat(trials.Values.SelectMany(t => t)).ToArray();
             ReworkTheRaidAsTheBattlefield(gates); // ticket 111
+            ReworkGatesWithTheNewPieces(gates); // ticket 79
             GiveWarriorItsSpecialties(classes.First(c => c.Id == "warrior"), trials["warrior"], passives);
             foreach (var c in classes)
                 if (trials.TryGetValue(c.Id, out var own)) FillSpecialtyTree(c, own, passives);

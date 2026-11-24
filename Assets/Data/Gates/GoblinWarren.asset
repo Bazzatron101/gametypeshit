@@ -20,58 +20,120 @@ MonoBehaviour:
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
+    label: entrance
+    doorways:
+    - side: 0
+      to: c1
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
+    label: c1
+    doorways:
+    - side: 0
+      to: den
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
-  - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
+  - room: {fileID: 11400000, guid: 069ae5a710374f545887aaef2d949c97, type: 2}
     encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
-    label: 
-    doorways: []
+    label: den
+    doorways:
+    - side: 1
+      to: c2
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
-    turned: 0
+    label: c2
+    doorways:
+    - side: 1
+      to: guard
+      shift: 0
+      width: 0
+    turned: 1
     sideRoom: 0
-  - room: {fileID: 11400000, guid: 62ca9fc920efb2a4bb78af1ee3480749, type: 2}
+  - room: {fileID: 11400000, guid: 69d7eb014bee4d543933536213c4a471, type: 2}
     encounter: {fileID: 11400000, guid: a42b9b0f7f8fd7a4c8fb4eda7bf969d1, type: 2}
-    label: 
-    doorways: []
+    label: guard
+    doorways:
+    - side: 0
+      to: c3
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
+    label: c3
+    doorways:
+    - side: 0
+      to: hall
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
-  - room: {fileID: 11400000, guid: ad749811c934d0041adbd71fee0a3526, type: 2}
+  - room: {fileID: 11400000, guid: a872be6f79ffe4c4eaa17c8681c2c25d, type: 2}
     encounter: {fileID: 11400000, guid: e465a82234ee8134596cf70b9a91d5cd, type: 2}
-    label: 
-    doorways: []
+    label: hall
+    doorways:
+    - side: 0
+      to: ante
+      shift: 0
+      width: 0
+    - side: 3
+      to: larder
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: b1896e5d7c6a7674da6b08604790d2a4, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
+    label: ante
+    doorways:
+    - side: 0
+      to: warlord
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: 0b9eaf047509f97418967a87809aff3d, type: 2}
     encounter: {fileID: 11400000, guid: 05e0f366676849f438fc9537f60d47a7, type: 2}
+    label: warlord
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 634229898daa6e84fb22d3a337baf085, type: 2}
+    encounter: {fileID: 0}
+    label: larder
+    doorways: []
+    turned: 0
+    sideRoom: 1
+  shuffled: 0
+  shuffleEntrance:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
     label: 
     doorways: []
     turned: 0
     sideRoom: 0
+  shuffleBoss:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shufflePool: []
+  shuffleMinRooms: 4
+  shuffleMaxRooms: 6
+  shuffleMaxBranches: 1
+  shuffleCheckpointEvery: 3
   stairsRoom: -1
   stairsOffset: {x: 0, y: 0, z: 0}
   lowerFloors: []

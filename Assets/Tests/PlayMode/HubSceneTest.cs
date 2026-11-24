@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using HunterSystem.Game;
 using HunterSystem.Netcode;
 using HunterSystem.Simulation;
@@ -63,7 +64,7 @@ namespace HunterSystem.Tests
             Assert.That(board.IsOpen, Is.False);
 
             foreach (var id in world.EnemyIds) world.DamageEnemy(id, me, 100000);
-            var chamber = world.Gate.Layout.Rooms[world.Gate.Layout.Rooms.Count - 1];
+            var chamber = world.Gate.Layout.Rooms[world.Gate.Definition.Rooms.FindIndex(r => r.Spawns.Any(s => s.Enemy.Boss != null))]; // the boss's room (a side room may come last, ticket 79)
             world.PlacePlayer(me, new Vec3(chamber.MinX + 1f, 0f, chamber.MinZ + 1f)); // the boss room, off the portal's spot
             yield return new WaitForSeconds(0.2f);
             foreach (var id in world.EnemyIds) world.DamageEnemy(id, me, 100000);

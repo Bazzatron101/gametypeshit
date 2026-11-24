@@ -20,22 +20,60 @@ MonoBehaviour:
   roomEntries:
   - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
     encounter: {fileID: 0}
-    label: 
-    doorways: []
+    label: entrance
+    doorways:
+    - side: 1
+      to: c1
+      shift: 0
+      width: 0
     turned: 0
     sideRoom: 0
   - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+    label: c1
+    doorways:
+    - side: 1
+      to: den
+      shift: 0
+      width: 0
+    turned: 1
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: a193310b0b5309249a8aea80b9e89e9b, type: 2}
+    encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
+    label: den
+    doorways:
+    - side: 0
+      to: cellar
+      shift: 0
+      width: 0
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 6b95174300190374ba989719f6fbd400, type: 2}
+    encounter: {fileID: 0}
+    label: cellar
+    doorways: []
+    turned: 0
+    sideRoom: 1
+  shuffled: 0
+  shuffleEntrance:
+    room: {fileID: 0}
     encounter: {fileID: 0}
     label: 
     doorways: []
     turned: 0
     sideRoom: 0
-  - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
-    encounter: {fileID: 11400000, guid: 9d8cbd81f88893b4f95e698583d13fac, type: 2}
+  shuffleBoss:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
     label: 
     doorways: []
     turned: 0
     sideRoom: 0
+  shufflePool: []
+  shuffleMinRooms: 4
+  shuffleMaxRooms: 6
+  shuffleMaxBranches: 1
+  shuffleCheckpointEvery: 3
   stairsRoom: -1
   stairsOffset: {x: 0, y: 0, z: 0}
   lowerFloors: []

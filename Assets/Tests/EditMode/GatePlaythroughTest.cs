@@ -97,8 +97,11 @@ namespace HunterSystem.Tests
 
             Assert.That(layout.Rooms.Count, Is.EqualTo(asset.Rooms.Count).And.GreaterThanOrEqualTo(4));
             Assert.That(asset.Rooms.Select(r => r.room).Distinct().Count(), Is.LessThan(asset.Rooms.Count), "at least one kit piece is used more than once");
-            for (var i = 1; i < layout.Rooms.Count; i++)
-                Assert.That(layout.Rooms[i].MinZ, Is.EqualTo(layout.Rooms[i - 1].MaxZ), $"room {i} starts where room {i - 1} ends");
+            if (world.Gate.Definition.Doorways.Count == 0) // a straight line: each room starts where the last ends
+                for (var i = 1; i < layout.Rooms.Count; i++)
+                    Assert.That(layout.Rooms[i].MinZ, Is.EqualTo(layout.Rooms[i - 1].MaxZ), $"room {i} starts where room {i - 1} ends");
+            else // ticket 79: joined by doorways, with turns and a side room; every room can be reached from the entrance
+                Assert.That(layout.Steps.All(s => s >= 0), Is.True, "every room can be reached");
             Assert.That(layout.Checkpoints.Count, Is.GreaterThanOrEqualTo(1));
         }
 

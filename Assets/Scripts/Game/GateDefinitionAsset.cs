@@ -420,6 +420,9 @@ namespace HunterSystem.Game
             lowerFloors = floors ?? new FloorEntry[0];
         }
 
+        /// <summary>For editor tooling (ticket 79): replaces the first floor's rooms, with their doorways.</summary>
+        public void SetRoomEntries(RoomEntry[] entries) => roomEntries = entries ?? new RoomEntry[0];
+
         public void Set(string gateId, string gateName, RoomEntry[] gateRooms, ModifierDefinitionAsset[] reward = null)
         {
             rewardPool = reward ?? new ModifierDefinitionAsset[0];

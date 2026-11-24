@@ -54,6 +54,26 @@ MonoBehaviour:
     doorways: []
     turned: 0
     sideRoom: 0
+  shuffled: 0
+  shuffleEntrance:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shuffleBoss:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shufflePool: []
+  shuffleMinRooms: 4
+  shuffleMaxRooms: 6
+  shuffleMaxBranches: 1
+  shuffleCheckpointEvery: 3
   stairsRoom: -1
   stairsOffset: {x: 0, y: 0, z: 0}
   lowerFloors: []
@@ -65,7 +85,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b50137990e8813f488c3942f6b2ac9f5, type: 2}
   gearPool:
   - {fileID: 11400000, guid: 92c31466772e48041a1de451548ce0bf, type: 2}
-  themeKit: {fileID: 0}
+  themeKit: {fileID: 11400000, guid: ccdd5eb7fcb5dc1439a3beb98a609037, type: 2}
   scrollPool:
   - {fileID: 11400000, guid: bc7af307eb7f5bb47a517f2dcb259b34, type: 2}
   - {fileID: 11400000, guid: 5dd025c483020fc45a961b217e3bdc3e, type: 2}

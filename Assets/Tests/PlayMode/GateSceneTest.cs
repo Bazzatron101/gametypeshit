@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using HunterSystem.Game;
 using HunterSystem.Netcode;
 using HunterSystem.Simulation;
@@ -90,8 +91,8 @@ namespace HunterSystem.Tests
             Assert.That(telegraphs, Is.Not.Null, "the co-op scene needs the boss telegraph view");
             var me = _runner.LocalPlayerId.Value;
             var gate = _runner.World.Gate;
-            var chamber = gate.Layout.Rooms[gate.Layout.Rooms.Count - 1];
-            _runner.World.PlacePlayer(me, new Vec3(0f, 0f, chamber.MinZ + 2f)); // into the boss chamber
+            var chamber = gate.Layout.Rooms[gate.Definition.Rooms.FindIndex(r => r.Spawns.Any(s => s.Enemy.Boss != null))]; // the boss's room (a side room may come last, ticket 79)
+            _runner.World.PlacePlayer(me, new Vec3(chamber.Centre.X, 0f, chamber.MinZ + 2f)); // into the boss chamber
 
             var sawTelegraph = false;
             var deadline = Time.time + 6f;

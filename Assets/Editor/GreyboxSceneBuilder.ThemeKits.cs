@@ -24,8 +24,7 @@ namespace HunterSystem.Editor
             foreach (var gate in content.Gates)
             {
                 if (gate == null || gate.ThemeKit != null) continue;
-                var kit = gate.Id == "thornwood-hollow" ? cave : gate.Id == "goblin-warren" || gate.Id == "cellar-warren" || gate.Id == "battlefield" ? warren : null;
-                if (kit == null) continue;
+                var kit = gate.Id == "thornwood-hollow" ? cave : warren; // ticket 79: every gate has a kit; the class trials face goblins, so the warren's
                 gate.SetThemeKit(kit);
                 EditorUtility.SetDirty(gate);
             }

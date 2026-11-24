@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd537a99fc6f6b24faf46704ece99d78, type: 3}
+  m_Name: RootCellar
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.RoomPieceAsset
+  width: 8
+  length: 8
+  shape: 0
+  parts: []
+  hasCheckpoint: 0
+  checkpointOffset: {x: 0, y: 0, z: 0}
+  veins: []
+  features:
+  - kind: 2
+    offset: {x: 0, y: 0, z: 0}
+    radius: 1
+    width: 0
+    depth: 0
+    height: 0
+    riseToward: 0
+    trap: 0
+    restSeconds: 0
+    warnSeconds: 0
+    armedSeconds: 0
+    damage: 0
+  spawns: []
+  boss: {fileID: 0}
+  bossOffset: {x: 0, y: 0, z: 0}
