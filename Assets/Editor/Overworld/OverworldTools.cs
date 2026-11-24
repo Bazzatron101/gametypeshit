@@ -569,6 +569,11 @@ namespace HunterSystem.Editor
 
                 // The small things that make it lived in (ticket 87): lamps, stalls, crates, signs, fences.
                 var round = grounds.Pieces.Select(p => p.Placement).ToList();
+
+                // Farmland round a village or castle (ticket 86): fields, farmhouses, barns, a mill, fenced pastures.
+                var farm = FarmFields.Plan(site, layout, kinds, trade, round);
+                foreach (var piece in farm) planned.Buildings.Add(Stand(piece.Placement, piece.Height, region));
+                round.AddRange(farm.Select(p => p.Placement));
                 foreach (var prop in TownProps.Plan(site, layout, kinds, round)) planned.Buildings.Add(Stand(prop, null, region));
                 for (var i = 0; i < grounds.Docks.Count; i++)
                     planned.Docks.Add(new OverworldAsset.BridgeData
@@ -582,7 +587,7 @@ namespace HunterSystem.Editor
                 });
                 if (!isTown)
                     Debug.Log($"Trade: {marker.Label} is {TradeChooser.Describe(trade, style)}" + (marker.Trade == SettlementTrade.Auto ? $" ({shares})" : " (set by hand)") +
-                              $"; {grounds.Pieces.Count} pieces round it, {grounds.Docks.Count} docks.");
+                              $"; {grounds.Pieces.Count} pieces round it, {grounds.Docks.Count} docks, {farm.Count(p => FarmFields.IsField(p.Role))} fields.");
             }
             return planned;
         }

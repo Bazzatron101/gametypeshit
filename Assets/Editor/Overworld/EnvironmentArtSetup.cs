@@ -76,6 +76,10 @@ namespace HunterSystem.Editor
             ["Net"] = new Color(0.78f, 0.74f, 0.62f),
             ["Fish"] = new Color(0.7f, 0.74f, 0.78f),
             ["Hull"] = new Color(0.45f, 0.3f, 0.18f),
+            // Farmland (ticket 86).
+            ["Soil"] = new Color(0.4f, 0.28f, 0.17f),
+            ["Wheat"] = new Color(0.87f, 0.73f, 0.28f),
+            ["Crop"] = new Color(0.3f, 0.54f, 0.2f),
         };
 
         public static EnvironmentAsset SetUp()
@@ -154,6 +158,13 @@ namespace HunterSystem.Editor
                 Small("sign", TownProps.Sign, new Vector2(1f, 0.4f), Save("Sign", Sign()), M("Timber", "Banner")),
                 Small("bench", TownProps.Bench, new Vector2(1.7f, 0.6f), Save("Bench", Bench()), M("Timber", "Stone")),
                 Small("washing-line", TownProps.WashingLine, new Vector2(3f, 0.4f), Save("WashingLine", WashingLine()), M("Timber", "Iron", "Whitewash")),
+                // Farmland round villages and castles (ticket 86): fields are walked through; the house, barn and mill block.
+                Field("wheat-field", FarmFields.Wheat, new Vector2(18f, 12f), Save("WheatField", FieldRows(18f, 12f, 0.7f, 1)), M("Soil", "Wheat")),
+                Field("vegetable-field", FarmFields.Vegetables, new Vector2(12f, 10f), Save("VegetableField", FieldRows(12f, 10f, 0.3f, 1)), M("Soil", "Crop")),
+                Field("orchard", FarmFields.Orchard, new Vector2(16f, 16f), Save("Orchard", OrchardField()), M("Grass", "Bark", "Leaves")),
+                Field("pasture", FarmFields.Pasture, new Vector2(22f, 16f), Save("Pasture", PastureField()), M("Grass", "Whitewash")),
+                Building("farmhouse", FarmFields.Farmhouse, new Vector2(7f, 5.5f), Save("Farmhouse", House(7f, 5.5f, 3f, 2.4f)), M("Timber", "Thatch", "Door", "Plaster")),
+                Building("windmill", FarmFields.Windmill, new Vector2(5.5f, 5.5f), Save("Windmill", Windmill()), M("Plaster", "Thatch", "Timber")),
                 Small("fence", TownProps.Fence, new Vector2(3f, 1.2f), Save("Fence", Fence()), M("Timber"), walkable: false), // blocks, as a footprint does
             };
 
@@ -233,6 +244,14 @@ namespace HunterSystem.Editor
         {
             var kind = Building(id, role, footprint, mesh, materials, walkable);
             kind.instanced = true;
+            return kind;
+        }
+
+        /// <summary>A field or pasture (ticket 86): flat, walked through and drawn instanced, far enough off to see farmland from a hill.</summary>
+        private static EnvironmentAsset.BuildingKind Field(string id, string role, Vector2 footprint, Mesh mesh, Material[] materials)
+        {
+            var kind = Small(id, role, footprint, mesh, materials);
+            kind.drawDistance = 420f;
             return kind;
         }
 
@@ -809,6 +828,57 @@ namespace HunterSystem.Editor
             var kit = new MeshKit(1);
             foreach (var x in new[] { -1.45f, -0.5f, 0.5f, 1.45f }) kit.Box(0, new Vector3(x - 0.06f, 0f, -0.06f), new Vector3(x + 0.06f, 1.1f, 0.06f));
             foreach (var y in new[] { 0.35f, 0.8f }) kit.Box(0, new Vector3(-1.5f, y, -0.03f), new Vector3(1.5f, y + 0.1f, 0.03f));
+            return kit.Build();
+        }
+
+        // --- Farmland (ticket 86) -------------------------------------------------------------------------------
+
+        /// <summary>Ploughed soil with rows of crop along X (submesh 1), on a skirt that reaches below the ground so a slope shows no gap.</summary>
+        private static Mesh FieldRows(float width, float depth, float height, int cropSub)
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-width / 2f, -0.8f, -depth / 2f), new Vector3(width / 2f, 0.12f, depth / 2f));
+            for (var z = -depth / 2f + 0.8f; z < depth / 2f - 0.5f; z += 1f)
+                kit.Box(cropSub, new Vector3(-width / 2f + 0.5f, 0.12f, z - 0.3f), new Vector3(width / 2f - 0.5f, 0.12f + height, z + 0.3f));
+            return kit.Build();
+        }
+
+        /// <summary>Grass with a grid of fruit trees: trunks (submesh 1) and round crowns (submesh 2).</summary>
+        private static Mesh OrchardField()
+        {
+            var kit = new MeshKit(3);
+            kit.Box(0, new Vector3(-8f, -0.8f, -8f), new Vector3(8f, 0.1f, 8f));
+            for (var x = -6f; x <= 6.1f; x += 4f)
+            for (var z = -6f; z <= 6.1f; z += 4f)
+            {
+                kit.Prism(1, new Vector3(x, 0.1f, z), 0.22f, 0.16f, 1.6f, 6);
+                kit.Blob(2, new Vector3(x, 2.5f, z), new Vector3(1.3f, 1.1f, 1.3f), 120 + (int)(x * 3f + z), 0.15f);
+            }
+            return kit.Build();
+        }
+
+        /// <summary>Grass with a few sheep (submesh 1).</summary>
+        private static Mesh PastureField()
+        {
+            var kit = new MeshKit(2);
+            kit.Box(0, new Vector3(-11f, -0.8f, -8f), new Vector3(11f, 0.1f, 8f));
+            var sheep = new[] { new Vector2(-6f, -2f), new Vector2(-2f, 3f), new Vector2(3f, -3f), new Vector2(6f, 2f), new Vector2(0f, -5.5f) };
+            for (var i = 0; i < sheep.Length; i++)
+                kit.Blob(1, new Vector3(sheep[i].x, 0.55f, sheep[i].y), new Vector3(0.6f, 0.4f, 0.4f), 140 + i, 0.15f);
+            return kit.Build();
+        }
+
+        /// <summary>A windmill: a tapering round tower, a thatched cap and four sails on its front, door to +Z.</summary>
+        private static Mesh Windmill()
+        {
+            var kit = new MeshKit(3);
+            kit.Prism(0, Vector3.zero, 2.6f, 1.6f, 6.5f, 8);
+            kit.Cone(1, new Vector3(0f, 6.5f, 0f), 2.1f, 2.2f, 8);
+            kit.Box(2, new Vector3(-0.12f, 2.7f, 1.55f), new Vector3(0.12f, 8.7f, 1.7f));
+            kit.Box(2, new Vector3(-3f, 5.6f, 1.55f), new Vector3(3f, 5.84f, 1.7f));
+            foreach (var (x, y) in new[] { (-2.9f, 6.0f), (2.1f, 5.1f) }) kit.Box(2, new Vector3(x, y - 0.1f, 1.7f), new Vector3(x + 0.8f, y + 0.7f, 1.75f));
+            foreach (var (x, y) in new[] { (-0.4f, 7.6f), (-0.4f, 3.0f) }) kit.Box(2, new Vector3(x, y, 1.7f), new Vector3(x + 0.8f, y + 0.9f, 1.75f));
+            kit.Box(2, new Vector3(-0.5f, 0f, 2.1f), new Vector3(0.5f, 1.9f, 2.4f)); // the door
             return kit.Build();
         }
 

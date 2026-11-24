@@ -722,6 +722,70 @@ MonoBehaviour:
     walkable: 0
     instanced: 1
     drawDistance: 220
+  - id: wheat-field
+    mesh: {fileID: 4300000, guid: 0cc74c40fe3c01044a15b597a3610d67, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 65cb58e2b33b8054db321a1f2da8f550, type: 2}
+    - {fileID: 2100000, guid: a204a2e5f382d3140822786a771b2ff3, type: 2}
+    footprint: {x: 18, y: 12}
+    role: field-wheat
+    walkable: 1
+    instanced: 1
+    drawDistance: 420
+  - id: vegetable-field
+    mesh: {fileID: 4300000, guid: 5b90337782c2b82469e7edcb48cfc31b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 65cb58e2b33b8054db321a1f2da8f550, type: 2}
+    - {fileID: 2100000, guid: f6581dd968f2bd24ab390493c18b0d40, type: 2}
+    footprint: {x: 12, y: 10}
+    role: field-vegetables
+    walkable: 1
+    instanced: 1
+    drawDistance: 420
+  - id: orchard
+    mesh: {fileID: 4300000, guid: 763244e94bcf7b34f974e5aa5a904e08, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d60fe23bae634834cbfd0f15b0f2f250, type: 2}
+    - {fileID: 2100000, guid: 08c9a0bc3b14a834ea70d4f3094b4244, type: 2}
+    - {fileID: 2100000, guid: 6b5b31deb104c604aab117c6ff2cb087, type: 2}
+    footprint: {x: 16, y: 16}
+    role: orchard
+    walkable: 1
+    instanced: 1
+    drawDistance: 420
+  - id: pasture
+    mesh: {fileID: 4300000, guid: 4edb2bbc713e2764b8c6616a6a996eae, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d60fe23bae634834cbfd0f15b0f2f250, type: 2}
+    - {fileID: 2100000, guid: a936947593042804c8e4cf93ada3846f, type: 2}
+    footprint: {x: 22, y: 16}
+    role: pasture
+    walkable: 1
+    instanced: 1
+    drawDistance: 420
+  - id: farmhouse
+    mesh: {fileID: 4300000, guid: e90696e8ffa862b4e888c02aa89b0c0b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
+    - {fileID: 2100000, guid: 315251477419dd143a2da2239fbeff7f, type: 2}
+    - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
+    footprint: {x: 7, y: 5.5}
+    role: farmhouse
+    walkable: 0
+    instanced: 0
+    drawDistance: 220
+  - id: windmill
+    mesh: {fileID: 4300000, guid: e613649a65527f64f8ca771bb29769a2, type: 2}
+    materials:
+    - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
+    - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    footprint: {x: 5.5, y: 5.5}
+    role: windmill
+    walkable: 0
+    instanced: 0
+    drawDistance: 220
   regionLooks:
   - region: greenmarch
     swaps: []

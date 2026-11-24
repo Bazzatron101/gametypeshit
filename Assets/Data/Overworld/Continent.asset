@@ -2049,6 +2049,114 @@ MonoBehaviour:
     footprint: {x: 0.9, y: 0.9}
     region: saltreach
     walkable: 1
+  - kindId: wheat-field
+    position: {x: -988.4271, y: 33.29755, z: -2504.596}
+    yaw: 134.60123
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -994.0972, y: 33.219135, z: -2491.7957}
+    yaw: 137.23698
+    footprint: {x: 7, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: pasture
+    position: {x: -869.22986, y: 34.10718, z: -2663.7253}
+    yaw: -28.611635
+    footprint: {x: 22, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: fence
+    position: {x: -874.1378, y: 34.039425, z: -2676.6543}
+    yaw: -28.611252
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -868.87054, y: 34.24299, z: -2673.781}
+    yaw: -28.611252
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -863.6032, y: 34.427837, z: -2670.908}
+    yaw: -28.611252
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -858.33594, y: 34.491684, z: -2668.0347}
+    yaw: -28.611252
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -855.10376, y: 34.471863, z: -2664.563}
+    yaw: -118.611824
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -857.9769, y: 34.68309, z: -2659.296}
+    yaw: -118.611824
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -860.85016, y: 34.827694, z: -2654.0286}
+    yaw: -118.611824
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -864.3219, y: 34.90561, z: -2650.7964}
+    yaw: 151.38875
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -869.5892, y: 34.822353, z: -2653.6697}
+    yaw: 151.38875
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -877.4902, y: 34.672703, z: -2657.9792}
+    yaw: 151.38875
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -882.75745, y: 34.6272, z: -2660.8525}
+    yaw: 151.38875
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -881.9194, y: 34.430016, z: -2665.5212}
+    yaw: 61.388176
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: -879.04614, y: 34.203903, z: -2670.7886}
+    yaw: 61.388176
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: barn
+    position: {x: -1002.65857, y: 33.117367, z: -2499.8562}
+    yaw: 131.2174
+    footprint: {x: 9, y: 7}
+    region: saltreach
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -895.9318, y: 37.617725, z: -2500.6648}
+    yaw: -162.96802
+    footprint: {x: 12, y: 10}
+    region: saltreach
+    walkable: 1
   - kindId: lamp-post
     position: {x: -943.40436, y: 35.900986, z: -2574.618}
     yaw: 76.49992
@@ -2607,6 +2715,114 @@ MonoBehaviour:
     footprint: {x: 1.4, y: 2}
     region: riftlands
     walkable: 0
+  - kindId: wheat-field
+    position: {x: -160.16203, y: 68.91619, z: -1676.3057}
+    yaw: 31.779232
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -159.81566, y: 69.85409, z: -1690.3014}
+    yaw: 27.699316
+    footprint: {x: 7, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: pasture
+    position: {x: -169.18802, y: 67.94473, z: -1643.5627}
+    yaw: 50.70522
+    footprint: {x: 22, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: fence
+    position: {x: -182.80287, y: 67.42833, z: -1641.1367}
+    yaw: 50.7051
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -179.003, y: 68.88547, z: -1645.78}
+    yaw: 50.7051
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -175.20314, y: 68.78627, z: -1650.4235}
+    yaw: 50.7051
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -171.40327, y: 68.75991, z: -1655.0668}
+    yaw: 50.7051
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -167.39253, y: 68.79888, z: -1657.5994}
+    yaw: -39.29493
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -162.74913, y: 68.74219, z: -1653.7994}
+    yaw: -39.29493
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -158.10574, y: 68.32353, z: -1649.9995}
+    yaw: -39.29493
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -155.57317, y: 67.9955, z: -1645.9888}
+    yaw: -129.29489
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -159.37303, y: 68.07211, z: -1641.3455}
+    yaw: -129.29489
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -165.07283, y: 68.0826, z: -1634.3804}
+    yaw: -129.29489
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -168.8727, y: 67.485855, z: -1629.737}
+    yaw: -129.29489
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -173.3052, y: 68.2535, z: -1631.426}
+    yaw: 140.70506
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: -177.9486, y: 68.15216, z: -1635.226}
+    yaw: 140.70506
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: barn
+    position: {x: -171.92537, y: 68.92745, z: -1685.6128}
+    yaw: 34.436325
+    footprint: {x: 9, y: 7}
+    region: riftlands
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -150.69968, y: 68.12933, z: -1662.2765}
+    yaw: 31.302948
+    footprint: {x: 12, y: 10}
+    region: riftlands
+    walkable: 1
   - kindId: lamp-post
     position: {x: -90.7855, y: 42.499474, z: -1583.0315}
     yaw: -134.99985
@@ -2997,6 +3213,246 @@ MonoBehaviour:
     footprint: {x: 6, y: 5}
     region: brokenstone
     walkable: 0
+  - kindId: windmill
+    position: {x: -271.36554, y: 65.4175, z: -40.475796}
+    yaw: 8.0776
+    footprint: {x: 5.5, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -211.50937, y: 59.696342, z: 74.92141}
+    yaw: -125.57792
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -199.36702, y: 59.62698, z: 81.89014}
+    yaw: -124.48822
+    footprint: {x: 7, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: pasture
+    position: {x: -256.20932, y: 64.54313, z: -22.96048}
+    yaw: -3.3395808
+    footprint: {x: 22, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: fence
+    position: {x: -266.1672, y: 65.32366, z: -32.55686}
+    yaw: -3.3395853
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -260.1774, y: 65.21536, z: -32.20734}
+    yaw: -3.3395853
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -254.18759, y: 65.00964, z: -31.857817}
+    yaw: -3.3395853
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -248.19778, y: 64.73693, z: -31.508295}
+    yaw: -3.3395853
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -243.79282, y: 64.522514, z: -29.7487}
+    yaw: -93.33955
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -244.14233, y: 64.5386, z: -23.758888}
+    yaw: -93.33955
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -244.49185, y: 64.502335, z: -17.769077}
+    yaw: -93.33955
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -246.25143, y: 64.44623, z: -13.3641}
+    yaw: 176.66043
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -252.24124, y: 64.65312, z: -13.713622}
+    yaw: 176.66043
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -261.22595, y: 64.89303, z: -14.237905}
+    yaw: 176.66043
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -267.21576, y: 65.04158, z: -14.587426}
+    yaw: 176.66043
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -268.45108, y: 65.229706, z: -19.167166}
+    yaw: 86.66036
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -268.10156, y: 65.346344, z: -25.156977}
+    yaw: 86.66036
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: barn
+    position: {x: -261.32864, y: 65.158875, z: -39.171352}
+    yaw: 1.0291051
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -271.3103, y: 58.3658, z: 97.28157}
+    yaw: 168.6766
+    footprint: {x: 12, y: 10}
+    region: brokenstone
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: -310.59656, y: 59.004173, z: 96.49228}
+    yaw: 137.94151
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: orchard
+    position: {x: -325.903, y: 59.867344, z: 104.05841}
+    yaw: 134.00737
+    footprint: {x: 16, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -250.59848, y: 64.73729, z: -37.94442}
+    yaw: -6.7797046
+    footprint: {x: 7, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -221.70041, y: 59.651886, z: 95.291046}
+    yaw: -145.21124
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: -196.87007, y: 60.3018, z: 110.26285}
+    yaw: -137.9818
+    footprint: {x: 12, y: 10}
+    region: brokenstone
+    walkable: 1
+  - kindId: barn
+    position: {x: -235.90875, y: 59.525562, z: 90.48242}
+    yaw: -154.44545
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: pasture
+    position: {x: -221.88707, y: 60.617607, z: 121.02257}
+    yaw: -154.78201
+    footprint: {x: 22, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: fence
+    position: {x: -208.55322, y: 61.53306, z: 124.69115}
+    yaw: -154.78201
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -213.98138, y: 61.37858, z: 127.24753}
+    yaw: -154.78201
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -219.40955, y: 61.19818, z: 129.80391}
+    yaw: -154.78201
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -224.8377, y: 61.057938, z: 132.36029}
+    yaw: -154.78201
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -229.54793, y: 61.011208, z: 132.92053}
+    yaw: 115.21794
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -232.1043, y: 60.977383, z: 127.49237}
+    yaw: 115.21794
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -234.66068, y: 60.859158, z: 122.06421}
+    yaw: 115.21794
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -235.22092, y: 60.68478, z: 117.35399}
+    yaw: 25.21799
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -229.79276, y: 60.609455, z: 114.79761}
+    yaw: 25.21799
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -221.65051, y: 60.552708, z: 110.96304}
+    yaw: 25.21799
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -216.22235, y: 60.487217, z: 108.40666}
+    yaw: 25.21799
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -212.94803, y: 60.742783, z: 111.838684}
+    yaw: -64.78205
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: -210.39165, y: 61.179733, z: 117.266846}
+    yaw: -64.78205
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -316.7406, y: 67.74591, z: -48.37134}
+    yaw: 32.659096
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
   - kindId: lamp-post
     position: {x: -272.6134, y: 61.552464, z: 40.745583}
     yaw: 18.427103
@@ -3457,6 +3913,156 @@ MonoBehaviour:
     position: {x: 2835.588, y: 33.623516, z: 3011.8774}
     yaw: 0.3719441
     footprint: {x: 6, y: 5}
+    region: saltreach
+    walkable: 0
+  - kindId: windmill
+    position: {x: 2770.9368, y: 39.91062, z: 2970.6162}
+    yaw: 40.760166
+    footprint: {x: 5.5, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 2783.314, y: 28.080885, z: 3124.0488}
+    yaw: 146.11765
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 2781.8079, y: 27.859238, z: 3137.9675}
+    yaw: 149.61327
+    footprint: {x: 7, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: pasture
+    position: {x: 2740.3076, y: 29.341475, z: 3105.3086}
+    yaw: 121.89466
+    footprint: {x: 22, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: fence
+    position: {x: 2738.2144, y: 29.250374, z: 3118.9785}
+    yaw: 121.8948
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2735.0442, y: 29.259127, z: 3113.8843}
+    yaw: 121.8948
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2731.874, y: 29.209372, z: 3108.7903}
+    yaw: 121.8948
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2728.7039, y: 29.22934, z: 3103.696}
+    yaw: 121.8948
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2727.5996, y: 29.324568, z: 3099.083}
+    yaw: 31.894337
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2732.6938, y: 29.665688, z: 3095.9128}
+    yaw: 31.894337
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2737.7878, y: 29.970215, z: 3092.743}
+    yaw: 31.894337
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2742.401, y: 30.111374, z: 3091.6387}
+    yaw: -58.105206
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2745.571, y: 29.841343, z: 3096.733}
+    yaw: -58.105206
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2750.3264, y: 29.613592, z: 3104.374}
+    yaw: -58.105206
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2753.4966, y: 29.479998, z: 3109.4683}
+    yaw: -58.105206
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2750.4685, y: 29.490015, z: 3113.1191}
+    yaw: -148.10567
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 2745.3745, y: 29.442543, z: 3116.2893}
+    yaw: -148.10567
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: barn
+    position: {x: 2794.708, y: 28.561481, z: 3114.293}
+    yaw: 149.00494
+    footprint: {x: 9, y: 7}
+    region: saltreach
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 2744.4749, y: 31.735405, z: 3061.6748}
+    yaw: 99.81338
+    footprint: {x: 12, y: 10}
+    region: saltreach
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 2796.706, y: 39.470406, z: 2969.3188}
+    yaw: 27.05599
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: orchard
+    position: {x: 2767.8718, y: 31.44006, z: 3062.352}
+    yaw: 103.63154
+    footprint: {x: 16, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 2733.9153, y: 31.82681, z: 3058.5933}
+    yaw: 97.113884
+    footprint: {x: 7, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 2815.991, y: 28.687805, z: 3111.97}
+    yaw: 163.30891
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: 2769.5767, y: 40.512638, z: 2956.3489}
+    yaw: 36.493702
+    footprint: {x: 12, y: 10}
+    region: saltreach
+    walkable: 1
+  - kindId: barn
+    position: {x: 2810.366, y: 39.082977, z: 2975.516}
+    yaw: 19.880161
+    footprint: {x: 9, y: 7}
     region: saltreach
     walkable: 0
   - kindId: lamp-post
@@ -3969,6 +4575,162 @@ MonoBehaviour:
     footprint: {x: 5, y: 4.5}
     region: greenmarch
     walkable: 0
+  - kindId: windmill
+    position: {x: -833.7332, y: 50.84882, z: 2596.4146}
+    yaw: 145.9165
+    footprint: {x: 5.5, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -848.4241, y: 50.16422, z: 2600.9421}
+    yaw: 137.75798
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -861.5245, y: 50.308426, z: 2605.8796}
+    yaw: 133.21704
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: pasture
+    position: {x: -806.30505, y: 49.466507, z: 2635.7856}
+    yaw: 177.64447
+    footprint: {x: 22, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -796.1838, y: 49.38922, z: 2645.2095}
+    yaw: 177.64465
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -802.1787, y: 49.48809, z: 2644.963}
+    yaw: 177.64465
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -808.17365, y: 49.54987, z: 2644.7163}
+    yaw: 177.64465
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -814.1686, y: 49.561314, z: 2644.4697}
+    yaw: 177.64465
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -818.60315, y: 49.552944, z: 2642.7861}
+    yaw: 87.64466
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -818.35657, y: 49.928978, z: 2636.7913}
+    yaw: 87.64466
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -818.11, y: 50.228615, z: 2630.7961}
+    yaw: 87.64466
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -816.42633, y: 50.38717, z: 2626.3618}
+    yaw: -2.355347
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -810.4314, y: 50.285393, z: 2626.6084}
+    yaw: -2.355347
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -801.43896, y: 49.903286, z: 2626.978}
+    yaw: -2.355347
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -795.44403, y: 49.55807, z: 2627.2246}
+    yaw: -2.355347
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -794.13025, y: 49.529106, z: 2631.7827}
+    yaw: -92.35534
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -794.37683, y: 49.530025, z: 2637.7776}
+    yaw: -92.35534
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: barn
+    position: {x: -809.7666, y: 48.8592, z: 2652.4294}
+    yaw: 176.08516
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -828.27686, y: 48.62209, z: 2649.91}
+    yaw: 165.59987
+    footprint: {x: 12, y: 10}
+    region: greenmarch
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: -737.8885, y: 47.884785, z: 2634.3833}
+    yaw: -142.1958
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: orchard
+    position: {x: -771.09735, y: 48.917618, z: 2637.8535}
+    yaw: -160.0065
+    footprint: {x: 16, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -744.73804, y: 48.825264, z: 2622.1733}
+    yaw: -140.90619
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -855.9154, y: 49.495003, z: 2625.328}
+    yaw: 144.5598
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: -754.8384, y: 51.92596, z: 2582.5151}
+    yaw: -123.550354
+    footprint: {x: 12, y: 10}
+    region: greenmarch
+    walkable: 1
+  - kindId: barn
+    position: {x: -864.3741, y: 49.082596, z: 2637.7153}
+    yaw: 144.71642
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -814.9414, y: 50.308662, z: 2612.653}
+    yaw: 168.91554
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
   - kindId: lamp-post
     position: {x: -790.0872, y: 55.140026, z: 2550.48}
     yaw: -162.54222
@@ -4413,6 +5175,30 @@ MonoBehaviour:
     footprint: {x: 7, y: 5}
     region: brokenstone
     walkable: 0
+  - kindId: wheat-field
+    position: {x: -1667.2787, y: 60.915558, z: 562.6439}
+    yaw: -118.035095
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -1681.2378, y: 60.73736, z: 563.71246}
+    yaw: -122.552216
+    footprint: {x: 7, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: barn
+    position: {x: -1678.4485, y: 60.56594, z: 552.6322}
+    yaw: -115.80813
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -1673.2474, y: 60.48881, z: 540.1219}
+    yaw: -107.4029
+    footprint: {x: 12, y: 10}
+    region: brokenstone
+    walkable: 1
   - kindId: lamp-post
     position: {x: -1777.5262, y: 39.44366, z: 528.09796}
     yaw: 121.50011
@@ -4875,6 +5661,114 @@ MonoBehaviour:
     footprint: {x: 0.9, y: 0.9}
     region: greenmarch
     walkable: 1
+  - kindId: wheat-field
+    position: {x: -2450.9375, y: 25.207102, z: 1178.5925}
+    yaw: 65.37245
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -2464.7954, y: 24.703318, z: 1176.6023}
+    yaw: 68.48578
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: pasture
+    position: {x: -2336.545, y: 31.770758, z: 1283.8256}
+    yaw: -143.13647
+    footprint: {x: 22, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -2322.745, y: 32.30759, z: 1284.727}
+    yaw: -143.1364
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2327.5454, y: 32.175484, z: 1288.3265}
+    yaw: -143.1364
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2332.346, y: 32.06066, z: 1291.926}
+    yaw: -143.1364
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2337.1462, y: 31.9581, z: 1295.5255}
+    yaw: -143.1364
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2341.6465, y: 31.894133, z: 1297.025}
+    yaw: 126.863525
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2345.2458, y: 31.867926, z: 1292.2246}
+    yaw: 126.863525
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2348.8455, y: 31.752903, z: 1287.4243}
+    yaw: 126.863525
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2350.3447, y: 31.683756, z: 1282.9241}
+    yaw: 36.863605
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2345.5444, y: 31.920841, z: 1279.3246}
+    yaw: 36.863605
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2338.3438, y: 32.06818, z: 1273.9254}
+    yaw: 36.863605
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2333.5435, y: 32.159065, z: 1270.3259}
+    yaw: 36.863605
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2329.6436, y: 32.235596, z: 1273.0264}
+    yaw: -53.136475
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -2326.0442, y: 32.282112, z: 1277.8267}
+    yaw: -53.136475
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: barn
+    position: {x: -2350.0718, y: 31.59045, z: 1273.5287}
+    yaw: -146.29443
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -2353.4688, y: 33.732723, z: 1130.3021}
+    yaw: -30.703012
+    footprint: {x: 12, y: 10}
+    region: greenmarch
+    walkable: 1
   - kindId: lamp-post
     position: {x: -2384.8745, y: 27.967352, z: 1222.2607}
     yaw: -160.49973
@@ -5301,6 +6195,114 @@ MonoBehaviour:
     footprint: {x: 2.2, y: 5}
     region: fenward
     walkable: 0
+  - kindId: wheat-field
+    position: {x: -3324.28, y: 33.38988, z: 532.1664}
+    yaw: 74.61597
+    footprint: {x: 18, y: 12}
+    region: fenward
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -3338.215, y: 33.829002, z: 533.5126}
+    yaw: 77.16108
+    footprint: {x: 7, y: 5.5}
+    region: fenward
+    walkable: 0
+  - kindId: pasture
+    position: {x: -3309.242, y: 32.357132, z: 504.09753}
+    yaw: 56.00963
+    footprint: {x: 22, y: 16}
+    region: fenward
+    walkable: 1
+  - kindId: fence
+    position: {x: -3322.5742, y: 32.223427, z: 507.7719}
+    yaw: 56.00926
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3319.22, y: 32.20889, z: 502.79712}
+    yaw: 56.00926
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3315.8655, y: 32.34086, z: 497.82233}
+    yaw: 56.00926
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3312.5112, y: 32.68809, z: 492.84753}
+    yaw: 56.00926
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3308.7517, y: 33.145096, z: 489.95505}
+    yaw: -33.990524
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3303.7769, y: 33.131725, z: 493.30936}
+    yaw: -33.990524
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3298.8022, y: 32.968292, z: 496.6637}
+    yaw: -33.990524
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3295.9097, y: 32.874275, z: 500.42316}
+    yaw: -123.990746
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3299.264, y: 32.825356, z: 505.39795}
+    yaw: -123.990746
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3304.2957, y: 32.992905, z: 512.8601}
+    yaw: -123.990746
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3307.65, y: 33.256454, z: 517.8349}
+    yaw: -123.990746
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3312.2197, y: 33.06872, z: 516.56287}
+    yaw: 146.00948
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -3317.1943, y: 32.682755, z: 513.20856}
+    yaw: 146.00948
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: barn
+    position: {x: -3322.739, y: 31.772, z: 493.76163}
+    yaw: 55.496162
+    footprint: {x: 9, y: 7}
+    region: fenward
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -3233.3025, y: 34.428707, z: 499.1386}
+    yaw: 4.5788765
+    footprint: {x: 12, y: 10}
+    region: fenward
+    walkable: 1
   - kindId: lamp-post
     position: {x: -3216.4556, y: 18.447329, z: 562.45355}
     yaw: 178.36382
@@ -5703,6 +6705,246 @@ MonoBehaviour:
     footprint: {x: 6, y: 6}
     region: riftlands
     walkable: 0
+  - kindId: windmill
+    position: {x: 2565.339, y: 23.014877, z: -2577.0054}
+    yaw: -86.468666
+    footprint: {x: 5.5, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 2572.3262, y: 19.223392, z: -2661.383}
+    yaw: -34.37219
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 2561.992, y: 20.41864, z: -2651.9382}
+    yaw: -32.393604
+    footprint: {x: 7, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: pasture
+    position: {x: 2496.7512, y: 21.56833, z: -2632.901}
+    yaw: 14.793807
+    footprint: {x: 22, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: fence
+    position: {x: 2484.301, y: 22.356703, z: -2638.9214}
+    yaw: 14.79423
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2490.1023, y: 22.042034, z: -2640.4534}
+    yaw: 14.79423
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2495.9033, y: 21.76329, z: -2641.9856}
+    yaw: 14.79423
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2501.7046, y: 21.557505, z: -2643.5176}
+    yaw: 14.79423
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2506.4385, y: 21.507795, z: -2643.2166}
+    yaw: -75.20605
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2507.9705, y: 21.704208, z: -2637.4153}
+    yaw: -75.20605
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2509.5027, y: 21.76434, z: -2631.6143}
+    yaw: -75.20605
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2509.2014, y: 21.759466, z: -2626.8804}
+    yaw: -165.20578
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2503.4001, y: 21.739124, z: -2625.3484}
+    yaw: -165.20578
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2494.6985, y: 21.83213, z: -2623.05}
+    yaw: -165.20578
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2488.8972, y: 22.01567, z: -2621.518}
+    yaw: -165.20578
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2486.2979, y: 22.137205, z: -2625.4858}
+    yaw: 104.79395
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2484.7659, y: 22.264006, z: -2631.2869}
+    yaw: 104.79395
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: barn
+    position: {x: 2487.9402, y: 21.956955, z: -2647.4392}
+    yaw: 18.343002
+    footprint: {x: 9, y: 7}
+    region: riftlands
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 2529.982, y: 20.788147, z: -2641.26}
+    yaw: -14.613709
+    footprint: {x: 12, y: 10}
+    region: riftlands
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 2453.8423, y: 24.143312, z: -2483.4136}
+    yaw: 147.05486
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: orchard
+    position: {x: 2544.5537, y: 24.658579, z: -2522.908}
+    yaw: -147.66394
+    footprint: {x: 16, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 2460.2627, y: 23.991934, z: -2495.8545}
+    yaw: 146.21236
+    footprint: {x: 7, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 2543.2205, y: 19.37273, z: -2670.1606}
+    yaw: -17.738575
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: 2494.2305, y: 23.422136, z: -2518.0298}
+    yaw: 161.95784
+    footprint: {x: 12, y: 10}
+    region: riftlands
+    walkable: 1
+  - kindId: barn
+    position: {x: 2571.0374, y: 20.334114, z: -2646.4385}
+    yaw: -38.899277
+    footprint: {x: 9, y: 7}
+    region: riftlands
+    walkable: 0
+  - kindId: pasture
+    position: {x: 2451.8252, y: 22.319204, z: -2529.233}
+    yaw: 126.31539
+    footprint: {x: 22, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: fence
+    position: {x: 2450.7915, y: 22.57004, z: -2515.4424}
+    yaw: 126.315254
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2447.2383, y: 22.27598, z: -2520.2769}
+    yaw: 126.315254
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2443.6848, y: 22.188204, z: -2525.1116}
+    yaw: 126.315254
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2440.1316, y: 22.207312, z: -2529.946}
+    yaw: 126.315254
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2438.6753, y: 22.285254, z: -2534.4604}
+    yaw: 36.315334
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2443.5098, y: 22.51368, z: -2538.0137}
+    yaw: 36.315334
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2448.3445, y: 22.736591, z: -2541.5671}
+    yaw: 36.315334
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2452.859, y: 22.863602, z: -2543.0234}
+    yaw: -53.68475
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2456.412, y: 22.703466, z: -2538.189}
+    yaw: -53.68475
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2461.7422, y: 22.62452, z: -2530.937}
+    yaw: -53.68475
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2465.2954, y: 22.746096, z: -2526.1025}
+    yaw: -53.68475
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2462.5579, y: 22.866175, z: -2522.2288}
+    yaw: -143.68468
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 2457.7231, y: 22.833382, z: -2518.6753}
+    yaw: -143.68468
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 2550.2976, y: 21.147738, z: -2618.941}
+    yaw: -39.993244
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
   - kindId: lamp-post
     position: {x: 2488.745, y: 23.181608, z: -2585.61}
     yaw: 145.50018
@@ -6189,6 +7431,246 @@ MonoBehaviour:
     footprint: {x: 6, y: 5}
     region: riftlands
     walkable: 0
+  - kindId: windmill
+    position: {x: 3578.5488, y: 25.720106, z: -1983.4468}
+    yaw: -49.072643
+    footprint: {x: 5.5, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 3496.7017, y: 21.346226, z: -1876.4469}
+    yaw: 153.28438
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 3500.1313, y: 21.287703, z: -1862.8735}
+    yaw: 159.6503
+    footprint: {x: 7, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: pasture
+    position: {x: 3567.7102, y: 22.06352, z: -1857.8577}
+    yaw: -154.79958
+    footprint: {x: 22, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: fence
+    position: {x: 3581.043, y: 22.673431, z: -1854.1849}
+    yaw: -154.79988
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3575.614, y: 22.550133, z: -1851.6302}
+    yaw: -154.79988
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3570.185, y: 22.417295, z: -1849.0756}
+    yaw: -154.79988
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3564.756, y: 22.163773, z: -1846.5209}
+    yaw: -154.79988
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3560.0457, y: 21.948444, z: -1845.9622}
+    yaw: 115.20013
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3557.491, y: 22.0308, z: -1851.3911}
+    yaw: 115.20013
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3554.9363, y: 22.104727, z: -1856.8201}
+    yaw: 115.20013
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3554.3774, y: 22.170202, z: -1861.5304}
+    yaw: 25.200132
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3559.8064, y: 22.196587, z: -1864.0851}
+    yaw: 25.200132
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3567.95, y: 22.171566, z: -1867.9171}
+    yaw: 25.200132
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3573.379, y: 22.23273, z: -1870.4718}
+    yaw: 25.200132
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3576.652, y: 22.328142, z: -1867.0388}
+    yaw: -64.79987
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3579.2068, y: 22.473164, z: -1861.6099}
+    yaw: -64.79987
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: barn
+    position: {x: 3487.9304, y: 21.071955, z: -1864.2787}
+    yaw: 151.71648
+    footprint: {x: 9, y: 7}
+    region: riftlands
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 3492.9036, y: 24.734652, z: -2014.2173}
+    yaw: 25.975592
+    footprint: {x: 12, y: 10}
+    region: riftlands
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 3568.3652, y: 25.242027, z: -2039.5382}
+    yaw: -21.713472
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: orchard
+    position: {x: 3553.451, y: 24.436968, z: -2012.7686}
+    yaw: -18.74999
+    footprint: {x: 16, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 3574.6367, y: 25.471886, z: -2052.055}
+    yaw: -22.281164
+    footprint: {x: 7, y: 5.5}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 3522.1592, y: 21.191206, z: -1852.1906}
+    yaw: 175.6432
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: 3628.9424, y: 23.944277, z: -1881.801}
+    yaw: -120.34478
+    footprint: {x: 12, y: 10}
+    region: riftlands
+    walkable: 1
+  - kindId: barn
+    position: {x: 3555.9214, y: 25.1413, z: -2031.1626}
+    yaw: -16.588213
+    footprint: {x: 9, y: 7}
+    region: riftlands
+    walkable: 0
+  - kindId: pasture
+    position: {x: 3529.3235, y: 19.76113, z: -1824.3687}
+    yaw: -179.77998
+    footprint: {x: 22, y: 16}
+    region: riftlands
+    walkable: 1
+  - kindId: fence
+    position: {x: 3539.8582, y: 19.952486, z: -1815.409}
+    yaw: -179.78027
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3533.8582, y: 19.86935, z: -1815.386}
+    yaw: -179.78027
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3527.8582, y: 19.814615, z: -1815.363}
+    yaw: -179.78027
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3521.8582, y: 19.72295, z: -1815.34}
+    yaw: -179.78027
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3517.3523, y: 19.668875, z: -1816.8228}
+    yaw: 90.22071
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3517.3293, y: 20.009737, z: -1822.8226}
+    yaw: 90.22071
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3517.3062, y: 20.310312, z: -1828.8225}
+    yaw: 90.22071
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3518.7888, y: 20.533278, z: -1833.3282}
+    yaw: 0.21973068
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3524.7888, y: 20.44249, z: -1833.3513}
+    yaw: 0.21973068
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3533.7888, y: 20.317883, z: -1833.3857}
+    yaw: 0.21973068
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3539.7888, y: 20.336206, z: -1833.4088}
+    yaw: 0.21973068
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3541.3062, y: 20.178638, z: -1828.9146}
+    yaw: -89.77929
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: fence
+    position: {x: 3541.3293, y: 20.047987, z: -1822.9147}
+    yaw: -89.77929
+    footprint: {x: 3, y: 1.2}
+    region: riftlands
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 3585.9626, y: 25.09659, z: -2027.0931}
+    yaw: -33.35725
+    footprint: {x: 18, y: 12}
+    region: riftlands
+    walkable: 1
   - kindId: lamp-post
     position: {x: 3540.609, y: 24.379875, z: -1930.3615}
     yaw: 153.00003
@@ -7161,6 +8643,60 @@ MonoBehaviour:
     footprint: {x: 4.5, y: 4}
     region: ashen
     walkable: 0
+  - kindId: windmill
+    position: {x: 3215.9465, y: 50.096336, z: -626.41895}
+    yaw: -26.326391
+    footprint: {x: 5.5, y: 5.5}
+    region: ashen
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 3117.3396, y: 62.85245, z: -512.3424}
+    yaw: 125.38166
+    footprint: {x: 18, y: 12}
+    region: ashen
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 3112.578, y: 63.89178, z: -499.17706}
+    yaw: 130.3784
+    footprint: {x: 7, y: 5.5}
+    region: ashen
+    walkable: 0
+  - kindId: barn
+    position: {x: 3102.7485, y: 64.002785, z: -508.86377}
+    yaw: 121.95165
+    footprint: {x: 9, y: 7}
+    region: ashen
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 3244.0144, y: 49.488155, z: -610.7597}
+    yaw: -49.72591
+    footprint: {x: 12, y: 10}
+    region: ashen
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 3114.3982, y: 62.13453, z: -537.5309}
+    yaw: 107.15635
+    footprint: {x: 18, y: 12}
+    region: ashen
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 3126.8452, y: 61.968998, z: -522.6208}
+    yaw: 122.88736
+    footprint: {x: 7, y: 5.5}
+    region: ashen
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 3111.6548, y: 60.571594, z: -567.34924}
+    yaw: 82.86983
+    footprint: {x: 12, y: 10}
+    region: ashen
+    walkable: 1
+  - kindId: barn
+    position: {x: 3233.264, y: 50.504177, z: -605.42804}
+    yaw: -47.340687
+    footprint: {x: 9, y: 7}
+    region: ashen
+    walkable: 0
   - kindId: lamp-post
     position: {x: 3178.3499, y: 56.52504, z: -573.40674}
     yaw: -61.49983
@@ -7791,6 +9327,246 @@ MonoBehaviour:
     footprint: {x: 4.5, y: 4}
     region: saltreach
     walkable: 0
+  - kindId: windmill
+    position: {x: 4152.859, y: 18.026234, z: 1633.3744}
+    yaw: -92.15311
+    footprint: {x: 5.5, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 4157.4956, y: 17.536592, z: 1605.9514}
+    yaw: -77.81036
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 4149.2656, y: 18.408424, z: 1617.2771}
+    yaw: -83.09532
+    footprint: {x: 7, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: pasture
+    position: {x: 4010.6665, y: 22.365833, z: 1712.0273}
+    yaw: 155.27963
+    footprint: {x: 22, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: fence
+    position: {x: 4016.4407, y: 23.044554, z: 1724.5936}
+    yaw: 155.27965
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4010.9905, y: 22.939445, z: 1722.0845}
+    yaw: 155.27965
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4005.5403, y: 22.669981, z: 1719.5753}
+    yaw: 155.27965
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4000.09, y: 22.405226, z: 1717.0662}
+    yaw: 155.27965
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 3996.6296, y: 22.310696, z: 1713.8218}
+    yaw: 65.28001
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 3999.139, y: 22.453438, z: 1708.3716}
+    yaw: 65.28001
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4001.648, y: 22.608812, z: 1702.9214}
+    yaw: 65.28001
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4004.8923, y: 22.62466, z: 1699.461}
+    yaw: -24.720348
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4010.3425, y: 22.507904, z: 1701.9702}
+    yaw: -24.720348
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4018.5178, y: 22.535349, z: 1705.7339}
+    yaw: -24.720348
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4023.968, y: 22.657639, z: 1708.243}
+    yaw: -24.720348
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4023.4487, y: 22.81855, z: 1712.958}
+    yaw: -114.71999
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4020.9397, y: 23.004824, z: 1718.4082}
+    yaw: -114.71999
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: barn
+    position: {x: 4021.6106, y: 22.448557, z: 1699.0187}
+    yaw: 158.73674
+    footprint: {x: 9, y: 7}
+    region: saltreach
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 3977.6333, y: 20.971346, z: 1609.2651}
+    yaw: 74.13411
+    footprint: {x: 12, y: 10}
+    region: saltreach
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 4141.122, y: 18.374777, z: 1640.9365}
+    yaw: -97.078415
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: orchard
+    position: {x: 4135.0244, y: 18.582376, z: 1559.6344}
+    yaw: -51.03889
+    footprint: {x: 16, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 3987.2405, y: 21.676638, z: 1614.6226}
+    yaw: 76.42528
+    footprint: {x: 7, y: 5.5}
+    region: saltreach
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 3999.218, y: 22.618946, z: 1677.6033}
+    yaw: 134.22743
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: 4081.8958, y: 22.323229, z: 1691.9331}
+    yaw: -152.00209
+    footprint: {x: 12, y: 10}
+    region: saltreach
+    walkable: 1
+  - kindId: barn
+    position: {x: 4010.248, y: 22.824272, z: 1729.0222}
+    yaw: 158.89343
+    footprint: {x: 9, y: 7}
+    region: saltreach
+    walkable: 0
+  - kindId: pasture
+    position: {x: 4075.37, y: 22.259708, z: 1733.3597}
+    yaw: -165.59344
+    footprint: {x: 22, y: 16}
+    region: saltreach
+    walkable: 1
+  - kindId: fence
+    position: {x: 4087.779, y: 23.054007, z: 1739.4644}
+    yaw: -165.59338
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4081.9678, y: 23.056257, z: 1740.9572}
+    yaw: -165.59338
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4076.1565, y: 22.915419, z: 1742.45}
+    yaw: -165.59338
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4070.3452, y: 22.807623, z: 1743.9427}
+    yaw: -165.59338
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4065.6135, y: 22.726099, z: 1743.6095}
+    yaw: 104.4068
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4064.1208, y: 22.52987, z: 1737.7982}
+    yaw: 104.4068
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4062.628, y: 22.28962, z: 1731.9868}
+    yaw: 104.4068
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4062.9612, y: 22.169493, z: 1727.2551}
+    yaw: 14.406612
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4068.7725, y: 22.309557, z: 1725.7623}
+    yaw: 14.406612
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4077.4893, y: 22.539259, z: 1723.5231}
+    yaw: 14.406612
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4083.3005, y: 22.722824, z: 1722.0303}
+    yaw: 14.406612
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4085.873, y: 22.908413, z: 1726.0156}
+    yaw: -75.59321
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: fence
+    position: {x: 4087.366, y: 23.016663, z: 1731.827}
+    yaw: -75.59321
+    footprint: {x: 3, y: 1.2}
+    region: saltreach
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 4094.7598, y: 20.49437, z: 1576.1675}
+    yaw: -40.849915
+    footprint: {x: 18, y: 12}
+    region: saltreach
+    walkable: 1
   - kindId: lamp-post
     position: {x: 4063.9429, y: 23.233326, z: 1631.6945}
     yaw: -174.84157
@@ -8403,6 +10179,246 @@ MonoBehaviour:
     footprint: {x: 5, y: 4.5}
     region: brokenstone
     walkable: 0
+  - kindId: windmill
+    position: {x: 411.2077, y: 62.152267, z: 1338.9974}
+    yaw: 43.266296
+    footprint: {x: 5.5, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 496.11487, y: 63.10072, z: 1336.1943}
+    yaw: -24.201246
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 504.10074, y: 63.64362, z: 1324.6954}
+    yaw: -25.97959
+    footprint: {x: 7, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: pasture
+    position: {x: 408.28308, y: 58.72347, z: 1446.6475}
+    yaw: 128.58395
+    footprint: {x: 22, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: fence
+    position: {x: 407.79626, y: 58.81463, z: 1460.4683}
+    yaw: 128.58383
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 404.0543, y: 59.01143, z: 1455.7781}
+    yaw: 128.58383
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 400.31235, y: 59.059425, z: 1451.0879}
+    yaw: 128.58383
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 396.57037, y: 58.98696, z: 1446.3976}
+    yaw: 128.58383
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 394.93646, y: 58.94383, z: 1441.9446}
+    yaw: 38.583836
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 399.62662, y: 59.047836, z: 1438.2026}
+    yaw: 38.583836
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 404.31677, y: 59.150845, z: 1434.4607}
+    yaw: 38.583836
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 408.7699, y: 59.230537, z: 1432.8267}
+    yaw: -51.416176
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 412.51187, y: 59.040833, z: 1437.5168}
+    yaw: -51.416176
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 418.1248, y: 58.772064, z: 1444.5522}
+    yaw: -51.416176
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 421.86676, y: 58.702087, z: 1449.2424}
+    yaw: -51.416176
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 419.2846, y: 58.727913, z: 1453.2214}
+    yaw: -141.41617
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 414.59445, y: 58.79929, z: 1456.9634}
+    yaw: -141.41617
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: barn
+    position: {x: 391.4138, y: 58.7529, z: 1448.7515}
+    yaw: 122.99257
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: 420.0361, y: 62.34694, z: 1324.1907}
+    yaw: 32.51853
+    footprint: {x: 12, y: 10}
+    region: brokenstone
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: 484.8967, y: 63.404343, z: 1316.3153}
+    yaw: -11.647988
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: orchard
+    position: {x: 365.4384, y: 60.91889, z: 1381.9858}
+    yaw: 80.48549
+    footprint: {x: 16, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: 410.71448, y: 62.594055, z: 1318.3506}
+    yaw: 35.253315
+    footprint: {x: 7, y: 5.5}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 483.5544, y: 57.055428, z: 1471.5854}
+    yaw: -167.74669
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: 584.0943, y: 60.285824, z: 1413.9388}
+    yaw: -97.25072
+    footprint: {x: 12, y: 10}
+    region: brokenstone
+    walkable: 1
+  - kindId: barn
+    position: {x: 483.16568, y: 63.371914, z: 1301.4155}
+    yaw: -8.92276
+    footprint: {x: 9, y: 7}
+    region: brokenstone
+    walkable: 0
+  - kindId: pasture
+    position: {x: 452.76257, y: 62.591602, z: 1318.1108}
+    yaw: 10.527534
+    footprint: {x: 22, y: 16}
+    region: brokenstone
+    walkable: 1
+  - kindId: fence
+    position: {x: 440.79495, y: 62.500576, z: 1311.1808}
+    yaw: 10.527576
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 446.69394, y: 62.374012, z: 1310.0845}
+    yaw: 10.527576
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 452.59296, y: 62.350536, z: 1308.9883}
+    yaw: 10.527576
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 458.49194, y: 62.423668, z: 1307.892}
+    yaw: 10.527576
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 463.19025, y: 62.627323, z: 1308.5446}
+    yaw: -79.472435
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 464.2865, y: 62.812065, z: 1314.4436}
+    yaw: -79.472435
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 465.38275, y: 63.04055, z: 1320.3425}
+    yaw: -79.472435
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 464.7302, y: 63.070885, z: 1325.0409}
+    yaw: -169.47243
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 458.8312, y: 62.816, z: 1326.1372}
+    yaw: -169.47243
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 449.9827, y: 62.594444, z: 1327.7815}
+    yaw: -169.47243
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 444.0837, y: 62.560005, z: 1328.8778}
+    yaw: -169.47243
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 441.78674, y: 62.656532, z: 1324.7275}
+    yaw: 100.52757
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: fence
+    position: {x: 440.6905, y: 62.700066, z: 1318.8286}
+    yaw: 100.52757
+    footprint: {x: 3, y: 1.2}
+    region: brokenstone
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: 431.87292, y: 56.199074, z: 1509.617}
+    yaw: 161.97441
+    footprint: {x: 18, y: 12}
+    region: brokenstone
+    walkable: 1
   - kindId: lamp-post
     position: {x: 478.14288, y: 61.334198, z: 1387.6812}
     yaw: -118.50004
@@ -8931,6 +10947,114 @@ MonoBehaviour:
     footprint: {x: 2.2, y: 5}
     region: fenward
     walkable: 0
+  - kindId: wheat-field
+    position: {x: -2885.4583, y: 57.201756, z: -1463.1084}
+    yaw: 140.4931
+    footprint: {x: 18, y: 12}
+    region: fenward
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -2881.7542, y: 57.12051, z: -1476.6095}
+    yaw: 136.56339
+    footprint: {x: 7, y: 5.5}
+    region: fenward
+    walkable: 0
+  - kindId: pasture
+    position: {x: -2900.2246, y: 57.065266, z: -1486.9757}
+    yaw: 123.5396
+    footprint: {x: 22, y: 16}
+    region: fenward
+    walkable: 1
+  - kindId: fence
+    position: {x: -2901.9248, y: 57.505512, z: -1473.2512}
+    yaw: 123.539406
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2905.2397, y: 57.47499, z: -1478.2523}
+    yaw: 123.539406
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2908.555, y: 57.47066, z: -1483.2533}
+    yaw: 123.539406
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2911.8699, y: 57.522472, z: -1488.2544}
+    yaw: 123.539406
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2913.106, y: 57.622047, z: -1492.8339}
+    yaw: 33.540054
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2908.105, y: 57.536633, z: -1496.149}
+    yaw: 33.540054
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2903.104, y: 57.364876, z: -1499.4641}
+    yaw: 33.540054
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2898.5244, y: 57.077026, z: -1500.7002}
+    yaw: -56.46059
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2895.2095, y: 56.834023, z: -1495.6991}
+    yaw: -56.46059
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2890.2368, y: 56.78024, z: -1488.1976}
+    yaw: -56.46059
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2886.9219, y: 56.924984, z: -1483.1965}
+    yaw: -56.46059
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2889.8438, y: 57.149532, z: -1479.46}
+    yaw: -146.45995
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2894.8447, y: 57.33455, z: -1476.1449}
+    yaw: -146.45995
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: barn
+    position: {x: -2871.0122, y: 56.869938, z: -1467.147}
+    yaw: 146.33012
+    footprint: {x: 9, y: 7}
+    region: fenward
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -2842.848, y: 54.917484, z: -1479.6664}
+    yaw: 162.13167
+    footprint: {x: 12, y: 10}
+    region: fenward
+    walkable: 1
   - kindId: lamp-post
     position: {x: -2799.1965, y: 54.119946, z: -1534.4141}
     yaw: 34.50011
@@ -9463,6 +11587,114 @@ MonoBehaviour:
     position: {x: -2060.667, y: 59.573963, z: -214.02142}
     yaw: 67.98445
     footprint: {x: 0.9, y: 0.9}
+    region: fenward
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: -2110.2358, y: 62.37778, z: -315.79712}
+    yaw: -14.724358
+    footprint: {x: 18, y: 12}
+    region: fenward
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -2121.8767, y: 62.538376, z: -308.01968}
+    yaw: -7.374054
+    footprint: {x: 7, y: 5.5}
+    region: fenward
+    walkable: 0
+  - kindId: pasture
+    position: {x: -2105.1245, y: 59.0631, z: -168.92935}
+    yaw: -158.78392
+    footprint: {x: 22, y: 16}
+    region: fenward
+    walkable: 1
+  - kindId: fence
+    position: {x: -2092.079, y: 59.26176, z: -164.33916}
+    yaw: -158.78409
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2097.6724, y: 59.187542, z: -162.16785}
+    yaw: -158.78409
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2103.2659, y: 59.164726, z: -159.99652}
+    yaw: -158.78409
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2108.8591, y: 59.182808, z: -157.82521}
+    yaw: -158.78409
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2113.5972, y: 59.21914, z: -157.59505}
+    yaw: 111.216705
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2115.7686, y: 59.469746, z: -163.18839}
+    yaw: 111.216705
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2117.94, y: 59.665176, z: -168.78171}
+    yaw: 111.216705
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2118.17, y: 59.75396, z: -173.51955}
+    yaw: 21.215914
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2112.5767, y: 59.72504, z: -175.69086}
+    yaw: 21.215914
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2104.1865, y: 59.34778, z: -178.94785}
+    yaw: 21.215914
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2098.5933, y: 59.019314, z: -181.11916}
+    yaw: 21.215914
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2095.5664, y: 58.983368, z: -177.46698}
+    yaw: -68.783295
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: fence
+    position: {x: -2093.395, y: 59.03797, z: -171.87366}
+    yaw: -68.783295
+    footprint: {x: 3, y: 1.2}
+    region: fenward
+    walkable: 0
+  - kindId: barn
+    position: {x: -2095.6633, y: 59.161835, z: -154.80544}
+    yaw: -156.38736
+    footprint: {x: 9, y: 7}
+    region: fenward
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -2047.73, y: 62.9567, z: -301.7771}
+    yaw: -51.78641
+    footprint: {x: 12, y: 10}
     region: fenward
     walkable: 1
   - kindId: lamp-post
@@ -10095,6 +12327,246 @@ MonoBehaviour:
     footprint: {x: 5, y: 4.5}
     region: greenmarch
     walkable: 0
+  - kindId: windmill
+    position: {x: -3481.5098, y: 58.953663, z: 2473.5676}
+    yaw: -28.625843
+    footprint: {x: 5.5, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -3409.1152, y: 60.75638, z: 2541.4595}
+    yaw: -91.201416
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -3423.0322, y: 60.248882, z: 2542.9812}
+    yaw: -92.302284
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: pasture
+    position: {x: -3446.1326, y: 59.94841, z: 2538.532}
+    yaw: -89.4704
+    footprint: {x: 22, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -3437.23, y: 59.938133, z: 2527.9492}
+    yaw: -89.47077
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3437.1746, y: 59.95297, z: 2533.949}
+    yaw: -89.47077
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3437.1191, y: 60.064972, z: 2539.9487}
+    yaw: -89.47077
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3437.0637, y: 60.383083, z: 2545.9485}
+    yaw: -89.47077
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3438.5222, y: 60.86898, z: 2550.4622}
+    yaw: -179.46999
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3444.5217, y: 60.934483, z: 2550.5176}
+    yaw: -179.46999
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3450.5215, y: 60.866653, z: 2550.5732}
+    yaw: -179.46999
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3455.0352, y: 60.578518, z: 2549.1147}
+    yaw: 90.52923
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3455.0906, y: 60.320732, z: 2543.115}
+    yaw: 90.52923
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3455.1736, y: 60.199463, z: 2534.1155}
+    yaw: 90.52923
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3455.229, y: 60.196545, z: 2528.1157}
+    yaw: 90.52923
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3450.7432, y: 60.157997, z: 2526.5742}
+    yaw: 0.5300121
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3444.7434, y: 60.031208, z: 2526.5186}
+    yaw: 0.5300121
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: barn
+    position: {x: -3429.9504, y: 59.955845, z: 2533.3228}
+    yaw: -86.15828
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: vegetable-field
+    position: {x: -3442.5667, y: 62.530674, z: 2579.3333}
+    yaw: -118.23396
+    footprint: {x: 12, y: 10}
+    region: greenmarch
+    walkable: 1
+  - kindId: wheat-field
+    position: {x: -3594.1326, y: 60.06971, z: 2462.8516}
+    yaw: 45.1749
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: orchard
+    position: {x: -3457.8345, y: 59.127357, z: 2478.612}
+    yaw: -44.481907
+    footprint: {x: 16, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: farmhouse
+    position: {x: -3601.035, y: 59.963444, z: 2450.6714}
+    yaw: 43.400063
+    footprint: {x: 7, y: 5.5}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -3583.4966, y: 60.519894, z: 2488.4507}
+    yaw: 52.5188
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
+  - kindId: vegetable-field
+    position: {x: -3552.3577, y: 59.656113, z: 2481.4167}
+    yaw: 31.230684
+    footprint: {x: 12, y: 10}
+    region: greenmarch
+    walkable: 1
+  - kindId: barn
+    position: {x: -3562.1501, y: 60.3734, z: 2474.4807}
+    yaw: 34.70989
+    footprint: {x: 9, y: 7}
+    region: greenmarch
+    walkable: 0
+  - kindId: pasture
+    position: {x: -3449.0557, y: 59.306793, z: 2500.2517}
+    yaw: -60.301582
+    footprint: {x: 22, y: 16}
+    region: greenmarch
+    walkable: 1
+  - kindId: fence
+    position: {x: -3446.44, y: 59.281124, z: 2486.6719}
+    yaw: -60.301384
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3443.4673, y: 59.332462, z: 2491.8838}
+    yaw: -60.301384
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3440.4946, y: 59.452244, z: 2497.0957}
+    yaw: -60.301384
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3437.522, y: 59.63898, z: 2502.3076}
+    yaw: -60.301384
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3436.5955, y: 59.79659, z: 2506.9597}
+    yaw: -150.30139
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3441.8074, y: 59.822456, z: 2509.9324}
+    yaw: -150.30139
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3447.0193, y: 59.947987, z: 2512.905}
+    yaw: -150.30139
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3451.6714, y: 60.04827, z: 2513.8315}
+    yaw: 119.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3454.644, y: 59.916645, z: 2508.6196}
+    yaw: 119.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3459.103, y: 59.69822, z: 2500.8018}
+    yaw: 119.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3462.0757, y: 59.613064, z: 2495.5898}
+    yaw: 119.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3458.91, y: 59.5153, z: 2492.0574}
+    yaw: 29.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: fence
+    position: {x: -3453.698, y: 59.396183, z: 2489.0847}
+    yaw: 29.698616
+    footprint: {x: 3, y: 1.2}
+    region: greenmarch
+    walkable: 0
+  - kindId: wheat-field
+    position: {x: -3530.9695, y: 59.475903, z: 2471.5518}
+    yaw: 11.403766
+    footprint: {x: 18, y: 12}
+    region: greenmarch
+    walkable: 1
   - kindId: lamp-post
     position: {x: -3503.087, y: 58.79408, z: 2545.1218}
     yaw: 170.88168
