@@ -7,7 +7,9 @@
         "HunterSystem.Online",
         "FishNet.Runtime",
         "FishyFacepunch",
-        "HunterSystem.Netcode"
+        "HunterSystem.Netcode",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

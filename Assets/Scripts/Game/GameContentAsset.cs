@@ -26,6 +26,7 @@ namespace HunterSystem.Game
         [SerializeField, Range(0, 100), Tooltip("Per player per clear, the chance a scroll drops from the gate's list (ticket 114): 33 is about one clear in three")] private int scrollChancePercent = 33;
         [SerializeField, Tooltip("The forge minigame's numbers (ticket 146); empty uses the built-in first pass")] private ForgeTuningAsset forgeTuning;
         [SerializeField, Tooltip("Dungeon theme kits (ticket 77): the look a gate can name")] private GateThemeKitAsset[] themeKits = new GateThemeKitAsset[0];
+        [SerializeField, Tooltip("Lighting moods (ticket 80): the overworld's, and those a gate can name")] private LightingMoodAsset[] lightingMoods = new LightingMoodAsset[0];
         [SerializeField, Tooltip("Gear recipes (ticket 130)")] private GearRecipeAsset[] gearRecipes = new GearRecipeAsset[0];
         [SerializeField, Tooltip("Smiths who craft gear (ticket 130)")] private SmithAsset[] smiths = new SmithAsset[0];
         [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
@@ -129,6 +130,12 @@ namespace HunterSystem.Game
         public IReadOnlyList<MealRecipeAsset> MealRecipes => mealRecipes;
         public IReadOnlyList<GearRecipeAsset> GearRecipes => gearRecipes;
         public IReadOnlyList<GateThemeKitAsset> ThemeKits => themeKits;
+        public IReadOnlyList<LightingMoodAsset> LightingMoods => lightingMoods;
+
+        public LightingMoodAsset LightingMoodById(string moodId) => string.IsNullOrEmpty(moodId) ? null : System.Array.Find(lightingMoods ?? new LightingMoodAsset[0], m => m != null && m.Id == moodId);
+
+        /// <summary>For editor tooling (ticket 80).</summary>
+        public void SetLightingMoods(LightingMoodAsset[] moods) => lightingMoods = moods ?? new LightingMoodAsset[0];
 
         /// <summary>The theme kit with this id, or null (ticket 77).</summary>
         public GateThemeKitAsset ThemeKitById(string kitId) => string.IsNullOrEmpty(kitId) ? null : System.Array.Find(themeKits ?? new GateThemeKitAsset[0], k => k != null && k.Id == kitId);

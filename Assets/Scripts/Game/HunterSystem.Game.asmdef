@@ -4,7 +4,9 @@
     "references": [
         "HunterSystem.Simulation",
         "Unity.InputSystem",
-        "HunterSystem.Netcode"
+        "HunterSystem.Netcode",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

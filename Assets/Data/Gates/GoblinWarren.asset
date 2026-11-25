@@ -151,6 +151,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 26376b2753974eb89c18f8bfb7024074, type: 2}
   - {fileID: 11400000, guid: e6afbdf23c1b4f4bb8e8e2c3c0a0f5a3, type: 2}
   - {fileID: 11400000, guid: d9362d15aaa54687a832a6214a22bb14, type: 2}
+  lightingMood: {fileID: 11400000, guid: 4509093de5f8cea4190800574da69878, type: 2}
   themeKit: {fileID: 11400000, guid: ccdd5eb7fcb5dc1439a3beb98a609037, type: 2}
   scrollPool:
   - {fileID: 11400000, guid: 06867712c26cdde4bb59643f70a2b982, type: 2}

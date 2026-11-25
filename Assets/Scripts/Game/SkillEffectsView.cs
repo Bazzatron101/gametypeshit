@@ -17,6 +17,10 @@ namespace HunterSystem.Game
         private const float FlashSeconds = 0.5f;
         private const float EffectHeight = 1f;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+
+        /// <summary>How much brighter than its colour an effect glows, so bloom picks it up (ticket 80).</summary>
+        public const float EmissionBoost = 1.6f;
         private static readonly Color ExplosionColor = new Color(1f, 0.6f, 0.2f);
 
         [SerializeField] private Material projectileMaterial;
@@ -215,6 +219,7 @@ namespace HunterSystem.Game
         {
             _props ??= new MaterialPropertyBlock();
             _props.SetColor(BaseColorId, color);
+            _props.SetColor(EmissionColorId, color * EmissionBoost);
             go.GetComponent<Renderer>().SetPropertyBlock(_props);
         }
 

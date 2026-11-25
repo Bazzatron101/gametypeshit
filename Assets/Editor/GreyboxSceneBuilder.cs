@@ -761,6 +761,7 @@ namespace HunterSystem.Editor
                 WithEveryProjectAsset(content.Shops, new[] { GetOrCreateGuildStore(hub) }));
             MakeShapedRooms(); // ticket 75
             MakeThemeKits(content); // ticket 77
+            MakeLightingMoods(content); // ticket 80
             MakeCrafting(content, hub); // ticket 130
             MakeCooking(content, hub); // ticket 134
             StockTheMarket(content); // ticket 133: the materials are in the list by now
@@ -1608,6 +1609,7 @@ namespace HunterSystem.Editor
                 AssetDatabase.CreateAsset(material, path);
             }
             material.SetColor("_BaseColor", color);
+            RenderLookSetup.ApplyMaterialLook(material, name); // smoothness, metallic and glow on purpose (ticket 80)
             EditorUtility.SetDirty(material);
             return material;
         }

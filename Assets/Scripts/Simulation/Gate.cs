@@ -146,6 +146,9 @@ namespace HunterSystem.Simulation
         /// <summary>The theme kit that dresses this gate (ticket 77), by id; null for the plain look. Only the views read it.</summary>
         public string ThemeId { get; set; }
 
+        /// <summary>The lighting mood this gate names (ticket 80); null for the overworld's. Presentation only.</summary>
+        public string MoodId { get; set; }
+
         /// <summary>The level this gate is tuned to (ticket 116), inside its rank's band: its enemies' health and damage come from the per-level table. 0 means the first level of its rank.</summary>
         public int Level { get; set; }
 
@@ -210,7 +213,7 @@ namespace HunterSystem.Simulation
                 var floor = Floors[_floorViews.Count];
                 var view = new GateDefinition
                 {
-                    Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, ThemeId = ThemeId, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
+                    Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, ThemeId = ThemeId, MoodId = MoodId, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
                     WipeDelaySeconds = WipeDelaySeconds, EliteChancePercent = EliteChancePercent, MaxElites = MaxElites,
                     StairsRoom = floor.StairsRoom, StairsOffset = floor.StairsOffset, StairsRadius = StairsRadius,
                 };

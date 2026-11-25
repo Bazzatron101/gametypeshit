@@ -30,7 +30,8 @@ namespace HunterSystem.Game
 
         private void LateUpdate()
         {
-            if (_runner == null || _runner.World == null || _runner.World.HasGate) return;
+            if (_runner == null || _runner.World == null) return;
+            if (_runner.World.HasGate) { _tookAmbient = false; return; } // in a gate the lighting director's mood rules; take the ambient light again on coming out (ticket 80)
             if (_sun == null)
             {
                 _sun = RenderSettings.sun;

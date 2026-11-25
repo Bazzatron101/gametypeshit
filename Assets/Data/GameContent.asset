@@ -279,6 +279,12 @@ MonoBehaviour:
   themeKits:
   - {fileID: 11400000, guid: ccdd5eb7fcb5dc1439a3beb98a609037, type: 2}
   - {fileID: 11400000, guid: 7daa8002942890e4ba27114aac25d2d8, type: 2}
+  lightingMoods:
+  - {fileID: 11400000, guid: 0d079cc2f5909a34ebbbd8b66829344d, type: 2}
+  - {fileID: 11400000, guid: 4509093de5f8cea4190800574da69878, type: 2}
+  - {fileID: 11400000, guid: 1e6e1e6300522a14b84659802f2ba3a9, type: 2}
+  - {fileID: 11400000, guid: dfe2e79380d5c6c409be80e5ddd2602e, type: 2}
+  - {fileID: 11400000, guid: 9c6041409a3b4f04ca7d005fa5b3021d, type: 2}
   gearRecipes:
   - {fileID: 11400000, guid: 2d18b98195ca1414eae757413d35d56a, type: 2}
   - {fileID: 11400000, guid: 9ffe8c42b41ca8442a1365859967b4fa, type: 2}

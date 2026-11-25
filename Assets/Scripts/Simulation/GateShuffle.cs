@@ -149,7 +149,7 @@ namespace HunterSystem.Simulation
         {
             var clone = new GateDefinition
             {
-                Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, ThemeId = ThemeId, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
+                Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, ThemeId = ThemeId, MoodId = MoodId, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
                 WipeDelaySeconds = WipeDelaySeconds, Raid = Raid, EliteChancePercent = EliteChancePercent, MaxElites = MaxElites,
                 StairsRoom = StairsRoom, StairsOffset = StairsOffset, StairsRadius = StairsRadius,
             };
