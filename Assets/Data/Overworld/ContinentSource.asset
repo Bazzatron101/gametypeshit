@@ -31,56 +31,56 @@ MonoBehaviour:
     - label: 'Square: Guild town'
       kind: 4
       points:
-      - {x: -8305.28, y: 1580.9807}
+      - {x: -8257.077, y: 1471.0879}
       radius: 72
       height: 0
       blend: 30
     - label: 'Square: North-west castle (the best guild''s seat)'
       kind: 4
       points:
-      - {x: -7034.6533, y: 5242.199}
+      - {x: -7104.5933, y: 2603.126}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Westkeep'
       kind: 4
       points:
-      - {x: -4262.3765, y: -487.37}
+      - {x: -4280.396, y: -478.69232}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Stiltmoor'
       kind: 4
       points:
-      - {x: -5648.5146, y: -3173.8484}
+      - {x: -5415.0493, y: -1773.1721}
       radius: 35
       height: 0
       blend: 20
     - label: 'Square: Quarrygate'
       kind: 4
       points:
-      - {x: 935.64355, y: 2888.5586}
+      - {x: 791.5343, y: 1898.9968}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Saltreach'
       kind: 4
       points:
-      - {x: 8097.36, y: 3364.0415}
+      - {x: 8107.2695, y: 3244.4514}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Ember crossing'
       kind: 4
       points:
-      - {x: 6364.6865, y: -1153.046}
+      - {x: 6350.5024, y: -1190.4467}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Southport'
       kind: 4
       points:
-      - {x: 1628.7129, y: -3649.3313}
+      - {x: 1651.4354, y: -3616.4119}
       radius: 35
       height: 0
       blend: 20
@@ -101,42 +101,42 @@ MonoBehaviour:
     - label: 'Square: West island village'
       kind: 4
       points:
-      - {x: -6457.0957, y: 1153.046}
+      - {x: -6437.0957, y: 1153.046}
       radius: 35
       height: 0
       blend: 20
     - label: 'Square: Bay town'
       kind: 4
       points:
-      - {x: -4793.7295, y: 2484.3982}
+      - {x: -4846.498, y: 2455.8413}
       radius: 35
       height: 0
       blend: 20
     - label: 'Square: Greenmarch village'
       kind: 4
       points:
-      - {x: -3523.1023, y: 1057.9495}
+      - {x: -3527.5527, y: 1038.4509}
       radius: 35
       height: 0
       blend: 20
     - label: 'Square: North road village'
       kind: 4
       points:
-      - {x: -1605.6106, y: 5265.973}
+      - {x: -2542.9834, y: 2542.7888}
       radius: 35
       height: 0
       blend: 20
     - label: 'Square: North-east town'
       kind: 4
       points:
-      - {x: 5671.617, y: 6288.2617}
+      - {x: 5109.355, y: 6026.993}
       radius: 45
       height: 0
       blend: 20
     - label: 'Square: Midland town'
       kind: 4
       points:
-      - {x: -519.802, y: 83.20951}
+      - {x: -472.45358, y: 120.06227}
       radius: 35
       height: 0
       blend: 20
@@ -150,15 +150,13 @@ MonoBehaviour:
     - label: 'Square: Peninsula castle'
       kind: 4
       points:
-      - {x: -1836.6337, y: -5313.5215}
+      - {x: -1142.3315, y: -4310.3545}
       radius: 45
       height: 0
       blend: 20
     - label: 'Bridge: West bridge 1'
       kind: 6
       points:
-      - {x: -7674.1772, y: 2393.9675}
-      - {x: -7677.632, y: 2395.9673}
       - {x: -7681.086, y: 2397.967}
       - {x: -7684.5405, y: 2399.9668}
       - {x: -7687.995, y: 2401.9663}
@@ -4749,16 +4747,121 @@ MonoBehaviour:
       - {x: -4574.0396, y: 3117.4185}
       - {x: -4575.347, y: 3113.6504}
       - {x: -4576.655, y: 3109.8826}
-      - {x: -4577.9624, y: 3106.1145}
-      - {x: -4579.2705, y: 3102.3467}
-      - {x: -4580.578, y: 3098.5786}
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: Main road 5'
+    - label: 'Bridge: Greenmarch road 5'
       kind: 6
       points:
-      - {x: 1986.8646, y: 1896.8372}
+      - {x: -4780.039, y: 2438.6108}
+      - {x: -4778.8984, y: 2434.7954}
+      - {x: -4777.7573, y: 2430.9797}
+      - {x: -4776.6167, y: 2427.164}
+      - {x: -4775.4756, y: 2423.3486}
+      - {x: -4774.335, y: 2419.533}
+      - {x: -4773.1943, y: 2415.7173}
+      - {x: -4772.053, y: 2411.9016}
+      - {x: -4770.9126, y: 2408.0862}
+      - {x: -4769.7715, y: 2404.2705}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Greenmarch road 6'
+      kind: 6
+      points:
+      - {x: -4479.538, y: 1759.7622}
+      - {x: -4476.458, y: 1757.2263}
+      - {x: -4473.3774, y: 1754.6904}
+      - {x: -4470.2974, y: 1752.1545}
+      - {x: -4467.217, y: 1749.6185}
+      - {x: -4464.1367, y: 1747.0826}
+      - {x: -4461.056, y: 1744.5468}
+      - {x: -4457.976, y: 1742.0109}
+      - {x: -4454.8955, y: 1739.475}
+      - {x: -4451.8154, y: 1736.9391}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Greenmarch road 7'
+      kind: 6
+      points:
+      - {x: -4048.295, y: 1404.735}
+      - {x: -4045.2146, y: 1402.1991}
+      - {x: -4042.1343, y: 1399.6632}
+      - {x: -4039.054, y: 1397.1273}
+      - {x: -4035.9736, y: 1394.5913}
+      - {x: -4032.8933, y: 1392.0554}
+      - {x: -4029.813, y: 1389.5195}
+      - {x: -4026.7327, y: 1386.9836}
+      - {x: -4023.6523, y: 1384.4478}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Main road 8'
+      kind: 6
+      points:
+      - {x: -2342.4946, y: -811.84607}
+      - {x: -2338.5115, y: -812.174}
+      - {x: -2334.5283, y: -812.5019}
+      - {x: -2330.5452, y: -812.82983}
+      - {x: -2326.562, y: -813.1578}
+      - {x: -2322.5789, y: -813.48566}
+      - {x: -2318.5957, y: -813.8136}
+      - {x: -2314.6125, y: -814.14154}
+      - {x: -2310.6294, y: -814.4694}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Main road 9'
+      kind: 6
+      points:
+      - {x: -1653.5406, y: -650.8296}
+      - {x: -1650.1855, y: -648.6593}
+      - {x: -1646.8304, y: -646.4891}
+      - {x: -1643.4753, y: -644.3188}
+      - {x: -1640.1202, y: -642.14856}
+      - {x: -1636.7651, y: -639.9783}
+      - {x: -1633.41, y: -637.80804}
+      - {x: -1630.0549, y: -635.6378}
+      - {x: -1626.6998, y: -633.4675}
+      - {x: -1623.3447, y: -631.2973}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Main road 10'
+      kind: 6
+      points:
+      - {x: 105.642624, y: 289.21362}
+      - {x: 109.343445, y: 290.71393}
+      - {x: 113.04431, y: 292.21423}
+      - {x: 116.74518, y: 293.71457}
+      - {x: 120.44604, y: 295.21487}
+      - {x: 124.146904, y: 296.71518}
+      - {x: 127.847725, y: 298.21548}
+      - {x: 131.54858, y: 299.7158}
+      - {x: 135.24945, y: 301.2161}
+      - {x: 138.95032, y: 302.71643}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Main road 11'
+      kind: 6
+      points:
+      - {x: 1187.051, y: 1165.6324}
+      - {x: 1190.4485, y: 1167.7301}
+      - {x: 1193.8458, y: 1169.8279}
+      - {x: 1197.2433, y: 1171.9255}
+      - {x: 1200.6406, y: 1174.0233}
+      - {x: 1204.0381, y: 1176.121}
+      - {x: 1207.4354, y: 1178.2188}
+      - {x: 1210.8329, y: 1180.3164}
+      - {x: 1214.2302, y: 1182.4142}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Main road 12'
+      kind: 6
+      points:
       - {x: 1988.9769, y: 1900.2335}
       - {x: 1991.0891, y: 1903.6298}
       - {x: 1993.2013, y: 1907.026}
@@ -5090,13 +5193,10 @@ MonoBehaviour:
       - {x: 3082.7996, y: 2109.6057}
       - {x: 3086.1968, y: 2107.508}
       - {x: 3089.5942, y: 2105.4104}
-      - {x: 3092.9917, y: 2103.3127}
-      - {x: 3096.3892, y: 2101.2148}
-      - {x: 3099.7864, y: 2099.1172}
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: Quarrygate road 6'
+    - label: 'Bridge: Quarrygate road 13'
       kind: 6
       points:
       - {x: -219.47195, y: 4838.0386}
@@ -5671,9 +5771,10 @@ MonoBehaviour:
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: Mire road 7'
+    - label: 'Bridge: Mire road 14'
       kind: 6
       points:
+      - {x: -4777.1245, y: -1876.3}
       - {x: -4779.2905, y: -1879.6433}
       - {x: -4781.456, y: -1882.9866}
       - {x: -4783.622, y: -1886.3298}
@@ -6424,9 +6525,41 @@ MonoBehaviour:
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: Peninsula road 8'
+    - label: 'Bridge: Snowfoot road 15'
       kind: 6
       points:
+      - {x: 140.58601, y: -1538.6511}
+      - {x: 142.27643, y: -1542.2751}
+      - {x: 143.96684, y: -1545.8993}
+      - {x: 145.65726, y: -1549.5234}
+      - {x: 147.34766, y: -1553.1475}
+      - {x: 149.03807, y: -1556.7716}
+      - {x: 150.72849, y: -1560.3958}
+      - {x: 152.4189, y: -1564.0198}
+      - {x: 154.10931, y: -1567.6439}
+      - {x: 155.79973, y: -1571.2681}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Snowfoot road 16'
+      kind: 6
+      points:
+      - {x: 334.55566, y: -3781.41}
+      - {x: 337.5504, y: -3784.0515}
+      - {x: 340.54517, y: -3786.693}
+      - {x: 343.5399, y: -3789.3347}
+      - {x: 346.53464, y: -3791.9763}
+      - {x: 349.5294, y: -3794.618}
+      - {x: 352.52414, y: -3797.2595}
+      - {x: 355.5189, y: -3799.9011}
+      - {x: 358.51364, y: -3802.5425}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Peninsula road 17'
+      kind: 6
+      points:
+      - {x: 1493.4176, y: -4953.626}
       - {x: 1494.0558, y: -4957.5664}
       - {x: 1494.694, y: -4961.507}
       - {x: 1495.3322, y: -4965.4473}
@@ -7502,7 +7635,7 @@ MonoBehaviour:
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: South bridge 9'
+    - label: 'Bridge: South bridge 18'
       kind: 6
       points:
       - {x: -2529.703, y: -5479.9404}
@@ -7757,7 +7890,7 @@ MonoBehaviour:
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: South island road 10'
+    - label: 'Bridge: South island road 19'
       kind: 6
       points:
       - {x: -3453.7954, y: -5123.3286}
@@ -8056,9 +8189,26 @@ MonoBehaviour:
       radius: 5
       height: 7
       blend: 10
-    - label: 'Bridge: East coast road 11'
+    - label: 'Bridge: East coast road 20'
       kind: 6
       points:
+      - {x: 6415.1865, y: 1081.843}
+      - {x: 6416.3477, y: 1078.0201}
+      - {x: 6417.5083, y: 1074.1971}
+      - {x: 6418.6694, y: 1070.3741}
+      - {x: 6419.83, y: 1066.5511}
+      - {x: 6420.991, y: 1062.7281}
+      - {x: 6422.1523, y: 1058.9052}
+      - {x: 6423.313, y: 1055.0822}
+      - {x: 6424.474, y: 1051.2593}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: East coast road 21'
+      kind: 6
+      points:
+      - {x: 7353.378, y: -48.280663}
+      - {x: 7356.6626, y: -50.53414}
       - {x: 7359.9473, y: -52.787605}
       - {x: 7363.232, y: -55.04108}
       - {x: 7366.5166, y: -57.29456}
@@ -8179,6 +8329,37 @@ MonoBehaviour:
       - {x: 7744.256, y: -316.444}
       - {x: 7747.5405, y: -318.69748}
       - {x: 7750.825, y: -320.95096}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Island road 22'
+      kind: 6
+      points:
+      - {x: 5298.3022, y: -5112.447}
+      - {x: 5301.5205, y: -5110.081}
+      - {x: 5304.739, y: -5107.7153}
+      - {x: 5307.957, y: -5105.35}
+      - {x: 5311.1753, y: -5102.9844}
+      - {x: 5314.3936, y: -5100.6187}
+      - {x: 5317.612, y: -5098.253}
+      - {x: 5320.8296, y: -5095.8877}
+      - {x: 5324.048, y: -5093.522}
+      - {x: 5327.266, y: -5091.1562}
+      radius: 5
+      height: 7
+      blend: 10
+    - label: 'Bridge: Island road 23'
+      kind: 6
+      points:
+      - {x: 5433.468, y: -5013.092}
+      - {x: 5436.686, y: -5010.7266}
+      - {x: 5439.9043, y: -5008.361}
+      - {x: 5443.1226, y: -5005.995}
+      - {x: 5446.341, y: -5003.63}
+      - {x: 5449.559, y: -5001.264}
+      - {x: 5452.7773, y: -4998.8984}
+      - {x: 5455.9956, y: -4996.5327}
+      - {x: 5459.214, y: -4994.1675}
       radius: 5
       height: 7
       blend: 10
@@ -8369,5 +8550,6 @@ MonoBehaviour:
     seaLevel: 4
   meshCellSize: 4
   farMeshCellSize: 16
+  deepSeaBelow: 1.6
   bakeFromRecipe: 1
   sculptTiles: []

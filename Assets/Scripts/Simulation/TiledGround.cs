@@ -49,6 +49,12 @@ namespace HunterSystem.Simulation
         public float MaxX => OriginX + TilesX * TileSize;
         public float MaxZ => OriginZ + TilesZ * TileSize;
 
+        /// <summary>
+        /// Tiles that are all deep sea (ticket 126): never baked and never loaded. Ground on them is deep water, so nobody walks there
+        /// and nothing waits for them; their heights come from the coarse map.
+        /// </summary>
+        public HashSet<TileCoord> DeepSea { get; set; } = new HashSet<TileCoord>();
+
         /// <summary>The tiles loaded now.</summary>
         public IReadOnlyCollection<TileCoord> Loaded => _tiles.Keys;
 
@@ -75,7 +81,26 @@ namespace HunterSystem.Simulation
         public bool RemoveTile(TileCoord tile) => _tiles.Remove(tile);
 
         /// <summary>Bridges over the water (developer playtest, 2026-11-17): walkable decks above ground left as it is.</summary>
-        public IReadOnlyList<BridgeDeck> Bridges { get; set; } = Array.Empty<BridgeDeck>();
+        public IReadOnlyList<BridgeDeck> Bridges
+        {
+            get => _bridges;
+            set
+            {
+                _bridges = value ?? Array.Empty<BridgeDeck>();
+                _deckTiles.Clear(); // the tiles any deck touches: deep-sea ground elsewhere is answered without looking at the bridges (ticket 126)
+                foreach (var bridge in _bridges)
+                foreach (var point in bridge.Points)
+                {
+                    var tile = TileAt(point);
+                    var reach = (int)Math.Ceiling(bridge.HalfWidth / TileSize) + 1;
+                    for (var dz = -reach; dz <= reach; dz++)
+                    for (var dx = -reach; dx <= reach; dx++) _deckTiles.Add(new TileCoord(tile.X + dx, tile.Z + dz));
+                }
+            }
+        }
+
+        private IReadOnlyList<BridgeDeck> _bridges = Array.Empty<BridgeDeck>();
+        private readonly HashSet<TileCoord> _deckTiles = new HashSet<TileCoord>();
 
         public float HeightAt(Vec3 p)
         {
@@ -88,7 +113,11 @@ namespace HunterSystem.Simulation
         {
             var at = TileAt(p);
             if (!IsOnMap(at)) return GroundKind.Blocked;
-            if (!_tiles.TryGetValue(at, out var tile)) return GroundKind.Unloaded;
+            if (!_tiles.TryGetValue(at, out var tile))
+            {
+                if (!DeepSea.Contains(at)) return GroundKind.Unloaded;
+                return DeckAt(p).HasValue ? GroundKind.Walkable : GroundKind.Water; // deep water, but a bridge's deck over it is walked on
+            }
             var kind = tile.KindAt(p);
             return kind != GroundKind.Walkable && DeckAt(p).HasValue ? GroundKind.Walkable : kind; // a deck is walked on, whatever is under it
         }
@@ -96,6 +125,7 @@ namespace HunterSystem.Simulation
         /// <summary>The highest deck above <paramref name="p"/>, or null where there is none.</summary>
         public float? DeckAt(Vec3 p)
         {
+            if (_bridges.Count == 0 || !_deckTiles.Contains(TileAt(p))) return null; // no deck on this tile: most ground (every lookup used to look at every bridge, ticket 126)
             float? best = null;
             foreach (var bridge in Bridges)
             {
@@ -124,7 +154,7 @@ namespace HunterSystem.Simulation
                 for (var x = Math.Max(0, min.X); x <= Math.Min(TilesX - 1, max.X); x++)
                 {
                     var tile = new TileCoord(x, z);
-                    if (DistanceToTile(c, tile) <= radius) wanted.Add(tile);
+                    if (DistanceToTile(c, tile) <= radius && !DeepSea.Contains(tile)) wanted.Add(tile);
                 }
             }
             return wanted;

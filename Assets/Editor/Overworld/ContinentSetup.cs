@@ -84,6 +84,7 @@ namespace HunterSystem.Editor
             source.heights.paintedHeightScale = HeightScale;
             source.heights.paintedWater = AssetDatabase.LoadAssetAtPath<Texture2D>(WaterPath);
             source.rules.seaLevel = 4f;
+            source.deepSeaBelow = 1.6f; // the open sea floor is 0, and the recipe's noise adds up to 1 m (ticket 126)
             source.rules.maxWalkableSlopeDegrees = 40f;
             source.bakeFromRecipe = true; // 1,302 tiles: no Unity Terrain for all of them (ticket 45)
             source.heights.stamps = Stamps(source);
@@ -104,12 +105,14 @@ namespace HunterSystem.Editor
             var min = source.origin;
             var size = source.AreaSize;
             Vector2 W(Vector2 pixel) => ContinentLayout.World(pixel, min, size);
+            var bare = ContinentLayout.BareLand(source);
+            Vector2 SiteW(Vector2 pixel) => ContinentLayout.Site(pixel, source, bare); // sites are moved onto land (ticket 126)
 
             var stamps = new List<HeightStamp>
             {
-                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 72f, 0f, 30f, W(ContinentLayout.GuildTown.Pixel)),
+                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 72f, 0f, 30f, SiteW(ContinentLayout.GuildTown.Pixel)),
             };
-            stamps.AddRange(ContinentLayout.Settlements.Select(p => Stamp("Square: " + p.Name, HeightStampKind.Flatten, p.Castle ? 45f : 35f, 0f, 20f, W(p.Pixel)) /* bigger places, ticket 84 */));
+            stamps.AddRange(ContinentLayout.Settlements.Select(p => Stamp("Square: " + p.Name, HeightStampKind.Flatten, p.Castle ? 45f : 35f, 0f, 20f, SiteW(p.Pixel)) /* bigger places, ticket 84 */));
             source.heights.stamps = stamps;
             source.heights.Refresh();
 
@@ -158,7 +161,7 @@ namespace HunterSystem.Editor
 
         private static void ImportMap(string from, string to, bool sixteenBit)
         {
-            if (!File.Exists(from)) throw new FileNotFoundException($"Run scripts/make-overworld-heights.py first: {from} is missing.", from);
+            if (!File.Exists(from)) throw new FileNotFoundException($"Run scripts/make-sicily-maps.py first: {from} is missing.", from);
             File.Copy(from, to, overwrite: true);
             AssetDatabase.ImportAsset(to, ImportAssetOptions.ForceSynchronousImport);
             var importer = (TextureImporter)AssetImporter.GetAtPath(to);

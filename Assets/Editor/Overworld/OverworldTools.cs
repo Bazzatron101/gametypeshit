@@ -284,6 +284,8 @@ namespace HunterSystem.Editor
             var tileClimb = new bool[cellsPerTile * cellsPerTile];
             var total = source.tilesX * source.tilesZ;
             var interactive = !Application.isBatchMode;
+            var deepSea = new List<TileCoord>(); // tiles of open sea: not baked (ticket 126)
+            var baked = 0;
 
             // Towns and villages get their buildings (ticket 49), planned on the recipe's ground; each tile blocks the footprints on it.
             var dryAbove = source.rules.seaLevel + 1.5f;
@@ -304,6 +306,12 @@ namespace HunterSystem.Editor
 
                     var terrain = root != null ? root.transform.Find($"Tile {i},{j}")?.GetComponent<Terrain>() : null;
                     var data = terrain != null ? terrain.terrainData : null;
+                    if (data == null && IsDeepSea(heights, minX, minZ, source))
+                    {
+                        deepSea.Add(new TileCoord(i, j));
+                        continue;
+                    }
+                    baked++;
                     if (data != null && data.heightmapResolution == stride)
                     {
                         sculpted++;
@@ -363,9 +371,23 @@ namespace HunterSystem.Editor
 
             Vector3 OnRecipe(Vector3 p) => new Vector3(p.x, heights.Sample(p.x, p.z, areaMin, areaSize), p.z);
             var asset = WriteOverworldAsset(source, coarseAsset, OnRecipe, towns, out var gateCount, out var roadCount);
-            Debug.Log($"Baked {source.outputName} from its recipe in {clock.Elapsed.TotalSeconds:0.0} s: {total} tiles ({sculpted} sculpted), " +
+            asset.SetDeepSeaTiles(deepSea); // (ticket 126)
+            EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Baked {source.outputName} from its recipe in {clock.Elapsed.TotalSeconds:0.0} s: {baked} of {total} tiles ({deepSea.Count} deep sea, not baked; {sculpted} sculpted), " +
                       $"{gateCount} gates, {roadCount} roads, {buildings.Count} buildings, {blocked} blocked, {water} water, {climbable} climbable cells.");
             return asset;
+        }
+
+        /// <summary>Whether a whole tile is open sea (ticket 126): its ground is nowhere above <see cref="OverworldSourceAsset.deepSeaBelow"/>, looked at every 16 m.</summary>
+        private static bool IsDeepSea(HeightSource heights, float minX, float minZ, OverworldSourceAsset source)
+        {
+            const int steps = 16;
+            var step = source.tileSize / steps;
+            for (var z = 0; z <= steps; z++)
+            for (var x = 0; x <= steps; x++)
+                if (heights.Sample(minX + x * step, minZ + z * step, source.origin, source.AreaSize) >= source.deepSeaBelow) return false;
+            return true;
         }
 
         /// <summary>The overworld asset from the scene's markers: gates, the town, roads and landmarks, each put on the ground.</summary>

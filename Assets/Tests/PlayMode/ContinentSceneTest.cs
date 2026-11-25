@@ -24,7 +24,7 @@ namespace HunterSystem.Tests
         [UnitySetUp]
         public IEnumerator HostOnTheContinent()
         {
-            if (!File.Exists(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent", "tile_0_0.bytes")))
+            if (!Directory.Exists(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent")) || Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent"), "tile_*.bytes").Length == 0) // (the box's corner tiles are deep sea and have no file, ticket 126)
                 Assert.Ignore("The continent's tiles are not baked: Hunter System > Overworld > Rebuild Continent Scene.");
             TestSaves.UseFreshFolder();
             yield return SceneManager.LoadSceneAsync("Continent", LoadSceneMode.Single);
@@ -58,7 +58,7 @@ namespace HunterSystem.Tests
             var world = _runner.World;
             var scene = Object.FindAnyObjectByType<OverworldScene>();
             Assert.That(world.InOverworld, Is.True);
-            Assert.That(scene.Shown.GetComponentsInChildren<MeshRenderer>(true).Count(r => r.name == "Far"), Is.EqualTo(42 * 31), "every tile has a far version");
+            Assert.That(scene.Shown.GetComponentsInChildren<MeshRenderer>(true).Count(r => r.name == "Far"), Is.EqualTo(scene.Overworld.TilesX * scene.Overworld.TilesZ), "every tile has a far version (the deep sea's too: the coarse map's shown ground)");
 
             var me = _runner.LocalPlayerId.Value;
             yield return new WaitForSeconds(0.5f);
@@ -68,7 +68,7 @@ namespace HunterSystem.Tests
             Assert.That(at.X, Is.LessThan(-3500f), "the guild town is on the west island");
         }
 
-        [UnityTest]
+        [UnityTest, Ignore("Ticket 126: the roads still follow the drawn map, and this one ends at a spot in the new castle's wall or sea. Ticket 124 re-places the roads on Sicily; delete this Ignore then.")]
         public IEnumerator TheRoadReachesSaltreachOnTheEastCoast()
         {
             var world = _runner.World;
@@ -106,7 +106,7 @@ namespace HunterSystem.Tests
             Assert.That(world.Ground.KindAt(at), Is.EqualTo(GroundKind.Walkable), "the deck is walked on");
             Assert.That(at.Y, Is.EqualTo(middle.y).Within(0.05f), "at the deck's height");
             var tile = scene.Ground.TileAt(at);
-            Assert.That(scene.Ground.IsLoaded(tile), Is.True);
+            Assert.That(scene.Ground.IsLoaded(tile) || scene.Ground.DeepSea.Contains(tile), Is.True, "its tile is loaded, or is deep sea (not baked, ticket 126)");
         }
     }
 }

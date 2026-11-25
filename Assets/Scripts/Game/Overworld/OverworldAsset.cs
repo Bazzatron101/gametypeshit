@@ -105,6 +105,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Bridge decks over the water, made by the bake from the recipe's bridge stamps")] private List<BridgeData> bridges = new List<BridgeData>();
         [SerializeField, Tooltip("Laid out by the bake from the environment's buildings (ticket 49); their footprints are blocked in the tiles")] private List<BuildingData> buildings = new List<BuildingData>();
 
+        [SerializeField, Tooltip("Tiles that are all deep sea (ticket 126): not baked, never loaded; each is row * tilesX + column")] private List<int> deepSeaTiles = new List<int>();
+
         [Header("Rules")]
         [SerializeField] private List<string> startingRegions = new List<string> { "greenmarch" };
         [SerializeField, Min(0.5f)] private float entranceRadius = 3f;
@@ -227,8 +229,16 @@ namespace HunterSystem.Game
         }
 
         /// <summary>A new tiled ground for this world, with only the coarse map loaded: tiles are streamed into it.</summary>
+        public IReadOnlyList<int> DeepSeaTiles => deepSeaTiles;
+
+        public bool IsDeepSea(TileCoord tile) => tilesX > 0 && deepSeaTiles.Contains(tile.Z * tilesX + tile.X);
+
+        /// <summary>For the bake (ticket 126): the tiles left unbaked because they are all deep sea.</summary>
+        public void SetDeepSeaTiles(IEnumerable<TileCoord> tiles) => deepSeaTiles = new List<int>(tiles.Select(t => t.Z * tilesX + t.X).OrderBy(i => i));
+
         public TiledGround CreateTiledGround() => new TiledGround(origin.x, origin.y, tileSize, tilesX, tilesZ, LoadCoarse())
         {
+            DeepSea = new HashSet<TileCoord>(deepSeaTiles.Select(i => new TileCoord(i % tilesX, i / tilesX))),
             Bridges = bridges.Where(b => b != null && b.points != null && b.points.Count >= 2 && b.halfWidth > 0f).Select(b => b.ToDeck()).ToArray(),
         };
 
@@ -250,7 +260,8 @@ namespace HunterSystem.Game
         /// <summary>The whole world's ground in full detail, every tile read at once. For tools and tests: the game streams tiles instead.</summary>
         public HeightmapGround LoadGround()
         {
-            var first = LoadTile(new TileCoord(0, 0));
+            var firstTile = Enumerable.Range(0, tilesX * tilesZ).First(i => !deepSeaTiles.Contains(i)); // a deep-sea tile has no file (ticket 126)
+            var first = LoadTile(new TileCoord(firstTile % tilesX, firstTile / tilesX));
             var cells = first.Columns;
             var columns = tilesX * cells;
             var rows = tilesZ * cells;
@@ -259,7 +270,13 @@ namespace HunterSystem.Game
             for (var tz = 0; tz < tilesZ; tz++)
             for (var tx = 0; tx < tilesX; tx++)
             {
-                var tile = tx == 0 && tz == 0 ? first : LoadTile(new TileCoord(tx, tz));
+                if (IsDeepSea(new TileCoord(tx, tz)))
+                {
+                    for (var z = 0; z < cells; z++)
+                    for (var x = 0; x < cells; x++) kinds[(tz * cells + z) * columns + tx * cells + x] = GroundKind.Water; // heights stay 0
+                    continue;
+                }
+                var tile = tx == firstTile % tilesX && tz == firstTile / tilesX ? first : LoadTile(new TileCoord(tx, tz));
                 for (var z = 0; z <= cells; z++)
                 for (var x = 0; x <= cells; x++)
                 {

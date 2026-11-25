@@ -155,6 +155,71 @@ namespace HunterSystem.Editor
         public static Vector2 World(Vector2 pixel, Vector2 areaMin, Vector2 areaSize) =>
             new Vector2(areaMin.x + pixel.x / DrawingWidth * areaSize.x, areaMin.y + (1f - pixel.y / DrawingHeight) * areaSize.y);
 
+        // --- Sites on Sicily (ticket 126) -------------------------------------------------------------
+
+        /// <summary>How far inland a site must stand from the sea, and how steep the ground round it may be, in metres.</summary>
+        public const float SiteMargin = 80f, SiteSlopeProbe = 40f, SiteMaxRise = 14f, SiteSearchReach = 9000f;
+
+        /// <summary>The bare land of a source (the painted maps, no stamps), for placing sites: a square or a bridge must not be what holds a place above the sea.</summary>
+        public static HeightSource BareLand(OverworldSourceAsset source) => new HeightSource
+        {
+            baseHeight = source.heights.baseHeight, noiseAmplitude = 0f,
+            paintedHeights = source.heights.paintedHeights, paintedHeightScale = source.heights.paintedHeightScale, paintedWater = source.heights.paintedWater,
+        };
+
+        /// <summary>
+        /// Where a town, castle or gate spot stands on the continent (ticket 126): its place on the drawing, mapped onto the map, and
+        /// if that is in the sea, in a river or lake, too near the shore or on steep ground, the nearest ground that is not. Sicily is not the
+        /// drawn island, so tickets 123 and 124 re-place the sites; this keeps today's inside the land until then. Roads are not moved.
+        /// </summary>
+        public static Vector2 Site(Vector2 pixel, OverworldSourceAsset source) => Site(pixel, source, BareLand(source));
+
+        public static Vector2 Site(Vector2 pixel, OverworldSourceAsset source, HeightSource bare)
+        {
+            var world = World(pixel, source.origin, source.AreaSize);
+            float Height(float x, float z) => bare.Sample(x, z, source.origin, source.AreaSize);
+            bool Good(Vector2 p, bool flat)
+            {
+                var sea = source.rules.seaLevel;
+                var h = Height(p.x, p.y);
+                if (h < sea + 3f || bare.IsPaintedWater(p.x, p.y, source.origin, source.AreaSize)) return false;
+                for (var k = 0; k < 8; k++)
+                {
+                    var a = k * Mathf.PI / 4f;
+                    var q = p + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * SiteMargin;
+                    if (Height(q.x, q.y) < sea + 1.5f || bare.IsPaintedWater(q.x, q.y, source.origin, source.AreaSize)) return false; // too near the shore
+                }
+                if (!flat) return true;
+                var rise = Mathf.Max(Mathf.Abs(Height(p.x + SiteSlopeProbe, p.y) - Height(p.x - SiteSlopeProbe, p.y)), Mathf.Abs(Height(p.x, p.y + SiteSlopeProbe) - Height(p.x, p.y - SiteSlopeProbe)));
+                return rise <= SiteMaxRise;
+            }
+            foreach (var flat in new[] { true, false })
+            for (var r = 0f; r <= SiteSearchReach; r += 20f)
+            {
+                var count = r == 0f ? 1 : Mathf.CeilToInt(2f * Mathf.PI * r / 20f);
+                for (var k = 0; k < count; k++)
+                {
+                    var a = k * 2f * Mathf.PI / count;
+                    var p = world + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                    if (Good(p, flat)) return p;
+                }
+            }
+            return world;
+        }
+
+        /// <summary>Every site that had to move off its place on the drawing, and how far, in metres (for the log and the ticket's comment).</summary>
+        public static List<(string name, float metres)> MovedSites(OverworldSourceAsset source)
+        {
+            var bare = BareLand(source);
+            var moved = new List<(string, float)>();
+            foreach (var (name, pixel) in new[] { (GuildTown.Name, GuildTown.Pixel) }.Concat(Settlements.Select(p => (p.Name, p.Pixel))).Concat(Gates.Select(g => (g.Name, g.Pixel))))
+            {
+                var d = Vector2.Distance(World(pixel, source.origin, source.AreaSize), Site(pixel, source, bare));
+                if (d > 0.5f) moved.Add((name, d));
+            }
+            return moved;
+        }
+
         /// <summary>The crossing's way through the roads, in world X/Z, in order.</summary>
         public static List<Vector2> CrossingPath(Vector2 areaMin, Vector2 areaSize)
         {

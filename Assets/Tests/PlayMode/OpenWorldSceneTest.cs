@@ -26,7 +26,7 @@ namespace HunterSystem.Tests
         [UnitySetUp]
         public IEnumerator HostInTheOpenWorld()
         {
-            if (!File.Exists(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent", "tile_0_0.bytes")))
+            if (!Directory.Exists(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent")) || Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "Overworld", "Continent"), "tile_*.bytes").Length == 0) // (the box's corner tiles are deep sea and have no file, ticket 126)
                 Assert.Ignore("The continent's tiles are not baked: Hunter System > Overworld > Rebuild Continent Scene.");
             if (SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/OpenWorld.unity") < 0)
                 Assert.Ignore("No open world scene: Hunter System > Overworld > Rebuild Open World Scene.");

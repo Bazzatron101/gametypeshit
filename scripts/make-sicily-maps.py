@@ -405,7 +405,7 @@ def write_sources(wanted, bbox, osm_stamp):
             lines.append(f"  - `{os.path.basename(path)}`")
         else:
             lines.append(f"  - N{lat} E{lon}: no tile (open sea)")
-    lines += ["- **OpenStreetMap**, through the Overpass API (`natural=coastline` ways, `waterway=river` ways, `natural=water` ways that are not rivers, canals, streams or ditches); "
+    lines += ["- **OpenStreetMap** (`natural=coastline` ways, `waterway=river` ways, `natural=water` ways that are not rivers, canals, streams or ditches); "
               f"read from the Geofabrik extract `isole-latest.osm.pbf` (https://download.geofabrik.de/europe/italy/isole.html; Sicily and Sardinia, snapshot {osm_stamp or 'unknown'}, ~217 MB) because the public Overpass servers refused requests. Multipolygon relations (a few large lakes) are not read.", "",
               "Credits for both are in `docs/maps/CREDITS.md`.", ""]
     with open(os.path.join(OUT, "sicily-sources.md"), "w", encoding="utf-8") as f:

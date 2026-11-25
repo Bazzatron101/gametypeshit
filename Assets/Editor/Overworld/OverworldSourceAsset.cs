@@ -31,6 +31,7 @@ namespace HunterSystem.Editor
         public GroundRules rules = new GroundRules();
         [Min(0.5f), Tooltip("Facet size close up, in metres")] public float meshCellSize = 4f;
         [Min(1f), Tooltip("Facet size far away, in metres")] public float farMeshCellSize = 16f;
+        [Min(0f), Tooltip("A tile whose ground is nowhere higher than this (the open sea floor) is not baked (ticket 126)")] public float deepSeaBelow = 0.6f;
 
         [Header("Big maps (ticket 45)")]
         [Tooltip("Bake straight from the recipe, without a Unity Terrain for every tile (the whole continent would be over a gigabyte). Only the tiles listed below get a Terrain to sculpt, and their sculpting is baked in.")]

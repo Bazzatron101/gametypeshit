@@ -97,7 +97,7 @@ namespace HunterSystem.Tests
             Assert.That(Height(At(37.751, 14.994)), Is.GreaterThan(600f), "Etna's summit is high land (about 895 m)");
             Assert.That(Height(At(37.751, 14.994)), Is.LessThanOrEqualTo(ContinentSetup.HeightScale));
             Assert.That(Height(At(38.116, 13.361)), Is.InRange(source.rules.seaLevel, 200f), "Palermo is low land");
-            Assert.That(Height(At(38.1305, 13.3705)), Is.LessThan(source.rules.seaLevel), "Palermo's harbour is sea");
+            Assert.That(Height(At(38.18, 13.40)), Is.LessThan(source.rules.seaLevel), "the Gulf of Palermo is sea");
             Assert.That(Height(At(37.30, 13.58)), Is.GreaterThan(source.rules.seaLevel), "Agrigento is land");
             Assert.That(Height(At(36.9, 13.0)), Is.LessThan(source.rules.seaLevel), "the sea off the south-west coast");
             Assert.That(Height(At(37.93, 12.33)), Is.GreaterThan(source.rules.seaLevel), "Favignana, of the Egadi, is land");
