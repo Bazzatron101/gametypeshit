@@ -16,13 +16,23 @@ namespace HunterSystem.Simulation
 
         private readonly HashSet<int> _players, _enemies, _projectiles;
 
-        internal SnapshotInterest(PlayerId? viewer, HashSet<int> players, HashSet<int> enemies, HashSet<int> projectiles)
+        internal SnapshotInterest(PlayerId? viewer, HashSet<int> players, HashSet<int> enemies, HashSet<int> projectiles, bool includesMapFog = true)
         {
             Viewer = viewer;
             _players = players;
             _enemies = enemies;
             _projectiles = projectiles;
+            IncludesMapFog = includesMapFog;
         }
+
+        /// <summary>
+        /// Whether the map's fog goes in (ticket 148). It is most of a snapshot's bytes on Sicily (about 41 KB) and changes slowly, so the
+        /// host sends it only when it has changed; a snapshot without it restores with the receiving world's own fog.
+        /// </summary>
+        public bool IncludesMapFog { get; }
+
+        /// <summary>This interest with the map's fog left out.</summary>
+        public SnapshotInterest WithoutMapFog() => new SnapshotInterest(Viewer, _players, _enemies, _projectiles, includesMapFog: false);
 
         /// <summary>Whose interest this is; null for <see cref="Everything"/>.</summary>
         public PlayerId? Viewer { get; }

@@ -153,7 +153,7 @@ namespace HunterSystem.Simulation
             w.Write(_worldOwner.HasValue);
             if (_worldOwner.HasValue) w.Write(_worldOwner.Value.Value);
             WriteLeaks(w);
-            WriteMap(w);
+            WriteMap(w, interest.IncludesMapFog);
             WriteSummons(w);
             WriteEnemyShots(w); // ticket 64
             WriteHazards(w); // ticket 96

@@ -34,13 +34,22 @@ namespace HunterSystem.Simulation
         public float HalfWidth { get; }
 
         /// <summary>The deck's height above (x, z), or null when (x, z) is not on the deck.</summary>
-        public float? HeightAt(float x, float z)
+        public float? HeightAt(float x, float z) => HeightAt(x, z, null);
+
+        /// <summary>
+        /// The same, looking only at the segments listed (segment i runs from point i to point i + 1), in the order given; null for
+        /// all of them. Gives the same answer as all of them whenever the list holds every segment that passes within
+        /// <see cref="HalfWidth"/> of (x, z), in increasing order (ticket 148: <see cref="TiledGround"/> lists them per tile).
+        /// </summary>
+        public float? HeightAt(float x, float z, int[] segments)
         {
             if (x < _minX || x > _maxX || z < _minZ || z > _maxZ) return null;
             float? best = null;
             var bestDistance = HalfWidth;
-            for (var i = 0; i + 1 < _points.Length; i++)
+            var count = segments?.Length ?? _points.Length - 1;
+            for (var k = 0; k < count; k++)
             {
+                var i = segments == null ? k : segments[k];
                 var a = _points[i];
                 var b = _points[i + 1];
                 var abX = b.X - a.X;
@@ -55,6 +64,14 @@ namespace HunterSystem.Simulation
                 best = a.Y + (b.Y - a.Y) * t;
             }
             return best;
+        }
+
+        /// <summary>The box round segment <paramref name="i"/> widened by <see cref="HalfWidth"/>: nothing outside it is on that segment's deck.</summary>
+        public (float minX, float minZ, float maxX, float maxZ) SegmentBounds(int i)
+        {
+            var a = _points[i];
+            var b = _points[i + 1];
+            return (Math.Min(a.X, b.X) - HalfWidth, Math.Min(a.Z, b.Z) - HalfWidth, Math.Max(a.X, b.X) + HalfWidth, Math.Max(a.Z, b.Z) + HalfWidth);
         }
     }
 }

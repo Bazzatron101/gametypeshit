@@ -88,6 +88,59 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void ASnapshotWithoutTheFogKeepsTheGuestsOwnFogButBringsThePlacesFound()
+        {
+            var world = World(new Vec3(-1000f, 0f, -980f));
+            Step(world);
+            var guest = SimulationWorld.FromSnapshot(Config(), world.CaptureSnapshot());
+
+            world.PlacePlayer(A, new Vec3(0f, 0f, 1480f)); // finds the hamlet
+            Step(world);
+            var withoutFog = world.CaptureSnapshot(SnapshotInterest.Everything.WithoutMapFog());
+            Assert.That(withoutFog.Length, Is.LessThan(world.CaptureSnapshot().Length - world.RevealedBits().Length + 64), "the fog's bits are left out (ticket 148)");
+
+            guest.RestoreSnapshot(withoutFog);
+            Assert.That(guest.FoundPlaces, Is.EquivalentTo(new[] { "castle", "hamlet" }), "the places found still come");
+            Assert.That(guest.IsRevealed(-1000f, -300f), Is.True, "its own fog is kept");
+            Assert.That(guest.IsRevealed(0f, 1780f), Is.False, "the host's new fog has not come yet");
+
+            guest.RestoreSnapshot(world.CaptureSnapshot());
+            Assert.That(guest.IsRevealed(0f, 1780f), Is.True, "it comes with the next snapshot that carries the fog");
+            Assert.That(guest.RevealedCellCount, Is.EqualTo(world.RevealedCellCount));
+        }
+
+        [Test]
+        public void TheHostSendsTheFogOnlyWhenItChangesAndAtMostOnceASecond()
+        {
+            var network = new HunterSystem.Netcode.SimulatedNetwork(2);
+            var host = new HunterSystem.Netcode.HostSession(Config(), network.HostEndpoint, _ => new Vec3(500f, 0f, -500f));
+            var hostPlayer = host.AddLocalPlayer();
+            var client = new HunterSystem.Netcode.ClientSession(Config(), network.Connect(), "guest");
+            void Tick(int ticks, PlayerCommand hostMove)
+            {
+                for (var i = 0; i < ticks; i++)
+                {
+                    network.Advance();
+                    host.Tick(hostMove);
+                    client.Tick(PlayerCommand.None);
+                }
+            }
+
+            Tick(30, PlayerCommand.None);
+            Assert.That(client.IsJoined, Is.True);
+            Tick(90, PlayerCommand.None); // the first reveals after the welcome reach the guest, then nothing changes
+            var sends = host.MapFogSends;
+            Tick(120, PlayerCommand.None);
+            Assert.That(host.MapFogSends, Is.EqualTo(sends), "nothing new uncovered: the fog is not sent again");
+
+            Tick(300, new PlayerCommand(1f, 0f)); // the host walks east, uncovering cells every few ticks, for five seconds
+            Assert.That(host.MapFogSends - sends, Is.InRange(3, 6), "about once a second while it changes (every 3 ticks before ticket 148)");
+            Tick(70, PlayerCommand.None);
+            Assert.That(client.World.RevealedCellCount, Is.EqualTo(host.World.RevealedCellCount), "and the guest has the host's whole map a second after");
+            Assert.That(client.World.IsRevealed(host.World.GetPlayer(hostPlayer).Position.X, -500f), Is.True);
+        }
+
+        [Test]
         public void TheMapSurvivesASaveAndAnOldWorldHasOnlyItsStart()
         {
             var world = World(new Vec3(-1000f, 0f, -980f));

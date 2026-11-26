@@ -28,16 +28,16 @@ namespace HunterSystem.Tests
         private const int Latency = 6; // ticks each way: 100 ms at 60 Hz
         private const int Seconds = 60;
         private const int Players = HostSession.MaxPlayers;
-        private const string ContinentPath = "Assets/Data/Overworld/Continent.asset";
+        internal const string ContinentPath = "Assets/Data/Overworld/Continent.asset";
 
-        private static TileCoord FirstBakedTile(OverworldAsset continent)
+        internal static TileCoord FirstBakedTile(OverworldAsset continent)
         {
             for (var i = 0; i < continent.TilesX * continent.TilesZ; i++)
                 if (!continent.DeepSeaTiles.Contains(i)) return new TileCoord(i % continent.TilesX, i / continent.TilesX);
             return new TileCoord(0, 0);
         }
 
-        private static SimulationConfig ContentConfig()
+        internal static SimulationConfig ContentConfig()
         {
             var content = AssetDatabase.FindAssets("t:GameContentAsset")
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GameContentAsset>(AssetDatabase.GUIDToAssetPath(guid))).Single();
@@ -47,7 +47,7 @@ namespace HunterSystem.Tests
         }
 
         /// <summary>One rider: the road it rides, back and forth, and how it is getting on.</summary>
-        private sealed class Rider
+        internal sealed class Rider
         {
             public List<Vec3> Route;
             public int Next;
@@ -137,7 +137,7 @@ namespace HunterSystem.Tests
         /// Ten places on the roads as far from each other (and the town) as can be, each with the road to ride from there:
         /// towards its longer end first.
         /// </summary>
-        private static List<(Vec3 start, Rider rider)> SpreadOut(OverworldAsset continent)
+        internal static List<(Vec3 start, Rider rider)> SpreadOut(OverworldAsset continent)
         {
             var town = continent.TownCentre;
             var source = AssetDatabase.LoadAssetAtPath<OverworldSourceAsset>(ContinentSetup.SourcePath);
@@ -168,7 +168,7 @@ namespace HunterSystem.Tests
             }).ToList();
         }
 
-        [Test, Timeout(20 * 60 * 1000)] // a slip that makes it crawl fails it, rather than leaving it running for hours (about 11 minutes on Sicily, ticket 126: a world tick costs about 8 ms with ten players)
+        [Test, Timeout(20 * 60 * 1000)] // a slip that makes it crawl fails it, rather than leaving it running for hours (about 11 minutes on Sicily at ticket 126, before ticket 148 made a world tick about ten times cheaper)
         public void TenPlayersRideApartAcrossTheContinent()
         {
             var continent = AssetDatabase.LoadAssetAtPath<OverworldAsset>(ContinentPath);
@@ -275,9 +275,10 @@ namespace HunterSystem.Tests
         // The guards, from the measurements (2026-11-16: host tick 0.25 ms; streaming 1.3 ms, then 0.08 ms once it stopped
         // working out the wanted tiles every tick; 362 tiles; 51 KB/s; longest client load 41 to 498 ms, which counts the
         // queue to be put in and the process's pauses), with room for a slower PC or disk, so a real slip fails and noise does not.
-        // 1.0 ms at ticket 44. The host tick has measured 1.0 to 4.9 ms on this machine since (1.6 ms on the drawn map, 4.6 to 4.9 ms on Sicily at ticket 126) as the game grew;
-        // a guard that fails on every run guards nothing, so it is 15 ms (4.6 to 4.9 ms alone, 7.6 to 11.9 ms inside the whole suite) until the host tick is looked at for its own sake.
-        private const double GuardHostTickMs = 15.0;
+        // 1.0 ms at ticket 44. The host tick grew to 4.6 to 4.9 ms on Sicily (ticket 126; 7.6 to 11.9 ms inside the whole suite) and the guard was raised
+        // to 15 ms. Ticket 148 found why (every ground lookup near a bridge looked at every bridge's every segment; the map's fog was 41 KB of every
+        // client's snapshot) and brought it to about 0.8 ms (WorldTickCostTest, docs/measurements/world-tick-cost.md): 3 ms leaves room for the suite.
+        private const double GuardHostTickMs = 3.0;
         private const double GuardHostStreamingMs = 0.5;
         private const int GuardHostTiles = 450;
         private const double GuardUploadBytesPerSecond = 32 * 1024; // 51 KB/s at ticket 44; 9.8 KB/s once snapshots went as compressed differences (ticket 31)
@@ -287,7 +288,7 @@ namespace HunterSystem.Tests
         /// Reads and decodes a tile wholly on a worker thread, as OverworldScene does. (An await here would come back to
         /// Unity's main thread, which LoadNow blocks on: a deadlock.)
         /// </summary>
-        private static Func<TileCoord, System.Threading.Tasks.Task<TilePayload>> LoadGround(OverworldAsset continent) => tile =>
+        internal static Func<TileCoord, System.Threading.Tasks.Task<TilePayload>> LoadGround(OverworldAsset continent) => tile =>
         {
             var path = continent.TilePath(tile);
             return System.Threading.Tasks.Task.Run(() => new TilePayload { Ground = GroundBake.Decode(File.ReadAllBytes(path)) });

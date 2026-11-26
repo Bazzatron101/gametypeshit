@@ -63,5 +63,42 @@ namespace HunterSystem.Tests
             for (var i = 0; i < 60 * 10; i++) wading.Step(east);
             Assert.That(wading.GetPlayer(P).Position.X, Is.LessThan(46f), "the river stops a hunter away from the bridge");
         }
+
+        /// <summary>
+        /// Ticket 148: the ground looks only at the bridge segments that reach a point's tile. Long winding bridges crossing tile edges,
+        /// two overlapping, and a repeated point: at thousands of places the deck is the same as asking every bridge in full.
+        /// </summary>
+        [Test]
+        public void LookingOnlyAtTheSegmentsNearATileGivesTheSameDeckAsLookingAtAll()
+        {
+            var bridges = new[]
+            {
+                new BridgeDeck(new[] { new Vec3(10f, 3f, 10f), new Vec3(95f, 6f, 40f), new Vec3(105f, 6f, 40f), new Vec3(105f, 6f, 40f), new Vec3(180f, 9f, 150f), new Vec3(60f, 4f, 190f) }, 4f),
+                new BridgeDeck(new[] { new Vec3(0f, 7f, 100f), new Vec3(199f, 7f, 100f) }, 2.5f),
+                new BridgeDeck(new[] { new Vec3(99.5f, 2f, 0f), new Vec3(100.5f, 12f, 199f) }, 6f),
+            };
+            var ground = new TiledGround(0f, 0f, 50f, 4, 4) { Bridges = bridges };
+
+            float? EveryBridge(float x, float z)
+            {
+                float? best = null;
+                foreach (var bridge in bridges)
+                {
+                    var h = bridge.HeightAt(x, z);
+                    if (h.HasValue && (!best.HasValue || h.Value > best.Value)) best = h;
+                }
+                return best;
+            }
+
+            var onSomeDeck = 0;
+            for (var z = -2f; z <= 202f; z += 0.7f)
+            for (var x = -2f; x <= 202f; x += 0.7f)
+            {
+                var expected = EveryBridge(x, z);
+                if (expected.HasValue) onSomeDeck++;
+                Assert.That(ground.DeckAt(new Vec3(x, 0f, z)), Is.EqualTo(expected), $"at {x}, {z}");
+            }
+            Assert.That(onSomeDeck, Is.GreaterThan(1000), "and the points cover plenty of deck");
+        }
     }
 }

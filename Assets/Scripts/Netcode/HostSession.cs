@@ -40,6 +40,10 @@ namespace HunterSystem.Netcode
             /// </summary>
             public byte[] Baseline;
 
+            /// <summary>The map fog's version (<see cref="SimulationWorld.MapFogVersion"/>) and tick when this connection was last sent it (ticket 148).</summary>
+            public int FogVersion = -1;
+            public int FogTick = int.MinValue / 2;
+
             /// <summary>Forgets the old connection's commands: a fresh connection numbers its commands from 1 again.</summary>
             public void ResetConnection(int connection)
             {
@@ -49,6 +53,8 @@ namespace HunterSystem.Netcode
                 LastProcessed = 0;
                 LastCommand = PlayerCommand.None;
                 Baseline = null;
+                FogVersion = -1;
+                FogTick = int.MinValue / 2;
             }
         }
 
@@ -84,6 +90,24 @@ namespace HunterSystem.Netcode
 
         /// <summary>How often (in snapshots) far party members' positions ride along, for the map: 20 at 20 a second is once a second.</summary>
         public int FarPlayersEverySnapshots { get; set; } = 20;
+
+        /// <summary>
+        /// The map's fog goes to a client only when it has changed since the client was last sent it, and then at most once in this
+        /// many ticks (ticket 148): it is most of a snapshot's bytes on Sicily. A welcome always carries it.
+        /// </summary>
+        public int MapFogEveryTicks { get; set; } = 60;
+
+        private bool FogDueFor(Remote remote) => remote.FogVersion != World.MapFogVersion && World.Tick - remote.FogTick >= MapFogEveryTicks;
+
+        /// <summary>How many times a connection has been sent the map's fog, welcomes included (ticket 148).</summary>
+        public int MapFogSends { get; private set; }
+
+        private void NoteFogSent(Remote remote)
+        {
+            MapFogSends++;
+            remote.FogVersion = World.MapFogVersion;
+            remote.FogTick = World.Tick;
+        }
 
         private int _snapshotsSent;
 
@@ -347,6 +371,7 @@ namespace HunterSystem.Netcode
             _byConnection[connection] = remote;
             var welcome = CurrentSnapshot(World.InterestOf(remote.Id, InterestRadius));
             remote.Baseline = welcome.World;
+            NoteFogSent(remote);
             Send(connection, Wire.Welcome(remote.Id, welcome));
         }
 
@@ -383,12 +408,15 @@ namespace HunterSystem.Netcode
             _snapshotsSent++;
             if (!World.InOverworld)
             {
-                var snapshot = CurrentSnapshot(SnapshotInterest.Everything);
+                // One snapshot for everyone, so the fog goes to everyone when any of them is due it.
+                var withFog = _byConnection.Values.Any(FogDueFor);
+                var snapshot = CurrentSnapshot(withFog ? SnapshotInterest.Everything : SnapshotInterest.Everything.WithoutMapFog());
                 snapshot.Events = SimulationEventCodec.Encode(_eventsSinceSnapshot);
                 _messageByBaseline.Clear();
                 byte[] wholeMessage = null;
                 foreach (var (connection, remote) in _byConnection)
                 {
+                    if (withFog) NoteFogSent(remote);
                     byte[] message;
                     if (remote.Baseline == null) message = wholeMessage ??= Wire.Snapshot(snapshot);
                     else if (!_messageByBaseline.TryGetValue(remote.Baseline, out message))
@@ -405,6 +433,8 @@ namespace HunterSystem.Netcode
             foreach (var (connection, remote) in _byConnection)
             {
                 var interest = World.InterestOf(remote.Id, InterestRadius);
+                if (FogDueFor(remote)) NoteFogSent(remote);
+                else interest = interest.WithoutMapFog();
                 var snapshot = CurrentSnapshot(interest);
                 snapshot.Events = SimulationEventCodec.Encode(_eventsSinceSnapshot.Where(interest.Includes));
                 if (withFarPlayers)

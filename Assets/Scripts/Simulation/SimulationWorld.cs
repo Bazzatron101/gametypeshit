@@ -318,8 +318,13 @@ namespace HunterSystem.Simulation
         /// Players act first, so a dodge pressed on the tick a hit lands still counts, and a dodge
         /// cancels an attack windup.
         /// </summary>
+        /// <summary>Optional: told when each part of a step ends, for timing (ticket 148). Null in play.</summary>
+        public IStepObserver StepObserver { get; set; }
+
         public void Step(IReadOnlyDictionary<PlayerId, PlayerCommand> commands)
         {
+            var observer = StepObserver;
+            observer?.StepStarted();
             if (commands == null) throw new ArgumentNullException(nameof(commands));
             foreach (var id in commands.Keys)
                 if (!_playersById.ContainsKey(id)) throw new ArgumentException($"Command for {id}, who is not in the simulation.", nameof(commands));
@@ -329,6 +334,7 @@ namespace HunterSystem.Simulation
 
             ApplyPendingOperations(tick);
             NoteWhereEveryoneSetsOff();
+            observer?.PhaseDone("operations");
 
             foreach (var player in _players)
             {
@@ -401,6 +407,7 @@ namespace HunterSystem.Simulation
                 }
             }
 
+            observer?.PhaseDone("players");
             foreach (var player in _players)
             {
                 UpdateJump(player, tick);
@@ -412,21 +419,32 @@ namespace HunterSystem.Simulation
             UpdateProjectiles(tick);
             UpdateEnemyShots(tick); // ticket 64
             UpdateSummons(tick);
+            observer?.PhaseDone("projectiles and hazards");
 
             foreach (var enemy in _enemies)
                 if (enemy.Health > 0) UpdateEnemy(enemy, tick);
             ApplyEnrages(tick);
+            observer?.PhaseDone("enemies");
 
             SettleOnGround();
+            observer?.PhaseDone("ground");
             DismountWhereRidingEnds(tick);
+            observer?.PhaseDone("dismount");
             FindGates(tick);
+            observer?.PhaseDone("find gates");
             UpdateLeaks(tick);
+            observer?.PhaseDone("leaks");
             UpdateGate(tick);
+            observer?.PhaseDone("gate");
             UpdateRanks(tick);
+            observer?.PhaseDone("ranks");
             UpdateRecovery();
+            observer?.PhaseDone("recovery");
             UpdateMap(tick);
+            observer?.PhaseDone("map");
             AdvanceDayClock();
             UpdateStory(tick);
+            observer?.PhaseDone("story");
 
             Tick = tick;
         }

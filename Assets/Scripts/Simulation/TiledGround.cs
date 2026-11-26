@@ -87,20 +87,49 @@ namespace HunterSystem.Simulation
             set
             {
                 _bridges = value ?? Array.Empty<BridgeDeck>();
-                _deckTiles.Clear(); // the tiles any deck touches: deep-sea ground elsewhere is answered without looking at the bridges (ticket 126)
+                // Per tile, each bridge (in order) with the segments (in order) whose deck can reach that tile, so a lookup looks at those
+                // alone: every lookup used to look at every bridge's every segment near any bridge (ticket 148; ticket 126 for deep sea).
+                var pieces = new Dictionary<TileCoord, List<DeckPiece>>();
                 foreach (var bridge in _bridges)
-                foreach (var point in bridge.Points)
                 {
-                    var tile = TileAt(point);
-                    var reach = (int)Math.Ceiling(bridge.HalfWidth / TileSize) + 1;
-                    for (var dz = -reach; dz <= reach; dz++)
-                    for (var dx = -reach; dx <= reach; dx++) _deckTiles.Add(new TileCoord(tile.X + dx, tile.Z + dz));
+                    var byTile = new Dictionary<TileCoord, List<int>>();
+                    for (var i = 0; i + 1 < bridge.Points.Count; i++)
+                    {
+                        var (minX, minZ, maxX, maxZ) = bridge.SegmentBounds(i);
+                        var low = TileAt(new Vec3(minX, 0f, minZ));
+                        var high = TileAt(new Vec3(maxX, 0f, maxZ));
+                        for (var tz = low.Z; tz <= high.Z; tz++)
+                        for (var tx = low.X; tx <= high.X; tx++)
+                        {
+                            var tile = new TileCoord(tx, tz);
+                            if (!byTile.TryGetValue(tile, out var segments)) byTile[tile] = segments = new List<int>();
+                            segments.Add(i);
+                        }
+                    }
+                    foreach (var pair in byTile)
+                    {
+                        if (!pieces.TryGetValue(pair.Key, out var list)) pieces[pair.Key] = list = new List<DeckPiece>();
+                        list.Add(new DeckPiece(bridge, pair.Value.ToArray()));
+                    }
                 }
+                _deckPieces.Clear();
+                foreach (var pair in pieces) _deckPieces[pair.Key] = pair.Value.ToArray();
             }
         }
 
+        /// <summary>One bridge's segments that can reach one tile.</summary>
+        private readonly struct DeckPiece
+        {
+            public readonly BridgeDeck Bridge;
+            public readonly int[] Segments;
+            public DeckPiece(BridgeDeck bridge, int[] segments) { Bridge = bridge; Segments = segments; }
+        }
+
         private IReadOnlyList<BridgeDeck> _bridges = Array.Empty<BridgeDeck>();
-        private readonly HashSet<TileCoord> _deckTiles = new HashSet<TileCoord>();
+        private readonly Dictionary<TileCoord, DeckPiece[]> _deckPieces = new Dictionary<TileCoord, DeckPiece[]>();
+
+        /// <summary>The tiles some bridge's deck may reach: where a lookup has to look at the bridges.</summary>
+        public IReadOnlyCollection<TileCoord> DeckTiles => _deckPieces.Keys;
 
         public float HeightAt(Vec3 p)
         {
@@ -125,11 +154,11 @@ namespace HunterSystem.Simulation
         /// <summary>The highest deck above <paramref name="p"/>, or null where there is none.</summary>
         public float? DeckAt(Vec3 p)
         {
-            if (_bridges.Count == 0 || !_deckTiles.Contains(TileAt(p))) return null; // no deck on this tile: most ground (every lookup used to look at every bridge, ticket 126)
+            if (!_deckPieces.TryGetValue(TileAt(p), out var pieces)) return null; // no deck reaches this tile: most ground
             float? best = null;
-            foreach (var bridge in Bridges)
+            foreach (var piece in pieces)
             {
-                var h = bridge.HeightAt(p.X, p.Z);
+                var h = piece.Bridge.HeightAt(p.X, p.Z, piece.Segments);
                 if (h.HasValue && (!best.HasValue || h.Value > best.Value)) best = h;
             }
             return best;

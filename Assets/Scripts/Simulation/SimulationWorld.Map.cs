@@ -41,6 +41,12 @@ namespace HunterSystem.Simulation
         private readonly SortedSet<string> _foundPlaces = new SortedSet<string>(StringComparer.Ordinal);
         private bool _mapStarted;
 
+        /// <summary>
+        /// Goes up whenever the fog changes (a cell uncovered, a saved or sent map put in). Not world state, and not in snapshots: the
+        /// host compares it to what it last sent each client, so the fog travels only when it has changed (ticket 148).
+        /// </summary>
+        public int MapFogVersion { get; private set; }
+
         private bool HasMap => _config.Overworld != null && _config.Overworld.MapWidth > 0f && _config.Overworld.MapDepth > 0f;
 
         private void EnsureMap()
@@ -99,6 +105,7 @@ namespace HunterSystem.Simulation
             EnsureMap();
             if (_revealed == null) return;
             if (bits != null && bits.Length == _revealed.Length) Array.Copy(bits, _revealed, bits.Length);
+            MapFogVersion++;
             _foundPlaces.Clear();
             foreach (var id in foundPlaces ?? Enumerable.Empty<string>()) if (id != null) _foundPlaces.Add(id);
         }
@@ -138,6 +145,7 @@ namespace HunterSystem.Simulation
                 _revealed[index >> 3] |= (byte)(1 << (index & 7));
                 changed = true;
             }
+            if (changed) MapFogVersion++;
             return changed;
         }
 
@@ -177,7 +185,8 @@ namespace HunterSystem.Simulation
 
         // --- Snapshots ----------------------------------------------------------------------------
 
-        private void WriteMap(System.IO.BinaryWriter w)
+        /// <param name="withFog">False leaves the fog's bits out (a length of 0): the world that restores it keeps its own (ticket 148).</param>
+        private void WriteMap(System.IO.BinaryWriter w, bool withFog)
         {
             EnsureMap();
             w.Write(_cellsX);
@@ -185,8 +194,9 @@ namespace HunterSystem.Simulation
             w.Write(_mapStarted);
             w.Write(_foundPlaces.Count);
             foreach (var id in _foundPlaces) w.Write(id);
-            w.Write(_revealed?.Length ?? 0);
-            if (_revealed != null) w.Write(_revealed);
+            var bits = withFog ? _revealed : null;
+            w.Write(bits?.Length ?? 0);
+            if (bits != null) w.Write(bits);
         }
 
         private sealed class ParsedMap
@@ -212,8 +222,14 @@ namespace HunterSystem.Simulation
         {
             EnsureMap();
             _mapStarted = map.Started;
-            if (_revealed == null || map.Bits.Length != _revealed.Length) return; // another map: keep this world's own
-            Array.Copy(map.Bits, _revealed, map.Bits.Length);
+            if (_revealed == null) return;
+            if (map.Bits.Length == _revealed.Length)
+            {
+                Array.Copy(map.Bits, _revealed, map.Bits.Length);
+                MapFogVersion++;
+            }
+            else if (map.Bits.Length != 0) return; // another map: keep this world's own
+            // (no bits: the fog was left out of this snapshot, so this world keeps its own; the places found still come)
             _foundPlaces.Clear();
             foreach (var id in map.Found) _foundPlaces.Add(id);
         }

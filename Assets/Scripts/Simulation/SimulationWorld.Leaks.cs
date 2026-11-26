@@ -26,6 +26,10 @@ namespace HunterSystem.Simulation
         /// </summary>
         public bool RunsLeaks { get; set; } = true;
 
+        // Kept between ticks so a tick builds no lists (ticket 148): one gate's monsters, and each gate's kinds worked out once.
+        private readonly List<Enemy> _leakScratch = new List<Enemy>();
+        private readonly Dictionary<GateDefinition, List<EnemyDefinition>> _leakKinds = new Dictionary<GateDefinition, List<EnemyDefinition>>();
+
         private void UpdateLeaks(int tick)
         {
             if (!RunsLeaks || !InOverworld) return;
@@ -33,9 +37,18 @@ namespace HunterSystem.Simulation
             foreach (var site in overworld.Gates)
             {
                 if (site == null) continue;
-                var gate = _config.Gates.FirstOrDefault(g => g.Id == site.GateId);
+                GateDefinition gate = null;
+                foreach (var g in _config.Gates) if (g.Id == site.GateId) { gate = g; break; }
                 if (gate == null) continue;
-                var mine = _enemies.Where(e => e.LeakedFrom == site.GateId).ToList();
+                var mine = _leakScratch;
+                mine.Clear();
+                var alive = 0;
+                foreach (var e in _enemies)
+                {
+                    if (e.LeakedFrom != site.GateId) continue;
+                    mine.Add(e);
+                    if (e.Health > 0) alive++;
+                }
 
                 if (!IsGroundLoaded(site.Entrance))
                 {
@@ -44,16 +57,15 @@ namespace HunterSystem.Simulation
                     continue;
                 }
                 if (_clearedGates.Contains(site.GateId)) continue; // a cleared gate stops leaking
-                var kinds = LeakKinds(gate);
+                if (!_leakKinds.TryGetValue(gate, out var kinds)) _leakKinds[gate] = kinds = LeakKinds(gate);
                 if (kinds.Count == 0) continue;
 
                 _leaks.TryGetValue(site.GateId, out var state);
-                var alive = mine.Count(e => e.Health > 0);
                 var wait = Math.Max(1, SecondsToTicks(overworld.LeakRespawnSeconds));
                 if (!state.filled)
                 {
                     // The first time its tile is up: the whole leak at once.
-                    foreach (var dead in mine.Where(e => e.Health <= 0)) DespawnEnemy(dead.Id);
+                    foreach (var dead in mine) if (dead.Health <= 0) DespawnEnemy(dead.Id);
                     for (var i = alive; i < overworld.LeakCount; i++) SpawnLeak(site, kinds[i % kinds.Count], i);
                     _leaks[site.GateId] = (true, 0);
                     continue;
@@ -71,7 +83,7 @@ namespace HunterSystem.Simulation
                 if (tick < state.nextTick) continue;
 
                 // After that, one at a time, each after its own wait.
-                foreach (var dead in mine.Where(e => e.Health <= 0)) DespawnEnemy(dead.Id);
+                foreach (var dead in mine) if (dead.Health <= 0) DespawnEnemy(dead.Id);
                 SpawnLeak(site, kinds[alive % kinds.Count], alive);
                 _leaks[site.GateId] = (true, alive + 1 < overworld.LeakCount ? tick + wait : 0);
             }
