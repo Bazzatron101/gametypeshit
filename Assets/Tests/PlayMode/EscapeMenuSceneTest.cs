@@ -45,6 +45,29 @@ namespace HunterSystem.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheMenuShowsTheCreditsAndGoesBack()
+        {
+            var menu = Object.FindAnyObjectByType<EscapeMenu>();
+
+            menu.ShowCredits(true);
+            yield return null; // drawn for a frame
+            Assert.That(menu.IsOpen && menu.IsShowingCredits, Is.True, "Credits opens the menu on the credits (ticket 149)");
+            Assert.That(GameCredits.Text, Does.Contain("OpenStreetMap contributors"));
+
+            menu.ShowCredits(false);
+            yield return null;
+            Assert.That(menu.IsShowingCredits, Is.False);
+            Assert.That(menu.IsOpen, Is.True, "Back returns to the menu");
+
+            menu.ShowCredits(true);
+            menu.SetOpen(false);
+            yield return null;
+            menu.SetOpen(true);
+            Assert.That(menu.IsShowingCredits, Is.False, "and the menu opens on its buttons again");
+            menu.SetOpen(false);
+        }
+
+        [UnityTest]
         public IEnumerator TheTesterSwapChangesTheClass()
         {
             var menu = Object.FindAnyObjectByType<EscapeMenu>();

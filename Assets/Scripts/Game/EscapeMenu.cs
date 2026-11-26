@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 namespace HunterSystem.Game
 {
     /// <summary>
-    /// The Escape menu: Resume, a tester's class swap, and Exit game. Escape opens it when no other menu or
+    /// The Escape menu: Resume, a tester's class swap, the credits (ticket 149), and Exit game. Escape opens it when no other menu or
     /// story scene has the screen (those close on Escape first), and Escape or Resume closes it. The class
     /// swap uses the arena's <see cref="SimulationWorld.ChangeClassForTesting"/>, so it works offline and for
     /// the host; a guest's world belongs to the host, so a guest is told to swap in a solo game. The swap is
@@ -22,9 +22,22 @@ namespace HunterSystem.Game
         private GUIStyle _title, _text, _button, _current, _note;
         private bool _confirmExit;
         private bool _showClasses;
+        private bool _showCredits;
+        private Vector2 _creditsScroll;
 
         /// <summary>True while the menu is open (for tests).</summary>
         public bool IsOpen { get; private set; }
+
+        /// <summary>True while the menu shows the credits in place of its buttons (ticket 149).</summary>
+        public bool IsShowingCredits => IsOpen && _showCredits;
+
+        /// <summary>Shows the credits (opening the menu if needed), or goes back to the menu's buttons.</summary>
+        public void ShowCredits(bool show)
+        {
+            if (show) SetOpen(true);
+            _showCredits = show && IsOpen;
+            _creditsScroll = Vector2.zero;
+        }
 
         /// <summary>True when this machine may swap its hunter's class: offline, or as the host.</summary>
         public bool CanChangeClass =>
@@ -60,6 +73,7 @@ namespace HunterSystem.Game
         {
             var keyboard = Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+            if (IsShowingCredits) { ShowCredits(false); return; } // Escape steps back from the credits to the menu
             if (IsOpen) { SetOpen(false); return; }
             if (_scenes == null) _scenes = FindAnyObjectByType<TextScenePlayer>();
             if (_scenes != null && _scenes.Playing != null) return; // Escape skips the story scene
@@ -73,6 +87,7 @@ namespace HunterSystem.Game
             IsOpen = open;
             _confirmExit = false;
             _showClasses = false;
+            _showCredits = false;
             if (_camera == null) return;
             if (open) _camera.ReleaseCursorForMenu(this);
             else _camera.EndMenu(this, recapture: true);
@@ -101,10 +116,11 @@ namespace HunterSystem.Game
         {
             if (!IsOpen) return;
             EnsureStyles();
+            if (_showCredits) { DrawCredits(); return; }
             var classes = _runner != null ? _runner.Classes : null;
             var rows = _showClasses && classes != null ? classes.Count : 0;
             var width = Mathf.Min(420f, Screen.width - 40f);
-            var height = 340f + rows * 40f;
+            var height = 384f + rows * 40f;
             var area = new Rect((Screen.width - width) / 2f, Mathf.Max(20f, (Screen.height - height) / 2f), width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin
@@ -122,6 +138,7 @@ namespace HunterSystem.Game
                 _camera.SetFirstPerson(!_camera.IsFirstPerson); // ticket 138; V does the same in play
             var quality = GraphicsQuality.Current; // ticket 80: Low, Medium or High, kept between sessions, at once
             if (GUILayout.Button($"Graphics: {quality} (click for {GraphicsQuality.Next(quality)})", _button, GUILayout.Height(40))) GraphicsQuality.Set(GraphicsQuality.Next(quality));
+            if (GUILayout.Button("Credits", _button, GUILayout.Height(40))) ShowCredits(true);
             GUILayout.Space(6);
             if (!_confirmExit)
             {
@@ -135,6 +152,25 @@ namespace HunterSystem.Game
                 if (GUILayout.Button("Cancel", _button, GUILayout.Height(36))) _confirmExit = false;
                 GUILayout.EndHorizontal();
             }
+            GUILayout.EndArea();
+        }
+
+        /// <summary>The credits, scrolling, with a Back button (Escape goes back too).</summary>
+        private void DrawCredits()
+        {
+            var width = Mathf.Min(640f, Screen.width - 40f);
+            var height = Mathf.Min(520f, Screen.height - 40f);
+            var area = new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height);
+            GUI.Box(area, GUIContent.none);
+            GUI.Box(area, GUIContent.none);
+            GUILayout.BeginArea(new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24));
+            GUILayout.Label("Credits", _title);
+            GUILayout.Space(6);
+            _creditsScroll = GUILayout.BeginScrollView(_creditsScroll);
+            GUILayout.Label(GameCredits.Text, _text);
+            GUILayout.EndScrollView();
+            GUILayout.Space(6);
+            if (GUILayout.Button("Back", _button, GUILayout.Height(36))) ShowCredits(false);
             GUILayout.EndArea();
         }
 

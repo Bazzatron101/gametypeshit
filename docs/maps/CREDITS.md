@@ -8,3 +8,5 @@ The overworld is Sicily at 1:15 (ADR 0028). Its land and water come from:
 Gates named after real places are fiction about a real place.
 
 Sources, dates and versions: `docs/maps/sicily-sources.md`.
+
+The game shows these lines, word for word, in the Escape menu's Credits (`Assets/Resources/Credits.txt`, ticket 149); `CreditsTest` checks the two agree, so change both together.

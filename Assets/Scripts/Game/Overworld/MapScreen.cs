@@ -21,7 +21,7 @@ namespace HunterSystem.Game
         private OverworldScene _scene;
         private ThirdPersonCamera _camera;
         private Texture2D _land, _fog;
-        private GUIStyle _name, _small;
+        private GUIStyle _name, _small, _credit;
         private Vector2 _centre;       // world x, z at the middle of the screen
         private float _metresPerPixel;
         private Vector2? _waypoint;
@@ -205,6 +205,7 @@ namespace HunterSystem.Game
                 GUI.color = previous;
             }
             GUI.Label(new Rect(16, 12, 600, 22), "MAP   drag to pan, wheel to zoom, click to set or clear your waypoint   [M] or [Esc] to close", _name);
+            GUI.Label(new Rect(Screen.width - 236, Screen.height - 26, 220, 18), GameCredits.MapLine, _credit ??= new GUIStyle(_small) { alignment = TextAnchor.MiddleRight }); // ticket 149: the map's data credit
 
             var e = Event.current;
             if (e.type == EventType.ScrollWheel)
