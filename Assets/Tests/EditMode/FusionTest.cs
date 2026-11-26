@@ -43,9 +43,9 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static List<SimulationEvent> Step(SimulationWorld world, string text = null)
+        private static List<SimulationEvent> Step(SimulationWorld world, PlayerAction action = default)
         {
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = text == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: text) });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
             return world.Events.ToList();
         }
 
@@ -54,7 +54,7 @@ namespace HunterSystem.Tests
         {
             var world = World(null, "scroll-fire", "scroll-ice");
 
-            var events = Step(world, SimulationWorld.FuseCommand("scroll-fire", "scroll-ice", "iron"));
+            var events = Step(world, PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"));
 
             Assert.That(events.OfType<FusionAttempted>().Single().ResultScrollId, Is.EqualTo("scroll-steam"));
             var state = world.GetPlayer(P);
@@ -68,7 +68,7 @@ namespace HunterSystem.Tests
         {
             var world = World(null, "scroll-fire", "scroll-ice");
 
-            Step(world, SimulationWorld.FuseCommand("scroll-ice", "scroll-fire", "iron"));
+            Step(world, PlayerAction.Fuse("scroll-ice", "scroll-fire", "iron"));
 
             Assert.That(world.GetPlayer(P).Scrolls.Select(s => s.Id), Is.EqualTo(new[] { "scroll-steam" }));
         }
@@ -78,7 +78,7 @@ namespace HunterSystem.Tests
         {
             var world = World(null, "scroll-fire", "scroll-wind");
 
-            var events = Step(world, SimulationWorld.FuseCommand("scroll-fire", "scroll-wind", "iron"));
+            var events = Step(world, PlayerAction.Fuse("scroll-fire", "scroll-wind", "iron"));
 
             Assert.That(events.OfType<FusionAttempted>().Single().Success, Is.False);
             var state = world.GetPlayer(P);
@@ -92,7 +92,7 @@ namespace HunterSystem.Tests
         {
             var world = World(null, "scroll-fire", "scroll-ice");
 
-            Step(world, SimulationWorld.FuseCommand("scroll-fire", "scroll-ice", "steel"));
+            Step(world, PlayerAction.Fuse("scroll-fire", "scroll-ice", "steel"));
 
             var state = world.GetPlayer(P);
             Assert.That(state.Scrolls.Count, Is.EqualTo(2));
@@ -104,16 +104,16 @@ namespace HunterSystem.Tests
         public void NothingHappensWithoutTheItemsOrAwayFromTheScribe()
         {
             var missing = World(null, "scroll-fire"); // one scroll only
-            Step(missing, SimulationWorld.FuseCommand("scroll-fire", "scroll-ice", "iron"));
+            Step(missing, PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"));
             Assert.That(missing.GetPlayer(P).Materials["iron"], Is.EqualTo(2), "nothing spent");
 
             var away = World(HubCentre + new Vec3(6f, 0f, 0f), "scroll-fire", "scroll-ice");
-            Step(away, SimulationWorld.FuseCommand("scroll-fire", "scroll-ice", "iron"));
+            Step(away, PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"));
             Assert.That(away.GetPlayer(P).Scrolls.Count, Is.EqualTo(2));
             Assert.That(away.GetPlayer(P).Materials["iron"], Is.EqualTo(2));
 
             var same = World(null, "scroll-fire"); // the same scroll twice needs two copies
-            Step(same, SimulationWorld.FuseCommand("scroll-fire", "scroll-fire", "iron"));
+            Step(same, PlayerAction.Fuse("scroll-fire", "scroll-fire", "iron"));
             Assert.That(same.GetPlayer(P).Materials["iron"], Is.EqualTo(2));
         }
 
@@ -121,7 +121,7 @@ namespace HunterSystem.Tests
         public void FoundFusionsAreSavedAndSurviveASnapshot()
         {
             var world = World(null, "scroll-fire", "scroll-ice");
-            Step(world, SimulationWorld.FuseCommand("scroll-fire", "scroll-ice", "iron"));
+            Step(world, PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"));
 
             var saved = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
             Assert.That(saved.FoundFusions, Is.EqualTo(new[] { "steam-fusion" }));

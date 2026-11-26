@@ -51,9 +51,6 @@ namespace HunterSystem.Simulation
 
     public sealed partial class SimulationWorld
     {
-        /// <summary>The command text for a fusion: <c>fuse:scrollA:scrollB:catalyst</c>.</summary>
-        public static string FuseCommand(string scrollA, string scrollB, string catalyst) => "fuse:" + scrollA + ":" + scrollB + ":" + catalyst;
-
         /// <summary>Every fusion in the game.</summary>
         public IReadOnlyList<FusionDefinition> Fusions => _config.Fusions ?? Array.Empty<FusionDefinition>();
 
@@ -107,19 +104,16 @@ namespace HunterSystem.Simulation
         /// A fuse command. At a scribe, out of a gate, with both scrolls in hand (two copies if they are the same) and a catalyst. A listed pair with its
         /// catalyst uses all three, gives the result scroll and is recorded as found. Anything else loses the catalyst and keeps the scrolls.
         /// </summary>
-        private bool TryFuseCommand(Player player, string text, int tick)
+        private void TryFuseCommand(Player player, string a, string b, string catalyst, int tick)
         {
-            if (!text.StartsWith("fuse:", StringComparison.Ordinal)) return false;
-            var parts = text.Substring(5).Split(':');
-            if (parts.Length != 3 || !player.IsAlive || ScribeInReach(player.Id) == null) return true;
-            var (a, b, catalyst) = (parts[0], parts[1], parts[2]);
-            if (MaterialById(catalyst) == null || !player.Materials.TryGetValue(catalyst, out var have) || have <= 0) return true;
+            if (a == null || b == null || catalyst == null || !player.IsAlive || ScribeInReach(player.Id) == null) return;
+            if (MaterialById(catalyst) == null || !player.Materials.TryGetValue(catalyst, out var have) || have <= 0) return;
             var scrollA = player.Scrolls.FirstOrDefault(s => s.Id == a);
-            if (scrollA == null) return true;
+            if (scrollA == null) return;
             var copy = player.Scrolls.ToList();
             copy.Remove(scrollA);
             var scrollB = copy.FirstOrDefault(s => s.Id == b);
-            if (scrollB == null) return true;
+            if (scrollB == null) return;
 
             player.Materials[catalyst] = have - 1; // spent either way
             if (have - 1 <= 0) player.Materials.Remove(catalyst);
@@ -127,14 +121,13 @@ namespace HunterSystem.Simulation
             if (fusion == null)
             {
                 _events.Add(new FusionAttempted(tick, player.Id, null));
-                return true;
+                return;
             }
             player.Scrolls.Remove(scrollA);
             player.Scrolls.Remove(scrollB);
             player.Scrolls.Add(ScrollById(fusion.ResultScrollId));
             if (!player.FoundFusions.Contains(fusion.Id)) player.FoundFusions.Add(fusion.Id);
             _events.Add(new FusionAttempted(tick, player.Id, fusion.ResultScrollId));
-            return true;
         }
     }
 }

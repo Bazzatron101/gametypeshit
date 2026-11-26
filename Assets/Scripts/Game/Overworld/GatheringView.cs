@@ -64,8 +64,8 @@ namespace HunterSystem.Game
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
             {
-                if (world.GatherSpotInReach(me.Value) != null) _runner.RequestSale(me.Value, "gather");
-                else if (world.VeinInReach(me.Value) != null) _runner.RequestSale(me.Value, "mine");
+                if (world.GatherSpotInReach(me.Value) != null) _runner.RequestAction(me.Value, PlayerAction.Gather());
+                else if (world.VeinInReach(me.Value) != null) _runner.RequestAction(me.Value, PlayerAction.Mine());
             }
         }
 

@@ -56,11 +56,11 @@ namespace HunterSystem.Game
             else _camera.EndMenu(this, recapture: true);
         }
 
-        /// <summary>Asks to move an item: <paramref name="verb"/> is store, take, store-all or take-all.</summary>
-        public void Move(string verb, string itemId)
+        /// <summary>Asks to move an item in or out of the chest: a <see cref="PlayerAction.Store"/>, Take, StoreAll or TakeAll.</summary>
+        public void Move(PlayerAction action)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, verb + ":" + itemId);
+            if (me.HasValue) _runner.RequestAction(me.Value, action);
         }
 
         private void OnGUI()
@@ -81,9 +81,9 @@ namespace HunterSystem.Game
             GUILayout.Label("Bag", _heading);
             _bagScroll = GUILayout.BeginScrollView(_bagScroll, GUILayout.Height(380));
             foreach (var gear in state.Bag.Where(g => !state.Worn.Contains(g)).OrderBy(g => g.Name))
-                Row(gear.Name, null, "Store", () => Move("store", gear.Id), null);
+                Row(gear.Name, null, "Store", () => Move(PlayerAction.Store(gear.Id)), null);
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
-                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Store", () => Move("store", pair.Key), pair.Value > 1 ? (System.Action)(() => Move("store-all", pair.Key)) : null);
+                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Store", () => Move(PlayerAction.Store(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.StoreAll(pair.Key))) : null);
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 
@@ -91,9 +91,9 @@ namespace HunterSystem.Game
             GUILayout.Label("Chest", _heading);
             _chestScroll = GUILayout.BeginScrollView(_chestScroll, GUILayout.Height(380));
             foreach (var gear in state.StoredGear.OrderBy(g => g.Name))
-                Row(gear.Name, null, "Take", () => Move("take", gear.Id), null);
+                Row(gear.Name, null, "Take", () => Move(PlayerAction.Take(gear.Id)), null);
             foreach (var pair in state.StoredMaterials.OrderBy(m => m.Key))
-                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Take", () => Move("take", pair.Key), pair.Value > 1 ? (System.Action)(() => Move("take-all", pair.Key)) : null);
+                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Take", () => Move(PlayerAction.Take(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.TakeAll(pair.Key))) : null);
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 

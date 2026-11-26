@@ -87,14 +87,14 @@ namespace HunterSystem.Game
         public void Craft(string recipeId, int score = NeutralScore)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, $"craft:{recipeId}:{score}");
+            if (me.HasValue) _runner.RequestAction(me.Value, PlayerAction.Craft(recipeId, score));
         }
 
         /// <summary>Pays the smith to make a recipe at a set rarity (Common, Rare or Epic).</summary>
         public void Pay(string recipeId, Rarity rarity)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, SimulationWorld.SmithCommand(recipeId, rarity));
+            if (me.HasValue) _runner.RequestAction(me.Value, PlayerAction.Smith(recipeId, rarity));
         }
 
         // --- The forge (ticket 146) ---------------------------------------------------------------

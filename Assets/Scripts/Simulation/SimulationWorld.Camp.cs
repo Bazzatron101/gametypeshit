@@ -73,13 +73,11 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The vote command (the sell command's text <c>camp:yes</c> or <c>camp:no</c>).</summary>
-        private bool TryCampVote(Player player, string text, int tick)
+        private void TryCampVote(Player player, bool camp, int tick)
         {
-            if (!text.StartsWith("camp:", StringComparison.Ordinal)) return false;
-            if (_gate?.Camp == null || player.Away || !player.IsAlive) return true;
-            _gate.Camp.Votes[player.Id.Value] = text == "camp:yes";
+            if (_gate?.Camp == null || player.Away || !player.IsAlive) return;
+            _gate.Camp.Votes[player.Id.Value] = camp;
             ResolveCamp(tick);
-            return true;
         }
 
         /// <summary>Closes the vote once everyone present has voted: the majority, a tie to the host.</summary>

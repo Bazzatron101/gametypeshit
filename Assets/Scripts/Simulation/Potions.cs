@@ -50,18 +50,16 @@ namespace HunterSystem.Simulation
         public int PotionCooldownTicksLeft(PlayerId id) => Math.Max(0, FindPlayer(id).PotionReadyAtTick - (Tick + 1));
 
         /// <summary>The drink command (the sell command's text "drink"): the first potion held, if the cooldown is over.</summary>
-        private bool TryDrink(Player player, string text, int tick)
+        private void TryDrink(Player player, int tick)
         {
-            if (text != "drink") return false;
-            if (tick < player.PotionReadyAtTick) return true;
+            if (tick < player.PotionReadyAtTick) return;
             var held = Potions.FirstOrDefault(p => p != null && player.PotionStacks.TryGetValue(p.Id, out var n) && n > 0);
-            if (held == null) return true;
+            if (held == null) return;
             var have = player.PotionStacks[held.Id];
             if (have <= 1) player.PotionStacks.Remove(held.Id); else player.PotionStacks[held.Id] = have - 1;
             var max = ComputeMaxMana(player);
             player.Mana = Math.Min(max, ManaOf(player) + (int)((long)max * held.ManaPercent / 100));
             player.PotionReadyAtTick = tick + Math.Max(0, SecondsToTicks(_config.PotionCooldownSeconds));
-            return true;
         }
     }
 }

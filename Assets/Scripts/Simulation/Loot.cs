@@ -125,11 +125,13 @@ namespace HunterSystem.Simulation
             return Math.Max(1, (int)((long)item.SellValue * shop.SellPercent / 100));
         }
 
-        private void TrySell(Player player, string itemId, int tick)
+        /// <param name="all">The whole stack of a material (gear is sold one at a time).</param>
+        private void TrySell(Player player, string itemId, bool all, int tick)
         {
             var shop = ShopInReach(player.Id);
-            if (shop == null) return;
-            if (TrySellMaterial(player, itemId, shop, tick)) return; // a stack of materials (ticket 127)
+            if (shop == null || itemId == null) return;
+            if (TrySellMaterial(player, itemId, all, shop, tick)) return; // a stack of materials (ticket 127)
+            if (all) return;
             var index = player.Duplicates.FindIndex(d => d.Id == itemId);
             if (index < 0) return;
             var gold = SellPrice(shop, itemId);

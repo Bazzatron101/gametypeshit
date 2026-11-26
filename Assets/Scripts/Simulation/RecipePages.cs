@@ -105,14 +105,12 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The read command (the sell command's text <c>readpage:ID</c>): learns the page's recipe, once.</summary>
-        private bool TryReadPage(Player player, string text)
+        private void TryReadPage(Player player, string pageId)
         {
-            if (!text.StartsWith("readpage:", StringComparison.Ordinal)) return false;
             var near = RecipePageInReach(player.Id);
-            if (near == null || near.Id != text.Substring(9) || !player.IsAlive || HasReadPage(player, near)) return true;
+            if (near == null || near.Id != pageId || !player.IsAlive || HasReadPage(player, near)) return;
             if (near.GearRecipeId != null) player.KnownGearRecipes.Add(near.GearRecipeId);
             else if (near.MealRecipeId != null) player.KnownRecipes.Add(near.MealRecipeId);
-            return true;
         }
 
         private void ValidateRecipePages()

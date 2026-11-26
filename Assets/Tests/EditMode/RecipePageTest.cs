@@ -53,8 +53,8 @@ namespace HunterSystem.Tests
             };
         }
 
-        private static void Step(SimulationWorld world, string text = null) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = text == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Step(SimulationWorld world, PlayerAction action = default) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
 
         private static SimulationWorld WorldAt(RecipePage page, SimulationConfig config = null)
         {
@@ -95,16 +95,16 @@ namespace HunterSystem.Tests
             Step(world);
             Assert.That(world.HasReadPage(P, page), Is.False);
 
-            Step(world, "readpage:" + page.Id);
+            Step(world, PlayerAction.ReadPage(page.Id));
 
             Assert.That(world.HasReadPage(P, page), Is.True);
             Assert.That(world.GetPlayer(P).KnownGearRecipes, Is.EqualTo(new[] { "secret" }));
-            Step(world, "readpage:" + page.Id);
+            Step(world, PlayerAction.ReadPage(page.Id));
             Assert.That(world.GetPlayer(P).KnownGearRecipes.Count, Is.EqualTo(1), "a second read does nothing");
 
             world.PlacePlayer(P, SmithAt);
             Step(world);
-            Step(world, "craft:secret:50");
+            Step(world, PlayerAction.Craft("secret", 50));
             Assert.That(world.GetPlayer(P).Bag.Count, Is.EqualTo(1), "the found recipe works at the smith");
         }
 
@@ -118,12 +118,12 @@ namespace HunterSystem.Tests
             Step(world);
             Assert.That(world.KnowsRecipe(P, "hidden"), Is.False);
 
-            Step(world, "readpage:" + page.Id);
+            Step(world, PlayerAction.ReadPage(page.Id));
 
             Assert.That(world.KnowsRecipe(P, "hidden"), Is.True);
             world.PlacePlayer(P, KitchenAt);
             Step(world);
-            Step(world, "cook:hidden");
+            Step(world, PlayerAction.Cook("hidden"));
             Assert.That(world.GetPlayer(P).Food.Keys, Has.Member("hidden@0"));
         }
 
@@ -135,12 +135,12 @@ namespace HunterSystem.Tests
             var other = world.RecipePages.Last();
             world.AddPlayer(P, new Vec3(-60f, 0f, 0f));
             Step(world);
-            Step(world, "readpage:" + far.Id);
+            Step(world, PlayerAction.ReadPage(far.Id));
             Assert.That(world.GetPlayer(P).KnownGearRecipes, Is.Empty);
 
             world.PlacePlayer(P, far.Position);
             Step(world);
-            Step(world, "readpage:" + other.Id);
+            Step(world, PlayerAction.ReadPage(other.Id));
             Assert.That(world.GetPlayer(P).KnownGearRecipes, Is.Empty);
             Assert.That(world.GetPlayer(P).KnownRecipes, Is.Empty);
         }
@@ -153,7 +153,7 @@ namespace HunterSystem.Tests
             var page = world.RecipePages.Single(p => p.MealRecipeId == "hidden");
             world.AddPlayer(P, page.Position);
             Step(world);
-            Step(world, "readpage:" + page.Id);
+            Step(world, PlayerAction.ReadPage(page.Id));
 
             var saved = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
             var again = new SimulationWorld(config);

@@ -73,7 +73,7 @@ namespace HunterSystem.Tests
         }
 
         private static List<SimulationEvent> Sell(SimulationWorld world, string itemId) =>
-            Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P1] = new PlayerCommand(0f, 0f, sellItemId: itemId) });
+            Step(world, 1, new Dictionary<PlayerId, PlayerCommand> { [P1] = new PlayerCommand(0f, 0f, action: PlayerAction.Sell(itemId)) });
 
         /// <summary>A world with players who already own the whole pool, cleared once more.</summary>
         private static List<SimulationEvent> ClearOwningTheWholePool(SimulationWorld world, params PlayerId[] players)
@@ -257,10 +257,10 @@ namespace HunterSystem.Tests
         [Test]
         public void ASaleCommandIsTheSameAfterTheWire()
         {
-            var (_, received) = Wire.ReadCommand(Wire.Command(3, new PlayerCommand(0f, 0f, sellItemId: "frost")));
+            var (_, received) = Wire.ReadCommand(Wire.Command(3, new PlayerCommand(0f, 0f, action: PlayerAction.Sell("frost"))));
 
-            Assert.That(received.SellItemId, Is.EqualTo("frost"));
-            Assert.That(Wire.ReadCommand(Wire.Command(4, PlayerCommand.None)).command.SellItemId, Is.Null);
+            Assert.That(received.Action, Is.EqualTo(PlayerAction.Sell("frost")));
+            Assert.That(Wire.ReadCommand(Wire.Command(4, PlayerCommand.None)).command.Action.IsNone, Is.True);
         }
 
         [Test]

@@ -34,7 +34,7 @@ namespace HunterSystem.Tests
             for (var i = 0; i < ticks; i++) world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = command ?? PlayerCommand.None });
         }
 
-        private static PlayerCommand Sell(string id) => new PlayerCommand(0f, 0f, sellItemId: id);
+        private static PlayerCommand Sell(string id) => new PlayerCommand(0f, 0f, action: PlayerAction.Sell(id));
 
         [Test]
         public void MaterialsStackWithCounts()
@@ -65,7 +65,7 @@ namespace HunterSystem.Tests
             Step(world, Sell("wood"));
             Assert.That((world.MaterialCount(P, "wood"), world.GetPlayer(P).Gold), Is.EqualTo((3, 5)), "half of 10");
 
-            Step(world, Sell("all:wood"));
+            Step(world, new PlayerCommand(0f, 0f, action: PlayerAction.SellAll("wood")));
             Assert.That((world.MaterialCount(P, "wood"), world.GetPlayer(P).Gold), Is.EqualTo((0, 20)));
             Assert.That(world.GetPlayer(P).Materials.ContainsKey("wood"), Is.False);
         }

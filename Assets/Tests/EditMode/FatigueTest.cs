@@ -41,8 +41,8 @@ namespace HunterSystem.Tests
             for (var i = 0; i < ticks; i++) world.Step(new Dictionary<PlayerId, PlayerCommand>());
         }
 
-        private static void Say(SimulationWorld world, string text) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [A] = new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Say(SimulationWorld world, PlayerAction action) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [A] = new PlayerCommand(0f, 0f, action: action) });
 
         [Test]
         public void FatigueSetsInAtExactlyTheLimit()
@@ -88,7 +88,7 @@ namespace HunterSystem.Tests
 
             world.PlacePlayer(A, world.Gate.StairsDown.Value);
             Wait(world, 2);
-            Say(world, "camp:no");
+            Say(world, PlayerAction.CampVote(false));
             Assert.That(world.Gate.Floor, Is.EqualTo(1));
             Assert.That(world.Gate.IsFatigued, Is.True, "pushing on keeps the timer");
             Assert.That(world.Gate.AwakeSeconds, Is.GreaterThan(60f));
@@ -98,7 +98,7 @@ namespace HunterSystem.Tests
             Wait(world, 2);
             world.PlacePlayer(A, world.Gate.StairsUp.Value);
             Wait(world, 2);
-            Say(world, "camp:yes");
+            Say(world, PlayerAction.CampVote(true));
 
             Assert.That(world.Gate.IsFatigued, Is.False, "a camp clears fatigue");
             Assert.That(world.Gate.AwakeSeconds, Is.LessThan(2f));

@@ -8,84 +8,94 @@ namespace HunterSystem.Simulation
     /// The game layer turns camera-relative stick input into this world direction. Buttons are
     /// true only on the tick that should act on the press.
     /// </summary>
-    public readonly struct PlayerCommand
+    public struct PlayerCommand
     {
         public static readonly PlayerCommand None = default;
 
+        // The With... methods change one thing on a copy (ticket 147: they used to pass all the constructor's arguments again).
+
         /// <summary>This command with a different stat allocation (or none).</summary>
-        public PlayerCommand WithAllocateStat(Stat? stat) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, stat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
+        public PlayerCommand WithAllocateStat(Stat? stat) { var c = this; c.AllocateStat = stat; return c; }
 
         /// <summary>This command with a different move (a bot steering round a trap, ticket 76), everything else the same.</summary>
-        public PlayerCommand WithMove(float moveX, float moveZ) =>
-            new PlayerCommand(moveX, moveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
+        public PlayerCommand WithMove(float moveX, float moveZ)
+        {
+            var c = this;
+            (c.MoveX, c.MoveZ) = ClampMove(moveX, moveZ);
+            return c;
+        }
 
         /// <summary>This command with a piece of gear to wear (or none).</summary>
-        public PlayerCommand WithEquipGear(string gearId) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, gearId, UnequipSlot, ChangeLook, ToggleMount, ChooseSpecialtyId, Climb, HasAim ? AimPitchDegrees : null);
+        public PlayerCommand WithEquipGear(string gearId) { var c = this; c.EquipGearId = gearId; return c; }
 
         /// <summary>This command with a specialty to take (or none), ticket 26.</summary>
-        public PlayerCommand WithChooseSpecialty(string specialtyId) =>
-            new PlayerCommand(MoveX, MoveZ, LightAttack, Dodge, HeavyAttack, AllocateStat, UseSkillSlot, AssignSkill, HeldSkillSlots, Respawn, SetReady, Jump, Sprint, AimYawDegrees, SellItemId, EquipGearId, UnequipSlot, ChangeLook, ToggleMount, specialtyId, Climb, HasAim ? AimPitchDegrees : null);
+        public PlayerCommand WithChooseSpecialty(string specialtyId) { var c = this; c.ChooseSpecialtyId = specialtyId; return c; }
 
-        public readonly float MoveX, MoveZ;
-        public readonly bool LightAttack;
-        public readonly bool HeavyAttack;
-        public readonly bool Dodge;
+        /// <summary>This command with an action (or <see cref="PlayerAction.None"/>), ticket 147.</summary>
+        public PlayerCommand WithAction(PlayerAction action) { var c = this; c.Action = action; return c; }
+
+        public float MoveX { get; private set; }
+        public float MoveZ { get; private set; }
+        public bool LightAttack { get; private set; }
+        public bool HeavyAttack { get; private set; }
+        public bool Dodge { get; private set; }
 
         /// <summary>Spend one unspent stat point on this stat, or null for none. One point per tick.</summary>
-        public readonly Stat? AllocateStat;
+        public Stat? AllocateStat { get; private set; }
 
         /// <summary>Use the skill in this bar slot (0 to 5, keys 1 to 6), or null for none. This is the press.</summary>
-        public readonly int? UseSkillSlot;
+        public int? UseSkillSlot { get; private set; }
 
         /// <summary>Which skill keys are held down this tick: bit N is slot N. A charge lasts while its own key stays held.</summary>
-        public readonly int HeldSkillSlots;
+        public int HeldSkillSlots { get; private set; }
 
         /// <summary>Rearrange the skill bar (a loadout change), or null for none. One per tick.</summary>
-        public readonly SkillAssignment? AssignSkill;
+        public SkillAssignment? AssignSkill { get; private set; }
 
         /// <summary>
         /// A defeated player asking to come back (a press). In a gate, solo, it spends a revive or,
         /// with none left, starts the gate again. In co-op and outside a gate it does nothing.
         /// </summary>
-        public readonly bool Respawn;
+        public bool Respawn { get; private set; }
 
         /// <summary>In the hub: mark this player ready (true) or not (false) for the next gate; null for no change.</summary>
-        public readonly bool? SetReady;
+        public bool? SetReady { get; private set; }
 
         /// <summary>A jump (the press).</summary>
-        public readonly bool Jump;
+        public bool Jump { get; private set; }
 
         /// <summary>The sprint key is held.</summary>
-        public readonly bool Sprint;
+        public bool Sprint { get; private set; }
 
-        /// <summary>At a store: sell one duplicate of this item (a press), or null for none (ticket 22).</summary>
-        public readonly string SellItemId;
+        /// <summary>
+        /// One thing done at a store, chest, anvil, camp and so on (a press), or <see cref="PlayerAction.None"/>: ticket 147. It replaced a
+        /// line of text, <c>SellItemId</c>, that carried all of them.
+        /// </summary>
+        public PlayerAction Action { get; private set; }
 
         /// <summary>Wear this piece from the bag in its slot (a press), or null for none (ticket 23). What was there goes back to the bag.</summary>
-        public readonly string EquipGearId;
+        public string EquipGearId { get; private set; }
 
         /// <summary>Take off whatever is worn in this slot (a press), or null for none. Applied before <see cref="EquipGearId"/>.</summary>
-        public readonly GearSlot? UnequipSlot;
+        public GearSlot? UnequipSlot { get; private set; }
 
         /// <summary>In the hub: change how the player looks (a press), or null for none (ticket 28).</summary>
-        public readonly CharacterLook? ChangeLook;
+        public CharacterLook? ChangeLook { get; private set; }
 
         /// <summary>Get on the mount, or off it (ticket 42). A press, like jump.</summary>
-        public readonly bool ToggleMount;
+        public bool ToggleMount { get; private set; }
 
         /// <summary>
         /// Take this specialty, for good (ticket 26): a press, or null for none. Out of a gate, after the
         /// class's trial, one of the player's own class's specialties; anything else is ignored.
         /// </summary>
-        public readonly string ChooseSpecialtyId;
+        public string ChooseSpecialtyId { get; private set; }
 
         /// <summary>
         /// While flying (ticket 90): +1 to climb, -1 to dive, 0 to hold the height. Held, like movement. Ignored
         /// on foot and by riders and runners.
         /// </summary>
-        public readonly sbyte Climb;
+        public sbyte Climb { get; private set; }
 
         /// <summary>Steps of the aim's yaw in a full turn. The aim is stored in these steps, so it is exactly the same after the wire.</summary>
         public const int AimSteps = 65536;
@@ -95,14 +105,14 @@ namespace HunterSystem.Simulation
         /// clockwise from +Z seen from above; meaningful only when <see cref="HasAim"/>. Skills fire
         /// this way. A source with no camera (a bot) sends none, and skills go where the player faces.
         /// </summary>
-        public readonly ushort AimYaw;
-        public readonly bool HasAim;
+        public ushort AimYaw { get; private set; }
+        public bool HasAim { get; private set; }
 
         /// <summary>
         /// The aim's pitch (ticket 140), in the same steps as the yaw but signed: positive looks up. Meaningful only when <see cref="HasAim"/>.
         /// Projectiles fly along it; melee, cones and ground areas ignore it.
         /// </summary>
-        public readonly short AimPitch;
+        public short AimPitch { get; private set; }
 
         /// <summary>The largest pitch the aim carries, up or down, in degrees (the host takes no more, whatever a client sends).</summary>
         public const float MaxAimPitchDegrees = 80f;
@@ -126,18 +136,19 @@ namespace HunterSystem.Simulation
             }
         }
 
+        /// <summary>Everything is named and optional but the move: say only what this command does.</summary>
         public PlayerCommand(float moveX, float moveZ, bool lightAttack = false, bool dodge = false, bool heavyAttack = false,
             Stat? allocateStat = null, int? useSkillSlot = null, SkillAssignment? assignSkill = null, int heldSkillSlots = 0,
-            bool respawn = false, bool? setReady = null, bool jump = false, bool sprint = false, float? aimYawDegrees = null, string sellItemId = null,
+            bool respawn = false, bool? setReady = null, bool jump = false, bool sprint = false, float? aimYawDegrees = null, PlayerAction action = default,
             string equipGearId = null, GearSlot? unequipSlot = null, CharacterLook? changeLook = null, bool toggleMount = false,
-            string chooseSpecialtyId = null, int climb = 0, float? aimPitchDegrees = null)
+            string chooseSpecialtyId = null, int climb = 0, float? aimPitchDegrees = null) : this()
         {
             AimPitch = HasPitch(aimYawDegrees, aimPitchDegrees) ? ToPitchSteps(aimPitchDegrees.Value) : (short)0;
             Climb = (sbyte)Math.Sign(climb);
             ChooseSpecialtyId = chooseSpecialtyId;
             ToggleMount = toggleMount;
             ChangeLook = changeLook;
-            SellItemId = sellItemId;
+            Action = action;
             EquipGearId = equipGearId;
             UnequipSlot = unequipSlot;
             HasAim = aimYawDegrees.HasValue && !float.IsNaN(aimYawDegrees.Value) && !float.IsInfinity(aimYawDegrees.Value);
@@ -146,10 +157,7 @@ namespace HunterSystem.Simulation
             Sprint = sprint;
             Respawn = respawn;
             SetReady = setReady;
-            var length = MathF.Sqrt(moveX * moveX + moveZ * moveZ);
-            if (length > 1f) { moveX /= length; moveZ /= length; }
-            MoveX = moveX;
-            MoveZ = moveZ;
+            (MoveX, MoveZ) = ClampMove(moveX, moveZ);
             LightAttack = lightAttack;
             HeavyAttack = heavyAttack;
             Dodge = dodge;
@@ -157,6 +165,12 @@ namespace HunterSystem.Simulation
             UseSkillSlot = useSkillSlot;
             AssignSkill = assignSkill;
             HeldSkillSlots = heldSkillSlots;
+        }
+
+        private static (float x, float z) ClampMove(float moveX, float moveZ)
+        {
+            var length = MathF.Sqrt(moveX * moveX + moveZ * moveZ);
+            return length > 1f ? (moveX / length, moveZ / length) : (moveX, moveZ);
         }
 
         private static bool HasPitch(float? yaw, float? pitch) =>

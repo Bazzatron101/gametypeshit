@@ -120,23 +120,22 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The cook command <c>cook:recipe</c> and the learn command <c>learn:recipe</c>; false when the text is neither.</summary>
-        private bool TryCookCommand(Player player, string text)
+        /// <param name="cook">True to cook the recipe, false to buy it from the keeper.</param>
+        private void TryCookCommand(Player player, string recipeId, bool cook)
         {
-            var cook = text.StartsWith("cook:", StringComparison.Ordinal);
-            if (!cook && !text.StartsWith("learn:", StringComparison.Ordinal)) return false;
-            var recipe = RecipeById(text.Substring(cook ? 5 : 6));
+            var recipe = recipeId == null ? null : RecipeById(recipeId);
             var kitchen = KitchenInReach(player.Id);
-            if (recipe == null || kitchen == null || !player.IsAlive) return true;
+            if (recipe == null || kitchen == null || !player.IsAlive) return;
 
             if (!cook) // the keeper teaches a recipe for gold
             {
-                if (!kitchen.RecipesForSale.Contains(recipe.Id) || KnowsRecipe(player, recipe) || recipe.Price <= 0 || player.Gold < recipe.Price) return true;
+                if (!kitchen.RecipesForSale.Contains(recipe.Id) || KnowsRecipe(player, recipe) || recipe.Price <= 0 || player.Gold < recipe.Price) return;
                 player.Gold -= recipe.Price;
                 player.KnownRecipes.Add(recipe.Id);
-                return true;
+                return;
             }
 
-            if (!KnowsRecipe(player, recipe) || !CanCook(player, recipe)) return true;
+            if (!KnowsRecipe(player, recipe) || !CanCook(player, recipe)) return;
             foreach (var ingredient in recipe.Ingredients)
             {
                 var left = player.Materials[ingredient.MaterialId] - ingredient.Count;
@@ -144,7 +143,6 @@ namespace HunterSystem.Simulation
             }
             AddFood(player, MealId(recipe.Id, CookingBonusPercent(player.MealsCooked)), recipe.Servings); // the bonus is fixed into the meal as it is cooked
             player.MealsCooked = (int)Math.Min(int.MaxValue, (long)player.MealsCooked + recipe.Servings);
-            return true;
         }
 
         private static bool CanCook(Player player, MealRecipeDefinition recipe) =>

@@ -61,14 +61,14 @@ namespace HunterSystem.Simulation
             _gate.EntranceMeal = new CampVote();
         }
 
-        private bool TryMealVote(Player player, string text, int tick)
+        /// <param name="mealId">The meal chosen, or null to eat nothing.</param>
+        private void TryMealVote(Player player, string mealId, int tick)
         {
-            if (!text.StartsWith("meal:", StringComparison.Ordinal)) return false;
-            var choice = text.Substring(5);
-            if (_gate == null || player.Away || !player.IsAlive) return true;
-            if (choice != "skip" && PartyMealSupply().All(m => m.Id != choice)) return true;
-            if (_gate.Camp != null) { _gate.Camp.Meals[player.Id.Value] = choice; return true; } // counted when the camp is made
-            if (_gate.EntranceMeal == null) return true;
+            var choice = mealId ?? "skip";
+            if (_gate == null || player.Away || !player.IsAlive) return;
+            if (choice != "skip" && PartyMealSupply().All(m => m.Id != choice)) return;
+            if (_gate.Camp != null) { _gate.Camp.Meals[player.Id.Value] = choice; return; } // counted when the camp is made
+            if (_gate.EntranceMeal == null) return;
             _gate.EntranceMeal.Meals[player.Id.Value] = choice;
             var voters = _players.Where(p => !p.Away && p.IsAlive).ToList();
             if (voters.All(p => _gate.EntranceMeal.Meals.ContainsKey(p.Id.Value)))
@@ -77,7 +77,6 @@ namespace HunterSystem.Simulation
                 _gate.EntranceMeal = null;
                 if (chosen != null) EatMeal(voters, chosen);
             }
-            return true;
         }
 
         /// <summary>The meal with the most votes among the present hunters, a tie to the host's own vote; null for plain food (every "skip", or no votes).</summary>

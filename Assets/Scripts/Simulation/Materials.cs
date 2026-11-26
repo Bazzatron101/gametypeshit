@@ -71,10 +71,9 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>Sells one of a material, or all of it when the id starts with <c>all:</c>. False when there is nothing to sell.</summary>
-        private bool TrySellMaterial(Player player, string itemId, ShopDefinition shop, int tick)
+        /// <param name="all">The whole stack, not one.</param>
+        private bool TrySellMaterial(Player player, string id, bool all, ShopDefinition shop, int tick)
         {
-            var all = itemId.StartsWith("all:", StringComparison.Ordinal);
-            var id = all ? itemId.Substring(4) : itemId;
             if (!_materialsById.ContainsKey(id)) return false;
             if (!player.Materials.TryGetValue(id, out var have) || have <= 0) return true; // a material, but none to sell
             var sold = all ? have : 1;

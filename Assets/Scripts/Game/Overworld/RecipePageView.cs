@@ -41,7 +41,7 @@ namespace HunterSystem.Game
             }
             var keyboard = Keyboard.current;
             var near = world.RecipePageInReach(me.Value);
-            if (keyboard != null && keyboard.eKey.wasPressedThisFrame && near != null) _runner.RequestSale(me.Value, "readpage:" + near.Id);
+            if (keyboard != null && keyboard.eKey.wasPressedThisFrame && near != null) _runner.RequestAction(me.Value, PlayerAction.ReadPage(near.Id));
         }
 
         private Material Unread() => _unread ??= Make(new Color(0.95f, 0.85f, 0.4f));

@@ -40,7 +40,7 @@ namespace HunterSystem.Tests
         }
 
         private static void Gather(SimulationWorld world, PlayerId who) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: "gather") });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: PlayerAction.Gather()) });
 
         private static void Wait(SimulationWorld world, int ticks)
         {

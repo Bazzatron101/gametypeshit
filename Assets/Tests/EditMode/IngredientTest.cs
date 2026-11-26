@@ -48,8 +48,8 @@ namespace HunterSystem.Tests
             };
         }
 
-        private static void Step(SimulationWorld world, string text = null) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [A] = text == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Step(SimulationWorld world, PlayerAction action = default) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [A] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
 
         [Test]
         public void GatheredIngredientsGetSpotsInTheTownAndOneEachAtTheGates()
@@ -72,7 +72,7 @@ namespace HunterSystem.Tests
             world.AddPlayer(A, spot.Position);
             Step(world);
 
-            Step(world, "gather");
+            Step(world, PlayerAction.Gather());
 
             Assert.That(world.MaterialCount(A, "lemon"), Is.InRange(2, 4));
         }
@@ -85,14 +85,14 @@ namespace HunterSystem.Tests
             world.SetGoldForTesting(A, 20);
             Step(world);
 
-            Step(world, "buy:flour");
+            Step(world, PlayerAction.Buy("flour"));
 
             Assert.That(world.MaterialCount(A, "flour"), Is.EqualTo(1));
             Assert.That(world.GetPlayer(A).Gold, Is.EqualTo(12));
-            Step(world, "buy:flour");
-            Step(world, "buy:flour");
+            Step(world, PlayerAction.Buy("flour"));
+            Step(world, PlayerAction.Buy("flour"));
             Assert.That(world.MaterialCount(A, "flour"), Is.EqualTo(2), "the third is more than the gold left allows");
-            Step(world, "buy:lemon");
+            Step(world, PlayerAction.Buy("lemon"));
             Assert.That(world.MaterialCount(A, "lemon"), Is.Zero, "not on sale here");
         }
 

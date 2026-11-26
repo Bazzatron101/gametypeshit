@@ -57,13 +57,13 @@ namespace HunterSystem.Game
         }
 
         /// <summary>Cooks a recipe, or learns one the keeper sells.</summary>
-        public void Cook(string recipeId) => Send("cook:" + recipeId);
-        public void Learn(string recipeId) => Send("learn:" + recipeId);
+        public void Cook(string recipeId) => Send(PlayerAction.Cook(recipeId));
+        public void Learn(string recipeId) => Send(PlayerAction.LearnRecipe(recipeId));
 
-        private void Send(string text)
+        private void Send(PlayerAction action)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, text);
+            if (me.HasValue) _runner.RequestAction(me.Value, action);
         }
 
         private void OnGUI()

@@ -59,12 +59,15 @@ namespace HunterSystem.Game
             else _camera.EndMenu(this, recapture: true);
         }
 
-        /// <summary>Sells one duplicate of <paramref name="itemId"/> at the store in reach.</summary>
-        public void Sell(string itemId)
+        /// <summary>Asks for one thing at the store in reach: a sale, a purchase or a repair.</summary>
+        public void Act(PlayerAction action)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, itemId);
+            if (me.HasValue) _runner.RequestAction(me.Value, action);
         }
+
+        /// <summary>Sells one duplicate of <paramref name="itemId"/> at the store in reach.</summary>
+        public void Sell(string itemId) => Act(PlayerAction.Sell(itemId));
 
         private void OnGUI()
         {
@@ -95,7 +98,7 @@ namespace HunterSystem.Game
                     GUILayout.BeginHorizontal();
                     GUILayout.Label($"{potion.Name}  (restores {potion.ManaPercent}% mana)   you have {world.PotionCount(me.Id, id)}", _label, GUILayout.Width(360));
                     GUI.enabled = me.Gold >= potion.Price;
-                    if (GUILayout.Button($"Buy for {potion.Price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                    if (GUILayout.Button($"Buy for {potion.Price} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Buy(id));
                     GUI.enabled = true;
                     GUILayout.EndHorizontal();
                 }
@@ -108,7 +111,7 @@ namespace HunterSystem.Game
                 GUILayout.BeginHorizontal();
                 GUILayout.Label($"{ingredient.Name}   you have {world.MaterialCount(me.Id, id)}", _label, GUILayout.Width(360));
                 GUI.enabled = me.Gold >= ingredient.Price;
-                if (GUILayout.Button($"Buy for {ingredient.Price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                if (GUILayout.Button($"Buy for {ingredient.Price} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Buy(id));
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
             }
@@ -121,7 +124,7 @@ namespace HunterSystem.Game
                 var price = food?.Price ?? kit.Price;
                 GUILayout.Label(food != null ? $"{food.Name}  ({food.Rations} ration{(food.Rations == 1 ? "" : "s")})   you have {world.FoodCount(me.Id, id)}" : $"{kit.Name}  (wears {kit.WearPerCamp} a camp)", _label, GUILayout.Width(360));
                 GUI.enabled = me.Gold >= price;
-                if (GUILayout.Button($"Buy for {price} gold", _button, GUILayout.Height(26))) Sell("buy:" + id);
+                if (GUILayout.Button($"Buy for {price} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Buy(id));
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
             }
@@ -134,7 +137,7 @@ namespace HunterSystem.Game
                     GUILayout.BeginHorizontal();
                     GUILayout.Label($"{world.CampingGearById(me.CampKits[k].Id)?.Name} at {me.CampKits[k].Condition}%", _label, GUILayout.Width(360));
                     GUI.enabled = me.Gold >= cost;
-                    if (GUILayout.Button($"Repair for {cost} gold", _button, GUILayout.Height(26))) Sell("repair:" + index);
+                    if (GUILayout.Button($"Repair for {cost} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Repair(index));
                     GUI.enabled = true;
                     GUILayout.EndHorizontal();
                 }
@@ -149,7 +152,7 @@ namespace HunterSystem.Game
                     GUILayout.BeginHorizontal();
                     GUILayout.Label($"{material.Name}  x{pair.Value}", _label, GUILayout.Width(200));
                     if (GUILayout.Button($"Sell one ({world.SellPrice(shop, material.Id)})", _button, GUILayout.Height(26))) Sell(material.Id);
-                    if (pair.Value > 1 && GUILayout.Button($"Sell all ({world.SellPrice(shop, material.Id) * pair.Value})", _button, GUILayout.Height(26))) Sell("all:" + material.Id);
+                    if (pair.Value > 1 && GUILayout.Button($"Sell all ({world.SellPrice(shop, material.Id) * pair.Value})", _button, GUILayout.Height(26))) Act(PlayerAction.SellAll(material.Id));
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.Space(6);

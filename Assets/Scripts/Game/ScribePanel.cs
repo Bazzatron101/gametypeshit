@@ -66,7 +66,7 @@ namespace HunterSystem.Game
         public void Fuse(string scrollA, string scrollB, string catalyst)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, SimulationWorld.FuseCommand(scrollA, scrollB, catalyst));
+            if (me.HasValue) _runner.RequestAction(me.Value, PlayerAction.Fuse(scrollA, scrollB, catalyst));
         }
 
         private void ReadResult()

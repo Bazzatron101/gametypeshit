@@ -178,9 +178,6 @@ namespace HunterSystem.Simulation
         /// <summary>The rarities the smith will make a piece at when paid, cheapest first (never Legendary, ticket 131).</summary>
         public static readonly Rarity[] SmithRarities = { Rarity.Common, Rarity.Rare, Rarity.Epic };
 
-        /// <summary>The command text for paying the smith: <c>smith:recipe:Rarity</c>.</summary>
-        public static string SmithCommand(string recipeId, Rarity rarity) => $"smith:{recipeId}:{rarity}";
-
         /// <summary>What the smith charges in gold, besides the materials, for the recipe at a rarity; -1 for a rarity the smith will not make.</summary>
         public int SmithPrice(GearRecipeDefinition recipe, Rarity rarity)
         {
@@ -191,16 +188,14 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The smith makes it (ticket 131): the materials and the price in gold, a copy at exactly the chosen rarity. It is not a craft of the hunter's own: no experience, no forge.</summary>
-        private bool TrySmithCommand(Player player, string text, int tick)
+        private void TrySmithCommand(Player player, string recipeId, Rarity rarity, int tick)
         {
-            if (!text.StartsWith("smith:", StringComparison.Ordinal)) return false;
-            var parts = text.Substring(6).Split(':');
-            var recipe = parts.Length == 2 ? GearRecipeById(parts[0]) : null;
+            var recipe = recipeId == null ? null : GearRecipeById(recipeId);
             var smith = SmithInReach(player.Id);
-            if (recipe == null || smith == null || !player.IsAlive || !Enum.TryParse<Rarity>(parts[1], out var rarity) || Array.IndexOf(SmithRarities, rarity) < 0) return true;
-            if (!smith.RecipeIds.Contains(recipe.Id) && !player.KnownGearRecipes.Contains(recipe.Id)) return true;
+            if (recipe == null || smith == null || !player.IsAlive || Array.IndexOf(SmithRarities, rarity) < 0) return;
+            if (!smith.RecipeIds.Contains(recipe.Id) && !player.KnownGearRecipes.Contains(recipe.Id)) return;
             var price = SmithPrice(recipe, rarity);
-            if (price < 0 || player.Gold < price || !recipe.Materials.All(m => player.Materials.TryGetValue(m.MaterialId, out var have) && have >= m.Count)) return true;
+            if (price < 0 || player.Gold < price || !recipe.Materials.All(m => player.Materials.TryGetValue(m.MaterialId, out var have) && have >= m.Count)) return;
 
             foreach (var m in recipe.Materials) TakeMaterial(player, m.MaterialId, m.Count);
             player.Gold -= price;
@@ -208,21 +203,17 @@ namespace HunterSystem.Simulation
             if (player.Bag.Contains(gear)) player.Duplicates.Add(gear);
             else GainGear(player, gear, tick);
             _events.Add(new ItemCrafted(tick, player.Id, recipe.Id, gear.Id));
-            return true;
         }
 
         /// <summary>The craft command <c>craft:recipe:score</c>; false when the text is not one.</summary>
-        private bool TryCraftCommand(Player player, string text, int tick)
+        private void TryCraftCommand(Player player, string recipeId, int score, int tick)
         {
-            if (TrySmithCommand(player, text, tick)) return true;
-            if (!text.StartsWith("craft:", StringComparison.Ordinal)) return false;
-            var parts = text.Substring(6).Split(':');
-            var recipe = parts.Length == 2 ? GearRecipeById(parts[0]) : null;
+            var recipe = recipeId == null ? null : GearRecipeById(recipeId);
             var smith = SmithInReach(player.Id);
-            if (recipe == null || smith == null || !player.IsAlive || !int.TryParse(parts[1], out var score)) return true;
+            if (recipe == null || smith == null || !player.IsAlive) return;
             score = Math.Clamp(score, 0, 100);
-            if (!smith.RecipeIds.Contains(recipe.Id) && !player.KnownGearRecipes.Contains(recipe.Id)) return true;
-            if (player.Gold < recipe.Fee || !recipe.Materials.All(m => player.Materials.TryGetValue(m.MaterialId, out var have) && have >= m.Count)) return true;
+            if (!smith.RecipeIds.Contains(recipe.Id) && !player.KnownGearRecipes.Contains(recipe.Id)) return;
+            if (player.Gold < recipe.Fee || !recipe.Materials.All(m => player.Materials.TryGetValue(m.MaterialId, out var have) && have >= m.Count)) return;
 
             var roll = Mix((uint)tick, (uint)player.Id.Value, (uint)player.CraftCount + 90210u);
             player.CraftCount = (int)Math.Min(int.MaxValue, (long)player.CraftCount + 1); // a ruined craft counts too
@@ -231,7 +222,7 @@ namespace HunterSystem.Simulation
                 // Ruined: half the materials (rounded up) are lost; the rest and the fee stay with the hunter.
                 foreach (var m in recipe.Materials) TakeMaterial(player, m.MaterialId, (m.Count + 1) / 2);
                 _events.Add(new ItemCrafted(tick, player.Id, recipe.Id, null));
-                return true;
+                return;
             }
 
             var odds = CraftOdds(player, score);
@@ -249,7 +240,6 @@ namespace HunterSystem.Simulation
             if (player.Bag.Contains(gear)) player.Duplicates.Add(gear); // another of the same copy kind: one to sell
             else GainGear(player, gear, tick);
             _events.Add(new ItemCrafted(tick, player.Id, recipe.Id, gear.Id));
-            return true;
         }
 
         private static void TakeMaterial(Player player, string materialId, int count)

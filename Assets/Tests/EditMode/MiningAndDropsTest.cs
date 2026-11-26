@@ -44,7 +44,7 @@ namespace HunterSystem.Tests
         }
 
         private static void Mine(SimulationWorld world, PlayerId who) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: "mine") });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: PlayerAction.Mine()) });
 
         private static void Wait(SimulationWorld world, int ticks)
         {

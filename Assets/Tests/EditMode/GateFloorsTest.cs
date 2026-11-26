@@ -44,7 +44,7 @@ namespace HunterSystem.Tests
             {
                 // These tests are about the floors, so the party always votes to push on at the stairs (camping is CampTest's).
                 var votes = new Dictionary<PlayerId, PlayerCommand>();
-                foreach (var id in world.PlayerIds) votes[id] = new PlayerCommand(0f, 0f, sellItemId: "camp:no");
+                foreach (var id in world.PlayerIds) votes[id] = new PlayerCommand(0f, 0f, action: PlayerAction.CampVote(false));
                 world.Step(votes);
                 all.AddRange(world.Events);
             }

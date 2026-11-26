@@ -30,9 +30,9 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Step(SimulationWorld world, string command = null)
+        private static void Step(SimulationWorld world, PlayerAction action = default)
         {
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = command == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: command) });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
         }
 
         [Test]
@@ -40,22 +40,22 @@ namespace HunterSystem.Tests
         {
             var world = World();
 
-            Step(world, "store:hood");
-            Step(world, "store:wood");
-            Step(world, "store-all:wood");
+            Step(world, PlayerAction.Store("hood"));
+            Step(world, PlayerAction.Store("wood"));
+            Step(world, PlayerAction.StoreAll("wood"));
             var stored = world.GetPlayer(P);
             Assert.That(stored.Bag, Is.Empty);
             Assert.That(stored.StoredGear.Select(g => g.Id), Is.EqualTo(new[] { "hood" }));
             Assert.That(stored.StoredMaterials["wood"], Is.EqualTo(5));
             Assert.That(stored.Materials, Is.Empty);
 
-            Step(world, "take:wood");
-            Step(world, "take:hood");
+            Step(world, PlayerAction.Take("wood"));
+            Step(world, PlayerAction.Take("hood"));
             var back = world.GetPlayer(P);
             Assert.That(back.Bag.Select(g => g.Id), Is.EqualTo(new[] { "hood" }));
             Assert.That((back.Materials["wood"], back.StoredMaterials["wood"]), Is.EqualTo((1, 4)));
 
-            Step(world, "take-all:wood");
+            Step(world, PlayerAction.TakeAll("wood"));
             Assert.That(world.GetPlayer(P).Materials["wood"], Is.EqualTo(5));
         }
 
@@ -67,7 +67,7 @@ namespace HunterSystem.Tests
             world.GiveGear(P, "hood", equip: true);
             Step(world);
 
-            Step(world, "store:hood");
+            Step(world, PlayerAction.Store("hood"));
 
             Assert.That(world.GetPlayer(P).StoredGear, Is.Empty);
         }
@@ -76,8 +76,8 @@ namespace HunterSystem.Tests
         public void NothingMovesAwayFromTheChest()
         {
             var world = World(new Vec3(50f, 0f, 50f));
-            Step(world, "store:hood");
-            Step(world, "store-all:wood");
+            Step(world, PlayerAction.Store("hood"));
+            Step(world, PlayerAction.StoreAll("wood"));
             Assert.That(world.GetPlayer(P).StoredGear, Is.Empty);
             Assert.That(world.GetPlayer(P).Materials["wood"], Is.EqualTo(5));
         }
@@ -86,8 +86,8 @@ namespace HunterSystem.Tests
         public void TheChestIsSavedWithTheCharacter()
         {
             var world = World();
-            Step(world, "store:hood");
-            Step(world, "store-all:wood");
+            Step(world, PlayerAction.Store("hood"));
+            Step(world, PlayerAction.StoreAll("wood"));
 
             var record = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
             var next = new SimulationWorld(Config());
@@ -104,7 +104,7 @@ namespace HunterSystem.Tests
             Assert.That(old.StoredGear, Is.Empty);
 
             var world = World();
-            Step(world, "store:hood");
+            Step(world, PlayerAction.Store("hood"));
             var guest = SimulationWorld.FromSnapshot(Config(), world.CaptureSnapshot());
             Assert.That(guest.GetPlayer(P).StoredGear.Select(g => g.Id), Is.EqualTo(new[] { "hood" }));
         }

@@ -51,15 +51,15 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Step(SimulationWorld world, string text = null) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = text == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Step(SimulationWorld world, PlayerAction action = default) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
 
         [Test]
         public void CookingUsesTheIngredientsAndGivesServingsThatCountAsRations()
         {
             var world = World();
 
-            Step(world, "cook:stew");
+            Step(world, PlayerAction.Cook("stew"));
 
             var state = world.GetPlayer(P);
             Assert.That(state.Materials["meat"], Is.EqualTo(3));
@@ -74,16 +74,16 @@ namespace HunterSystem.Tests
         public void AnUnknownRecipeOrMissingIngredientsOrNoKitchenIsRefused()
         {
             var unknown = World(gold: 0);
-            Step(unknown, "cook:roast");
+            Step(unknown, PlayerAction.Cook("roast"));
             Assert.That(unknown.GetPlayer(P).Food, Is.Empty, "the roast is not known");
 
             var short1 = World(meat: 1, salt: 0);
-            Step(short1, "cook:stew");
+            Step(short1, PlayerAction.Cook("stew"));
             Assert.That(short1.GetPlayer(P).Food, Is.Empty);
             Assert.That(short1.GetPlayer(P).Materials["meat"], Is.EqualTo(1), "nothing spent");
 
             var away = World(at: HubCentre + new Vec3(8f, 0f, 0f));
-            Step(away, "cook:stew");
+            Step(away, PlayerAction.Cook("stew"));
             Assert.That(away.GetPlayer(P).Food, Is.Empty);
         }
 
@@ -92,16 +92,16 @@ namespace HunterSystem.Tests
         {
             var world = World(gold: 150);
 
-            Step(world, "learn:roast");
+            Step(world, PlayerAction.LearnRecipe("roast"));
             Assert.That(world.KnowsRecipe(P, "roast"), Is.True);
             Assert.That(world.GetPlayer(P).Gold, Is.EqualTo(50));
-            Step(world, "learn:roast");
+            Step(world, PlayerAction.LearnRecipe("roast"));
             Assert.That(world.GetPlayer(P).Gold, Is.EqualTo(50), "not charged twice");
-            Step(world, "cook:roast");
+            Step(world, PlayerAction.Cook("roast"));
             Assert.That(world.GetPlayer(P).Food["roast@0"], Is.EqualTo(3));
 
             var poor = World(gold: 99);
-            Step(poor, "learn:roast");
+            Step(poor, PlayerAction.LearnRecipe("roast"));
             Assert.That(poor.KnowsRecipe(P, "roast"), Is.False);
         }
 
@@ -111,11 +111,11 @@ namespace HunterSystem.Tests
             Assert.That(new[] { 0, 24, 25, 49, 50, 99, 100, 500 }.Select(SimulationWorld.CookingBonusPercent), Is.EqualTo(new[] { 0, 0, 10, 10, 20, 20, 30, 30 }));
 
             var world = World(meat: 100, salt: 100);
-            for (var i = 0; i < 13; i++) Step(world, "cook:stew"); // 26 servings
+            for (var i = 0; i < 13; i++) Step(world, PlayerAction.Cook("stew")); // 26 servings
             var food = world.GetPlayer(P).Food;
             Assert.That(food["stew@0"], Is.EqualTo(26), "the first 13 cooks were all cooked before 25 meals: 13 x 2 servings");
 
-            Step(world, "cook:stew"); // cooked with 26 meals behind them: +10%
+            Step(world, PlayerAction.Cook("stew")); // cooked with 26 meals behind them: +10%
             food = world.GetPlayer(P).Food;
             Assert.That(food["stew@10"], Is.EqualTo(2));
             Assert.That(food["stew@0"], Is.EqualTo(26), "an old meal keeps its old buff and does not stack with the new");
@@ -127,8 +127,8 @@ namespace HunterSystem.Tests
         public void MealsAreEatenAtCampLikeOtherFood()
         {
             var world = World();
-            Step(world, "cook:stew");
-            Step(world, "cook:stew");
+            Step(world, PlayerAction.Cook("stew"));
+            Step(world, PlayerAction.Cook("stew"));
             Assert.That(world.PartyRations(), Is.EqualTo(4));
 
             Assert.That(world.TakeRations(3), Is.True);
@@ -140,8 +140,8 @@ namespace HunterSystem.Tests
         public void RecipesAndTheCookCountAreSavedAndSurviveASnapshot()
         {
             var world = World(gold: 200);
-            Step(world, "learn:roast");
-            Step(world, "cook:stew");
+            Step(world, PlayerAction.LearnRecipe("roast"));
+            Step(world, PlayerAction.Cook("stew"));
 
             var saved = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
             Assert.That(saved.KnownRecipes, Is.EqualTo(new[] { "roast" }));

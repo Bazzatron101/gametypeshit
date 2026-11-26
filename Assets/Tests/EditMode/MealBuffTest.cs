@@ -55,21 +55,21 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Step(SimulationWorld world, int ticks = 1, params (PlayerId who, string text)[] say)
+        private static void Step(SimulationWorld world, int ticks = 1, params (PlayerId who, PlayerAction action)[] say)
         {
             for (var i = 0; i < ticks; i++)
             {
                 var commands = new Dictionary<PlayerId, PlayerCommand>();
-                if (i == 0) foreach (var (who, text) in say) commands[who] = new PlayerCommand(0f, 0f, sellItemId: text);
+                if (i == 0) foreach (var (who, action) in say) commands[who] = new PlayerCommand(0f, 0f, action: action);
                 world.Step(commands);
             }
         }
 
-        private static void Say(SimulationWorld world, PlayerId who, string text) => Step(world, 1, (who, text));
+        private static void Say(SimulationWorld world, PlayerId who, PlayerAction action) => Step(world, 1, (who, action));
 
         private static void SkipTheEntrance(SimulationWorld world)
         {
-            foreach (var id in world.PlayerIds) if (world.IsEntranceMealOpen) Say(world, id, "meal:skip");
+            foreach (var id in world.PlayerIds) if (world.IsEntranceMealOpen) Say(world, id, PlayerAction.MealVote(null));
         }
 
         private static void ToTheStairs(SimulationWorld world)
@@ -91,10 +91,10 @@ namespace HunterSystem.Tests
             SkipTheEntrance(world);
             ToTheStairs(world);
 
-            Say(world, A, "meal:vit@0");
-            Say(world, B, "meal:vit@0");
-            Say(world, A, "camp:yes");
-            Say(world, B, "camp:yes");
+            Say(world, A, PlayerAction.MealVote("vit@0"));
+            Say(world, B, PlayerAction.MealVote("vit@0"));
+            Say(world, A, PlayerAction.CampVote(true));
+            Say(world, B, PlayerAction.CampVote(true));
 
             foreach (var id in world.PlayerIds)
             {
@@ -117,8 +117,8 @@ namespace HunterSystem.Tests
             ToTheStairs(world);
             var hurt = world.GetPlayer(A).Health;
 
-            foreach (var id in world.PlayerIds) Say(world, id, "meal:vit@0");
-            foreach (var id in world.PlayerIds) Say(world, id, "camp:yes");
+            foreach (var id in world.PlayerIds) Say(world, id, PlayerAction.MealVote("vit@0"));
+            foreach (var id in world.PlayerIds) Say(world, id, PlayerAction.CampVote(true));
 
             var state = world.GetPlayer(B);
             Assert.That(state.MealPercent, Is.EqualTo(75));
@@ -133,17 +133,17 @@ namespace HunterSystem.Tests
             var world = Party(2, vitServings: 2, strServings: 2);
             SkipTheEntrance(world);
             ToTheStairs(world);
-            Say(world, A, "meal:str@0");
-            Say(world, B, "meal:vit@0");
-            Say(world, A, "camp:yes");
-            Say(world, B, "camp:yes");
+            Say(world, A, PlayerAction.MealVote("str@0"));
+            Say(world, B, PlayerAction.MealVote("vit@0"));
+            Say(world, A, PlayerAction.CampVote(true));
+            Say(world, B, PlayerAction.CampVote(true));
             Assert.That(world.GetPlayer(A).MealName, Is.EqualTo("str"), "the host's choice wins a tie");
 
             var plain = Party(2, vitServings: 2);
             SkipTheEntrance(plain);
             ToTheStairs(plain);
-            Say(plain, A, "camp:yes");
-            Say(plain, B, "camp:yes");
+            Say(plain, A, PlayerAction.CampVote(true));
+            Say(plain, B, PlayerAction.CampVote(true));
             Assert.That(plain.GetPlayer(A).MealName, Is.Null, "plain food only: no buff");
             Assert.That(plain.FoodCount(A, "vit@0"), Is.EqualTo(2), "the meals are kept");
         }
@@ -152,18 +152,18 @@ namespace HunterSystem.Tests
         public void ANewMealReplacesTheOldAndPushingOnKeepsIt()
         {
             var pushed = Party(1, vitServings: 1);
-            Say(pushed, A, "meal:vit@0"); // eaten at the entrance
+            Say(pushed, A, PlayerAction.MealVote("vit@0")); // eaten at the entrance
             ToTheStairs(pushed);
-            Say(pushed, A, "camp:no"); // push on: the buff stays
+            Say(pushed, A, PlayerAction.CampVote(false)); // push on: the buff stays
             Assert.That(pushed.Gate.Floor, Is.EqualTo(1));
             Assert.That(pushed.GetPlayer(A).MealName, Is.EqualTo("vit"));
             Assert.That(pushed.GetPlayer(A).MealStats[Stat.Vitality], Is.EqualTo(4));
 
             var replaced = Party(1, vitServings: 1, strServings: 1);
-            Say(replaced, A, "meal:vit@0");
+            Say(replaced, A, PlayerAction.MealVote("vit@0"));
             ToTheStairs(replaced);
-            Say(replaced, A, "meal:str@0");
-            Say(replaced, A, "camp:yes");
+            Say(replaced, A, PlayerAction.MealVote("str@0"));
+            Say(replaced, A, PlayerAction.CampVote(true));
             var state = replaced.GetPlayer(A);
             Assert.That(state.MealName, Is.EqualTo("str"));
             Assert.That(state.MealStats[Stat.Vitality], Is.Zero, "replaced, not added to");
@@ -178,9 +178,9 @@ namespace HunterSystem.Tests
             Hurt(world);
             var hurt = world.GetPlayer(A).Health;
 
-            Say(world, A, "meal:vit@0");
+            Say(world, A, PlayerAction.MealVote("vit@0"));
             Assert.That(world.IsEntranceMealOpen, Is.True, "B has not voted");
-            Say(world, B, "meal:vit@0");
+            Say(world, B, PlayerAction.MealVote("vit@0"));
 
             Assert.That(world.IsEntranceMealOpen, Is.False);
             Assert.That(world.GetPlayer(A).MealStats[Stat.Vitality], Is.EqualTo(4));
@@ -201,7 +201,7 @@ namespace HunterSystem.Tests
             Assert.That(none.IsEntranceMealOpen, Is.False);
 
             var world = Party(1, vitServings: 1);
-            Say(world, A, "meal:vit@0");
+            Say(world, A, PlayerAction.MealVote("vit@0"));
             Assert.That(world.GetPlayer(A).MealName, Is.EqualTo("vit"));
             world.LeaveGate(); // the run ends: the buff goes with it
             Step(world, 2);
@@ -214,7 +214,7 @@ namespace HunterSystem.Tests
         public void TheBuffSurvivesASnapshot()
         {
             var world = Party(1, vitServings: 1);
-            Say(world, A, "meal:vit@0");
+            Say(world, A, PlayerAction.MealVote("vit@0"));
 
             var copy = SimulationWorld.FromSnapshot(Config(), world.CaptureSnapshot());
 
@@ -227,7 +227,7 @@ namespace HunterSystem.Tests
         public void AVoteForAMealTheyDoNotHaveIsIgnored()
         {
             var world = Party(1, vitServings: 1);
-            Say(world, A, "meal:str@0");
+            Say(world, A, PlayerAction.MealVote("str@0"));
             Assert.That(world.IsEntranceMealOpen, Is.True);
             Assert.That(world.EntranceMealVotes, Is.Empty);
         }

@@ -151,7 +151,7 @@ namespace HunterSystem.Game
             var near = world.ChestInReach(me.Value);
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.eKey.wasPressedThisFrame && near != null && !world.HasOpenedChest(me.Value, near.Room, near.Index))
-                _runner.RequestSale(me.Value, SimulationWorld.OpenChestCommand(near.Room, near.Index));
+                _runner.RequestAction(me.Value, PlayerAction.OpenChest(near.Room, near.Index));
         }
 
         private void OnGUI()

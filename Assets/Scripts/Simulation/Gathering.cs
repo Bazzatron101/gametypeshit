@@ -134,16 +134,14 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The gather command (the sell command's text "gather"): takes 2 to 4 of the nearest spot's material, once per game day per hunter.</summary>
-        private bool TryGather(Player player, string text, int tick)
+        private void TryGather(Player player, int tick)
         {
-            if (text != "gather") return false;
             var spot = GatherSpotInReach(player.Id);
-            if (spot == null || !IsSpotFull(player, spot) || MaterialById(spot.MaterialId) == null) return true;
+            if (spot == null || !IsSpotFull(player, spot) || MaterialById(spot.MaterialId) == null) return;
             var index = GatherSpots.ToList().IndexOf(spot);
             var count = 2 + (int)(Mix((uint)tick, (uint)player.Id.Value, (uint)index) % 3);
             AddMaterial(player, spot.MaterialId, count);
             player.GatheredAt[spot.Id] = TicksIntoWorld;
-            return true;
         }
     }
 }
@@ -208,17 +206,15 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The mine command (the sell command's text "mine"): 2 to 4 ore, once per vein per hunter per game day.</summary>
-        private bool TryMine(Player player, string text, int tick)
+        private void TryMine(Player player, int tick)
         {
-            if (text != "mine") return false;
             var vein = VeinInReach(player.Id);
-            if (vein == null || !IsVeinFull(player, vein.Value.Id)) return true;
+            if (vein == null || !IsVeinFull(player, vein.Value.Id)) return;
             var ore = OreFor(_gate.Definition);
-            if (MaterialById(ore) == null) return true;
+            if (MaterialById(ore) == null) return;
             var count = 2 + (int)(Mix((uint)tick, (uint)player.Id.Value, StableHash(vein.Value.Id)) % 3);
             AddMaterial(player, ore, count);
             player.GatheredAt[vein.Value.Id] = TicksIntoWorld;
-            return true;
         }
 
         /// <summary>A string hash that is the same on every machine (string.GetHashCode is not).</summary>

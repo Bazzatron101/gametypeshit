@@ -31,8 +31,8 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Say(SimulationWorld world, string text) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Say(SimulationWorld world, PlayerAction action) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = new PlayerCommand(0f, 0f, action: action) });
 
         private static void SpendMana(SimulationWorld world, int amount)
         {
@@ -46,14 +46,14 @@ namespace HunterSystem.Tests
             var world = World();
             world.GrantPotion(P, "mana-potion", 2);
             SpendMana(world, 60); // 40 of 100
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
             Assert.That(world.GetPlayer(P).Mana, Is.EqualTo(65));
             Assert.That(world.PotionCount(P, "mana-potion"), Is.EqualTo(1));
 
             world.GrantPotion(P, "mana-potion", 1);
             SpendMana(world, 10);
             for (var i = 0; i < 205; i++) world.Step(new Dictionary<PlayerId, PlayerCommand>()); // past the 20 s cooldown
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
             Assert.That(world.GetPlayer(P).Mana, Is.EqualTo(100), "capped at the maximum");
         }
 
@@ -61,14 +61,14 @@ namespace HunterSystem.Tests
         public void TheCooldownBlocksASecondDrinkAndNoPotionMeansNothing()
         {
             var world = World();
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
             Assert.That(world.GetPlayer(P).Potions, Is.Empty, "refused with none");
 
             world.GrantPotion(P, "mana-potion", 2);
             SpendMana(world, 90);
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
             var after = world.GetPlayer(P).Mana;
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
             Assert.That(world.GetPlayer(P).Mana, Is.EqualTo(after), "the second is blocked");
             Assert.That(world.PotionCount(P, "mana-potion"), Is.EqualTo(1));
             Assert.That(world.GetPlayer(P).PotionCooldownTicks, Is.GreaterThan(0));
@@ -81,9 +81,9 @@ namespace HunterSystem.Tests
             world.SetGoldForTesting(P, 100);
             world.Step(new Dictionary<PlayerId, PlayerCommand>());
 
-            Say(world, "buy:mana-potion");
-            Say(world, "buy:mana-potion");
-            Say(world, "buy:mana-potion");
+            Say(world, PlayerAction.Buy("mana-potion"));
+            Say(world, PlayerAction.Buy("mana-potion"));
+            Say(world, PlayerAction.Buy("mana-potion"));
 
             Assert.That(world.PotionCount(P, "mana-potion"), Is.EqualTo(2), "100 gold buys two at 40");
             Assert.That(world.GetPlayer(P).Gold, Is.EqualTo(20));
@@ -95,7 +95,7 @@ namespace HunterSystem.Tests
             var world = World();
             world.GrantPotion(P, "mana-potion", 3);
             world.Step(new Dictionary<PlayerId, PlayerCommand>());
-            Say(world, "drink");
+            Say(world, PlayerAction.Drink());
 
             var record = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
             Assert.That(record.Potions["mana-potion"], Is.EqualTo(2));

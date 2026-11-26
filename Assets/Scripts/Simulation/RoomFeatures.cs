@@ -185,26 +185,20 @@ namespace HunterSystem.Simulation
         /// <summary>Whether this hunter has opened this chest in this run of the floor.</summary>
         public bool HasOpenedChest(PlayerId id, int room, int index) => _gate != null && _gate.OpenedChests.Contains((room, index, id.Value));
 
-        /// <summary>The command text for opening a chest: <c>open:ROOM:INDEX</c>.</summary>
-        public static string OpenChestCommand(int room, int index) => $"open:{room}:{index}";
-
         /// <summary>
         /// The open command (ticket 76): a chest in reach, in a room with no enemy still standing, not yet opened by this hunter. Each hunter who opens
         /// it draws from the gate's drop list for themselves, as at a clear, and nobody else's loot changes.
         /// </summary>
-        private bool TryOpenChest(Player player, string text, int tick)
+        private void TryOpenChest(Player player, int room, int index, int tick)
         {
-            if (!text.StartsWith("open:", StringComparison.Ordinal)) return false;
-            var parts = text.Substring(5).Split(':');
             var chest = ChestInReach(player.Id);
-            if (chest == null || !player.IsAlive || parts.Length != 2 || !int.TryParse(parts[0], out var room) || !int.TryParse(parts[1], out var index)) return true;
-            if (chest.Room != room || chest.Index != index || _gate.OpenedChests.Contains((room, index, player.Id.Value))) return true;
-            if (_gate.RoomEnemies[room].Any(id => _enemiesById.TryGetValue(id, out var e) && e.Health > 0)) return true; // guarded
+            if (chest == null || !player.IsAlive) return;
+            if (chest.Room != room || chest.Index != index || _gate.OpenedChests.Contains((room, index, player.Id.Value))) return;
+            if (_gate.RoomEnemies[room].Any(id => _enemiesById.TryGetValue(id, out var e) && e.Health > 0)) return; // guarded
             _gate.OpenedChests.Add((room, index, player.Id.Value));
             var pool = _gate.Definition.RewardPool.Where(item => !(item is ScrollDefinition)).ToList();
             if (pool.Count > 0)
                 GrantDraw(player, pool, Math.Max(0, _config.Progression.RankIndexOf(_gate.Definition.Rank)), Mix((uint)tick, (uint)player.Id.Value, (uint)(room * 64 + index) + 7777u), tick, null);
-            return true;
         }
 
         /// <summary>Content check for a gate's features (ticket 76).</summary>

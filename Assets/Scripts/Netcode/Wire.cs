@@ -137,8 +137,7 @@ namespace HunterSystem.Netcode
             }
             w.Write(command.HasAim);
             if (command.HasAim) { w.Write(command.AimYaw); w.Write(command.AimPitch); }
-            w.Write(command.SellItemId != null);
-            if (command.SellItemId != null) w.Write(command.SellItemId);
+            WriteAction(w, command.Action);
             w.Write(command.EquipGearId != null);
             if (command.EquipGearId != null) w.Write(command.EquipGearId);
             w.Write((sbyte)(command.UnequipSlot.HasValue ? (int)command.UnequipSlot.Value : -1));
@@ -182,7 +181,7 @@ namespace HunterSystem.Netcode
                 aim = r.ReadUInt16() * (360f / PlayerCommand.AimSteps);
                 aimPitch = r.ReadInt16() * (360f / PlayerCommand.AimSteps);
             }
-            var sell = r.ReadBoolean() ? r.ReadString() : null;
+            var action = ReadAction(r);
             var equip = r.ReadBoolean() ? r.ReadString() : null;
             var unequip = r.ReadSByte();
             CharacterLook? look = r.ReadBoolean() ? new CharacterLook(r.ReadByte(), (Build)r.ReadByte()) : (CharacterLook?)null;
@@ -194,11 +193,39 @@ namespace HunterSystem.Netcode
                 useSkillSlot: useSkill >= 0 ? useSkill : (int?)null,
                 assignSkill: assign, heldSkillSlots: held, respawn: (buttons & RespawnBit) != 0,
                 setReady: (buttons & SetReadyBit) != 0 ? (buttons & ReadyValueBit) != 0 : (bool?)null,
-                jump: (buttons & JumpBit) != 0, sprint: (buttons & SprintBit) != 0, aimYawDegrees: aim, aimPitchDegrees: aimPitch, sellItemId: sell,
+                jump: (buttons & JumpBit) != 0, sprint: (buttons & SprintBit) != 0, aimYawDegrees: aim, aimPitchDegrees: aimPitch, action: action,
                 equipGearId: equip, unequipSlot: unequip >= 0 && unequip < GearDefinition.SlotCount ? (GearSlot)unequip : (GearSlot?)null,
                 changeLook: look, toggleMount: (more & 1) != 0, chooseSpecialtyId: specialty,
                 climb: (more & 2) != 0 ? 1 : (more & 4) != 0 ? -1 : 0));
         });
+
+        // An action (ticket 147): its kind as a byte; for any kind but None, a byte saying which names follow, the names, and both numbers.
+        private const byte ActionIdBit = 1, ActionId2Bit = 2, ActionId3Bit = 4;
+
+        private static void WriteAction(BinaryWriter w, PlayerAction action)
+        {
+            w.Write((byte)action.Kind);
+            if (action.IsNone) return;
+            w.Write((byte)((action.Id != null ? ActionIdBit : 0) | (action.Id2 != null ? ActionId2Bit : 0) | (action.Id3 != null ? ActionId3Bit : 0)));
+            if (action.Id != null) w.Write(action.Id);
+            if (action.Id2 != null) w.Write(action.Id2);
+            if (action.Id3 != null) w.Write(action.Id3);
+            w.Write(action.Number);
+            w.Write(action.Number2);
+        }
+
+        /// <summary>Reads an action; a kind this build does not know is a malformed command (the host counts and drops it).</summary>
+        private static PlayerAction ReadAction(BinaryReader r)
+        {
+            var kind = (ActionKind)r.ReadByte();
+            if (!PlayerAction.IsKnown(kind)) throw new FormatException("Unknown action.");
+            if (kind == ActionKind.None) return PlayerAction.None;
+            var names = r.ReadByte();
+            var id = (names & ActionIdBit) != 0 ? r.ReadString() : null;
+            var id2 = (names & ActionId2Bit) != 0 ? r.ReadString() : null;
+            var id3 = (names & ActionId3Bit) != 0 ? r.ReadString() : null;
+            return new PlayerAction(kind, id, id2, id3, r.ReadInt32(), r.ReadInt32());
+        }
 
         private static float Finite(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0f : value;
 

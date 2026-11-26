@@ -22,7 +22,7 @@ namespace HunterSystem.Game
         private bool _sprintHeld;
         private float? _aimYawDegrees;
         private float? _aimPitchDegrees;
-        private readonly Queue<string> _sales = new Queue<string>();
+        private readonly Queue<PlayerAction> _actions = new Queue<PlayerAction>();
         private readonly Queue<(string equip, GearSlot? unequip)> _gearChanges = new Queue<(string, GearSlot?)>();
         private bool? _setReadyPending;
         private CharacterLook? _lookPending;
@@ -54,7 +54,7 @@ namespace HunterSystem.Game
             // So such a source must put each choice in one sample only, not repeat it every frame (BotBrain does this).
             if (sampled.AllocateStat.HasValue) _statAllocations.Enqueue(sampled.AllocateStat.Value);
             if (sampled.AssignSkill.HasValue) _skillAssignments.Enqueue(sampled.AssignSkill.Value);
-            if (sampled.SellItemId != null) _sales.Enqueue(sampled.SellItemId);
+            if (!sampled.Action.IsNone) _actions.Enqueue(sampled.Action);
             if (sampled.EquipGearId != null || sampled.UnequipSlot.HasValue) _gearChanges.Enqueue((sampled.EquipGearId, sampled.UnequipSlot));
             if (sampled.ChangeLook.HasValue) _lookPending = sampled.ChangeLook;
             if (sampled.ChooseSpecialtyId != null) _specialtyPending = sampled.ChooseSpecialtyId;
@@ -66,8 +66,11 @@ namespace HunterSystem.Game
         /// <summary>In the hub: change looks (the creator's restyle). The latest choice wins; it goes out with the next tick.</summary>
         public void QueueLook(CharacterLook look) => _lookPending = look;
 
-        /// <summary>Queues one sale at a store (from the store's menu). Commands carry one per tick, in click order.</summary>
-        public void QueueSale(string itemId) => _sales.Enqueue(itemId);
+        /// <summary>Queues one action (a sale, a craft, a vote...; ticket 147). Commands carry one per tick, in click order.</summary>
+        public void QueueAction(PlayerAction action)
+        {
+            if (!action.IsNone) _actions.Enqueue(action);
+        }
 
         /// <summary>Queues wearing a piece from the bag (the gear panel). Commands carry one gear change per tick, in click order.</summary>
         public void QueueEquip(string gearId) => _gearChanges.Enqueue((gearId, null));
@@ -95,11 +98,11 @@ namespace HunterSystem.Game
         {
             Stat? allocate = _statAllocations.Count > 0 ? _statAllocations.Dequeue() : (Stat?)null;
             SkillAssignment? assign = _skillAssignments.Count > 0 ? _skillAssignments.Dequeue() : (SkillAssignment?)null;
-            var sell = _sales.Count > 0 ? _sales.Dequeue() : null;
+            var action = _actions.Count > 0 ? _actions.Dequeue() : PlayerAction.None;
             var gear = _gearChanges.Count > 0 ? _gearChanges.Dequeue() : (null, null);
             var command = new PlayerCommand(_moveX, _moveZ,
                 lightAttack: _lightAttackPending, dodge: _dodgePending, heavyAttack: _heavyAttackPending,
-                allocateStat: allocate, useSkillSlot: _skillSlotPending, assignSkill: assign, heldSkillSlots: _heldSkillSlots, respawn: _respawnPending, setReady: _setReadyPending, jump: _jumpPending, sprint: _sprintHeld, aimYawDegrees: _aimYawDegrees, aimPitchDegrees: _aimPitchDegrees, sellItemId: sell,
+                allocateStat: allocate, useSkillSlot: _skillSlotPending, assignSkill: assign, heldSkillSlots: _heldSkillSlots, respawn: _respawnPending, setReady: _setReadyPending, jump: _jumpPending, sprint: _sprintHeld, aimYawDegrees: _aimYawDegrees, aimPitchDegrees: _aimPitchDegrees, action: action,
                 equipGearId: gear.equip, unequipSlot: gear.unequip, changeLook: _lookPending, toggleMount: _mountPending,
                 chooseSpecialtyId: _specialtyPending, climb: _climbHeld);
             _lookPending = null;

@@ -160,24 +160,21 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The buy command: one of an item the store in reach stocks (a potion, food or a camping kit), for its price.</summary>
-        private bool TryBuy(Player player, string text)
+        private void TryBuy(Player player, string id)
         {
-            if (!text.StartsWith("buy:", StringComparison.Ordinal)) return false;
             var shop = ShopInReach(player.Id);
-            var id = text.Substring(4);
-            if (shop == null || !shop.Stock.Contains(id)) return true;
+            if (id == null || shop == null || !shop.Stock.Contains(id)) return;
             var potion = PotionById(id);
             var food = FoodById(id);
             var kit = CampingGearById(id);
             var ingredient = MaterialById(id);
             var price = potion?.Price ?? food?.Price ?? kit?.Price ?? (ingredient != null && ingredient.IsIngredient && ingredient.Price > 0 ? ingredient.Price : -1);
-            if (price < 0 || player.Gold < price) return true;
+            if (price < 0 || player.Gold < price) return;
             player.Gold -= price;
-            if (ingredient != null && potion == null && food == null && kit == null) { AddMaterial(player, id, 1); return true; } // an ingredient from the market (ticket 133)
+            if (ingredient != null && potion == null && food == null && kit == null) { AddMaterial(player, id, 1); return; } // an ingredient from the market (ticket 133)
             if (potion != null) AddPotions(player, id, 1);
             else if (food != null) AddFood(player, id, 1);
             else player.CampKits.Add(new CampKit { Id = id, Condition = NewKitCondition });
-            return true;
         }
 
         /// <summary>What repairing the kit at <paramref name="index"/> in the player's pack costs now, or 0.</summary>
@@ -190,21 +187,19 @@ namespace HunterSystem.Simulation
         }
 
         /// <summary>The repair command (<c>repair:N</c>, the Nth kit; <c>repair:all</c>): at a store that repairs, for gold.</summary>
-        private bool TryRepair(Player player, string text)
+        /// <param name="which">The kit's place in the list, or -1 for every kit.</param>
+        private void TryRepair(Player player, int which)
         {
-            if (!text.StartsWith("repair:", StringComparison.Ordinal)) return false;
             var shop = ShopInReach(player.Id);
-            if (shop == null || !shop.Repairs) return true;
-            var which = text.Substring(7);
+            if (shop == null || !shop.Repairs) return;
             for (var i = 0; i < player.CampKits.Count; i++)
             {
-                if (which != "all" && which != i.ToString()) continue;
+                if (which != -1 && which != i) continue;
                 var cost = RepairCost(player.Id, i);
                 if (cost <= 0 || player.Gold < cost) continue;
                 player.Gold -= cost;
                 player.CampKits[i].Condition = NewKitCondition;
             }
-            return true;
         }
     }
 }

@@ -292,6 +292,23 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void ACommandWithAnActionTheHostDoesNotKnowIsDroppedAndCounted()
+        {
+            var rig = new Rig();
+            var alice = rig.Join("alice");
+            rig.Tick(Latency * 2 + 2);
+            var malformed = rig.Host.MalformedMessages;
+
+            rig.Input[alice] = new PlayerCommand(1f, 0f, action: new PlayerAction((ActionKind)200, "anything")); // a newer or broken client (ticket 147)
+            rig.Tick(3);
+            rig.Input[alice] = East;
+            rig.Tick(Latency + 10);
+
+            Assert.That(rig.Host.MalformedMessages - malformed, Is.EqualTo(3), "each command naming it is unreadable");
+            Assert.That(rig.HostView(alice).Position.X, Is.GreaterThan(0.1f), "and the good commands after it still move the player");
+        }
+
+        [Test]
         public void ImpossibleCommandValuesAreNeutralised()
         {
             var rig = new Rig();

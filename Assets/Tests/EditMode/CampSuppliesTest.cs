@@ -37,8 +37,8 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Say(SimulationWorld world, PlayerId who, string text) =>
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: text) });
+        private static void Say(SimulationWorld world, PlayerId who, PlayerAction action) =>
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: action) });
 
         [Test]
         public void BuyingFoodAndKitsSpendsGoldAndStacksFood()
@@ -47,11 +47,11 @@ namespace HunterSystem.Tests
             world.SetGoldForTesting(A, 150);
             world.Step(new Dictionary<PlayerId, PlayerCommand>());
 
-            Say(world, A, "buy:plain");
-            Say(world, A, "buy:plain");
-            Say(world, A, "buy:hearty");
-            Say(world, A, "buy:worn");
-            Say(world, A, "buy:fine"); // 600: too dear
+            Say(world, A, PlayerAction.Buy("plain"));
+            Say(world, A, PlayerAction.Buy("plain"));
+            Say(world, A, PlayerAction.Buy("hearty"));
+            Say(world, A, PlayerAction.Buy("worn"));
+            Say(world, A, PlayerAction.Buy("fine")); // 600: too dear
 
             var me = world.GetPlayer(A);
             Assert.That((me.Food["plain"], me.Food["hearty"]), Is.EqualTo((2, 1)));
@@ -102,7 +102,7 @@ namespace HunterSystem.Tests
             world.Step(new Dictionary<PlayerId, PlayerCommand>());
             Assert.That(world.RepairCost(A, 0), Is.EqualTo(40), "10 points at 4");
 
-            Say(world, A, "repair:0");
+            Say(world, A, PlayerAction.Repair(0));
 
             Assert.That(world.GetPlayer(A).CampKits.Single().Condition, Is.EqualTo(100));
             Assert.That(world.GetPlayer(A).Gold, Is.EqualTo(60));
@@ -112,7 +112,7 @@ namespace HunterSystem.Tests
             far.GrantCampingKit(A, "fine", 50);
             far.SetGoldForTesting(A, 500);
             far.Step(new Dictionary<PlayerId, PlayerCommand>());
-            Say(far, A, "repair:0");
+            Say(far, A, PlayerAction.Repair(0));
             Assert.That(far.GetPlayer(A).CampKits.Single().Condition, Is.EqualTo(50), "no trader here");
         }
 

@@ -120,13 +120,13 @@ namespace HunterSystem.Game
                 GUILayout.BeginHorizontal();
                 GUILayout.Label($"{scroll.Name}  <size=11>{ScrollWho(scroll, readable)}</size>", _label);
                 GUI.enabled = readable;
-                if (GUILayout.Button("Read", _button, GUILayout.Width(60))) _runner.RequestReadScroll(me.Value, scroll.Id);
+                if (GUILayout.Button("Read", _button, GUILayout.Width(60))) _runner.RequestAction(me.Value, PlayerAction.ReadScroll(scroll.Id));
                 GUI.enabled = true;
                 foreach (var other in world.PlayerIds)
                 {
                     if (other == me.Value || !world.CanRead(other, scroll)) continue;
                     var name = world.GetPlayer(other).Name;
-                    if (GUILayout.Button("Give to " + (string.IsNullOrEmpty(name) ? "player " + other.Value : name), _button)) _runner.RequestGiveScroll(me.Value, other, scroll.Id);
+                    if (GUILayout.Button("Give to " + (string.IsNullOrEmpty(name) ? "player " + other.Value : name), _button)) _runner.RequestAction(me.Value, PlayerAction.GiveScroll(other, scroll.Id));
                 }
                 GUILayout.EndHorizontal();
             }

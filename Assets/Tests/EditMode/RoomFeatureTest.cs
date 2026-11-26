@@ -171,9 +171,9 @@ namespace HunterSystem.Tests
 
         private static RoomFeature Chest(float x, float z) => new RoomFeature { Kind = RoomFeatureKind.Chest, Offset = new Vec3(x, 0f, z) };
 
-        private static List<SimulationEvent> Say(SimulationWorld world, PlayerId who, string text)
+        private static List<SimulationEvent> Say(SimulationWorld world, PlayerId who, PlayerAction action)
         {
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: text) });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: action) });
             return world.Events.ToList();
         }
 
@@ -184,7 +184,7 @@ namespace HunterSystem.Tests
             world.PlacePlayer(A, InRoom(world, 0.5f, 0f));
             world.PlacePlayer(B, InRoom(world, -0.5f, 0f));
             Idle(world, 1);
-            var open = SimulationWorld.OpenChestCommand(0, 0);
+            var open = PlayerAction.OpenChest(0, 0);
             int Loot(PlayerId id) => world.GetPlayer(id).ActiveModifiers.Count + world.GetPlayer(id).Duplicates.Count;
             var lootBefore = Loot(A);
 
@@ -203,7 +203,7 @@ namespace HunterSystem.Tests
             var gate = Gate(Chest(0f, 0f));
             gate.Rooms[0].Spawns.Add(new RoomSpawn(new EnemyDefinition { Name = "Guard", MaxHealth = 5000, MoveSpeed = 0f, AttackDamage = 0, XpReward = 0 }, new Vec3(6f, 0f, 6f)));
             var world = World(gate);
-            var open = SimulationWorld.OpenChestCommand(0, 0);
+            var open = PlayerAction.OpenChest(0, 0);
             world.PlacePlayer(A, InRoom(world, 6f, -6f));
             Idle(world, 2);
             Assert.That(Say(world, A, open).OfType<GateRewardGranted>(), Is.Empty, "too far");
@@ -224,7 +224,7 @@ namespace HunterSystem.Tests
             var world = World(Gate(Chest(0f, 0f)));
             world.PlacePlayer(A, InRoom(world, 0.5f, 0f));
             Idle(world, 1);
-            Say(world, A, SimulationWorld.OpenChestCommand(0, 0));
+            Say(world, A, PlayerAction.OpenChest(0, 0));
 
             var copy = SimulationWorld.FromSnapshot(Config(Gate(Chest(0f, 0f))), world.CaptureSnapshot());
 

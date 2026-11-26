@@ -32,7 +32,7 @@ namespace HunterSystem.Game
         public void VoteMeal(string mealId)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, "meal:" + (mealId ?? "skip"));
+            if (me.HasValue) _runner.RequestAction(me.Value, PlayerAction.MealVote(mealId));
         }
 
         private static string BuffText(System.Collections.Generic.IEnumerable<StatBonus> buff) => string.Join(", ", buff.Select(b => $"+{b.Amount} {b.Stat}"));
@@ -52,7 +52,7 @@ namespace HunterSystem.Game
         public void Vote(bool camp)
         {
             var me = _runner != null ? _runner.LocalPlayerId : null;
-            if (me.HasValue) _runner.RequestSale(me.Value, camp ? "camp:yes" : "camp:no");
+            if (me.HasValue) _runner.RequestAction(me.Value, PlayerAction.CampVote(camp));
         }
 
         private void OnGUI()

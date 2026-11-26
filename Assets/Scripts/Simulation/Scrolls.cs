@@ -21,9 +21,6 @@ namespace HunterSystem.Simulation
 
     public sealed partial class SimulationWorld
     {
-        /// <summary>Verbs for the command text channel (a press with text): read a scroll, give one to a party member.</summary>
-        public const string ReadScrollVerb = "read-scroll:", GiveScrollVerb = "give-scroll:";
-
         private Dictionary<string, ScrollDefinition> _scrollById;
 
         private void IndexAndValidateScrolls()
@@ -84,30 +81,18 @@ namespace HunterSystem.Simulation
             Enqueue(_ => player.Scrolls.Add(scroll));
         }
 
-        /// <summary>The command text for reading a scroll.</summary>
-        public static string ReadScrollCommand(string scrollId) => ReadScrollVerb + scrollId;
-
-        /// <summary>The command text for handing a scroll to another player.</summary>
-        public static string GiveScrollCommand(PlayerId to, string scrollId) => GiveScrollVerb + to.Value + ":" + scrollId;
-
-        private bool TryScrollCommand(Player player, string text, int tick)
+        private void TryReadScroll(Player player, string scrollId, int tick)
         {
-            if (text.StartsWith(ReadScrollVerb, StringComparison.Ordinal))
-            {
-                if (player.IsAlive) ReadScroll(player, text.Substring(ReadScrollVerb.Length), tick);
-                return true;
-            }
-            if (!text.StartsWith(GiveScrollVerb, StringComparison.Ordinal)) return false;
-            var rest = text.Substring(GiveScrollVerb.Length);
-            var colon = rest.IndexOf(':');
-            if (!player.IsAlive || colon <= 0 || !int.TryParse(rest.Substring(0, colon), out var targetValue)) return true;
-            var to = new PlayerId(targetValue);
-            if (to == player.Id || !_playersById.TryGetValue(to, out var target)) return true;
-            var scroll = player.Scrolls.FirstOrDefault(s => s.Id == rest.Substring(colon + 1));
-            if (scroll == null || !CanRead(target, scroll)) return true;
+            if (player.IsAlive && scrollId != null) ReadScroll(player, scrollId, tick);
+        }
+
+        private void TryGiveScroll(Player player, PlayerId to, string scrollId)
+        {
+            if (!player.IsAlive || to == player.Id || !_playersById.TryGetValue(to, out var target)) return;
+            var scroll = player.Scrolls.FirstOrDefault(s => s.Id == scrollId);
+            if (scroll == null || !CanRead(target, scroll)) return;
             player.Scrolls.Remove(scroll);
             target.Scrolls.Add(scroll);
-            return true;
         }
 
         /// <summary>Reads a held scroll: learns its skill for good and uses the scroll up. A scroll the hunter cannot read stays in the bag.</summary>

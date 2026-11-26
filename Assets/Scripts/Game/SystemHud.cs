@@ -59,7 +59,7 @@ namespace HunterSystem.Game
         {
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
-            if (keyboard.qKey.wasPressedThisFrame && _runner != null && _runner.World != null && _runner.World.HasPlayer(PlayerId)) _runner.RequestSale(PlayerId, "drink"); // a mana potion (ticket 142)
+            if (keyboard.qKey.wasPressedThisFrame && _runner != null && _runner.World != null && _runner.World.HasPlayer(PlayerId)) _runner.RequestAction(PlayerId, PlayerAction.Drink()); // a mana potion (ticket 142)
             if (keyboard.tabKey.wasPressedThisFrame) SetStatScreenOpen(!StatScreenOpen);
             else if (StatScreenOpen && keyboard.escapeKey.wasPressedThisFrame) SetStatScreenOpen(false);
         }

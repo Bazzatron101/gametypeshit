@@ -50,9 +50,9 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static List<SimulationEvent> Step(SimulationWorld world, string text = null)
+        private static List<SimulationEvent> Step(SimulationWorld world, PlayerAction action = default)
         {
-            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = text == null ? PlayerCommand.None : new PlayerCommand(0f, 0f, sellItemId: text) });
+            world.Step(new Dictionary<PlayerId, PlayerCommand> { [P] = action.IsNone ? PlayerCommand.None : new PlayerCommand(0f, 0f, action: action) });
             return world.Events.ToList();
         }
 
@@ -61,7 +61,7 @@ namespace HunterSystem.Tests
         {
             var world = World();
 
-            var events = Step(world, "craft:blade-recipe:50");
+            var events = Step(world, PlayerAction.Craft("blade-recipe", 50));
 
             var crafted = events.OfType<ItemCrafted>().Single();
             Assert.That(crafted.IsRuined, Is.False);
@@ -77,19 +77,19 @@ namespace HunterSystem.Tests
         [Test]
         public void AnUnknownRecipeAMissingMaterialTooLittleGoldOrNoSmithIsRefused()
         {
-            Step(World(), "craft:nothing:50");
+            Step(World(), PlayerAction.Craft("nothing", 50));
 
             var noWood = World(wood: 0);
-            Assert.That(Step(noWood, "craft:blade-recipe:50").OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(noWood, PlayerAction.Craft("blade-recipe", 50)).OfType<ItemCrafted>(), Is.Empty);
 
             var poor = World(gold: 99);
-            Assert.That(Step(poor, "craft:blade-recipe:50").OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(poor, PlayerAction.Craft("blade-recipe", 50)).OfType<ItemCrafted>(), Is.Empty);
 
             var away = World(at: HubCentre + new Vec3(-8f, 0f, 0f));
-            Assert.That(Step(away, "craft:blade-recipe:50").OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(away, PlayerAction.Craft("blade-recipe", 50)).OfType<ItemCrafted>(), Is.Empty);
 
             var notTaught = World();
-            Assert.That(Step(notTaught, "craft:secret:50").OfType<ItemCrafted>(), Is.Empty, "a found-only recipe the hunter has not found");
+            Assert.That(Step(notTaught, PlayerAction.Craft("secret", 50)).OfType<ItemCrafted>(), Is.Empty, "a found-only recipe the hunter has not found");
         }
 
         [Test]
@@ -100,7 +100,7 @@ namespace HunterSystem.Tests
             var world = World(record: record);
 
             Assert.That(world.RecipesAt(P, world.SmithInReach(P)).Select(r => r.Id), Is.EquivalentTo(new[] { "blade-recipe", "secret" }));
-            Assert.That(Step(world, "craft:secret:50").OfType<ItemCrafted>().Single().IsRuined, Is.False);
+            Assert.That(Step(world, PlayerAction.Craft("secret", 50)).OfType<ItemCrafted>().Single().IsRuined, Is.False);
             Assert.That(CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P))).KnownGearRecipes, Is.EqualTo(new[] { "secret" }));
         }
 
@@ -161,7 +161,7 @@ namespace HunterSystem.Tests
         {
             var world = World();
 
-            var events = Step(world, "craft:blade-recipe:20");
+            var events = Step(world, PlayerAction.Craft("blade-recipe", 20));
 
             Assert.That(events.OfType<ItemCrafted>().Single().IsRuined, Is.True);
             var state = world.GetPlayer(P);
@@ -177,7 +177,7 @@ namespace HunterSystem.Tests
         {
             var config = Config(new[] { 1, 1, 1, 1000000 }); // a craft is all but certain to be Legendary
             var world = World(config);
-            var gear = Step(world, "craft:blade-recipe:50").OfType<ItemCrafted>().Single().GearId;
+            var gear = Step(world, PlayerAction.Craft("blade-recipe", 50)).OfType<ItemCrafted>().Single().GearId;
             Assert.That(gear, Is.EqualTo("blade#Legendary"));
 
             var saved = CharacterCodec.Decode(CharacterCodec.Encode(world.CaptureCharacter(P)));
@@ -196,8 +196,8 @@ namespace HunterSystem.Tests
         {
             var config = Config(new[] { 1, 1, 1, 1000000 });
             var world = World(config);
-            Step(world, "craft:blade-recipe:50");
-            Step(world, "craft:blade-recipe:50");
+            Step(world, PlayerAction.Craft("blade-recipe", 50));
+            Step(world, PlayerAction.Craft("blade-recipe", 50));
 
             var state = world.GetPlayer(P);
             Assert.That(state.Bag.Count, Is.EqualTo(1));
@@ -215,7 +215,7 @@ namespace HunterSystem.Tests
                 {
                     world.GrantMaterial(P, "iron", 3);
                     world.GrantMaterial(P, "wood", 1);
-                    ids.AddRange(Step(world, "craft:blade-recipe:80").OfType<ItemCrafted>().Select(c => c.GearId));
+                    ids.AddRange(Step(world, PlayerAction.Craft("blade-recipe", 80)).OfType<ItemCrafted>().Select(c => c.GearId));
                 }
                 return string.Join(",", ids);
             }
@@ -232,7 +232,7 @@ namespace HunterSystem.Tests
             var world = World(gold: 20000);
             Assert.That(world.SmithPrice(world.GearRecipeById("blade-recipe"), rarity), Is.EqualTo(price), "fee 100 x 5 for Common, x5 for Rare, x25 for Epic");
 
-            var events = Step(world, SimulationWorld.SmithCommand("blade-recipe", rarity));
+            var events = Step(world, PlayerAction.Smith("blade-recipe", rarity));
 
             var made = events.OfType<ItemCrafted>().Single();
             Assert.That(world.GearById(made.GearId).Rarity, Is.EqualTo(rarity));
@@ -247,16 +247,16 @@ namespace HunterSystem.Tests
         {
             var world = World(gold: 1000000);
             Assert.That(world.SmithPrice(world.GearRecipeById("blade-recipe"), Rarity.Legendary), Is.Negative);
-            Assert.That(Step(world, SimulationWorld.SmithCommand("blade-recipe", Rarity.Legendary)).OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(world, PlayerAction.Smith("blade-recipe", Rarity.Legendary)).OfType<ItemCrafted>(), Is.Empty);
             Assert.That(world.GetPlayer(P).Gold, Is.EqualTo(1000000));
 
             var poor = World(gold: 499);
-            Assert.That(Step(poor, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "one gold short");
+            Assert.That(Step(poor, PlayerAction.Smith("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "one gold short");
             var noWood = World(gold: 20000, wood: 0);
-            Assert.That(Step(noWood, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "and the materials are needed too");
+            Assert.That(Step(noWood, PlayerAction.Smith("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty, "and the materials are needed too");
             var away = World(at: HubCentre + new Vec3(-8f, 0f, 0f), gold: 20000);
-            Assert.That(Step(away, SimulationWorld.SmithCommand("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty);
-            Assert.That(Step(World(gold: 20000), "smith:blade-recipe:Mythic").OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(away, PlayerAction.Smith("blade-recipe", Rarity.Common)).OfType<ItemCrafted>(), Is.Empty);
+            Assert.That(Step(World(gold: 20000), new PlayerAction(ActionKind.Smith, "blade-recipe", number: 99) /* no such rarity (was "Mythic") */).OfType<ItemCrafted>(), Is.Empty);
         }
 
         [Test]

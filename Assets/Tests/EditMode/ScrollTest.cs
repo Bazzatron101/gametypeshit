@@ -50,8 +50,8 @@ namespace HunterSystem.Tests
             return sim.Events.ToList();
         }
 
-        private static Dictionary<PlayerId, PlayerCommand> Text(PlayerId who, string text) =>
-            new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: text) };
+        private static Dictionary<PlayerId, PlayerCommand> Text(PlayerId who, PlayerAction action) =>
+            new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: action) };
 
         [Test]
         public void ANewCharacterKnowsNoSkills()
@@ -69,7 +69,7 @@ namespace HunterSystem.Tests
             sim.GiveScroll(P1, "scroll-zap");
             Step(sim);
 
-            var events = Step(sim, Text(P1, SimulationWorld.ReadScrollCommand("scroll-zap")));
+            var events = Step(sim, Text(P1, PlayerAction.ReadScroll("scroll-zap")));
 
             Assert.That(events.OfType<SkillUnlocked>().Single().Skill.Id, Is.EqualTo("zap"));
             Assert.That(sim.GetPlayer(P1).KnownSkills.Select(s => s.Id), Is.EqualTo(new[] { "zap" }));
@@ -85,7 +85,7 @@ namespace HunterSystem.Tests
             Step(sim);
 
             Assert.That(sim.CanRead(P1, sim.ScrollById("scroll-smash")), Is.False);
-            Step(sim, Text(P1, SimulationWorld.ReadScrollCommand("scroll-smash")));
+            Step(sim, Text(P1, PlayerAction.ReadScroll("scroll-smash")));
 
             Assert.That(sim.GetPlayer(P1).KnownSkills, Is.Empty);
             Assert.That(sim.GetPlayer(P1).Scrolls.Count, Is.EqualTo(1), "it stays in the bag");
@@ -100,7 +100,7 @@ namespace HunterSystem.Tests
             Step(sim);
 
             Assert.That(sim.CanRead(P1, sim.ScrollById("scroll-zap")), Is.False);
-            Step(sim, Text(P1, SimulationWorld.ReadScrollCommand("scroll-zap")));
+            Step(sim, Text(P1, PlayerAction.ReadScroll("scroll-zap")));
 
             Assert.That(sim.GetPlayer(P1).Scrolls.Count, Is.EqualTo(1));
         }
@@ -138,7 +138,7 @@ namespace HunterSystem.Tests
             sim.GiveScroll(P1, "scroll-zap");
             Step(sim);
 
-            Step(sim, Text(P1, SimulationWorld.GiveScrollCommand(P2, "scroll-zap")));
+            Step(sim, Text(P1, PlayerAction.GiveScroll(P2, "scroll-zap")));
 
             Assert.That(sim.GetPlayer(P1).Scrolls, Is.Empty);
             Assert.That(sim.GetPlayer(P2).Scrolls.Select(s => s.Id), Is.EqualTo(new[] { "scroll-zap" }));
@@ -152,9 +152,9 @@ namespace HunterSystem.Tests
             sim.GiveScroll(P1, "scroll-zap");
             Step(sim);
 
-            Step(sim, Text(P1, SimulationWorld.GiveScrollCommand(P2, "scroll-zap")));
-            Step(sim, Text(P1, SimulationWorld.GiveScrollCommand(new PlayerId(9), "scroll-zap")));
-            Step(sim, Text(P2, SimulationWorld.GiveScrollCommand(P1, "scroll-zap"))); // not theirs to give
+            Step(sim, Text(P1, PlayerAction.GiveScroll(P2, "scroll-zap")));
+            Step(sim, Text(P1, PlayerAction.GiveScroll(new PlayerId(9), "scroll-zap")));
+            Step(sim, Text(P2, PlayerAction.GiveScroll(P1, "scroll-zap"))); // not theirs to give
 
             Assert.That(sim.GetPlayer(P1).Scrolls.Count, Is.EqualTo(1));
             Assert.That(sim.GetPlayer(P2).Scrolls, Is.Empty);
@@ -168,7 +168,7 @@ namespace HunterSystem.Tests
             sim.GiveScroll(P1, "scroll-zap");
             sim.GiveScroll(P1, "scroll-shared");
             Step(sim);
-            Step(sim, Text(P1, SimulationWorld.ReadScrollCommand("scroll-shared")));
+            Step(sim, Text(P1, PlayerAction.ReadScroll("scroll-shared")));
 
             var saved = CharacterCodec.Decode(CharacterCodec.Encode(sim.CaptureCharacter(P1)));
             var again = new SimulationWorld(config);

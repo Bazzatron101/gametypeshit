@@ -45,12 +45,12 @@ namespace HunterSystem.Tests
             return world;
         }
 
-        private static void Step(SimulationWorld world, int ticks = 1, Dictionary<PlayerId, string> say = null)
+        private static void Step(SimulationWorld world, int ticks = 1, Dictionary<PlayerId, PlayerAction> say = null)
         {
             for (var i = 0; i < ticks; i++)
             {
                 var commands = new Dictionary<PlayerId, PlayerCommand>();
-                if (say != null && i == 0) foreach (var pair in say) commands[pair.Key] = new PlayerCommand(0f, 0f, sellItemId: pair.Value);
+                if (say != null && i == 0) foreach (var pair in say) commands[pair.Key] = new PlayerCommand(0f, 0f, action: pair.Value);
                 world.Step(commands);
             }
         }
@@ -73,7 +73,7 @@ namespace HunterSystem.Tests
             var events = new List<SimulationEvent>();
             foreach (var (who, camp) in votes)
             {
-                world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, sellItemId: camp ? "camp:yes" : "camp:no") });
+                world.Step(new Dictionary<PlayerId, PlayerCommand> { [who] = new PlayerCommand(0f, 0f, action: PlayerAction.CampVote(camp)) });
                 events.AddRange(world.Events);
             }
             return events;
