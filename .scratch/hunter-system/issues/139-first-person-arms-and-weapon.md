@@ -31,3 +31,5 @@
 **2026-11-22 (agent):** Built `FirstPersonArms` (added to the camera, shown only in first person): two placeholder arms (one shape, tinted with the hunter's colour), the worn weapon in the right hand (from its gear look, else the stand-in; changing weapon changes it), and motion from the simulation's events: a slash for light and heavy attacks (heavy larger), a punch for fists, a kick back for ranged weapons (bows, staves, sceptres), a thrust for a skill, a pull back while a skill charge is held, and a dip for the dodge. All made in code and named `_AI`.
 - **Not done: "without clipping into walls".** The arms ride on the main camera at about half a metre, so a wall closer than that will cut through them. A proper fix draws them with a second camera that clears depth (a layer and URP camera stacking); I did not do it blind because it changes the render setup. A bow does not show a separate draw pose, only the kick on release.
 - Test: `GreyboxCameraTest` (PlayMode). Not seen by eye.
+
+**2026-12-04 (developer, recorded by agent):** The clipping box moved to its own ticket: 158.

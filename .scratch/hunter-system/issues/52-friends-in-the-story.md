@@ -4,7 +4,7 @@
 
 **Blocked by:** 33: Bot teammates (done), 20: Mission board and text scenes
 
-**Status:** needs-info (story design is the developer's; the open questions are under Notes)
+**Status:** ready-for-agent (words stay blank "write me" markers for the developer)
 
 - [ ] Each friend has a name and a personality the writing can lean on
 - [ ] Friends can speak in text scenes (as a speaker, like the guild NPC)
@@ -33,3 +33,5 @@ From the developer (2026-11-16, ticket 20): "you start your adventure with your 
 - **Each friend's role is fixed to their bot's class:** the friend who is the tank in the story is the tank in fights.
 - **A friend appears in scenes only when their bot is in the party.** With bots turned off, or replaced by real players, that friend is not in the scene, so every scene must still read well with any of them missing.
 - **Words:** blank "write me" markers for the developer (ADR 0009).
+
+**2026-12-04 (developer, recorded by agent):** Ready for an agent: every question under Notes was settled on 2026-11-17. With hunters human again (ticket 155), the friends are human too.

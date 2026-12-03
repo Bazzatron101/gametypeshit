@@ -6,7 +6,7 @@
 
 **Blocked by:** 65: Wolf, 66: Armoured boar (and 68: Elites, if it is done first)
 
-**Status:** needs-info (is Thornwood Hollow the beast gate, or a new gate? see the 2026-11-22 comment)
+**Status:** ready-for-agent
 
 - [ ] A gate names the race(s) it spawns; existing goblin gates keep working unchanged
 - [ ] At least one Beast gate placed in the overworld, with rooms of wolves and boars
@@ -34,3 +34,8 @@
 2. **Keep Thornwood Hollow goblin and add a new "Beast Den" gate:** it needs a new gate site in `ContinentLayout` and a continent rebuild, and then Thornwood is not the E to D quest gate unless 109's note is changed.
 3. **Both:** Thornwood becomes beasts and the goblins get a new E-rank gate. The most work.
 Ticket 70 (its boss) is already waiting on your design, so ticket 62 stays open until both are settled.
+
+**2026-12-04 (developer, recorded by agent):** Answer to the 2026-11-22 question: **option 2.**
+- **Thornwood Hollow stays a goblin gate,** rank E, with its goblin elites, and keeps the E to D rank-up quest (ticket 109).
+- **A new beast gate** (working name "Beast Den"; the builder may name it for its place) with rooms of dire wolves and armoured boars, its own drop list and its own boss (ticket 70). The builder picks a fitting woodland site in a region open early, at rank E or D, adds it to the gate sites on Sicily (ticket 124, `SicilySites.json`) and rebuilds the map.
+- With hunters human again (ticket 155), the 2026-11-17 note still holds: gate beasts should read as monsters (dire, corrupted, crystal-grown), not ordinary animals.

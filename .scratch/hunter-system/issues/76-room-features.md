@@ -40,3 +40,5 @@
 - Bots: teammates step out of a live trap and turn aside to go round one ahead of them (`CompanionBrain.AvoidTraps`). **Open:** they do not plan a way round cover: they slide along a pillar as anyone does, so a wide wall of cover can hold one back. A planned route would come from the ground path code; leave a note if you want it.
 - Not done: no room piece in the game uses a feature yet, since where to put them is a design choice; add them to a piece in the Inspector. Not checked by hand: the look of the placeholders in a real gate.
 - Tests: `RoomFeatureTest` (pillar blocks and slides, shots stop, a trap's rest/warning/hurt cycle, no harm from a warning or outside, hurts enemies, same phase after a snapshot, chest once per hunter and guarded, chest kept in a snapshot, ledge and jump, tall ledge, stairs up and down, enemies on stairs and ledges, features turn with the room, the content check, bots and traps). EditMode 1229 and PlayMode 55 pass.
+
+**2026-12-04 (developer, recorded by agent):** Yes to the planned route round cover: ticket 159.

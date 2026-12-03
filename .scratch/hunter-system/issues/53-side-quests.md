@@ -4,7 +4,7 @@
 
 **Blocked by:** 20: Mission board and text scenes
 
-**Status:** needs-info (story design is the developer's; the open questions are under Notes)
+**Status:** split into 161-163 (this ticket is done when they are)
 
 - [ ] Side quests exist apart from the main missions and can be skipped
 - [ ] Doing a side quest helps someone in the world, and the world shows it
@@ -41,3 +41,5 @@ From the developer (2026-11-16, ticket 20): "the tone of the game will have some
 Note for whoever builds it: this is big. Consider splitting it: side-quest progress, the first quest and its reward first; changing scene lines and towns next; the ending last, once the demon king's story exists.
 
 **2026-11-17 (developer, recorded by agent):** **Some side missions are solo.** A side mission can be marked solo: no bot teammates and no other players. Only the host goes in; guests in a co-op session stay behind until it is done. Which missions are solo is set on each mission (data, not code). The other side missions follow the normal party rules.
+
+**2026-12-04 (developer, recorded by agent):** Split as the note above suggests: 161 (side-quest progress, the first quest and its reward), 162 (later scenes and the helped towns change), 163 (the ending changes with how much the player helped).

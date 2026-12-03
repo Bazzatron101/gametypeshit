@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls; 109: Promotions come from quests
 
-**Status:** ready-for-human (the mechanism is built; open each rank-up quest and class trial gate asset, and pick a scroll for each class in its "Class Scrolls" list)
+**Status:** ready-for-agent (draft the picks: an existing scroll per class for every rank-up quest and class trial gate; then ready-for-human for the developer to tweak)
 
 ## Decided
 
@@ -42,3 +42,5 @@ Fill each quest's table (one scroll per class) once scrolls exist; until then th
 - Decided: any gate can have a table, not only quest gates. The "investigation gates' special quests" are not built yet (no such gate exists in the content), so they get a table when they do.
 - Tests: `QuestScrollTest` (two classes get their own scrolls, empty or missing entry gives nothing, a second clear gives none and the character remembers, a guest keeps theirs in their own save, a known skill is a duplicate, bad tables refused).
 - Both suites pass (EditMode 1134, PlayMode 52).
+
+**2026-12-04 (developer, recorded by agent):** An agent drafts the tables: for each rank-up quest gate and class trial gate, one fitting existing scroll per class (suited to the class and the gate's rank, no repeats for a class across gates where avoidable), so `ListTheQuestScrollsStillToPick` prints nothing. List the picks in a comment here, then set the ticket back to ready-for-human for the developer to change any they don't like.

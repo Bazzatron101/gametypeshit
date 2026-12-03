@@ -8,7 +8,7 @@ The spec commissions music and key art later (stories 63 and 86); this ticket is
 
 **Blocked by:** none
 
-**Status:** needs-triage
+**Status:** needs-triage (deferred by the developer on 2026-12-04: build it later, after more content lands)
 
 - [ ] One sound player in `Assets/Scripts/Game/` that listens to the simulation's events (`SimulationEvents.cs`: `DamageDealt`, `PlayerDamaged`, `AttackDodged`, `SkillUsed`, `PlayerLeveledUp`, `RoomCleared`, `GateCleared`, `BossEnraged`, `ItemCrafted`...) and plays the sound set for each, in 3D at where it happened
 - [ ] Which sound goes with which event is data (an asset a designer edits), not code; an event with no sound set is silent
@@ -26,3 +26,5 @@ The spec commissions music and key art later (stories 63 and 86); this ticket is
 - To settle in triage: whether sound is wanted before the M3 feel review's kill-switch (ticket 21) or after; how many voices at once in a ten-player fight (a limit per event kind avoids a wall of noise).
 
 ## Comments
+
+**2026-12-04 (developer, recorded by agent):** Not now: sound waits until more content has landed. Re-triage it then.
