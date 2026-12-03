@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Hide
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: hide-e
+  icon: {fileID: 2800000, guid: b5b993555816464478101f467308f2a5, type: 3}
   displayName: Hide
   description: A raw animal skin.
   tier: E
   sellValue: 5
+  isIngredient: 0
+  gathered: 0
+  price: 0

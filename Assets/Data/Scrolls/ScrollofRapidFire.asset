@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofRapidFire
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-rapid-fire
+  icon: {fileID: 2800000, guid: 771ea1d6610f8384ba4cd829b6a0691c, type: 3}
   displayName: Scroll of Rapid Fire
   description: Read it to learn Rapid Fire.
   skill: {fileID: 11400000, guid: 5185e80b07c8ea443b312761397f4164, type: 2}
   classes: []
   specialties:
   - hawkeye
+  rarity: 0
   sellValue: 50

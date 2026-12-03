@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofQuakePalm
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-quake-palm
+  icon: {fileID: 2800000, guid: aab338976f546264e8c824454b29cfc3, type: 3}
   displayName: Scroll of Quake Palm
   description: Fused from two scrolls. Read it to learn Quake Palm.
   skill: {fileID: 11400000, guid: 39d2a1de7f710034e964d2783fc67530, type: 2}

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBloodLance
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-blood-lance
+  icon: {fileID: 2800000, guid: 46d8c871dfc6f644ebd9498dcc79e416, type: 3}
   displayName: Scroll of Blood Lance
   description: Read it to learn Blood Lance.
   skill: {fileID: 11400000, guid: 1a93c4a8eecbb5a48ba36262f2fb79fa, type: 2}
   classes: []
   specialties:
   - blood-mage
+  rarity: 0
   sellValue: 50

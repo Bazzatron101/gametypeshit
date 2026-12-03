@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PepperedFishStew
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: pepper-stew
+  icon: {fileID: 2800000, guid: f441da2f9146b374dbf8f1ec3978b40f, type: 3}
   displayName: Peppered Fish Stew
   ingredients:
   - ingredient: {fileID: 11400000, guid: c3b68aba9951ad349b39977907f5af35, type: 2}

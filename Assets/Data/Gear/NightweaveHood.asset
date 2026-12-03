@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NightweaveHood
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: nightweave-hood
+  icon: {fileID: 2800000, guid: 0394f179341981b45a93ad6870496e25, type: 3}
   displayName: Nightweave Hood
   description: Common head gear.
   slot: 1

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofFanofBlades
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fan-of-blades
+  icon: {fileID: 2800000, guid: 127b65c4c8196ae4a95da55d21273055, type: 3}
   displayName: Scroll of Fan of Blades
   description: Read it to learn Fan of Blades.
   skill: {fileID: 11400000, guid: 75f0693978635574f951581d8fec513c, type: 2}
   classes: []
   specialties:
   - trickster
+  rarity: 0
   sellValue: 50

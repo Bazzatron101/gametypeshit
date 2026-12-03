@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofPiercingRain
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-piercing-rain
+  icon: {fileID: 2800000, guid: 2950a0b189bbf1347bac42e1a9a5479e, type: 3}
   displayName: Scroll of Piercing Rain
   description: Fused from two scrolls. Read it to learn Piercing Rain.
   skill: {fileID: 11400000, guid: ba8a1a695b1ecfe409fe3e7a61d4c8c5, type: 2}

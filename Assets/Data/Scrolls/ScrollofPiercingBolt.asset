@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofPiercingBolt
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-piercing-bolt
+  icon: {fileID: 2800000, guid: 9d215bc3f39c97e42b3c1e32f0c64b7a, type: 3}
   displayName: Scroll of Piercing Bolt
   description: Read it to learn Piercing Bolt.
   skill: {fileID: 11400000, guid: 830c55895ab15664899f5b5ab544953e, type: 2}
   classes: []
   specialties:
   - sniper
+  rarity: 0
   sellValue: 50

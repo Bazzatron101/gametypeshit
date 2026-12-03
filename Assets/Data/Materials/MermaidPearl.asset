@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: MermaidPearl
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: mermaid-pearl
+  icon: {fileID: 2800000, guid: f9d94ee1dd635584dabd2bfa30bb1324, type: 3}
   displayName: Mermaid Pearl
   description: A pearl from the drowned places.
   tier: C
   sellValue: 90
+  isIngredient: 0
+  gathered: 0
+  price: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PlainRations
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FoodAsset
   id: plain-rations
+  icon: {fileID: 2800000, guid: c72118f21591fda4bb481025614ecd75, type: 3}
   displayName: Plain Rations
   rations: 1
   price: 10

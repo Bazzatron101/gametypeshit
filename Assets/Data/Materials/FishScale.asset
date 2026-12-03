@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: FishScale
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: fish-scale
+  icon: {fileID: 2800000, guid: 9340fd4fdad589a40a7bfd4bee7a1465, type: 3}
   displayName: Fish Scale
   description: A wide scale from a deep creature.
   tier: C
   sellValue: 40
+  isIngredient: 0
+  gathered: 0
+  price: 0

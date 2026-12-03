@@ -35,6 +35,23 @@ namespace HunterSystem.Tests
             return new SimulationWorld(config);
         }
 
+        /// <summary>Ticket 152: every item has a picture, and every placeholder picture is labelled AI (to be replaced).</summary>
+        [Test]
+        public void EveryItemHasAnIconAndEveryPlaceholderIsLabelled()
+        {
+            var content = Content();
+            var items = content.Gear.Cast<IItemIcon>().Concat(content.Materials).Concat(content.Scrolls).Concat(content.Foods)
+                .Concat(content.MealRecipes).Concat(content.Potions).Concat(content.CampingGear).Where(i => i != null).ToList();
+            Assert.That(items.Count, Is.GreaterThan(100));
+            var missing = items.Where(i => i.Icon == null).Select(i => i.Id).ToList();
+            Assert.That(missing, Is.Empty, "items with no icon (run Refresh Content): " + string.Join(", ", missing));
+            foreach (var icon in items.Select(i => i.Icon).Where(t => t != null).Distinct())
+            {
+                var path = AssetDatabase.GetAssetPath(icon);
+                if (path.EndsWith("_AI.png")) Assert.That(AssetDatabase.GetLabels(icon), Does.Contain("AI"), path + " is a placeholder: labelled AI");
+            }
+        }
+
         [Test]
         public void ContentHasNoEmptyEntriesAndOneOfEachSettingsAsset()
         {

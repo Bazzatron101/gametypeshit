@@ -88,7 +88,8 @@ namespace HunterSystem.Game
                 var needs = string.Join(", ", recipe.Ingredients.Select(i => $"{i.Count} {world.MaterialById(i.MaterialId)?.Name} ({world.MaterialCount(me.Value, i.MaterialId)})"));
                 var buff = string.Join(", ", recipe.Buff.Select(b => $"+{(b.Amount * (100 + bonus) + 50) / 100} {b.Stat}"));
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{recipe.Name}: {recipe.Servings} servings, {buff}\n   needs {needs}", _label, GUILayout.Width(500));
+                ItemIcons.Layout(recipe.Id, 36f); // ticket 152
+                GUILayout.Label($"{recipe.Name}: {recipe.Servings} servings, {buff}\n   needs {needs}", _label, GUILayout.Width(460));
                 GUI.enabled = world.CanCook(me.Value, recipe.Id);
                 if (GUILayout.Button("Cook", _button, GUILayout.Height(40))) Cook(recipe.Id);
                 GUI.enabled = true;
@@ -101,7 +102,8 @@ namespace HunterSystem.Game
                 foreach (var recipe in forSale)
                 {
                     GUILayout.BeginHorizontal();
-                    GUILayout.Label($"{recipe.Name}: {string.Join(", ", recipe.Buff.Select(b => $"+{b.Amount} {b.Stat}"))}", _label, GUILayout.Width(500));
+                    ItemIcons.Layout(recipe.Id, 28f);
+                    GUILayout.Label($"{recipe.Name}: {string.Join(", ", recipe.Buff.Select(b => $"+{b.Amount} {b.Stat}"))}", _label, GUILayout.Width(468));
                     GUI.enabled = state.Gold >= recipe.Price;
                     if (GUILayout.Button($"Learn for {recipe.Price} gold", _button)) Learn(recipe.Id);
                     GUI.enabled = true;

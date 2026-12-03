@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Stone
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: stone-e
+  icon: {fileID: 2800000, guid: acbeccd0e74ddfe4da8611c11caa39c7, type: 3}
   displayName: Stone
   description: Rough quarried stone.
   tier: E
   sellValue: 5
+  isIngredient: 0
+  gathered: 0
+  price: 0

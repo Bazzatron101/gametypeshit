@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofVoidSpike
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-void-spike
+  icon: {fileID: 2800000, guid: 69b7f251cb56b614a9a9d0a7436a61e4, type: 3}
   displayName: Scroll of Void Spike
   description: Read it to learn Void Spike.
   skill: {fileID: 11400000, guid: 56e34e356db7ada43a8a25cf6271f004, type: 2}
   classes: []
   specialties:
   - voidlord
+  rarity: 0
   sellValue: 50

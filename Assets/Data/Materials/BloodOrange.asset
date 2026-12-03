@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BloodOrange
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: orange
+  icon: {fileID: 2800000, guid: c64636cdca0bd374880f3a4e627a9f84, type: 3}
   displayName: Blood Orange
   description: A dark red orange from the foot of the fire mountain.
   tier: C

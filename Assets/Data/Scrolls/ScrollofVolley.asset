@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofVolley
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-volley
+  icon: {fileID: 2800000, guid: ac0a9d25cdc641e45a7e390568bdaf93, type: 3}
   displayName: Scroll of Volley
   description: Read it to learn Volley.
   skill: {fileID: 11400000, guid: 2bdaef055b867434f9a4e6a513716946, type: 2}
   classes:
   - {fileID: 11400000, guid: 1a8667069c9c1c94bb386f02f8d45ba5, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

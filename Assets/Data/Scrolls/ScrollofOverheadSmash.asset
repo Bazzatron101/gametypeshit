@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofOverheadSmash
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-overhead-smash
+  icon: {fileID: 2800000, guid: 774159d32ac5b2841bdf1e5be312494d, type: 3}
   displayName: Scroll of Overhead Smash
   description: Read it to learn Overhead Smash.
   skill: {fileID: 11400000, guid: 099f22b9dde31204880da5588cd71b68, type: 2}
   classes: []
   specialties:
   - vanguard
+  rarity: 0
   sellValue: 50

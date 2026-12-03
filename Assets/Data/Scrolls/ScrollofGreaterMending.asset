@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofGreaterMending
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-greater-mending
+  icon: {fileID: 2800000, guid: ed15dde8f1744c2498cc6d773a57467b, type: 3}
   displayName: Scroll of Greater Mending
   description: Read it to learn Greater Mending.
   skill: {fileID: 11400000, guid: 06de3a7e9ae86aa48a2336442bcd3011, type: 2}
   classes: []
   specialties:
   - priest
+  rarity: 0
   sellValue: 50

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Herb
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: herb-e
+  icon: {fileID: 2800000, guid: a4d1a98b86ae9c5439332956e2faa171, type: 3}
   displayName: Herb
   description: A common healing plant.
   tier: E
   sellValue: 5
+  isIngredient: 0
+  gathered: 0
+  price: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StandardCampingKit
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.CampingGearAsset
   id: standard-kit
+  icon: {fileID: 2800000, guid: 79e6195c68361c645ba14d10686863d9, type: 3}
   displayName: Standard Camping Kit
   wearPerCamp: 10
   repairCostPerPoint: 2

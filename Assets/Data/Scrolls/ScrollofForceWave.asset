@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofForceWave
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-force-wave
+  icon: {fileID: 2800000, guid: 69fffe09ef6d6d942b5232ea722580f2, type: 3}
   displayName: Scroll of Force Wave
   description: Read it to learn Force Wave.
   skill: {fileID: 11400000, guid: d373eafbee4623c4587cd4ae6c6bd850, type: 2}
   classes:
   - {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

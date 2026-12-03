@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofCleavingQuake
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-cleaving-quake
+  icon: {fileID: 2800000, guid: 3fff7f082cfd19744b473a3c9ad1bcd6, type: 3}
   displayName: Scroll of Cleaving Quake
   description: Fused from two scrolls. Read it to learn Cleaving Quake.
   skill: {fileID: 11400000, guid: fbe0e5a4bab29784b99eafe7ec0814c1, type: 2}

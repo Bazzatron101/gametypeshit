@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NightweaveSlippers
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: nightweave-slippers
+  icon: {fileID: 2800000, guid: 3ab9c38a9e5ce754aa17f9cfe0374aba, type: 3}
   displayName: Nightweave Slippers
   description: Common feet gear.
   slot: 4

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallDireWolves
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-dire-wolves
+  icon: {fileID: 2800000, guid: aabb4ddf81352d845a7a0f645529629d, type: 3}
   displayName: Scroll of Call Dire Wolves
   description: Read it to learn Call Dire Wolves.
   skill: {fileID: 11400000, guid: 4e50340e194595a4889c1f3bb9b3c2c5, type: 2}
   classes: []
   specialties:
   - packmaster
+  rarity: 0
   sellValue: 50

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: EmberHeart
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: ember-heart
+  icon: {fileID: 2800000, guid: 736b83cc6d096e9489fdf831412de741, type: 3}
   displayName: Ember Heart
   description: Fire skills deal 20% more damage.
   slot: 5

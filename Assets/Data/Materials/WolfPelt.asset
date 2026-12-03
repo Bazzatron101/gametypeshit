@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: WolfPelt
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: wolf-pelt
+  icon: {fileID: 2800000, guid: 2dcf93881163c044fb5b466805857876, type: 3}
   displayName: Wolf Pelt
   description: A thick pelt from a dire wolf.
   tier: E
   sellValue: 15
+  isIngredient: 0
+  gathered: 0
+  price: 0

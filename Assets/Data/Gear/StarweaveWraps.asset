@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StarweaveWraps
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: starweave-wraps
+  icon: {fileID: 2800000, guid: be2087ff4629dfe41ac74f1b988b5119, type: 3}
   displayName: Starweave Wraps
   description: Rare hands gear.
   slot: 3

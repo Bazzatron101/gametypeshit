@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBlessedBolt
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-blessed-bolt
+  icon: {fileID: 2800000, guid: 6c1960d79ab48de4eba51d6bffc4cfbb, type: 3}
   displayName: Scroll of Blessed Bolt
   description: Read it to learn Blessed Bolt.
   skill: {fileID: 11400000, guid: 867d9ef5cf703a649a197bfa514602c1, type: 2}
   classes: []
   specialties:
   - oracle
+  rarity: 0
   sellValue: 50

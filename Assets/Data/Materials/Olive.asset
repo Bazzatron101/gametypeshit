@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Olive
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: olive
+  icon: {fileID: 2800000, guid: 5015122cc4aa168478ca341aca73cf71, type: 3}
   displayName: Olive
   description: Bitter until cured; good pressed.
   tier: E

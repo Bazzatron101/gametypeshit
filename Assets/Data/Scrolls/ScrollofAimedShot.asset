@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofAimedShot
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-aimed-shot
+  icon: {fileID: 2800000, guid: 5e9656a7d261d254a8d8645087c17752, type: 3}
   displayName: Scroll of Aimed Shot
   description: Read it to learn Aimed Shot.
   skill: {fileID: 11400000, guid: 27f90b1352dbdea43888c9c8a4204c67, type: 2}
   classes: []
   specialties:
   - marksman
+  rarity: 0
   sellValue: 50

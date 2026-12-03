@@ -105,11 +105,14 @@ namespace HunterSystem.Game
             for (var i = 0; i < state.Scrolls.Count; i++)
             {
                 var picked = _pickedScrolls.Contains(i);
+                GUILayout.BeginHorizontal();
+                ItemIcons.Layout(state.Scrolls[i].Id, 26f); // ticket 152
                 if (GUILayout.Button(state.Scrolls[i].Name, picked ? _selected : _button))
                 {
                     if (picked) _pickedScrolls.Remove(i);
                     else { if (_pickedScrolls.Count >= 2) _pickedScrolls.RemoveAt(0); _pickedScrolls.Add(i); }
                 }
+                GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
@@ -119,7 +122,12 @@ namespace HunterSystem.Game
             _materialsScroll = GUILayout.BeginScrollView(_materialsScroll, GUILayout.Height(300));
             if (state.Materials.Count == 0) GUILayout.Label("You hold no materials.", _label);
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
+            {
+                GUILayout.BeginHorizontal();
+                ItemIcons.Layout(pair.Key, 26f);
                 if (GUILayout.Button($"{world.MaterialById(pair.Key)?.Name ?? pair.Key}  x{pair.Value}", _catalyst == pair.Key ? _selected : _button)) _catalyst = _catalyst == pair.Key ? null : pair.Key;
+                GUILayout.EndHorizontal();
+            }
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 

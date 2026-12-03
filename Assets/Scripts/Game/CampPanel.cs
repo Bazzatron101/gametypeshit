@@ -44,7 +44,10 @@ namespace HunterSystem.Game
             foreach (var meal in world.PartyMealSupply())
             {
                 var short1 = meal.Servings < hunters ? $"  (short: {meal.Servings * 100 / System.Math.Max(1, hunters)}% buff and healing)" : "";
+                GUILayout.BeginHorizontal();
+                ItemIcons.Layout(meal.Id, 28f); // ticket 152
                 if (GUILayout.Button($"{(mine == meal.Id ? "> " : "")}{meal.Name}: {meal.Servings} serving{(meal.Servings == 1 ? "" : "s")}, {BuffText(meal.Buff)}{short1}", _button)) VoteMeal(meal.Id);
+                GUILayout.EndHorizontal();
             }
             if (GUILayout.Button($"{(mine == "skip" ? "> " : "")}Plain food (no buff)", _button)) VoteMeal(null);
         }

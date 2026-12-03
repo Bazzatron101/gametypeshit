@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofAmbush
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-ambush
+  icon: {fileID: 2800000, guid: 6edd2b7e16da22147bf9dd99e40ed652, type: 3}
   displayName: Scroll of Ambush
   description: Read it to learn Ambush.
   skill: {fileID: 11400000, guid: c8ad5384735a3fe41bb8961c245db0d7, type: 2}
   classes: []
   specialties:
   - nightstalker
+  rarity: 0
   sellValue: 50

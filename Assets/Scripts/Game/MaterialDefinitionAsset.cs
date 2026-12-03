@@ -5,9 +5,10 @@ namespace HunterSystem.Game
 {
     /// <summary>Authoring asset for one crafting material (ticket 127). The simulation only sees the plain <see cref="MaterialDefinition"/>.</summary>
     [CreateAssetMenu(menuName = "Hunter System/Material Definition", fileName = "NewMaterial")]
-    public sealed class MaterialDefinitionAsset : ScriptableObject
+    public sealed class MaterialDefinitionAsset : ScriptableObject, IItemIcon
     {
         [SerializeField, Tooltip("Stable, unique id. Never change it once players have it.")] private string id = "";
+        [SerializeField, Tooltip("Shown beside its name on every screen (ticket 152). Empty = no picture, just its frame.")] private Texture2D icon;
         [SerializeField] private string displayName = "";
         [SerializeField, TextArea] private string description = "";
         [SerializeField, Tooltip("The rank this material belongs to (\"E\", \"C\", \"A\"): the lowest rank of the band it is found in")] private string tier = "E";
@@ -18,6 +19,12 @@ namespace HunterSystem.Game
         [SerializeField, Min(0), Tooltip("Gold a market charges for one; 0 = not sold")] private int price;
 
         public string Id => id;
+
+        /// <summary>The picture shown beside its name (ticket 152). Presentation only.</summary>
+        public Texture2D Icon => icon;
+
+        /// <summary>For editor tooling that makes placeholder icons in code.</summary>
+        public void SetIcon(Texture2D picture) => icon = picture;
         public bool IsIngredient => isIngredient;
 
         /// <summary>For editor tooling (ticket 133).</summary>

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Granite
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: stone-c
+  icon: {fileID: 2800000, guid: 15e2a042080d48a4f8406583bdecd278, type: 3}
   displayName: Granite
   description: Hard, fine-grained stone.
   tier: C
   sellValue: 20
+  isIngredient: 0
+  gathered: 0
+  price: 0

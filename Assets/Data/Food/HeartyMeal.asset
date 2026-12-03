@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: HeartyMeal
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FoodAsset
   id: hearty-meal
+  icon: {fileID: 2800000, guid: bac7fb8aff93bf7428478b20541e8978, type: 3}
   displayName: Hearty Meal
   rations: 2
   price: 25

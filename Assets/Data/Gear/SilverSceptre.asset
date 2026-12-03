@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SilverSceptre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: silver-sceptre
+  icon: {fileID: 2800000, guid: 74cd42271c42fc24a8a76e7fd701b4ef, type: 3}
   displayName: Silver Sceptre
   description: 'For the Cleric only. Light attack: Holy Bolt; heavy attack: Radiance.'
   slot: 0

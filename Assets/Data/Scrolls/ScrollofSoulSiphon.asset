@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSoulSiphon
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-soul-siphon
+  icon: {fileID: 2800000, guid: ce2fbcc5de824354aaaec6156b0b1947, type: 3}
   displayName: Scroll of Soul Siphon
   description: Read it to learn Soul Siphon.
   skill: {fileID: 11400000, guid: 115c0b66cfef7f0428f13940712c8b2f, type: 2}
   classes:
   - {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

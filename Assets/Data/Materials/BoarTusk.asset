@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: BoarTusk
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: boar-tusk
+  icon: {fileID: 2800000, guid: 140d0de87ba3ed440a76fc0db1e01315, type: 3}
   displayName: Boar Tusk
   description: A curved tusk from an armoured boar.
   tier: E
   sellValue: 15
+  isIngredient: 0
+  gathered: 0
+  price: 0

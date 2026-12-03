@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: IronSword
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: iron-sword
+  icon: {fileID: 2800000, guid: 7908ca9b738860f438c22fa074c555bb, type: 3}
   displayName: Iron Sword
   description: Wide, quick slashes; the heavy attack is a long thrust that reaches past a shield.
   slot: 0

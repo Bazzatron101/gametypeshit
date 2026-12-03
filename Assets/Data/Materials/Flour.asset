@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Flour
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: flour
+  icon: {fileID: 2800000, guid: aa283071e2b4abf45835315dd14253d5, type: 3}
   displayName: Flour
   description: Ground wheat.
   tier: E

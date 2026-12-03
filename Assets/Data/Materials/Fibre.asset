@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Fibre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: fibre-e
+  icon: {fileID: 2800000, guid: b97bcffd97e3f6449bdb8768b8a0300c, type: 3}
   displayName: Fibre
   description: Plant fibre for cord and cloth.
   tier: E
   sellValue: 5
+  isIngredient: 0
+  gathered: 0
+  price: 0

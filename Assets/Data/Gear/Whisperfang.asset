@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Whisperfang
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: whisperfang
+  icon: {fileID: 2800000, guid: c8c520d6cc02fbc4597368df56d1e699, type: 3}
   displayName: Whisperfang
   description: 'For the Rogue only. Light attack: Flick; heavy attack: Fan of Knives. Melee skills deal 15% more damage. Projectile skills fire 2 more.'
   slot: 0

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCoilingDragon
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-coiling-dragon
+  icon: {fileID: 2800000, guid: 883b8f3e40ecaf847b6b3f8f24b7a993, type: 3}
   displayName: Scroll of Coiling Dragon
   description: Read it to learn Coiling Dragon.
   skill: {fileID: 11400000, guid: dfc018a2d8dce8646b85b7e0cb761eea, type: 2}
   classes: []
   specialties:
   - dragon-fist
+  rarity: 0
   sellValue: 50

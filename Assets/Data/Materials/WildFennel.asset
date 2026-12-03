@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WildFennel
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: wild-fennel
+  icon: {fileID: 2800000, guid: 140384c2276164f47b4b9de45078acdc, type: 3}
   displayName: Wild Fennel
   description: A feathery herb that smells of aniseed.
   tier: E

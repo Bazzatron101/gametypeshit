@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WayfarersGloves
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: wayfarer-gloves
+  icon: {fileID: 2800000, guid: d627c17700210b64a85e069f515fe2ff, type: 3}
   displayName: Wayfarer's Gloves
   description: Rare hands gear.
   slot: 3

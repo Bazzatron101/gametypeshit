@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: LemonRice
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: lemon-rice
+  icon: {fileID: 2800000, guid: 591566781cfd5e74dbc3afc1df0875a4, type: 3}
   displayName: Lemon Rice
   ingredients:
   - ingredient: {fileID: 11400000, guid: f82c2576bbd145d41b1924da905e6bfc, type: 2}

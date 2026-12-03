@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Rice
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: rice
+  icon: {fileID: 2800000, guid: 821f055df9bd83a40b9a5b613bc3c4b5, type: 3}
   displayName: Rice
   description: Short, round grains.
   tier: E

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofDragonStrike
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-dragon-strike
+  icon: {fileID: 2800000, guid: 09a01c36deff0e747a35fa74fc00c8cc, type: 3}
   displayName: Scroll of Dragon Strike
   description: Read it to learn Dragon Strike.
   skill: {fileID: 11400000, guid: 22294405c5c9ef44599ddca8c3379fc2, type: 2}
   classes: []
   specialties:
   - dragon-fist
+  rarity: 0
   sellValue: 50

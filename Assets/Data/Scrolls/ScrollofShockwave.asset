@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofShockwave
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-shockwave
+  icon: {fileID: 2800000, guid: 9de11140adf9a1049b41da620a7de34d, type: 3}
   displayName: Scroll of Shockwave
   description: Read it to learn Shockwave.
   skill: {fileID: 11400000, guid: 4f06aedbe238b7d43b4169f327636cb7, type: 2}
   classes: []
   specialties:
   - sentinel
+  rarity: 0
   sellValue: 50

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofTwinFangs
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-twin-fangs
+  icon: {fileID: 2800000, guid: e4f205594a6f1cf42b56763a253a5a99, type: 3}
   displayName: Scroll of Twin Fangs
   description: Read it to learn Twin Fangs.
   skill: {fileID: 11400000, guid: 1f5b6900c644ffe4c932adb0df4bb9a5, type: 2}
   classes:
   - {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

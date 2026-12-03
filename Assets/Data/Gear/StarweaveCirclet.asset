@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StarweaveCirclet
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: starweave-circlet
+  icon: {fileID: 2800000, guid: e34665bfe7ab4554fab9c7e9206f1076, type: 3}
   displayName: Starweave Circlet
   description: Common head gear.
   slot: 1

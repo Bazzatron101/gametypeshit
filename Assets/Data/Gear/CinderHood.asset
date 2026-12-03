@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CinderHood
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: cinder-hood
+  icon: {fileID: 2800000, guid: 3fd1683ada3c095468e3fcf2443b542f, type: 3}
   displayName: Cinder Hood
   description: 'Kindling: fire skills deal 15% more damage for every piece of fire gear you wear.'
   slot: 1

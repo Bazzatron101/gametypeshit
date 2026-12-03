@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SeaSalt
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: salt
+  icon: {fileID: 2800000, guid: 780a14a6c564c4d4090153189c62a835, type: 3}
   displayName: Sea Salt
   description: Salt from the pans.
   tier: E

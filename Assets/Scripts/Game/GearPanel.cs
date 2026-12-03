@@ -95,6 +95,7 @@ namespace HunterSystem.Game
                 GUILayout.BeginHorizontal();
                 var slotLabel = SlotName((GearSlot)slot) + (spare > 0 ? $" ({spare})" : "");
                 if (GUILayout.Button(slotLabel, _button, GUILayout.Width(110))) _filter = filtered ? (GearSlot?)null : (GearSlot)slot;
+                ItemIcons.Layout(worn?.Id, 28f, ItemIcons.Frame(worn)); // ticket 152
                 GUILayout.Label(worn != null ? GearText.ColouredName(worn) : "— empty —", _label);
                 if (worn != null && GUILayout.Button("Take off", _button, GUILayout.Width(80))) _runner.RequestUnequip(me.Value, (GearSlot)slot);
                 GUILayout.EndHorizontal();
@@ -109,9 +110,9 @@ namespace HunterSystem.Game
             foreach (var pair in state.Food.OrderBy(f => f.Key))
             {
                 var meal = world.FoodById(pair.Key);
-                if (meal != null && meal.IsMeal) GUILayout.Label($"{meal.Name}  x{pair.Value}   ({string.Join(", ", meal.Buff.Select(b => "+" + b.Amount + " " + b.Stat))})", _small);
+                if (meal != null && meal.IsMeal) ItemIcons.LabelRow(meal.Id, $"{meal.Name}  x{pair.Value}   ({string.Join(", ", meal.Buff.Select(b => "+" + b.Amount + " " + b.Stat))})", _small);
             }
-            foreach (var kit in state.CampKits) GUILayout.Label($"{world.CampingGearById(kit.Id)?.Name ?? kit.Id}: {kit.Condition}%", _small);
+            foreach (var kit in state.CampKits) ItemIcons.LabelRow(kit.Id, $"{world.CampingGearById(kit.Id)?.Name ?? kit.Id}: {kit.Condition}%", _small);
             GUILayout.Label("Scrolls", _heading); // ticket 113: read one to learn its skill, or hand it to a party member
             if (state.Scrolls.Count == 0) GUILayout.Label("None. Gates and quests give scrolls.", _small);
             for (var i = 0; i < state.Scrolls.Count; i++)
@@ -119,6 +120,7 @@ namespace HunterSystem.Game
                 var scroll = state.Scrolls[i];
                 var readable = world.CanRead(me.Value, scroll);
                 GUILayout.BeginHorizontal();
+                ItemIcons.Layout(scroll.Id, 26f);
                 GUILayout.Label($"{scroll.Name}  <size=11>{ScrollWho(scroll, readable)}</size>", _label);
                 GUI.enabled = readable;
                 if (GUILayout.Button("Read", _button, GUILayout.Width(60))) _runner.RequestAction(me.Value, PlayerAction.ReadScroll(scroll.Id));
@@ -136,14 +138,14 @@ namespace HunterSystem.Game
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
             {
                 var material = world.MaterialById(pair.Key);
-                if (material != null && !material.IsIngredient) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
+                if (material != null && !material.IsIngredient) ItemIcons.LabelRow(material.Id, $"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
             }
             GUILayout.Label("Ingredients", _heading); // ticket 133: for cooking, kept with the food
             if (!state.Materials.Any(m => world.MaterialById(m.Key)?.IsIngredient == true)) GUILayout.Label("None yet.", _small);
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
             {
                 var material = world.MaterialById(pair.Key);
-                if (material != null && material.IsIngredient) GUILayout.Label($"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
+                if (material != null && material.IsIngredient) ItemIcons.LabelRow(material.Id, $"{material.Name}  x{pair.Value}   (tier {material.Tier})", _small);
             }
             GUILayout.EndVertical();
 
@@ -172,6 +174,7 @@ namespace HunterSystem.Game
             foreach (var gear in listed)
             {
                 GUILayout.BeginHorizontal(gear.Id == _pickedId ? _selected : GUIStyle.none);
+                ItemIcons.Layout(gear.Id, 34f, ItemIcons.Frame(gear)); // ticket 152: its picture, framed in its rarity's colour
                 var summary = GearText.Effects(gear, SkillName)[0];
                 if (GUILayout.Button($"<b>{GearText.ColouredName(gear)}</b>   <size=11>{gear.Rarity} {SlotName(gear.Slot)}  ·  {summary}</size>", _item))
                     _pickedId = gear.Id == _pickedId ? null : gear.Id;

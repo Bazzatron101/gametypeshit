@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: IronwallGauntlets
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: ironwall-gauntlets
+  icon: {fileID: 2800000, guid: a13ad44a8597ccb4bbe4f0371ba19635, type: 3}
   displayName: Ironwall Gauntlets
   description: Rare hands gear.
   slot: 3

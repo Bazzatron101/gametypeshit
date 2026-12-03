@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Soulbinder
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: soulbinder
+  icon: {fileID: 2800000, guid: 2f589d56cc9a3f7409313d348634f950, type: 3}
   displayName: Soulbinder
   description: 'For the Summoner only. Light attack: Soul Bolt; heavy attack: Soul Burst. Summon skills deal 20% more damage. Summon skills recover 10% faster.'
   slot: 0

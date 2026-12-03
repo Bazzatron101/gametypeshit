@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: IronwallCuirass
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: ironwall-cuirass
+  icon: {fileID: 2800000, guid: 9bb75ec0746c8b647a887c1c424c61a0, type: 3}
   displayName: Ironwall Cuirass
   description: Melee skills deal 10% more damage.
   slot: 2

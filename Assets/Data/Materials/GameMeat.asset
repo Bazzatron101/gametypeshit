@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GameMeat
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: game-meat
+  icon: {fileID: 2800000, guid: 9309d35b0f93a9d4785b44f0e890e3dc, type: 3}
   displayName: Game Meat
   description: Lean meat from a beast.
   tier: E

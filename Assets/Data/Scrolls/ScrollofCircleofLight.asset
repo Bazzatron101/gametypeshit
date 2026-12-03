@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCircleofLight
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-circle-of-light
+  icon: {fileID: 2800000, guid: a0ac987f56bbe424d9cf6d4ab1e20e4d, type: 3}
   displayName: Scroll of Circle of Light
   description: Read it to learn Circle of Light.
   skill: {fileID: 11400000, guid: fa98d22395cc4ec4196000db5c2330f8, type: 2}
   classes: []
   specialties:
   - oracle
+  rarity: 0
   sellValue: 50

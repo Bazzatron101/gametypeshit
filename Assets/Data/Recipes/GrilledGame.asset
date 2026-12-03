@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GrilledGame
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: grilled-game
+  icon: {fileID: 2800000, guid: f8bdbf8626d8e664fb0a502f0b592069, type: 3}
   displayName: Grilled Game
   ingredients:
   - ingredient: {fileID: 11400000, guid: 37665372ebef1af4fbc83d36d3795d1f, type: 2}

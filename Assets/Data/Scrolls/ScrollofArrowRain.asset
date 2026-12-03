@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofArrowRain
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-arrow-rain
+  icon: {fileID: 2800000, guid: 5cd930fac4d768c49a59636de481e5c9, type: 3}
   displayName: Scroll of Arrow Rain
   description: Read it to learn Arrow Rain.
   skill: {fileID: 11400000, guid: 2f6b9a1d2ad54904d9f68fdcddcf7add, type: 2}
   classes:
   - {fileID: 11400000, guid: 1a8667069c9c1c94bb386f02f8d45ba5, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSpikeField
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-spike-field
+  icon: {fileID: 2800000, guid: d5176106c2a6ef84aa835fa02eb0209b, type: 3}
   displayName: Scroll of Spike Field
   description: Read it to learn Spike Field.
   skill: {fileID: 11400000, guid: 34542a7fe43f9a343aa9050943836e9b, type: 2}
   classes: []
   specialties:
   - trapper
+  rarity: 0
   sellValue: 50

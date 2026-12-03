@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TwinDaggers
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: twin-daggers
+  icon: {fileID: 2800000, guid: b9737b89129fbc24a8cf7afe1e5c6f8e, type: 3}
   displayName: Twin Daggers
   description: 'For the Rogue only. Light attack: Flick; heavy attack: Backstab.'
   slot: 0

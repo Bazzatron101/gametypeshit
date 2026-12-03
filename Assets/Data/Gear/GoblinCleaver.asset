@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GoblinCleaver
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: goblin-cleaver
+  icon: {fileID: 2800000, guid: 4fa8432c15ad96c4482dfd1096effd75, type: 3}
   displayName: Goblin Cleaver
   description: Melee skills deal 20% more damage.
   slot: 0

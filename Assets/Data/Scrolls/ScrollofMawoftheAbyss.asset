@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofMawoftheAbyss
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-maw-of-the-abyss
+  icon: {fileID: 2800000, guid: 6e4f3fe23344bb545bdfe9c81b2bcee3, type: 3}
   displayName: Scroll of Maw of the Abyss
   description: Fused from two scrolls. Read it to learn Maw of the Abyss.
   skill: {fileID: 11400000, guid: bb019e29f2bbc9b4ca9a205e958f97b5, type: 2}

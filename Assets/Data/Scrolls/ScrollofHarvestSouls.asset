@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofHarvestSouls
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-harvest-souls
+  icon: {fileID: 2800000, guid: 8bb983c35d0a45b428e2f9600d7762aa, type: 3}
   displayName: Scroll of Harvest Souls
   description: Read it to learn Harvest Souls.
   skill: {fileID: 11400000, guid: af635bf237896044cbd21cc0b576c27b, type: 2}
   classes: []
   specialties:
   - soul-reaper
+  rarity: 0
   sellValue: 50

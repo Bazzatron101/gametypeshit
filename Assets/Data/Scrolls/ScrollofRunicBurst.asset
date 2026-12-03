@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofRunicBurst
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-runic-burst
+  icon: {fileID: 2800000, guid: 9b4a9cf931195b64ebc2e2a473626bd8, type: 3}
   displayName: Scroll of Runic Burst
   description: Read it to learn Runic Burst.
   skill: {fileID: 11400000, guid: e74cf8f2fc5376e4c953f2d00a14556c, type: 2}
   classes: []
   specialties:
   - spellblade
+  rarity: 0
   sellValue: 50

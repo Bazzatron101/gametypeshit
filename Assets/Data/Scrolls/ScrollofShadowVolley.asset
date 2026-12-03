@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofShadowVolley
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-shadow-volley
+  icon: {fileID: 2800000, guid: 8115c50d3a91ab34b93ed2cb60590f7a, type: 3}
   displayName: Scroll of Shadow Volley
   description: Fused from two scrolls. Read it to learn Shadow Volley.
   skill: {fileID: 11400000, guid: 2b27578c048ee3c4ab7081c0c2ed515b, type: 2}

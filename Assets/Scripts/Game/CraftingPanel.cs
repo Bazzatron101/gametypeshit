@@ -242,7 +242,8 @@ namespace HunterSystem.Game
                 var piece = world.GearById(recipe.OutputGearId);
                 var needs = string.Join(", ", recipe.Materials.Select(m => $"{m.Count} {world.MaterialById(m.MaterialId)?.Name} ({world.MaterialCount(me.Value, m.MaterialId)})"));
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{piece?.Name}  ({piece?.Slot})   needs {needs}, {recipe.Fee} gold", _label, GUILayout.Width(300));
+                ItemIcons.Layout(recipe.OutputGearId, 36f, ItemIcons.Frame(piece)); // ticket 152: what it makes
+                GUILayout.Label($"{piece?.Name}  ({piece?.Slot})   needs {needs}, {recipe.Fee} gold", _label, GUILayout.Width(264));
                 var haveMaterials = recipe.Materials.All(m => world.MaterialCount(me.Value, m.MaterialId) >= m.Count);
                 GUI.enabled = state.Gold >= recipe.Fee && haveMaterials;
                 if (GUILayout.Button("Craft", _button, GUILayout.Height(40), GUILayout.Width(56))) StartForge(recipe.Id);

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofSunfall
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-sunfall
+  icon: {fileID: 2800000, guid: 98894b6089a82e848a0af42701d5d8fb, type: 3}
   displayName: Scroll of Sunfall
   description: Fused from two scrolls. Read it to learn Sunfall.
   skill: {fileID: 11400000, guid: 32e2fcfdf54678643b9ed1ff543f5329, type: 2}

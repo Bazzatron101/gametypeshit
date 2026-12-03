@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: DragonscaleWraps
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: dragonscale-wraps
+  icon: {fileID: 2800000, guid: a5b5652ad2a038649b8507be10d0e149, type: 3}
   displayName: Dragonscale Wraps
   description: 'For the Monk only. Light attack: Dragon Jab; heavy attack: Dragon Palm. Melee skills deal 15% more damage. Melee skills recover 10% faster.'
   slot: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CinderStaff
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: cinder-staff
+  icon: {fileID: 2800000, guid: 7ad9962d11a523949b011735d910aaca, type: 3}
   displayName: Cinder Staff
   description: Fire skills loose two more bolts, fanned out.
   slot: 0

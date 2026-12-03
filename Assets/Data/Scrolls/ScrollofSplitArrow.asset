@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSplitArrow
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-split-arrow
+  icon: {fileID: 2800000, guid: dc3e57bdc7f6a4d4cbb82d8d7a297c85, type: 3}
   displayName: Scroll of Split Arrow
   description: Read it to learn Split Arrow.
   skill: {fileID: 11400000, guid: bb1adecc32adff944af6d2e6d885f9f8, type: 2}
   classes: []
   specialties:
   - hawkeye
+  rarity: 0
   sellValue: 50

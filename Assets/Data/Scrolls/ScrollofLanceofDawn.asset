@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofLanceofDawn
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-lance-of-dawn
+  icon: {fileID: 2800000, guid: 2bd6c4a23b2922a4b8dfbbeebdcc9506, type: 3}
   displayName: Scroll of Lance of Dawn
   description: Fused from two scrolls. Read it to learn Lance of Dawn.
   skill: {fileID: 11400000, guid: 897e095e23ebde347891ac1746248f69, type: 2}

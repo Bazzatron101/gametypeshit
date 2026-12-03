@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: DragonScale
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: dragon-scale
+  icon: {fileID: 2800000, guid: 25e6a5d7790acdd4cace9273ea5a7d24, type: 3}
   displayName: Dragon Scale
   description: A scale from dragon kin.
   tier: A
   sellValue: 200
+  isIngredient: 0
+  gathered: 0
+  price: 0

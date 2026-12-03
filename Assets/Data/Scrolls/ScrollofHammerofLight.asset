@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofHammerofLight
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-hammer-of-light
+  icon: {fileID: 2800000, guid: fa36fb60acdd90b42bd8a10f31c2ef2f, type: 3}
   displayName: Scroll of Hammer of Light
   description: Read it to learn Hammer of Light.
   skill: {fileID: 11400000, guid: 0f222a6d086948141b130feedecc2016, type: 2}
   classes: []
   specialties:
   - templar
+  rarity: 0
   sellValue: 50

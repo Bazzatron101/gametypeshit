@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SpiritStaff
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: spirit-staff
+  icon: {fileID: 2800000, guid: d1d3ba275adf3eb4c803ed6687e0069d, type: 3}
   displayName: Spirit Staff
   description: 'For the Summoner only. Light attack: Spirit Bolt; heavy attack: Spirit Burst.'
   slot: 0

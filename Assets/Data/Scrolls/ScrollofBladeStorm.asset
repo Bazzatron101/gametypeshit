@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBladeStorm
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-blade-storm
+  icon: {fileID: 2800000, guid: 8022f5280bb91fb46b127e45f41e18ff, type: 3}
   displayName: Scroll of Blade Storm
   description: Read it to learn Blade Storm.
   skill: {fileID: 11400000, guid: 618db6fa323a2034191c824fe1266073, type: 2}
   classes: []
   specialties:
   - bladedancer
+  rarity: 0
   sellValue: 50

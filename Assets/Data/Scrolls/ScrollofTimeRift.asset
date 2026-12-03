@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofTimeRift
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-time-rift
+  icon: {fileID: 2800000, guid: 6af4c70633b18254ba99e5534ab6a84a, type: 3}
   displayName: Scroll of Time Rift
   description: Read it to learn Time Rift.
   skill: {fileID: 11400000, guid: 19f35fe6f5207c2499aa30816301e2d3, type: 2}
   classes: []
   specialties:
   - chronomancer
+  rarity: 0
   sellValue: 50

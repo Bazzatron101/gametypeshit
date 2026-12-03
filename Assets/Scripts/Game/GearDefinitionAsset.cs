@@ -10,7 +10,7 @@ namespace HunterSystem.Game
     /// toggles of their own. The simulation only sees the plain <see cref="GearDefinition"/>.
     /// </summary>
     [CreateAssetMenu(menuName = "Hunter System/Gear Definition", fileName = "NewGear")]
-    public sealed class GearDefinitionAsset : ScriptableObject
+    public sealed class GearDefinitionAsset : ScriptableObject, IItemIcon
     {
         /// <summary>One modifier the piece gives while worn. The same numbers as a modifier asset.</summary>
         [Serializable]
@@ -91,6 +91,8 @@ namespace HunterSystem.Game
         }
 
         [SerializeField, Tooltip("Stable id used in saves and over the network. Never change it once players have it.")] private string id = "";
+
+        [SerializeField, Tooltip("Shown beside its name on every screen (ticket 152). Empty = no picture, just its frame.")] private Texture2D icon;
         [SerializeField] private string displayName = "";
         [SerializeField, TextArea] private string description = "";
         [SerializeField] private GearSlot slot;
@@ -108,6 +110,12 @@ namespace HunterSystem.Game
         private GameObject look;
 
         public string Id => id;
+
+        /// <summary>The picture shown beside its name (ticket 152). Presentation only.</summary>
+        public Texture2D Icon => icon;
+
+        /// <summary>For editor tooling that makes placeholder icons in code.</summary>
+        public void SetIcon(Texture2D picture) => icon = picture;
         public string DisplayName => displayName;
         public GearSlot Slot => slot;
         public Rarity Rarity => rarity;

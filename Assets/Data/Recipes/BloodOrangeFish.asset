@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BloodOrangeFish
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: orange-fish
+  icon: {fileID: 2800000, guid: 7ccc603c94b1cec4f92b55e5fe5f5fba, type: 3}
   displayName: Blood Orange Fish
   ingredients:
   - ingredient: {fileID: 11400000, guid: f68212361c359b04e8f3cc55dabf23ca, type: 2}

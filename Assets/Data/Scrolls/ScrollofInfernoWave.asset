@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofInfernoWave
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-inferno-wave
+  icon: {fileID: 2800000, guid: e0f640869d087c74780918fff5296d1c, type: 3}
   displayName: Scroll of Inferno Wave
   description: Read it to learn Inferno Wave.
   skill: {fileID: 11400000, guid: a3476bede4143b04f99b6d7d45b6ff48, type: 2}
   classes:
   - {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

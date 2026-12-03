@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSpiritLash
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-spirit-lash
+  icon: {fileID: 2800000, guid: 41480044112474147bf5df22634312bb, type: 3}
   displayName: Scroll of Spirit Lash
   description: Read it to learn Spirit Lash.
   skill: {fileID: 11400000, guid: 30f7f2137ad93cd4f803417b2b8d5e4e, type: 2}
   classes:
   - {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

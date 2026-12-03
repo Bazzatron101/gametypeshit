@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FishandRice
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: fish-and-rice
+  icon: {fileID: 2800000, guid: 673e956cce00e6c41914d0c75e7f77e2, type: 3}
   displayName: Fish and Rice
   ingredients:
   - ingredient: {fileID: 11400000, guid: 18421b1c421432a418498b395b9c7af4, type: 2}

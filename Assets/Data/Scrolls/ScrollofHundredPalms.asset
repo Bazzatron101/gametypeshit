@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofHundredPalms
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-hundred-palms
+  icon: {fileID: 2800000, guid: bcb50ec2351336a448223bfeb53cd8f8, type: 3}
   displayName: Scroll of Hundred Palms
   description: Read it to learn Hundred Palms.
   skill: {fileID: 11400000, guid: fbf5f2bc4005059408192ae64e324125, type: 2}
   classes:
   - {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: GoblinTrinket
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: goblin-trinket
+  icon: {fileID: 2800000, guid: 0ad74955ad454a545bfbdad9dc5f3fba, type: 3}
   displayName: Goblin Trinket
   description: A shiny scrap a goblin treasured.
   tier: E
   sellValue: 15
+  isIngredient: 0
+  gathered: 0
+  price: 0

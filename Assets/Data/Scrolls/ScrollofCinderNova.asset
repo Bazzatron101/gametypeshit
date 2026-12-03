@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCinderNova
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-cinder-nova
+  icon: {fileID: 2800000, guid: 3d733a340debae04dad94c97d0f15483, type: 3}
   displayName: Scroll of Cinder Nova
   description: Read it to learn Cinder Nova.
   skill: {fileID: 11400000, guid: 928089ea3e5f73e43a93a7d857e8c627, type: 2}
   classes: []
   specialties:
   - ashbringer
+  rarity: 0
   sellValue: 50

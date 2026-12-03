@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: IronKnuckles
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: iron-knuckles
+  icon: {fileID: 2800000, guid: 5d8bc537c95cf9a4d9ca1044a81287b6, type: 3}
   displayName: Iron Knuckles
   description: 'For the Monk only. Light attack: Jab; heavy attack: Hook.'
   slot: 0

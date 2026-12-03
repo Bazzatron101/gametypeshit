@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofWither
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-wither
+  icon: {fileID: 2800000, guid: 528bd80fb5ee3da468ff19a959b8dc2e, type: 3}
   displayName: Scroll of Wither
   description: Read it to learn Wither.
   skill: {fileID: 11400000, guid: 52c0e22d56456914486198a4ad2d948e, type: 2}
   classes: []
   specialties:
   - hexer
+  rarity: 0
   sellValue: 50

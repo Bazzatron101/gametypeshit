@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: OliveFennelBread
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: olive-bread
+  icon: {fileID: 2800000, guid: 082ca12e31e754d4eaf87adfbc1d814e, type: 3}
   displayName: Olive Fennel Bread
   ingredients:
   - ingredient: {fileID: 11400000, guid: b5154ff6267668a4995480cef026f9f3, type: 2}

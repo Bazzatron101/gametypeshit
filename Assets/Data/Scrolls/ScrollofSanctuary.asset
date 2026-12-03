@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSanctuary
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-sanctuary
+  icon: {fileID: 2800000, guid: a74de81fcf22ce64ba79dd3de25b6e69, type: 3}
   displayName: Scroll of Sanctuary
   description: Read it to learn Sanctuary.
   skill: {fileID: 11400000, guid: 0ef857932d392b6499b81725f887f209, type: 2}
   classes:
   - {fileID: 11400000, guid: a57a4d668ac3b1e489d0d2bafbe57efa, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

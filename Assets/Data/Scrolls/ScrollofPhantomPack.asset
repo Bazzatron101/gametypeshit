@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofPhantomPack
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-phantom-pack
+  icon: {fileID: 2800000, guid: b7b3fcf95a444e4418ea873fd6d535ee, type: 3}
   displayName: Scroll of Phantom Pack
   description: Fused from two scrolls. Read it to learn Phantom Pack.
   skill: {fileID: 11400000, guid: b7928eee72e41ea4499ffaeeb078caea, type: 2}

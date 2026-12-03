@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: OakStaff
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: oak-staff
+  icon: {fileID: 2800000, guid: c9244af3779d10440a93407dcc33de26, type: 3}
   displayName: Oak Staff
   description: 'For the Wizard only. Light attack: Magic Bolt; heavy attack: Arcane Blast.'
   slot: 0

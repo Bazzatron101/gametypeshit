@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WayfarersCoat
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: wayfarer-coat
+  icon: {fileID: 2800000, guid: a4b3feeba38a2c74191209d84e425383, type: 3}
   displayName: Wayfarer's Coat
   description: Projectile skills recover 10% faster.
   slot: 2

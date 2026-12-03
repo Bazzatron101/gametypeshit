@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallColossus
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-colossus
+  icon: {fileID: 2800000, guid: 6737abdb5597c114d9a3f89c85d308ee, type: 3}
   displayName: Scroll of Call Colossus
   description: Read it to learn Call Colossus.
   skill: {fileID: 11400000, guid: 3d66c9fddf2a42243a51307012930878, type: 2}
   classes: []
   specialties:
   - golemancer
+  rarity: 0
   sellValue: 50

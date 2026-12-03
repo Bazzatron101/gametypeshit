@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofExecutionersStrike
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-executioners-strike
+  icon: {fileID: 2800000, guid: 832c350c9027cd94aae8346644b9debe, type: 3}
   displayName: Scroll of Executioner's Strike
   description: Read it to learn Executioner's Strike.
   skill: {fileID: 11400000, guid: d550d2c512b26744ea81afaf40a37b98, type: 2}
   classes: []
   specialties:
   - champion
+  rarity: 0
   sellValue: 50

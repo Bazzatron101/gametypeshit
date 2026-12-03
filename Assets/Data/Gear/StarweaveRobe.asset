@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StarweaveRobe
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: starweave-robe
+  icon: {fileID: 2800000, guid: 4b70a74d9467cd247b6d480289c8987f, type: 3}
   displayName: Starweave Robe
   description: Magic skills deal 12% more damage.
   slot: 2

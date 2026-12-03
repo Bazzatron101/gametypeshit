@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofConsecrate
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-consecrate
+  icon: {fileID: 2800000, guid: f59212eed39acc2479af2eb002e7c100, type: 3}
   displayName: Scroll of Consecrate
   description: Read it to learn Consecrate.
   skill: {fileID: 11400000, guid: bc08a0780bbfad240989f57e1368ac9c, type: 2}
   classes: []
   specialties:
   - paladin
+  rarity: 0
   sellValue: 50

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: HandWraps
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: hand-wraps
+  icon: {fileID: 2800000, guid: 934a05c0ed33c914c88a7fb5f4955e48, type: 3}
   displayName: Hand Wraps
   description: Bare-handed fighting. Quick jabs, and a heavy palm that knocks the breath out of an enemy.
   slot: 0

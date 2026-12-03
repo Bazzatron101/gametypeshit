@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofDeadeye
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-deadeye
+  icon: {fileID: 2800000, guid: 4133a92e45e67a240b682ca94f7d861d, type: 3}
   displayName: Scroll of Deadeye
   description: Read it to learn Deadeye.
   skill: {fileID: 11400000, guid: 8d1d2046238682b43a4a15f0f7373dcc, type: 2}
   classes: []
   specialties:
   - sniper
+  rarity: 0
   sellValue: 50

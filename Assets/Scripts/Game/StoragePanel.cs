@@ -82,9 +82,9 @@ namespace HunterSystem.Game
             GUILayout.Label("Bag", _heading);
             _bagScroll = GUILayout.BeginScrollView(_bagScroll, GUILayout.Height(380));
             foreach (var gear in state.Bag.Where(g => !state.Worn.Contains(g)).OrderBy(g => g.Name))
-                Row(gear.Name, null, "Store", () => Move(PlayerAction.Store(gear.Id)), null);
+                Row(gear.Id, gear.Name, null, "Store", () => Move(PlayerAction.Store(gear.Id)), null, ItemIcons.Frame(gear));
             foreach (var pair in state.Materials.OrderBy(m => m.Key))
-                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Store", () => Move(PlayerAction.Store(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.StoreAll(pair.Key))) : null);
+                Row(pair.Key, world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Store", () => Move(PlayerAction.Store(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.StoreAll(pair.Key))) : null);
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 
@@ -92,9 +92,9 @@ namespace HunterSystem.Game
             GUILayout.Label("Chest", _heading);
             _chestScroll = GUILayout.BeginScrollView(_chestScroll, GUILayout.Height(380));
             foreach (var gear in state.StoredGear.OrderBy(g => g.Name))
-                Row(gear.Name, null, "Take", () => Move(PlayerAction.Take(gear.Id)), null);
+                Row(gear.Id, gear.Name, null, "Take", () => Move(PlayerAction.Take(gear.Id)), null, ItemIcons.Frame(gear));
             foreach (var pair in state.StoredMaterials.OrderBy(m => m.Key))
-                Row(world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Take", () => Move(PlayerAction.Take(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.TakeAll(pair.Key))) : null);
+                Row(pair.Key, world.MaterialById(pair.Key)?.Name ?? pair.Key, pair.Value, "Take", () => Move(PlayerAction.Take(pair.Key)), pair.Value > 1 ? (System.Action)(() => Move(PlayerAction.TakeAll(pair.Key))) : null);
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 
@@ -103,10 +103,11 @@ namespace HunterSystem.Game
             GUILayout.EndArea();
         }
 
-        private void Row(string name, int? count, string verb, System.Action one, System.Action all)
+        private void Row(string id, string name, int? count, string verb, System.Action one, System.Action all, Color? frame = null)
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label(count.HasValue ? $"{name}  x{count}" : name, _label, GUILayout.Width(160));
+            ItemIcons.Layout(id, 24f, frame); // ticket 152
+            GUILayout.Label(count.HasValue ? $"{name}  x{count}" : name, _label, GUILayout.Width(132));
             if (GUILayout.Button(verb, _button, GUILayout.Width(56))) one();
             if (all != null && GUILayout.Button(verb + " all", _button, GUILayout.Width(76))) all();
             GUILayout.EndHorizontal();

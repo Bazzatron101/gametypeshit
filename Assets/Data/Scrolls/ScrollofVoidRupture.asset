@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofVoidRupture
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-void-rupture
+  icon: {fileID: 2800000, guid: 286c8882e2be88545994b0d566523633, type: 3}
   displayName: Scroll of Void Rupture
   description: Read it to learn Void Rupture.
   skill: {fileID: 11400000, guid: f3ce4526b966c3a49a294b373ddef4ed, type: 2}
   classes:
   - {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

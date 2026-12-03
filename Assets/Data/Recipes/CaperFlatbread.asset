@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CaperFlatbread
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: caper-flatbread
+  icon: {fileID: 2800000, guid: 5db2ce46526a10c44920dc5cf264b153, type: 3}
   displayName: Caper Flatbread
   ingredients:
   - ingredient: {fileID: 11400000, guid: b5154ff6267668a4995480cef026f9f3, type: 2}

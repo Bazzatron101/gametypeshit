@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBlastingCharge
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-blasting-charge
+  icon: {fileID: 2800000, guid: 88a8565d7b1abff4ea5fa6551d8cb807, type: 3}
   displayName: Scroll of Blasting Charge
   description: Read it to learn Blasting Charge.
   skill: {fileID: 11400000, guid: 3d1b8fcbfe929a34185814e4f8c60ccb, type: 2}
   classes: []
   specialties:
   - saboteur
+  rarity: 0
   sellValue: 50

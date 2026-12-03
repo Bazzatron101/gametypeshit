@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NightweaveVest
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: nightweave-vest
+  icon: {fileID: 2800000, guid: 8fc21d8c9943cf0438f638bbcbb002c0, type: 3}
   displayName: Nightweave Vest
   description: Melee skills recover 10% faster.
   slot: 2

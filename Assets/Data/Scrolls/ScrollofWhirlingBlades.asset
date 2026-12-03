@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofWhirlingBlades
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-whirling-blades
+  icon: {fileID: 2800000, guid: 3676c3fa02a8828478a6eb64feca2bdf, type: 3}
   displayName: Scroll of Whirling Blades
   description: Read it to learn Whirling Blades.
   skill: {fileID: 11400000, guid: 14f4bf31977f1c849a83eba42c2b02ec, type: 2}
   classes: []
   specialties:
   - bladedancer
+  rarity: 0
   sellValue: 50

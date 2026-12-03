@@ -5,7 +5,7 @@ namespace HunterSystem.Game
 {
     /// <summary>Authoring asset for one meal recipe (ticket 134).</summary>
     [CreateAssetMenu(menuName = "Hunter System/Meal Recipe", fileName = "NewRecipe")]
-    public sealed class MealRecipeAsset : ScriptableObject
+    public sealed class MealRecipeAsset : ScriptableObject, IItemIcon
     {
         [System.Serializable]
         public struct Part
@@ -22,6 +22,8 @@ namespace HunterSystem.Game
         }
 
         [SerializeField, Tooltip("Stable, unique id. No @ or : in it.")] private string id = "";
+
+        [SerializeField, Tooltip("Shown beside its name on every screen (ticket 152). Empty = no picture, just its frame.")] private Texture2D icon;
         [SerializeField] private string displayName = "";
         [SerializeField] private Part[] ingredients = new Part[0];
         [SerializeField, Min(1), Tooltip("Servings one cook makes; each is one ration at camp")] private int servings = 2;
@@ -30,6 +32,12 @@ namespace HunterSystem.Game
         [SerializeField, Min(0), Tooltip("Gold an inn keeper charges to teach it")] private int price;
 
         public string Id => id;
+
+        /// <summary>The picture shown beside its name (ticket 152). Presentation only.</summary>
+        public Texture2D Icon => icon;
+
+        /// <summary>For editor tooling that makes placeholder icons in code.</summary>
+        public void SetIcon(Texture2D picture) => icon = picture;
         public string DisplayName => displayName;
 
         public MealRecipeDefinition ToDefinition()

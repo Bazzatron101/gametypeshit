@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Galeheart
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: galeheart
+  icon: {fileID: 2800000, guid: ceecf7e7302f6264e97b039133c16cca, type: 3}
   displayName: Galeheart
   description: 'For the Archer only. Light attack: Gale Arrow; heavy attack: Volley. Projectile skills deal 15% more damage. Projectile skills fire 1 more.'
   slot: 0

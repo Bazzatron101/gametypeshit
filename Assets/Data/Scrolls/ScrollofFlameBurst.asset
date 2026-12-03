@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofFlameBurst
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-flame-burst
+  icon: {fileID: 2800000, guid: c34953cab2992b446b60e62ebadd1a59, type: 3}
   displayName: Scroll of Flame Burst
   description: Read it to learn Flame Burst.
   skill: {fileID: 11400000, guid: d0c48604bdfa4bb4a8b7f01dcfaba254, type: 2}
   classes:
   - {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

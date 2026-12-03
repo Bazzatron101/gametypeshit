@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofValiantLunge
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-valiant-lunge
+  icon: {fileID: 2800000, guid: 08d94029d77a8d24ab3b8c6ddc2053a2, type: 3}
   displayName: Scroll of Valiant Lunge
   description: Read it to learn Valiant Lunge.
   skill: {fileID: 11400000, guid: 516092d7989248d4b8fffc160a8762b9, type: 2}
   classes: []
   specialties:
   - champion
+  rarity: 0
   sellValue: 50

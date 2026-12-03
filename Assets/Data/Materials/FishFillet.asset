@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FishFillet
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: fish-fillet
+  icon: {fileID: 2800000, guid: 298d95bd373bf604abde8a1ece8a56de, type: 3}
   displayName: Fish Fillet
   description: A fillet from a creature of the deep.
   tier: E

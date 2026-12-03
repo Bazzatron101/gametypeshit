@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofEmberSwarm
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-ember-swarm
+  icon: {fileID: 2800000, guid: 85fe2964b3f2f4b4d981d8ad6165fea1, type: 3}
   displayName: Scroll of Ember Swarm
   description: Read it to learn Ember Swarm.
   skill: {fileID: 11400000, guid: 926ce9591fb1bd3498aae7ce840864f0, type: 2}
   classes: []
   specialties:
   - ashbringer
+  rarity: 0
   sellValue: 50

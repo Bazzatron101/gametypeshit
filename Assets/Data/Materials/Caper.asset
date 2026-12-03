@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Caper
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: caper
+  icon: {fileID: 2800000, guid: 65be4c8caeb8dc348bfb32b13a29ac96, type: 3}
   displayName: Caper
   description: A salty flower bud from the rocks.
   tier: E

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSmite
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-smite
+  icon: {fileID: 2800000, guid: 3ea9a2cefd6bfaa4ba4c6dda532a8951, type: 3}
   displayName: Scroll of Smite
   description: Read it to learn Smite.
   skill: {fileID: 11400000, guid: b75bc1d52be8e9b4082d14cbeb5ce597, type: 2}
   classes:
   - {fileID: 11400000, guid: a57a4d668ac3b1e489d0d2bafbe57efa, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

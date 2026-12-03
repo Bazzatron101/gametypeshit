@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBoneSpear
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-bone-spear
+  icon: {fileID: 2800000, guid: c7f0743389cfb12428c33016f7702241, type: 3}
   displayName: Scroll of Bone Spear
   description: Read it to learn Bone Spear.
   skill: {fileID: 11400000, guid: 5f47c8e323ffa1947aaaf4655e2f7523, type: 2}
   classes: []
   specialties:
   - necromancer
+  rarity: 0
   sellValue: 50

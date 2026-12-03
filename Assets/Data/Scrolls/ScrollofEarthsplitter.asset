@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofEarthsplitter
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-earthsplitter
+  icon: {fileID: 2800000, guid: c908a1774f7f124499acc5a78dff3f55, type: 3}
   displayName: Scroll of Earthsplitter
   description: Read it to learn Earthsplitter.
   skill: {fileID: 11400000, guid: 1c80bfbad9cf4ca468c9ee444bbfe340, type: 2}
   classes: []
   specialties:
   - berserker
+  rarity: 0
   sellValue: 50

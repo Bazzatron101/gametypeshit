@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofFaultLine
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fault-line
+  icon: {fileID: 2800000, guid: fa66448a3a53f9847b4b291a233ed3f2, type: 3}
   displayName: Scroll of Fault Line
   description: Read it to learn Fault Line.
   skill: {fileID: 11400000, guid: 4844ef9f93d50c74f82f9b843e581c6c, type: 2}
   classes: []
   specialties:
   - bulwark
+  rarity: 0
   sellValue: 50

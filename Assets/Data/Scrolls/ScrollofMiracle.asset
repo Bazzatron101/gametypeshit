@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofMiracle
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-miracle
+  icon: {fileID: 2800000, guid: e2a6602438e13b94eabe21dd9cf6a918, type: 3}
   displayName: Scroll of Miracle
   description: Read it to learn Miracle.
   skill: {fileID: 11400000, guid: 78618637ed567404b9973340a555c83a, type: 2}
   classes: []
   specialties:
   - saint
+  rarity: 0
   sellValue: 50

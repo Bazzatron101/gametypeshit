@@ -43,6 +43,10 @@ Every art file you make (mesh, material, texture, prefab, icon) is a placeholder
 `AI` in its `.meta` and an `_AI` suffix in its name. Make it from simple shapes in code, as
 `EnvironmentArtSetup.cs` and `GearLookSetup.cs` do.
 
+A new kind of item (anything a hunter carries) implements `IItemIcon` (an `icon` field, `Icon`, `SetIcon`), is added to
+`ItemIcons.Use`, and gets a placeholder picture in `ItemIconSetup` (Refresh Content draws any that are missing);
+screens show it with `ItemIcons.Layout` or `ItemIcons.LabelRow`. `ContentValidationTest` fails for an item with no icon.
+
 ## Running things (no Unity window needed)
 
 The Unity editor must be closed; check that `Temp/UnityLockfile` is free.

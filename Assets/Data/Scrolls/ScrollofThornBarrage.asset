@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofThornBarrage
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-thorn-barrage
+  icon: {fileID: 2800000, guid: 356137288ba5e46429e7faa567c348ae, type: 3}
   displayName: Scroll of Thorn Barrage
   description: Read it to learn Thorn Barrage.
   skill: {fileID: 11400000, guid: ccf2d1ccb5903dd4e8d4f99d2d118aa1, type: 2}
   classes: []
   specialties:
   - warden
+  rarity: 0
   sellValue: 50

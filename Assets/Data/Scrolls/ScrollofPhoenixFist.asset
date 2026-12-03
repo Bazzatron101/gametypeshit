@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofPhoenixFist
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-phoenix-fist
+  icon: {fileID: 2800000, guid: 298e43ac7d0d7564e8f0a692fe034acd, type: 3}
   displayName: Scroll of Phoenix Fist
   description: Fused from two scrolls. Read it to learn Phoenix Fist.
   skill: {fileID: 11400000, guid: d60d683b44b69a744a1930c8cb80d53e, type: 2}

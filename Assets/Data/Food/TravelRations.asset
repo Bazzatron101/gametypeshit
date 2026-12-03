@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: TravelRations
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FoodAsset
   id: travel-rations
+  icon: {fileID: 2800000, guid: 9169fd91b1db3854b84354ef893719c3, type: 3}
   displayName: Travel Rations
   rations: 1
   price: 6

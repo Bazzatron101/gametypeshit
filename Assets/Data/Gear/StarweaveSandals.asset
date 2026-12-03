@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StarweaveSandals
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: starweave-sandals
+  icon: {fileID: 2800000, guid: 48a7bcca7dff9684a881bd03207ffda2, type: 3}
   displayName: Starweave Sandals
   description: Common feet gear.
   slot: 4

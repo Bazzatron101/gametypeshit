@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofWitheringNova
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-withering-nova
+  icon: {fileID: 2800000, guid: b2ce327f004cd324eb642b42fef94268, type: 3}
   displayName: Scroll of Withering Nova
   description: Fused from two scrolls. Read it to learn Withering Nova.
   skill: {fileID: 11400000, guid: 4f0c88342a917f840a77802952080695, type: 2}

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofShadowRend
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-shadow-rend
+  icon: {fileID: 2800000, guid: 9ab8bc6eb7922074e8014e9c0d4e5168, type: 3}
   displayName: Scroll of Shadow Rend
   description: Read it to learn Shadow Rend.
   skill: {fileID: 11400000, guid: 296fc1743cc82094a8db0015979ed41a, type: 2}
   classes: []
   specialties:
   - shadowblade
+  rarity: 0
   sellValue: 50

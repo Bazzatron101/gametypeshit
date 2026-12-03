@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofSpiritStorm
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-spirit-storm
+  icon: {fileID: 2800000, guid: 2b910386e17ef9a41b57f65218a6a210, type: 3}
   displayName: Scroll of Spirit Storm
   description: Fused from two scrolls. Read it to learn Spirit Storm.
   skill: {fileID: 11400000, guid: 494561328b0f9eb40badd3506743d6dd, type: 2}

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Starmetal
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: starmetal
+  icon: {fileID: 2800000, guid: 2b5d9263132f8674a920801fc60a752b, type: 3}
   displayName: Starmetal
   description: Metal that fell from the sky.
   tier: A
   sellValue: 150
+  isIngredient: 0
+  gathered: 0
+  price: 0

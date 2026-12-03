@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: SilkFibre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: fibre-c
+  icon: {fileID: 2800000, guid: ee0b65117eff7ec48bc7dbb9b485516a, type: 3}
   displayName: Silk Fibre
   description: Fine, strong thread.
   tier: C
   sellValue: 20
+  isIngredient: 0
+  gathered: 0
+  price: 0

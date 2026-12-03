@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WarlordsPlate
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: warlords-plate
+  icon: {fileID: 2800000, guid: c7c268cdf58a4c24cadccc64d9ab2b65, type: 3}
   displayName: Warlord's Plate
   description: Physical skills deal 8% more damage for every piece of physical gear you wear.
   slot: 2

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Dawnbringer
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: dawnbringer
+  icon: {fileID: 2800000, guid: 2f2953a2f9031984bbbae746ba5bd053, type: 3}
   displayName: Dawnbringer
   description: 'For the Cleric only. Light attack: Dawn Bolt; heavy attack: Sunburst. Magic skills deal 15% more damage. Area skills reach 0.75 m wider.'
   slot: 0

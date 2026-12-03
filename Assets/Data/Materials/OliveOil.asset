@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: OliveOil
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: olive-oil
+  icon: {fileID: 2800000, guid: 958fb3e2525a45043b7ed0e02196aa50, type: 3}
   displayName: Olive Oil
   description: Green and peppery.
   tier: E

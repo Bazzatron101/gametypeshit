@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofBlackHole
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-black-hole
+  icon: {fileID: 2800000, guid: 17030c100d910d24aa2acf42d2a32f9e, type: 3}
   displayName: Scroll of Black Hole
   description: Read it to learn Black Hole.
   skill: {fileID: 11400000, guid: 5bbd288e6247fe8448eff11ba2f04b5d, type: 2}
   classes: []
   specialties:
   - voidlord
+  rarity: 0
   sellValue: 50

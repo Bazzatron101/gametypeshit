@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: DragonPepperRoast
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: dragon-roast
+  icon: {fileID: 2800000, guid: 6d38f9f870d3dd443a272671238d2b16, type: 3}
   displayName: Dragon-Pepper Roast
   ingredients:
   - ingredient: {fileID: 11400000, guid: c3b68aba9951ad349b39977907f5af35, type: 2}

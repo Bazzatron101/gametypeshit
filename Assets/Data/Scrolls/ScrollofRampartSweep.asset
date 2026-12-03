@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofRampartSweep
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-rampart-sweep
+  icon: {fileID: 2800000, guid: fcfa4fde06dcddb46b92041504e31021, type: 3}
   displayName: Scroll of Rampart Sweep
   description: Read it to learn Rampart Sweep.
   skill: {fileID: 11400000, guid: f71d908cbe50c944eb6ac4bbca6a9bf2, type: 2}
   classes: []
   specialties:
   - guardian
+  rarity: 0
   sellValue: 50

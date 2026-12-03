@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofFireball
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fire-bolt
+  icon: {fileID: 2800000, guid: f05c8569d23bdc047bcd3e647b56a1f4, type: 3}
   displayName: Scroll of Fireball
   description: Read it to learn Fireball.
   skill: {fileID: 11400000, guid: e00038cf80b7bbe40b897f355387e810, type: 2}
   classes:
   - {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

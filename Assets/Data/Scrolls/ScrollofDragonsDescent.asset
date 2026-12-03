@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofDragonsDescent
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-dragons-descent
+  icon: {fileID: 2800000, guid: 71f3650331ec2d74a83bbcc2fddccb61, type: 3}
   displayName: Scroll of Dragon's Descent
   description: Read it to learn Dragon's Descent.
   skill: {fileID: 11400000, guid: 93a01429970cc9e4abda291492b69984, type: 2}
   classes:
   - {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

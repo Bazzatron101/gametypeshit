@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: KnightsLongsword
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: knights-longsword
+  icon: {fileID: 2800000, guid: 05a832c372e306e40a1377fb88671018, type: 3}
   displayName: Knight's Longsword
   description: 'For the Warrior only. Light attack: Slash; heavy attack: Thrust.'
   slot: 0

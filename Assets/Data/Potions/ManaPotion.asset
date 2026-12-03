@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ManaPotion
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.PotionAsset
   id: mana-potion
+  icon: {fileID: 2800000, guid: ecb208c73722b3c4ea8a91b5653a24d7, type: 3}
   displayName: Mana Potion
   manaPercent: 25
   price: 50

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: SteelOre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: steel
+  icon: {fileID: 2800000, guid: fb0e9e8c45b6fc04cb5f0cd89021ad5e, type: 3}
   displayName: Steel Ore
   description: Ore from deeper dungeons.
   tier: C
   sellValue: 40
+  isIngredient: 0
+  gathered: 0
+  price: 0

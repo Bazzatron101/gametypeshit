@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofHalo
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-halo
+  icon: {fileID: 2800000, guid: 3ebe2b3bf72e6684295ceef6345ee7b9, type: 3}
   displayName: Scroll of Halo
   description: Read it to learn Halo.
   skill: {fileID: 11400000, guid: 62e5d0068c03b7c40adcb63eb7eb6ff9, type: 2}
   classes: []
   specialties:
   - saint
+  rarity: 0
   sellValue: 50

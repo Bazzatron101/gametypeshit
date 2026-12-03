@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Lemon
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: lemon
+  icon: {fileID: 2800000, guid: 6baea4dbafc0b6d49bf030292caf840e, type: 3}
   displayName: Lemon
   description: A bright, sour fruit from the coast.
   tier: E

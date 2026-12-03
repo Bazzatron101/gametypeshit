@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofEarthshakerFist
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-earthshaker-fist
+  icon: {fileID: 2800000, guid: cd871101183c94f46ba8eb3fa786bb85, type: 3}
   displayName: Scroll of Earthshaker Fist
   description: Read it to learn Earthshaker Fist.
   skill: {fileID: 11400000, guid: 97aceb2b1b5df144a9dc66486edf66c6, type: 2}
   classes: []
   specialties:
   - mountain-breaker
+  rarity: 0
   sellValue: 50

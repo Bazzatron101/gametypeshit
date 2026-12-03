@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofShadowFlurry
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-shadow-flurry
+  icon: {fileID: 2800000, guid: 6225c3424f136b3408215cc217ebd33f, type: 3}
   displayName: Scroll of Shadow Flurry
   description: Read it to learn Shadow Flurry.
   skill: {fileID: 11400000, guid: 5d2d0eddc71b32f448d4f480e3efce60, type: 2}
   classes:
   - {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

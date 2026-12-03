@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: BoneDust
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: bone-dust
+  icon: {fileID: 2800000, guid: ef48e0e026d1a7542b5a61e4aec143dc, type: 3}
   displayName: Bone Dust
   description: Ground from the old dead.
   tier: C
   sellValue: 40
+  isIngredient: 0
+  gathered: 0
+  price: 0

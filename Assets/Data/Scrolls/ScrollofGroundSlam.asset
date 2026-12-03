@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofGroundSlam
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-ground-slam
+  icon: {fileID: 2800000, guid: f037a72190fc31d45a4a74cb9194730d, type: 3}
   displayName: Scroll of Ground Slam
   description: Read it to learn Ground Slam.
   skill: {fileID: 11400000, guid: 195f10a5bd313964ea2f9a3050f616ba, type: 2}
   classes:
   - {fileID: 11400000, guid: 3541ba375ea2d5c48af24b398ddeaa92, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

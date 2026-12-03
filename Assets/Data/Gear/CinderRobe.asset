@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CinderRobe
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: cinder-robe
+  icon: {fileID: 2800000, guid: d18644c652371c64ba9a5069bbac7d91, type: 3}
   displayName: Cinder Robe
   description: Every fire hit bursts, burning enemies within 3 m for 40% of the hit.
   slot: 2

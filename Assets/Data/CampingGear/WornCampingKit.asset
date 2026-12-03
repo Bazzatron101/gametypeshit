@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WornCampingKit
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.CampingGearAsset
   id: worn-kit
+  icon: {fileID: 2800000, guid: 71398ad947e1018408da05cf21dc163a, type: 3}
   displayName: Worn Camping Kit
   wearPerCamp: 20
   repairCostPerPoint: 1

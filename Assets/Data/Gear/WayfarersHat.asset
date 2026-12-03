@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: WayfarersHat
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: wayfarer-hat
+  icon: {fileID: 2800000, guid: 1a205f121e4b3bd40b26b8086a6a0cd2, type: 3}
   displayName: Wayfarer's Hat
   description: Common head gear.
   slot: 1

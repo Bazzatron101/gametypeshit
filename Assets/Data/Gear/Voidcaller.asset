@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Voidcaller
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: voidcaller
+  icon: {fileID: 2800000, guid: 9cb6bc0a99401494ca73cd4f7555721f, type: 3}
   displayName: Voidcaller
   description: 'For the Warlock only. Light attack: Void Bolt; heavy attack: Void Burst. Magic skills deal 15% more damage. Magic skills recover 10% faster.'
   slot: 0

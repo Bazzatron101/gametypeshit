@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallWolves
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-wolves
+  icon: {fileID: 2800000, guid: 38a5a71dba129aa4ab2d608d81bc2987, type: 3}
   displayName: Scroll of Call Wolves
   description: Read it to learn Call Wolves.
   skill: {fileID: 11400000, guid: 88776e6c6e2cf0744a3a6d5cd9cfa46f, type: 2}
   classes:
   - {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

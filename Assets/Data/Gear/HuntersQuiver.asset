@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: HuntersQuiver
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: hunters-quiver
+  icon: {fileID: 2800000, guid: c4db1cea987dc084ca1429a141e5db14, type: 3}
   displayName: Hunter's Quiver
   description: Projectile skills loose one more shot.
   slot: 5

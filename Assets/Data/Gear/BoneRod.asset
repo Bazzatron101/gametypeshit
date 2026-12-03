@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BoneRod
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: bone-rod
+  icon: {fileID: 2800000, guid: b70a958a7d983b446add6b34f9e81adc, type: 3}
   displayName: Bone Rod
   description: 'For the Warlock only. Light attack: Hex Bolt; heavy attack: Dark Burst.'
   slot: 0

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofShieldBash
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-shield-bash
+  icon: {fileID: 2800000, guid: 843df6e47870ec04a9c8e53fb4f965f9, type: 3}
   displayName: Scroll of Shield Bash
   description: Read it to learn Shield Bash.
   skill: {fileID: 11400000, guid: 2eae02df0bac07f419843461459047b6, type: 2}
   classes:
   - {fileID: 11400000, guid: 3541ba375ea2d5c48af24b398ddeaa92, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

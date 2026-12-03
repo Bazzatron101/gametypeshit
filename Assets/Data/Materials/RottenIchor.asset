@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: RottenIchor
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: rotten-ichor
+  icon: {fileID: 2800000, guid: 15e72064e56c85243b6229e7ff1b77e5, type: 3}
   displayName: Rotten Ichor
   description: Foul fluid from the risen.
   tier: C
   sellValue: 40
+  isIngredient: 0
+  gathered: 0
+  price: 0

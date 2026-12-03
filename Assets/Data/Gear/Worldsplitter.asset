@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Worldsplitter
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: worldsplitter
+  icon: {fileID: 2800000, guid: 8b448d5591633594fbf390dec58b5b8c, type: 3}
   displayName: Worldsplitter
   description: 'For the Warrior only. Light attack: Cleave; heavy attack: Quake. Melee skills deal 15% more damage. Area skills reach 1 m wider.'
   slot: 0

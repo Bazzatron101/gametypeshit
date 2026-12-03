@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: ToughHide
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: hide-c
+  icon: {fileID: 2800000, guid: ff912f5a39dee8b40bfe2a3205d7748b, type: 3}
   displayName: Tough Hide
   description: Thick hide from a strong beast.
   tier: C
   sellValue: 20
+  isIngredient: 0
+  gathered: 0
+  price: 0

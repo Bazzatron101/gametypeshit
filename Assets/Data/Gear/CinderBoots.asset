@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: CinderBoots
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: cinder-boots
+  icon: {fileID: 2800000, guid: 4163ad4077479984897c9c9bb5b37bde, type: 3}
   displayName: Cinder Boots
   description: Fire bursts burn 10% harder for every piece of fire gear you wear.
   slot: 4

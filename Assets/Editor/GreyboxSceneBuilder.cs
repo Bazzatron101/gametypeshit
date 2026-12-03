@@ -768,6 +768,7 @@ namespace HunterSystem.Editor
             MakeFusions(content, hub, skills); // ticket 132: after the materials and scrolls exist
             GiveGatesTheirScrolls(content);
             GiveQuestsTheirRewardTables(content);
+            ItemIconSetup.SetUp(content); // ticket 152: a placeholder icon for every item without a hand-made one
             EditorUtility.SetDirty(content);
             AssetDatabase.SaveAssets();
             // Saving re-imports the asset; hand back the reloaded object, or scene references to it come out empty.

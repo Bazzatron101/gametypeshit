@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofDivineHammer
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-divine-hammer
+  icon: {fileID: 2800000, guid: ccba7829a7eda1343bbd75346a48e83f, type: 3}
   displayName: Scroll of Divine Hammer
   description: Read it to learn Divine Hammer.
   skill: {fileID: 11400000, guid: 5a61304b8fbb1764bbfc456584c63707, type: 2}
   classes: []
   specialties:
   - paladin
+  rarity: 0
   sellValue: 50

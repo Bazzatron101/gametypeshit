@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofSearingLight
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-searing-light
+  icon: {fileID: 2800000, guid: 09e6e29ee42b425429f61779b4444186, type: 3}
   displayName: Scroll of Searing Light
   description: Read it to learn Searing Light.
   skill: {fileID: 11400000, guid: d5c80e25d03c852468273e801dcd8db8, type: 2}
   classes: []
   specialties:
   - inquisitor
+  rarity: 0
   sellValue: 50

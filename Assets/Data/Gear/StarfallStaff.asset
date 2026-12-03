@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: StarfallStaff
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: starfall-staff
+  icon: {fileID: 2800000, guid: c741993f2eb1d2546b427254a48eb2f8, type: 3}
   displayName: Starfall Staff
   description: 'For the Wizard only. Light attack: Star Bolt; heavy attack: Starfall. Magic skills deal 15% more damage. Fire skills reach 0.75 m wider.'
   slot: 0

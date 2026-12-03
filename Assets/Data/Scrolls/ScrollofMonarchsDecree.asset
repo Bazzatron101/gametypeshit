@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofMonarchsDecree
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-monarchs-decree
+  icon: {fileID: 2800000, guid: 68dfad5c8e14421479e58254e7c2c106, type: 3}
   displayName: Scroll of Monarch's Decree
   description: Read it to learn Monarch's Decree.
   skill: {fileID: 11400000, guid: c77c61935d71ce24585d1b7cb780cff7, type: 2}
   classes:
   - {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Heartwood
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: wood-c
+  icon: {fileID: 2800000, guid: 8be5f3ac815b23a439405d39af8460e5, type: 3}
   displayName: Heartwood
   description: Dense timber from old trees.
   tier: C
   sellValue: 20
+  isIngredient: 0
+  gathered: 0
+  price: 0

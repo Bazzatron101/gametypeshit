@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofRadiantLance
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-radiant-lance
+  icon: {fileID: 2800000, guid: 5d023cda0d609bc4e8acf71835ebfb4b, type: 3}
   displayName: Scroll of Radiant Lance
   description: Read it to learn Radiant Lance.
   skill: {fileID: 11400000, guid: 5691b1fac0d531c4c8cf76971c6a2699, type: 2}
   classes:
   - {fileID: 11400000, guid: a57a4d668ac3b1e489d0d2bafbe57efa, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

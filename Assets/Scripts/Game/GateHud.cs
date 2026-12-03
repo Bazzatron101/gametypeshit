@@ -131,27 +131,31 @@ namespace HunterSystem.Game
                         Notify(blast.Caught == 1 ? "One hunter was caught outside the shelter." : $"{blast.Caught} hunters were caught outside the shelter.");
                         break;
                     case ReturnedToHub home:
-                        if (!_rewardShown) Notify(_scrollLine.Length > 0 ? _scrollLine : home.Cleared ? "Back in the hub." : "You left the gate. Back in the hub.");
+                        if (!_rewardShown) Notify(_scrollLine.Length > 0 ? _scrollLine : home.Cleared ? "Back in the hub." : "You left the gate. Back in the hub.", _scrollLine.Length > 0 ? _scrollIconId : null);
                         _scrollLine = "";
+                        _scrollIconId = null;
                         break;
                     case GateRewardGranted spoils when spoils.Player == me && spoils.Source.HasValue && spoils.Reward != null: // an elite's loot (ticket 68)
                         Notify(spoils.IsDuplicate ? $"Elite's spoils: a duplicate {spoils.Reward.Name}, to sell at a store."
                             : spoils.Gear != null ? $"Elite's spoils: {spoils.Gear.Name} ({spoils.Gear.Rarity} {GearPanel.SlotName(spoils.Gear.Slot)}). Press I to see your gear."
-                            : $"Elite's spoils: {spoils.Reward.Name}, kept on your hunter.");
+                            : $"Elite's spoils: {spoils.Reward.Name}, kept on your hunter.", spoils.Reward.Id, ItemIcons.Frame(spoils.Gear));
                         break;
                     case GateRewardGranted found when found.Player == me && !found.Source.HasValue && found.Reward is ScrollDefinition: // a scroll: its own line on top of the usual reward (tickets 114, 115)
                     {
                         var line = found.IsDuplicate ? $"A duplicate {found.Reward.Name}, to sell or hand on."
                             : $"You found {found.Reward.Name}. Press I to read it.";
-                        if (_rewardShown) Notify(_noticeText + "  " + line); else _scrollLine += (_scrollLine.Length > 0 ? "  " : "") + line;
+                        if (_rewardShown) Notify(_noticeText + "  " + line, _noticeIconId ?? found.Reward.Id, _noticeIconFrame); else _scrollLine += (_scrollLine.Length > 0 ? "  " : "") + line;
+                        _scrollIconId ??= found.Reward.Id;
                         break;
                     }
                     case GateRewardGranted r when r.Player == me && !r.Source.HasValue:
                         Notify((r.Reward == null ? $"{_gateName} cleared."
                             : r.IsDuplicate ? $"{_gateName} cleared.  A duplicate {r.Reward.Name}: sell it at a store, such as the {CheapestStoreName()} in the hub."
                             : r.Gear != null ? $"{_gateName} cleared.  Reward: {r.Gear.Name} ({r.Gear.Rarity} {GearPanel.SlotName(r.Gear.Slot)}). Press I to see your gear."
-                            : $"{_gateName} cleared.  Reward: {r.Reward.Name}, kept on your hunter.") + (_scrollLine.Length > 0 ? "  " + _scrollLine : ""));
+                            : $"{_gateName} cleared.  Reward: {r.Reward.Name}, kept on your hunter.") + (_scrollLine.Length > 0 ? "  " + _scrollLine : ""),
+                            r.Reward?.Id ?? _scrollIconId, ItemIcons.Frame(r.Gear));
                         _scrollLine = "";
+                        _scrollIconId = null;
                         _rewardShown = true;
                         break;
                 }
@@ -160,6 +164,7 @@ namespace HunterSystem.Game
 
         private string _gateName = "The gate";
         private string _scrollLine = "";
+        private string _scrollIconId;
 
         /// <summary>The store a new player is sure to find: the one in the hub that pays least (the guild's).</summary>
         private string CheapestStoreName()
@@ -170,11 +175,17 @@ namespace HunterSystem.Game
         }
         private bool _rewardShown;
 
-        private void Notify(string text)
+        /// <param name="iconId">An item to show beside the line (ticket 152: a reward's picture), or null.</param>
+        private void Notify(string text, string iconId = null, Color? iconFrame = null)
         {
             _noticeText = text;
+            _noticeIconId = iconId;
+            _noticeIconFrame = iconFrame;
             _noticeUntil = Time.time + NoticeSeconds;
         }
+
+        private string _noticeIconId;
+        private Color? _noticeIconFrame;
 
         private void OnGUI()
         {
@@ -190,7 +201,15 @@ namespace HunterSystem.Game
             if (gate.IsSolo && Me.HasValue) header += $"    Revives {gate.RevivesLeft(Me.Value)}/{gate.Definition.SoloRevives}";
             GUI.Label(new Rect(0, 10, UiScale.Width, 26), header, _title);
 
-            if (CurrentNotice != null) GUI.Label(new Rect(0, 40, UiScale.Width, 24), CurrentNotice, _notice);
+            if (CurrentNotice != null)
+            {
+                GUI.Label(new Rect(0, 40, UiScale.Width, 24), CurrentNotice, _notice);
+                if (_noticeIconId != null) // the reward's picture, just left of the centred line (ticket 152)
+                {
+                    var width = Mathf.Min(_notice.CalcSize(new GUIContent(CurrentNotice)).x, UiScale.Width);
+                    ItemIcons.Draw(new Rect((UiScale.Width - width) / 2f - 34f, 37f, 30f, 30f), _noticeIconId, _noticeIconFrame);
+                }
+            }
             DrawBossBar();
             DrawRaid(gate);
             DrawWayHome(gate);

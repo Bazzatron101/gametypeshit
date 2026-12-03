@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofRadiantVerdict
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-radiant-verdict
+  icon: {fileID: 2800000, guid: cb322a0b98e5af347999fc35e59f13e4, type: 3}
   displayName: Scroll of Radiant Verdict
   description: Fused from two scrolls. Read it to learn Radiant Verdict.
   skill: {fileID: 11400000, guid: c81a832523bd3a24eb23a3c2ee793521, type: 2}

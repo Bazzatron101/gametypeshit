@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCataclysm
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-cataclysm
+  icon: {fileID: 2800000, guid: c8b9bb795f5158c43ac0d13aaf785175, type: 3}
   displayName: Scroll of Cataclysm
   description: Read it to learn Cataclysm.
   skill: {fileID: 11400000, guid: 44274d33d0bbf8c46bc1f72d04630b09, type: 2}
   classes: []
   specialties:
   - doombringer
+  rarity: 0
   sellValue: 50

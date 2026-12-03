@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Almond
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: almond
+  icon: {fileID: 2800000, guid: f86d29cb28ef93b41bccf6f0c3102457, type: 3}
   displayName: Almond
   description: A sweet nut from old groves.
   tier: C

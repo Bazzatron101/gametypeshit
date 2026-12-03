@@ -210,6 +210,7 @@ namespace HunterSystem.Game
 
         private void Awake()
         {
+            ItemIcons.Use(content); // every item's picture by its id, for the screens (ticket 152)
             if (GetComponent<GearPanel>() == null) gameObject.AddComponent<GearPanel>(); // every scene with a runner can change gear (ticket 23)
             if (GetComponent<CharacterCreator>() == null) gameObject.AddComponent<CharacterCreator>(); // and make a hunter, and restyle in the hub (ticket 28)
             if (GetComponent<Nameplates>() == null) gameObject.AddComponent<Nameplates>();

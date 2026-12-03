@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCleave
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-cleave
+  icon: {fileID: 2800000, guid: 9c4cfb027da84b049b7fd61a8c5d9886, type: 3}
   displayName: Scroll of Cleave
   description: Read it to learn Cleave.
   skill: {fileID: 11400000, guid: ccf46a7bed7b9e042b20047de8a153ab, type: 2}
   classes: []
   specialties:
   - berserker
+  rarity: 0
   sellValue: 50

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FineCampingKit
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.CampingGearAsset
   id: fine-kit
+  icon: {fileID: 2800000, guid: 2937d24a9e0b0c34f872504f2fd81f95, type: 3}
   displayName: Fine Camping Kit
   wearPerCamp: 5
   repairCostPerPoint: 4

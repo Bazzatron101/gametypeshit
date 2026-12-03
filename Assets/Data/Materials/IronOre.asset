@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: IronOre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: iron
+  icon: {fileID: 2800000, guid: 1f0e33cd653031143aa33c6a7bbfa66b, type: 3}
   displayName: Iron Ore
   description: Ore from the first dungeons.
   tier: E
   sellValue: 10
+  isIngredient: 0
+  gathered: 0
+  price: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: YewLongbow
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: yew-longbow
+  icon: {fileID: 2800000, guid: 5ade577cd9708a4499210822964082a9, type: 3}
   displayName: Yew Longbow
   description: 'For the Archer only. Light attack: Arrow; heavy attack: Drawn Shot.'
   slot: 0

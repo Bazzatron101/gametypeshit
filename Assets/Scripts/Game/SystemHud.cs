@@ -153,6 +153,7 @@ namespace HunterSystem.Game
                 var cooldown = state.PotionCooldownTicks / (1f / _runner.World.TickDelta);
                 _label.normal.textColor = cooldown > 0f ? Color.gray : SystemBlue;
                 GUI.Label(new Rect(box.xMax - 150, box.y + 34, 140, 20), $"[Q] potions x{state.Potions.Values.Sum()}{(cooldown > 0f ? $" {cooldown:0}s" : "")}", _label);
+                ItemIcons.Draw(new Rect(box.xMax - 174, box.y + 32, 22, 22), state.Potions.Keys.OrderBy(k => k).First()); // ticket 152
             }
             if (_runner.World.HasGate && _runner.World.Gate.AwakeLimitSeconds > 0f) // the awake timer (ticket 121)
             {

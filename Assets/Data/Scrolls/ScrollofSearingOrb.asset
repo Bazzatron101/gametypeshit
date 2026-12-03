@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ScrollofSearingOrb
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-fused-searing-orb
+  icon: {fileID: 2800000, guid: 2b51af8cc3f37434cae42b4e2e2ee143, type: 3}
   displayName: Scroll of Searing Orb
   description: Fused from two scrolls. Read it to learn Searing Orb.
   skill: {fileID: 11400000, guid: 7321b62d8b4174b40bab79dfc469355c, type: 2}

@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofDoom
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-doom
+  icon: {fileID: 2800000, guid: 3939c956ab3d7a6469baaf38e822116d, type: 3}
   displayName: Scroll of Doom
   description: Read it to learn Doom.
   skill: {fileID: 11400000, guid: 7d3a826ba3a9e314bb1aca85df32adb4, type: 2}
   classes: []
   specialties:
   - doombringer
+  rarity: 0
   sellValue: 50

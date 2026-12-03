@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Moonherb
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
   id: herb-c
+  icon: {fileID: 2800000, guid: 48b75dd3b500d9345b3acde080736132, type: 3}
   displayName: Moonherb
   description: A rare herb that blooms at night.
   tier: C
   sellValue: 20
+  isIngredient: 0
+  gathered: 0
+  price: 0

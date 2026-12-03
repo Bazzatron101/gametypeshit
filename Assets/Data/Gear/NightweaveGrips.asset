@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NightweaveGrips
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: nightweave-grips
+  icon: {fileID: 2800000, guid: 3f3514a54d461d94989b586476c78a89, type: 3}
   displayName: Nightweave Grips
   description: Rare hands gear.
   slot: 3

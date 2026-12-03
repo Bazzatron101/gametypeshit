@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallBear
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-bear
+  icon: {fileID: 2800000, guid: 68096d23227df2746ac19c5f8c4bf3f8, type: 3}
   displayName: Scroll of Call Bear
   description: Read it to learn Call Bear.
   skill: {fileID: 11400000, guid: 21f7c050d1196d74a962a6ff33cabfdf, type: 2}
   classes: []
   specialties:
   - beastcaller
+  rarity: 0
   sellValue: 50

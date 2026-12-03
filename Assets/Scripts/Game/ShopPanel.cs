@@ -97,6 +97,7 @@ namespace HunterSystem.Game
                     var potion = world.PotionById(id);
                     if (potion == null) continue;
                     GUILayout.BeginHorizontal();
+                    ItemIcons.Layout(id, 26f); // ticket 152
                     GUILayout.Label($"{potion.Name}  (restores {potion.ManaPercent}% mana)   you have {world.PotionCount(me.Id, id)}", _label, GUILayout.Width(360));
                     GUI.enabled = me.Gold >= potion.Price;
                     if (GUILayout.Button($"Buy for {potion.Price} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Buy(id));
@@ -110,6 +111,7 @@ namespace HunterSystem.Game
                 var ingredient = world.MaterialById(id);
                 if (ingredient == null || !ingredient.IsIngredient) continue;
                 GUILayout.BeginHorizontal();
+                ItemIcons.Layout(id, 26f);
                 GUILayout.Label($"{ingredient.Name}   you have {world.MaterialCount(me.Id, id)}", _label, GUILayout.Width(360));
                 GUI.enabled = me.Gold >= ingredient.Price;
                 if (GUILayout.Button($"Buy for {ingredient.Price} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Buy(id));
@@ -122,6 +124,7 @@ namespace HunterSystem.Game
                 var kit = world.CampingGearById(id);
                 if (food == null && kit == null) continue;
                 GUILayout.BeginHorizontal();
+                ItemIcons.Layout(id, 26f);
                 var price = food?.Price ?? kit.Price;
                 GUILayout.Label(food != null ? $"{food.Name}  ({food.Rations} ration{(food.Rations == 1 ? "" : "s")})   you have {world.FoodCount(me.Id, id)}" : $"{kit.Name}  (wears {kit.WearPerCamp} a camp)", _label, GUILayout.Width(360));
                 GUI.enabled = me.Gold >= price;
@@ -136,6 +139,7 @@ namespace HunterSystem.Game
                     if (cost <= 0) continue;
                     var index = k;
                     GUILayout.BeginHorizontal();
+                    ItemIcons.Layout(me.CampKits[k].Id, 26f);
                     GUILayout.Label($"{world.CampingGearById(me.CampKits[k].Id)?.Name} at {me.CampKits[k].Condition}%", _label, GUILayout.Width(360));
                     GUI.enabled = me.Gold >= cost;
                     if (GUILayout.Button($"Repair for {cost} gold", _button, GUILayout.Height(26))) Act(PlayerAction.Repair(index));
@@ -151,6 +155,7 @@ namespace HunterSystem.Game
                     var material = world.MaterialById(pair.Key);
                     if (material == null) continue;
                     GUILayout.BeginHorizontal();
+                    ItemIcons.Layout(material.Id, 26f);
                     GUILayout.Label($"{material.Name}  x{pair.Value}", _label, GUILayout.Width(200));
                     if (GUILayout.Button($"Sell one ({world.SellPrice(shop, material.Id)})", _button, GUILayout.Height(26))) Sell(material.Id);
                     if (pair.Value > 1 && GUILayout.Button($"Sell all ({world.SellPrice(shop, material.Id) * pair.Value})", _button, GUILayout.Height(26))) Act(PlayerAction.SellAll(material.Id));
@@ -169,6 +174,7 @@ namespace HunterSystem.Game
                 {
                     var item = group.First();
                     GUILayout.BeginHorizontal();
+                    ItemIcons.Layout(item.Id, 26f, item is GearDefinition gear ? ItemIcons.Frame(gear) : (Color?)null);
                     GUILayout.Label($"{item.Name}  x{group.Count()}", _label, GUILayout.Width(260));
                     if (GUILayout.Button($"Sell for {world.SellPrice(shop, item.Id)} gold", _button, GUILayout.Height(26))) Sell(item.Id);
                     GUILayout.EndHorizontal();

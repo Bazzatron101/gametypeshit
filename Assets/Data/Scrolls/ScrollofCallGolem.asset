@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallGolem
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-golem
+  icon: {fileID: 2800000, guid: 1dff04879c529b047b195f32f0901f87, type: 3}
   displayName: Scroll of Call Golem
   description: Read it to learn Call Golem.
   skill: {fileID: 11400000, guid: 53817896db32cbc4980de1ead0f3cd24, type: 2}
   classes:
   - {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

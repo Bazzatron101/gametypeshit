@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AcolytesSceptre
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GearDefinitionAsset
   id: acolyte-sceptre
+  icon: {fileID: 2800000, guid: 288ecaf174a1b3846a4916393119823f, type: 3}
   displayName: Acolyte's Sceptre
   description: Bolts of holy light; the heavy attack is a flash of radiance all round you.
   slot: 0

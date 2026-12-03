@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallImp
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-imp
+  icon: {fileID: 2800000, guid: f047f6d73164c174b89c053f671b62fd, type: 3}
   displayName: Scroll of Call Imp
   description: Read it to learn Call Imp.
   skill: {fileID: 11400000, guid: d4354ecc4c7121c479ffec1df07ece00, type: 2}
   classes:
   - {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

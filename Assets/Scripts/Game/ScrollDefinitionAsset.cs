@@ -6,9 +6,10 @@ namespace HunterSystem.Game
 {
     /// <summary>Authoring asset for one scroll (ticket 113). The simulation only sees the plain <see cref="ScrollDefinition"/>.</summary>
     [CreateAssetMenu(menuName = "Hunter System/Scroll Definition", fileName = "NewScroll")]
-    public sealed class ScrollDefinitionAsset : ScriptableObject
+    public sealed class ScrollDefinitionAsset : ScriptableObject, IItemIcon
     {
         [SerializeField, Tooltip("Stable, unique id. Saves name scrolls by it.")] private string id = "";
+        [SerializeField, Tooltip("Shown beside its name on every screen (ticket 152). Empty = no picture, just its frame.")] private Texture2D icon;
         [SerializeField] private string displayName = "";
         [SerializeField, TextArea] private string description = "";
         [SerializeField, Tooltip("The skill reading it teaches")] private SkillDefinitionAsset skill;
@@ -18,6 +19,12 @@ namespace HunterSystem.Game
         [SerializeField, Min(1), Tooltip("Gold a store paying full value gives for a duplicate")] private int sellValue = 50;
 
         public string Id => id;
+
+        /// <summary>The picture shown beside its name (ticket 152). Presentation only.</summary>
+        public Texture2D Icon => icon;
+
+        /// <summary>For editor tooling that makes placeholder icons in code.</summary>
+        public void SetIcon(Texture2D picture) => icon = picture;
         public Rarity Rarity => rarity;
         public bool IsLocked => (classes != null && classes.Length > 0) || (specialties != null && specialties.Length > 0);
 

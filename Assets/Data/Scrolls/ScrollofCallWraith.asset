@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofCallWraith
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-call-wraith
+  icon: {fileID: 2800000, guid: e65fd931433be9242908e1ddbf351ef9, type: 3}
   displayName: Scroll of Call Wraith
   description: Read it to learn Call Wraith.
   skill: {fileID: 11400000, guid: 9cd8dd2b468eaab4795a8130530c6ff5, type: 2}
   classes:
   - {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50

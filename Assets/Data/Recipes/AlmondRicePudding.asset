@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AlmondRicePudding
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MealRecipeAsset
   id: almond-pudding
+  icon: {fileID: 2800000, guid: 658182c1b8a8bd044b48ce890e07c8fa, type: 3}
   displayName: Almond Rice Pudding
   ingredients:
   - ingredient: {fileID: 11400000, guid: 88a7e35214c8bbe42a175bd741f86d61, type: 2}

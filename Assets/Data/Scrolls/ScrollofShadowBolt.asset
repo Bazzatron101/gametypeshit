@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: ScrollofShadowBolt
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.ScrollDefinitionAsset
   id: scroll-shadow-bolt
+  icon: {fileID: 2800000, guid: 484207180bf7a864c9b3f23846ebe8ca, type: 3}
   displayName: Scroll of Shadow Bolt
   description: Read it to learn Shadow Bolt.
   skill: {fileID: 11400000, guid: 37994c79a62dd3b4c871d037255199cb, type: 2}
   classes:
   - {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
   specialties: []
+  rarity: 0
   sellValue: 50
