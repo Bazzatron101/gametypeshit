@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using HunterSystem.Game;
 using HunterSystem.Simulation;
 using UnityEditor;
@@ -274,87 +276,31 @@ namespace HunterSystem.Editor
             var cellSize = source.tileSize / cellsPerTile;
             var areaMin = source.origin;
             var areaSize = source.AreaSize;
-            var root = GameObject.Find(TerrainRootName);
-
-            EnsureFolders(source.TileFolderAsset);
-            foreach (var old in Directory.GetFiles(source.TileFolderAsset, "tile_*.bytes")) File.Delete(old);
-            long blocked = 0, water = 0, climbable = 0, sculpted = 0;
-            var stride = cellsPerTile + 1;
-            var tileHeights = new float[stride * stride];
-            var tileClimb = new bool[cellsPerTile * cellsPerTile];
-            var total = source.tilesX * source.tilesZ;
             var interactive = !Application.isBatchMode;
-            var deepSea = new List<TileCoord>(); // tiles of open sea: not baked (ticket 126)
-            var baked = 0;
 
             // Towns and villages get their buildings (ticket 49), planned on the recipe's ground; each tile blocks the footprints on it.
+            var step = Stopwatch.StartNew();
             var dryAbove = source.rules.seaLevel + 1.5f;
             var towns = PlanTowns(source, (x, z) => heights.Sample(x, z, areaMin, areaSize),
                 (x, z) => heights.Sample(x, z, areaMin, areaSize) >= dryAbove && !heights.IsPaintedWater(x, z, areaMin, areaSize),
                 (x, z) => heights.Sample(x, z, areaMin, areaSize) < source.rules.seaLevel || heights.IsPaintedWater(x, z, areaMin, areaSize));
             var buildings = towns.Buildings;
-            try
-            {
-                for (var j = 0; j < source.tilesZ; j++)
-                for (var i = 0; i < source.tilesX; i++)
-                {
-                    var n = j * source.tilesX + i;
-                    if (interactive && n % 8 == 0 && EditorUtility.DisplayCancelableProgressBar("Baking " + source.outputName, $"Tile {n + 1} of {total}", n / (float)total))
-                        throw new OperationCanceledException("Bake cancelled.");
-                    var minX = areaMin.x + i * source.tileSize;
-                    var minZ = areaMin.y + j * source.tileSize;
+            var townSeconds = step.Elapsed.TotalSeconds;
 
-                    var terrain = root != null ? root.transform.Find($"Tile {i},{j}")?.GetComponent<Terrain>() : null;
-                    var data = terrain != null ? terrain.terrainData : null;
-                    if (data == null && IsDeepSea(heights, minX, minZ, source))
-                    {
-                        deepSea.Add(new TileCoord(i, j));
-                        continue;
-                    }
-                    baked++;
-                    if (data != null && data.heightmapResolution == stride)
-                    {
-                        sculpted++;
-                        var grid = data.GetHeights(0, 0, stride, stride);
-                        for (var z = 0; z < stride; z++)
-                        for (var x = 0; x < stride; x++)
-                            tileHeights[z * stride + x] = grid[z, x] * source.maxHeight;
-                        var alpha = data.alphamapLayers >= 2 ? data.GetAlphamaps(0, 0, data.alphamapWidth, data.alphamapHeight) : null;
-                        for (var z = 0; z < cellsPerTile; z++)
-                        for (var x = 0; x < cellsPerTile; x++)
-                            tileClimb[z * cellsPerTile + x] = alpha != null &&
-                                alpha[Mathf.Min(z * data.alphamapHeight / cellsPerTile, data.alphamapHeight - 1), Mathf.Min(x * data.alphamapWidth / cellsPerTile, data.alphamapWidth - 1), 1] > 0.5f;
-                    }
-                    else
-                    {
-                        for (var z = 0; z < stride; z++)
-                        for (var x = 0; x < stride; x++)
-                            tileHeights[z * stride + x] = Mathf.Clamp(heights.Sample(minX + x * cellSize, minZ + z * cellSize, areaMin, areaSize), 0f, source.maxHeight);
-                        for (var z = 0; z < cellsPerTile; z++)
-                        for (var x = 0; x < cellsPerTile; x++)
-                            tileClimb[z * cellsPerTile + x] = heights.IsClimbable(minX + (x + 0.5f) * cellSize, minZ + (z + 0.5f) * cellSize);
-                    }
-
-                    var kinds = GroundBake.Classify(tileHeights, cellsPerTile, cellsPerTile, cellSize, source.rules,
-                        (c, r) => tileClimb[r * cellsPerTile + c],
-                        (c, r) => heights.IsPaintedWater(minX + (c + 0.5f) * cellSize, minZ + (r + 0.5f) * cellSize, areaMin, areaSize));
-                    BlockFootprints(kinds, cellsPerTile, cellsPerTile, minX, minZ, cellSize, buildings);
-                    foreach (var k in kinds)
-                    {
-                        if (k == GroundKind.Blocked) blocked++;
-                        else if (k == GroundKind.Water) water++;
-                        else if (k == GroundKind.Climbable) climbable++;
-                    }
-                    File.WriteAllBytes($"{source.TileFolderAsset}/{OverworldAsset.TileFileName(new TileCoord(i, j))}",
-                        GroundBake.Encode(minX, minZ, cellSize, cellsPerTile, cellsPerTile, tileHeights, kinds));
-                }
-            }
-            finally
-            {
-                if (interactive) EditorUtility.ClearProgressBar();
-            }
+            step.Restart();
+            EnsureFolders(source.TileFolderAsset);
+            foreach (var old in Directory.GetFiles(source.TileFolderAsset, "tile_*.bytes")) File.Delete(old);
+            var folder = source.TileFolderAsset;
+            var tiles = BakeTiles(source, buildings, Environment.ProcessorCount, interactive,
+                (tile, bytes) => File.WriteAllBytes($"{folder}/{OverworldAsset.TileFileName(tile)}", bytes));
+            var deepSea = tiles.DeepSea;
+            long blocked = tiles.Blocked, water = tiles.Water, climbable = tiles.Climbable, sculpted = tiles.Sculpted;
+            var baked = tiles.Baked;
+            var total = source.tilesX * source.tilesZ;
+            var tileSeconds = step.Elapsed.TotalSeconds;
 
             // The coarse map, sampled from the recipe at the far facet size.
+            step.Restart();
             var coarseColumns = Mathf.Max(1, Mathf.CeilToInt(areaSize.x / source.farMeshCellSize));
             var coarseCell = areaSize.x / coarseColumns;
             var coarseRows = Mathf.Max(1, Mathf.CeilToInt(areaSize.y / coarseCell - 1e-3f));
@@ -369,6 +315,9 @@ namespace HunterSystem.Editor
             AssetDatabase.Refresh();
             var coarseAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(source.CoarsePath);
 
+            var coarseSeconds = step.Elapsed.TotalSeconds;
+
+            step.Restart();
             Vector3 OnRecipe(Vector3 p) => new Vector3(p.x, heights.Sample(p.x, p.z, areaMin, areaSize), p.z);
             var asset = WriteOverworldAsset(source, coarseAsset, OnRecipe, towns, out var gateCount, out var roadCount);
             asset.SetDeepSeaTiles(deepSea); // (ticket 126)
@@ -376,7 +325,151 @@ namespace HunterSystem.Editor
             AssetDatabase.SaveAssets();
             Debug.Log($"Baked {source.outputName} from its recipe in {clock.Elapsed.TotalSeconds:0.0} s: {baked} of {total} tiles ({deepSea.Count} deep sea, not baked; {sculpted} sculpted), " +
                       $"{gateCount} gates, {roadCount} roads, {buildings.Count} buildings, {blocked} blocked, {water} water, {climbable} climbable cells.");
+            Debug.Log($"Bake timing (ticket 153): towns {townSeconds:0.0} s, tiles {tileSeconds:0.0} s on {Environment.ProcessorCount} threads, " +
+                      $"coarse map {coarseSeconds:0.0} s, the asset {step.Elapsed.TotalSeconds:0.0} s.");
             return asset;
+        }
+
+        /// <summary>What <see cref="BakeTiles"/> made: the tiles left out as deep sea (in row order) and the counts.</summary>
+        public sealed class TileBakeResult
+        {
+            public List<TileCoord> DeepSea = new List<TileCoord>();
+            public int Baked;
+            public long Blocked, Water, Climbable, Sculpted;
+        }
+
+        /// <summary>
+        /// Every tile of <paramref name="source"/>'s map baked to its file's bytes and handed to <paramref name="write"/> (from any thread), on up
+        /// to <paramref name="threads"/> threads at once (ticket 153: the tiles took most of an hour on one core). A tile's bytes depend on that
+        /// tile alone, so one thread or many give the same files. Tiles sculpted in Unity's Terrain are read on the main thread first; the
+        /// recipe's <see cref="HeightSource"/> is read from many. <paramref name="only"/> limits it to some tiles (tests).
+        /// </summary>
+        public static TileBakeResult BakeTiles(OverworldSourceAsset source, IReadOnlyList<OverworldAsset.BuildingData> buildings, int threads, bool showProgress,
+            Action<TileCoord, byte[]> write, ICollection<TileCoord> only = null)
+        {
+            var heights = source.heights;
+            var cellsPerTile = source.CellsPerTile;
+            var cellSize = source.tileSize / cellsPerTile;
+            var areaMin = source.origin;
+            var areaSize = source.AreaSize;
+            var stride = cellsPerTile + 1;
+            var result = new TileBakeResult();
+            heights.Sample(areaMin.x, areaMin.y, areaMin, areaSize); // prepared here, on the main thread, before any other thread reads it
+
+            // Tiles sculpted in the editor (ticket 39) come from their Terrain, which only the main thread may read.
+            var sculptedTiles = new Dictionary<TileCoord, (float[] heights, bool[] climb)>();
+            var root = GameObject.Find(TerrainRootName);
+            if (root != null)
+                for (var j = 0; j < source.tilesZ; j++)
+                for (var i = 0; i < source.tilesX; i++)
+                {
+                    var data = root.transform.Find($"Tile {i},{j}")?.GetComponent<Terrain>()?.terrainData;
+                    if (data == null || data.heightmapResolution != stride || (only != null && !only.Contains(new TileCoord(i, j)))) continue;
+                    var grid = data.GetHeights(0, 0, stride, stride);
+                    var h = new float[stride * stride];
+                    for (var z = 0; z < stride; z++)
+                    for (var x = 0; x < stride; x++)
+                        h[z * stride + x] = grid[z, x] * source.maxHeight;
+                    var alpha = data.alphamapLayers >= 2 ? data.GetAlphamaps(0, 0, data.alphamapWidth, data.alphamapHeight) : null;
+                    var climb = new bool[cellsPerTile * cellsPerTile];
+                    for (var z = 0; z < cellsPerTile; z++)
+                    for (var x = 0; x < cellsPerTile; x++)
+                        climb[z * cellsPerTile + x] = alpha != null &&
+                            alpha[Mathf.Min(z * data.alphamapHeight / cellsPerTile, data.alphamapHeight - 1), Mathf.Min(x * data.alphamapWidth / cellsPerTile, data.alphamapWidth - 1), 1] > 0.5f;
+                    sculptedTiles[new TileCoord(i, j)] = (h, climb);
+                }
+
+            var order = new List<TileCoord>();
+            for (var j = 0; j < source.tilesZ; j++)
+            for (var i = 0; i < source.tilesX; i++)
+                if (only == null || only.Contains(new TileCoord(i, j))) order.Add(new TileCoord(i, j));
+            var deep = new bool[order.Count];
+            var done = 0;
+            long blocked = 0, water = 0, climbable = 0;
+            var baked = 0;
+
+            void BakeOne(int n, float[] tileHeights, bool[] tileClimb)
+            {
+                var tile = order[n];
+                var minX = areaMin.x + tile.X * source.tileSize;
+                var minZ = areaMin.y + tile.Z * source.tileSize;
+                var isSculpted = sculptedTiles.TryGetValue(tile, out var sculpt);
+                if (!isSculpted && IsDeepSea(heights, minX, minZ, source))
+                {
+                    deep[n] = true;
+                    return;
+                }
+                if (isSculpted)
+                {
+                    Array.Copy(sculpt.heights, tileHeights, tileHeights.Length);
+                    Array.Copy(sculpt.climb, tileClimb, tileClimb.Length);
+                }
+                else
+                {
+                    for (var z = 0; z < stride; z++)
+                    for (var x = 0; x < stride; x++)
+                        tileHeights[z * stride + x] = Mathf.Clamp(heights.Sample(minX + x * cellSize, minZ + z * cellSize, areaMin, areaSize), 0f, source.maxHeight);
+                    for (var z = 0; z < cellsPerTile; z++)
+                    for (var x = 0; x < cellsPerTile; x++)
+                        tileClimb[z * cellsPerTile + x] = heights.IsClimbable(minX + (x + 0.5f) * cellSize, minZ + (z + 0.5f) * cellSize);
+                }
+                var kinds = GroundBake.Classify(tileHeights, cellsPerTile, cellsPerTile, cellSize, source.rules,
+                    (c, r) => tileClimb[r * cellsPerTile + c],
+                    (c, r) => heights.IsPaintedWater(minX + (c + 0.5f) * cellSize, minZ + (r + 0.5f) * cellSize, areaMin, areaSize));
+                BlockFootprints(kinds, cellsPerTile, cellsPerTile, minX, minZ, cellSize, buildings);
+                long b = 0, w = 0, c2 = 0;
+                foreach (var k in kinds)
+                {
+                    if (k == GroundKind.Blocked) b++;
+                    else if (k == GroundKind.Water) w++;
+                    else if (k == GroundKind.Climbable) c2++;
+                }
+                Interlocked.Add(ref blocked, b);
+                Interlocked.Add(ref water, w);
+                Interlocked.Add(ref climbable, c2);
+                Interlocked.Increment(ref baked);
+                write(tile, GroundBake.Encode(minX, minZ, cellSize, cellsPerTile, cellsPerTile, tileHeights, kinds));
+            }
+
+            void RunAll(CancellationToken cancel)
+            {
+                var options = new ParallelOptions { MaxDegreeOfParallelism = Mathf.Max(1, threads), CancellationToken = cancel };
+                Parallel.For(0, order.Count, options,
+                    () => (heights: new float[stride * stride], climb: new bool[cellsPerTile * cellsPerTile]), // each thread its own buffers
+                    (n, _, buffers) =>
+                    {
+                        BakeOne(n, buffers.heights, buffers.climb);
+                        Interlocked.Increment(ref done);
+                        return buffers;
+                    },
+                    _ => { });
+            }
+
+            if (!showProgress) RunAll(CancellationToken.None);
+            else
+            {
+                // The bake runs on worker threads; the main thread keeps the progress bar (a Unity call) and its Cancel button.
+                using var cancel = new CancellationTokenSource();
+                var work = Task.Run(() => RunAll(cancel.Token));
+                try
+                {
+                    while (!work.Wait(100))
+                        if (EditorUtility.DisplayCancelableProgressBar("Baking " + source.outputName, $"Tile {Volatile.Read(ref done)} of {order.Count}", Volatile.Read(ref done) / (float)Mathf.Max(1, order.Count)))
+                            cancel.Cancel();
+                    work.GetAwaiter().GetResult();
+                }
+                catch (OperationCanceledException) { throw new OperationCanceledException("Bake cancelled."); }
+                finally { EditorUtility.ClearProgressBar(); }
+            }
+
+            for (var n = 0; n < order.Count; n++)
+                if (deep[n]) result.DeepSea.Add(order[n]);   // in row order, as one thread made it
+            result.Baked = baked;
+            result.Blocked = blocked;
+            result.Water = water;
+            result.Climbable = climbable;
+            result.Sculpted = sculptedTiles.Count;
+            return result;
         }
 
         /// <summary>Whether a whole tile is open sea (ticket 126): its ground is nowhere above <see cref="OverworldSourceAsset.deepSeaBelow"/>, looked at every 16 m.</summary>
@@ -541,12 +634,11 @@ namespace HunterSystem.Editor
             var markers = Object.FindObjectsByType<OverworldMarker>(FindObjectsSortMode.InstanceID);
             var roads = markers.Where(m => m.Kind == OverworldMarkerKind.Road)
                 .Select(m => (line: m.RoadPoints().Select(p => new Vector2(p.x, p.z)).ToList(), halfWidth: m.Radius)).ToList();
-            float DistanceToRoad(float x, float z)
-            {
-                var best = float.PositiveInfinity;
-                foreach (var (line, halfWidth) in roads) best = Mathf.Min(best, HeightSource.DistanceToLine(new Vector2(x, z), line, out _) - halfWidth);
-                return best;
-            }
+            // How far the planners look for a road: they only ask whether a spot is on one, within half a metre of one, or inside the road
+            // clearance, so past that a road might as well be infinitely far. Only the segments near a spot are looked at (ticket 153: looking
+            // at all 22,000 of Sicily's road points for every spot made planning the towns take 51 minutes).
+            var roadGrid = new SegmentGrid(roads.Select(r => ((IReadOnlyList<Vector2>)r.line, r.halfWidth, Mathf.Max(environment.roadClearance, 0.5f) + 1f)));
+            float DistanceToRoad(float x, float z) => roadGrid.DistanceToEdge(new Vector2(x, z));
 
             var hubGuid = AssetDatabase.FindAssets("t:HubAsset").FirstOrDefault();
             var hubAsset = hubGuid != null ? AssetDatabase.LoadAssetAtPath<HubAsset>(AssetDatabase.GUIDToAssetPath(hubGuid)) : null;

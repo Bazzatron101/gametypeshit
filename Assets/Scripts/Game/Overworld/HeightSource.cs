@@ -144,15 +144,21 @@ namespace HunterSystem.Game
         [NonSerialized] private Profile[] _profiles;
         [NonSerialized] private readonly object _profileLock = new object();
 
+        /// <summary>
+        /// A graded road's profile, built once and then shared. Safe from several threads (the bake reads the heights on every core, ticket
+        /// 153): a finished profile is published whole, and building one holds a lock, which a road built on earlier roads takes again.
+        /// </summary>
         private Profile ProfileFor(int index, Vector2 areaMin, Vector2 areaSize)
         {
-            var existing = _profiles[index];
+            var existing = System.Threading.Volatile.Read(ref _profiles[index]);
             if (existing != null && existing.Min == areaMin && existing.Size == areaSize) return existing;
             lock (_profileLock)
             {
                 existing = _profiles[index];
                 if (existing != null && existing.Min == areaMin && existing.Size == areaSize) return existing;
-                return _profiles[index] = BuildProfile(index, areaMin, areaSize);
+                var built = BuildProfile(index, areaMin, areaSize);
+                System.Threading.Volatile.Write(ref _profiles[index], built);
+                return built;
             }
         }
 
@@ -325,9 +331,23 @@ namespace HunterSystem.Game
         /// </summary>
         public void Refresh() => _prepared = false;
 
+        /// <remarks>
+        /// Reads the painted maps' textures, which only Unity's main thread may do: prepare there (any sample does it) before reading the
+        /// heights from other threads, as the bake does (ticket 153). After that a sample only reads.
+        /// </remarks>
         private void Prepare()
         {
-            if (_prepared && _bounds != null && _bounds.Length == stamps.Count) return;
+            if (System.Threading.Volatile.Read(ref _prepared) && _bounds != null && _bounds.Length == stamps.Count) return;
+            lock (_profileLock)
+            {
+                if (_prepared && _bounds != null && _bounds.Length == stamps.Count) return;
+                PrepareNow();
+                System.Threading.Volatile.Write(ref _prepared, true);
+            }
+        }
+
+        private void PrepareNow()
+        {
             _bounds = new Rect2[stamps.Count];
             for (var i = 0; i < stamps.Count; i++) _bounds[i] = Rect2.Around(stamps[i]);
             _profiles = new Profile[stamps.Count];
@@ -342,7 +362,6 @@ namespace HunterSystem.Game
             }
             _heightPixels = Pixels.From(paintedHeights);
             _waterPixels = Pixels.From(paintedWater);
-            _prepared = true;
         }
 
         /// <summary>Where a stamp can change anything (its points grown by its reach); the sea reaches everywhere.</summary>

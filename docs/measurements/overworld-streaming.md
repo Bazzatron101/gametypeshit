@@ -57,8 +57,8 @@ Measured 2026-11-25 in the editor, on the developer's PC, after baking the conti
   from any coast) is not baked: **2,071 tiles are baked and 3,305 are deep sea**. A deep-sea tile has no file; ground there answers
   as deep water (nobody walks there, nothing waits for it) and its height comes from the coarse map, which still covers the whole box.
   Deep-sea tiles are never asked for by the streamer.
-- On disk: **651 MB** of tiles (about 314 KB a tile, in Git LFS) plus the coarse map. The bake takes about 10 minutes
-  (578 s for the tiles) in batch mode.
+- On disk: **651 MB** of tiles (about 314 KB a tile; not in git, see `.gitignore`) plus the coarse map. The bake took about 10 minutes
+  (578 s for the tiles) in batch mode at ticket 126; see `overworld-bake.md` for today's (ticket 153).
 - Memory: a player's 32 tiles are still about 10 MB; ten players spread apart still cost the host about 100 MB (fewer on the coast,
   where some of the tiles round them are sea). The whole map, if everything were loaded, is now 2,071 tiles, about 650 MB.
 - Float precision at the corners (about 13 km from the origin): a float's step there is about a millimetre. `DeepSeaAndCornersTest`
