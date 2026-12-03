@@ -38,3 +38,5 @@
 *Not done.* The first box stays open: the straight-line path in `GateLayout` (`PlaceInALine`) is still used by many tests and tools that build gates without doorways, so removing it is a separate clean-up. The playtest box is open too: bots clear both gates in the tests, but nobody has walked them. Things to look at: whether the turn east at the den reads as a turn, whether the trap is fair in the guard room, and whether the larder is easy to find.
 
 *Tests.* EditMode 1252 and PlayMode 56 pass.
+
+**2026-12-03** (Claude, from ticket 150's code review): the first box's "straight-line-only code path is removed once none use it" will not come true as things stand. The 16 class trials, the Cellar Warren and the Battlefield have no doorways on purpose (this ticket kept the trials short and straight), so `GateLayout`'s straight line (`PlaceInALine`, `IsStraightLine`) is in use and stays; many tests build gates that way too. If the trials should also get doorway layouts, that is a new ticket; otherwise the box can be dropped.

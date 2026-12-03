@@ -15,19 +15,21 @@ assumes, so tickets don't repeat them.
 
 The game is C# in Unity 6.6 (`6000.6.8f1`). One rule outranks the rest: **gameplay rules live in
 `Assets/Scripts/Simulation`, never in Unity scripts.** The simulation has no `UnityEngine`; it runs the
-same on host and guests, so it must be deterministic: whole numbers or the existing fixed math, no
-`System.Random` or `UnityEngine.Random`, no clocks. A random outcome is a hash of known values (tick, player,
-gate) as loot does: see `Mix` and `WeightedPick` in `SimulationWorld.Gate.cs`.
+same on host and guests, so the same commands must give the same world: no `System.Random` or
+`UnityEngine.Random`, and no clocks. A random outcome is a hash of known values (tick, player, gate), as loot
+does: see `Mix` and `WeightedPick` in `SimulationWorld.Gate.cs`. `float` is fine (positions, speeds and angles
+are floats throughout): a guest predicts with it and the host's snapshots correct any small difference
+between machines (ADR 0004). Whole numbers are still used for what is counted (health, gold, percentages).
 
 | You need to... | Do it in |
 | --- | --- |
 | Add a rule, a mechanic, a stat | `Assets/Scripts/Simulation/SimulationWorld.<Area>.cs` (a partial class per area) |
-| Add a kind of content (items, recipes, materials) | A definition class in `Simulation/`, a `...DefinitionAsset` ScriptableObject in `Assets/Scripts/Game/` with a `ToDefinition()`, a list on `GameContentAsset` (and its `ToConfig`), a field on `SimulationConfig` |
+| Add a kind of content (items, recipes, materials) | A definition class in `Simulation/`, a ScriptableObject in `Assets/Scripts/Game/` with a `ToDefinition()` (most are named `...DefinitionAsset`), a list on `GameContentAsset` (and its `ApplyTo`), a field on `SimulationConfig` |
 | Make the content itself | The builder data in `Assets/Editor/GreyboxSceneBuilder*.cs` (for example `SkillData`, `GearData`), then run **Refresh Content** (below). Don't hand-write `.asset` YAML |
 | Let a player do something | A press at a place (a store, chest, anvil, camp...): a new `ActionKind` at the end of the enum in `Simulation/PlayerAction.cs` (never renumber one; move `LastKind`), a maker beside the others, a `case` in `SimulationWorld.Actions.cs`, and the screen sends it with `SimulationRunner.RequestAction`. The wire carries it already; add it to `PlayerActionTest.OneOfEach`. Anything else (movement, combat, a held key): a field on `PlayerCommand`, its bits in `Netcode/Wire.cs`, handled in `SimulationWorld.cs`'s command step. Never change the world straight from UI, and never put words to parse in a command |
 | Let the host or world do something | An operation in `SimulationWorld.Operations.cs` (queued, applied next tick) |
-| Keep something on the character | `CharacterRecord` (`Simulation/CharacterRecord.cs`): bump `Version` (now 8), read old versions with defaults, capture and apply it in `SimulationWorld.Characters.cs`. Test in `CharacterRecordTest` |
-| Keep something on the host's world | `WorldRecord` in `Game/Saves.cs`: bump its `Version` (now 4), read old versions. Test in `SaveFilesTest` |
+| Keep something on the character | `CharacterRecord` (`Simulation/CharacterRecord.cs`): add one to its `Version` constant (read the number there; it changes often), read old versions with defaults, capture and apply it in `SimulationWorld.Characters.cs` (`CaptureCharacter`, `ReplaceCharacter`). Test in `CharacterRecordTest` |
+| Keep something on the host's world | `WorldRecord` in `Game/Saves.cs`: add one to its `Version` constant, read old versions. Test in `SaveFilesTest` |
 | Show it to guests | Snapshots (`SimulationWorld.Snapshot.cs`, test `SimulationSnapshotTest`) for state; events (`SimulationEvents.cs` + `SimulationEventCodec.cs`) for things that happened |
 | Add a screen | An IMGUI `MonoBehaviour` in `Assets/Scripts/Game/` like `GearPanel.cs`: open and close with `ThirdPersonCamera.ReleaseCursorForMenu` / `EndMenu`, close on Escape |
 | Add a scene object | The scene builder (`GreyboxSceneBuilder.cs` `CreateSimulation`, or the continent builder in `Assets/Editor/Overworld/`), not by editing `.unity` files |
@@ -45,8 +47,13 @@ Every art file you make (mesh, material, texture, prefab, icon) is a placeholder
 
 The Unity editor must be closed; check that `Temp/UnityLockfile` is free.
 
-- Tests: `pwsh scripts/test.ps1` (EditMode), `pwsh scripts/test.ps1 -Platform PlayMode`, add
-  `-Filter Name` to run one class.
+- Tests: `powershell -ExecutionPolicy Bypass -File scripts/test.ps1` (EditMode), add `-Platform PlayMode` for
+  PlayMode and `-Filter Name` to run one class (a regular expression: `-Filter "CampTest|CookingTest"`). `pwsh`
+  works too where PowerShell 7 is installed; this PC has only Windows PowerShell. EditMode takes about 6 minutes, PlayMode about 3.
+- A quick compile without Unity, to find errors before a test run (about 40 s):
+  `"C:\Program Files\Unity\Hub\Editor\6000.6.8f1\Editor\Data\DotNetSdk\dotnet.exe" build HunterSystem.Tests.EditMode.csproj -v q`.
+  The `.csproj` files are Unity's and list files one by one, so a new file is missing from them until Unity has
+  run once (any test run does it).
 - Editor menu items in batch mode:
   `"C:\Program Files\Unity\Hub\Editor\6000.6.8f1\Editor\Unity.exe" -batchmode -quit -projectPath . -executeMethod <Method> -logFile Logs/<name>.log`
   - Refresh Content: `HunterSystem.Editor.GreyboxSceneBuilder.RefreshContent`
