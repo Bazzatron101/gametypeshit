@@ -195,7 +195,9 @@ namespace HunterSystem.Tests
             var end = dock[dock.Count - 1];
             Assert.That(water(end.x, end.z), Is.True, $"{name}: ends out over the water");
             Assert.That(overWater.Count, Is.GreaterThanOrEqualTo(TradeGrounds.MinDockOverWater / 2f), $"{name}: long enough over the water to moor at");
-            Assert.That(dock.Count - overWater.Count, Is.LessThanOrEqualTo(6), $"{name}: no long walk across the beach first");
+            // The planner starts a dock at the first firm ground up to 14 m back across a beach (TradeGrounds.TryDock), a point every 2 m: at
+            // most 8 on the sand. (It was 6 until Trapani's real beach on Sicily, 12 to 14 m wide, ticket 124.)
+            Assert.That(dock.Count - overWater.Count, Is.LessThanOrEqualTo(8), $"{name}: no long walk across the beach first");
             foreach (var p in overWater)
                 Assert.That(p.y - Mathf.Max(height(p.x, p.z), sea), Is.InRange(0.3f, 3.5f), $"{name}: just over the water at {p}");
         }

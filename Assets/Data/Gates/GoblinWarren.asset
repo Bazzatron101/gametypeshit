@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoblinWarren
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GateDefinitionAsset
   id: goblin-warren
-  displayName: Goblin Warren
+  displayName: Trapani's Goblin Warren
   rank: E
   level: 0
   intel: '[Guild notice: training mission for new adventurers, clear out the goblins: write me]'

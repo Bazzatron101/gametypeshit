@@ -13,7 +13,7 @@ namespace HunterSystem.Tests
 {
     /// <summary>
     /// The whole continent in the real scene (ticket 45): the player starts in the guild town on the
-    /// streamed ground, every tile has a far version, and across the map the road reaches Saltreach on
+    /// streamed ground, every tile has a far version, and across the map the road reaches Taormina on
     /// the east coast. The tiles are not in git: rebuild them with Hunter System > Overworld > Rebuild
     /// Continent Scene; without them these tests are skipped.
     /// </summary>
@@ -68,8 +68,8 @@ namespace HunterSystem.Tests
             Assert.That(at.X, Is.LessThan(-3500f), "the guild town is on the west island");
         }
 
-        [UnityTest, Ignore("Ticket 126: the roads still follow the drawn map, and this one ends at a spot in the new castle's wall or sea. Ticket 124 re-places the roads on Sicily; delete this Ignore then.")]
-        public IEnumerator TheRoadReachesSaltreachOnTheEastCoast()
+        [UnityTest]
+        public IEnumerator TheRoadReachesTaorminaOnTheEastCoast()
         {
             var world = _runner.World;
             var scene = Object.FindAnyObjectByType<OverworldScene>();

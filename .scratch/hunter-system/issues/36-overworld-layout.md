@@ -575,3 +575,16 @@ Still to settle: which crossed swords are which gate (the region table predates 
 - Still to settle: the clear objective for each of the ten remade gates.
 
 **2026-11-19 (developer, recorded by agent):** **The map becomes Sicily,** scaled down 1:15 with the Egadi and Aeolian islands, heights stretched, and real Sicilian names (ADR 0028). Every rule above stays; where things stand moves. Re-placing regions and towns is ticket 123, gates ticket 124, the islands ticket 125.
+
+**2026-12-03** (Claude, ticket 123): the regions on Sicily (ADR 0028). Ranks, what opens each and their feel are unchanged; the ids are too (they are in saves). A town is in the region of its nearest gate spot (`ContinentLayout.RegionNear`), which is how its buildings get their regional look.
+
+| Region (id) | Opens | On Sicily | Towns | Gates |
+| --- | --- | --- | --- | --- |
+| Greenmarch (`greenmarch`) | Start | The Trapani coast and hills | Trapani (guild town), Erice (castle, the best guild's seat), Paceco, Custonaci, Alcamo | Trapani's mill cellar (Goblin Warren), Erice barrow, Dattilo bridge gate, Scorace thornwood hollow, Segesta old well |
+| Fenward mire (`fenward`) | D | Marsala's salt pans, the Stagnone lagoon, Selinunte | Marsala, Castelvetrano (castle), Sciacca (castle) | Selinunte's drowned temple, Stagnone causeway gate, Marsala saltpan camp, Isola Lunga heron isle |
+| Brokenstone hills (`brokenstone`) | Story beat in C | The Sicani and the sulphur country round Caltanissetta and Enna | Enna (castle), Caltanissetta, Agrigento, Gela, Cefalu | Gessolungo great quarry, Floristella deep mine, Pietrarossa watchtower, Monte Cammarata cairns, Salso riverbed gate |
+| Ashen steppe (`ashen`) | B | The wheat plains and the Plain of Catania | Catania (castle) | Morgantina stone ring, Piazza Armerina battlefield, Plain of Catania herd grounds |
+| Saltreach coast (`saltreach`) | B specialty quests | The north-east coast, Milazzo to Taormina | Taormina (castle), Milazzo (castle), Randazzo | Capo Peloro lighthouse, Taormina wreck cove, four class-quest gates on the capes |
+| Riftlands (`riftlands`) | S story | Etna and the south-east | Siracusa (castle) | Etna snow pass, Valle del Bove rift, Noto south gate |
+
+Roads (13): Trapani to Erice, Paceco and Custonaci, Alcamo, Marsala and Castelvetrano; Alcamo to Cefalu and Milazzo (north coast); the main road Alcamo, Caltanissetta, Enna, Catania, Taormina; Cefalu to Enna; Castelvetrano, Sciacca, Agrigento; Agrigento to Caltanissetta, and along the south coast to Gela and Siracusa; Catania to Siracusa and Randazzo; Taormina to Randazzo. Every place, gate and road is in `Assets/Editor/Overworld/SicilySites.json`.

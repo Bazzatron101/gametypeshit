@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ThornwoodHollow
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GateDefinitionAsset
   id: thornwood-hollow
-  displayName: Thornwood Hollow
+  displayName: Scorace Thornwood Hollow
   rank: E
   level: 0
   intel: '[Guild notice for this gate: write me]'

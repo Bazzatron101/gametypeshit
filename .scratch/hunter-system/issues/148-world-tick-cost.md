@@ -18,7 +18,7 @@ The cost grew before Sicily too (0.25 to 1.6 ms), so it is likely several things
 
 - [x] A repeatable measurement: an EditMode test or editor tool that runs a world with ten players spread over Sicily for a fixed number of ticks and prints the time per step of `SimulationWorld.Step` (operations, players, projectiles, enemies, ground, gates, leaks, map, story...)
 - [x] The numbers before and after go in `docs/measurements/` with the commit they were taken at
-- [ ] The biggest costs are fixed without changing any rule (the full EditMode and PlayMode suites pass unchanged)
+- [x] The biggest costs are fixed without changing any rule (the full EditMode and PlayMode suites pass unchanged)
 - [ ] `Step` makes no per-tick allocations from LINQ or new lists in its hot paths
 - [ ] The host-tick guard in `SpreadOutStressTest` goes back down to about twice the new measured cost, and the test's run time is recorded
 - [x] A world tick with ten players on Sicily costs under 2 ms on the developer's PC (or the comment says what is left and why)
@@ -56,3 +56,4 @@ The cost grew before Sicily too (0.25 to 1.6 ms), so it is likely several things
 - **Stress test:** its host-tick guard is back to 3 ms (from 15), set from this measurement, but I could not run it: with the working tree's roads it finds fewer than ten rideable road spots and is skipped. Its run time is not recorded. Box 5 stays open.
 - What is left of the host tick: enemies about 0.02 ms each (way-finding), and 0.55 ms of snapshots and command handling for nine clients.
 
+**2026-12-03** (Claude): with Sicily's roads laid (tickets 123 and 124) both suites pass in full (EditMode 1317 of 1318, the skipped one being the measurement; PlayMode 57 of 57), so the third box is ticked. `SpreadOutStressTest` runs again: host tick 1.07 ms mean, 9.2 ms p99, under the 3 ms guard; the whole EditMode suite with it takes 6 minutes.

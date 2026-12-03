@@ -78,7 +78,7 @@ namespace HunterSystem.Editor
             source.heightmapResolution = 257;
             source.maxHeight = HeightScale + 20f;
             source.heights.baseHeight = 0f;
-            source.heights.noiseAmplitude = 1f; // the painted map already has its hills; a little extra texture only
+            source.heights.noiseAmplitude = 0.3f; // Sicily's real heights have all the hills; a touch of texture only, small enough not to push a road over the walkable slope (ticket 124)
             source.heights.noiseScale = 40f;
             source.heights.paintedHeights = AssetDatabase.LoadAssetAtPath<Texture2D>(HeightsPath);
             source.heights.paintedHeightScale = HeightScale;
@@ -104,15 +104,12 @@ namespace HunterSystem.Editor
         {
             var min = source.origin;
             var size = source.AreaSize;
-            Vector2 W(Vector2 pixel) => ContinentLayout.World(pixel, min, size);
-            var bare = ContinentLayout.BareLand(source);
-            Vector2 SiteW(Vector2 pixel) => ContinentLayout.Site(pixel, source, bare); // sites are moved onto land (ticket 126)
 
             var stamps = new List<HeightStamp>
             {
-                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 72f, 0f, 30f, SiteW(ContinentLayout.GuildTown.Pixel)),
+                Stamp("Square: " + ContinentLayout.GuildTown.Name, HeightStampKind.Flatten, 72f, 0f, 50f, ContinentLayout.GuildTown.Position),
             };
-            stamps.AddRange(ContinentLayout.Settlements.Select(p => Stamp("Square: " + p.Name, HeightStampKind.Flatten, p.Castle ? 45f : 35f, 0f, 20f, SiteW(p.Pixel)) /* bigger places, ticket 84 */));
+            stamps.AddRange(ContinentLayout.Settlements.Select(p => Stamp("Square: " + p.Name, HeightStampKind.Flatten, p.Castle ? 45f : 35f, 0f, 40f, p.Position) /* bigger places, ticket 84 */));
             source.heights.stamps = stamps;
             source.heights.Refresh();
 
@@ -121,26 +118,55 @@ namespace HunterSystem.Editor
             var bridges = new List<HeightStamp>();
             foreach (var road in ContinentLayout.Roads)
             {
-                var line = road.Pixels.Select(W).ToList();
+                var line = road.Points.ToList();
                 var steps = Walk(line, 4f);
                 int? wetFrom = null;
+                var lastWet = -1;
                 for (var i = 0; i <= steps.Count; i++)
                 {
                     var wet = i < steps.Count && (source.heights.Sample(steps[i].x, steps[i].y, min, size) < source.rules.seaLevel ||
                                                   source.heights.IsPaintedWater(steps[i].x, steps[i].y, min, size));
-                    if (wet && wetFrom == null) wetFrom = i;
-                    if (wet || wetFrom == null) continue;
+                    if (wet)
+                    {
+                        wetFrom ??= i;
+                        lastWet = i;
+                        continue;
+                    }
+                    if (wetFrom == null) continue;
+                    // A dry gap shorter than the ramps (a river's two arms, a sandbar) stays under one bridge, so each end has its full
+                    // 16 m of dry land to ramp down on after the last of the water (ticket 124).
+                    if (i < steps.Count && i - lastWet <= 4) continue;
                     var from = Mathf.Max(0, wetFrom.Value - 4);   // 16 m of ramp onto dry land each side
-                    var to = Mathf.Min(steps.Count - 1, i + 3);
+                    var to = Mathf.Min(steps.Count - 1, lastWet + 4);
                     bridges.Add(Stamp($"Bridge: {road.Name} {bridges.Count + 1}", HeightStampKind.Bridge, 5f, source.rules.seaLevel + 3f, 10f,
                         steps.GetRange(from, to - from + 1).ToArray()));
                     wetFrom = null;
                 }
             }
+            // The order matters (ticket 124): bridges, then the town squares, then the roads. Each road is graded (below), and its grading holds
+            // it at the level of any square it passes through, so it meets the square without a step. Laid last, the road keeps its grade through
+            // the ring where a square's levelling fades into the hillside; laid before the squares, that ring tilted it past what walkers climb
+            // (Erice, Caltanissetta and Agrigento, on their hills).
+            var squares = stamps.ToList();
+            stamps.Clear();
             stamps.AddRange(bridges);
-            stamps.AddRange(ContinentLayout.Roads.Select(r => Stamp("Road: " + r.Name, HeightStampKind.Flatten, 4f, 0f, 6f, r.Pixels.Select(W).ToArray())));
+            stamps.AddRange(squares);
+            // Each road is graded: a hillside steeper than walkers climb is cut away (a dip filled) in steps up the slope (ticket 124).
+            stamps.AddRange(ContinentLayout.Roads.Select(r =>
+            {
+                var road = Stamp("Road: " + r.Name, HeightStampKind.Flatten, 4f, 0f, 12f, r.Points);
+                road.maxGrade = RoadGrade;
+                return road;
+            }));
             return stamps;
         }
+
+        /// <summary>
+        /// The steepest a road climbs along its line: 0.35 is 19 degrees. The roads are found winding round hills and zig-zagging up them
+        /// (scripts/make-sicily-roads.py), so most never need it; where one had to climb harder, the grading cuts it down to this (the
+        /// developer, 2026-11-26: "make those roads bend around so its not so steep").
+        /// </summary>
+        public const float RoadGrade = 0.35f;
 
         /// <summary>Points every <paramref name="step"/> metres along a polyline.</summary>
         public static List<Vector2> Walk(IReadOnlyList<Vector2> line, float step)

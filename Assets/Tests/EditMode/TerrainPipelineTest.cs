@@ -75,6 +75,36 @@ namespace HunterSystem.Tests
         }
 
         [Test]
+        public void AGradedRoadCutsASteepRidgeIntoSteps()
+        {
+            var ridge = Stamp(HeightStampKind.Ridge, 20f, 60f, 0f, new Vector2(0f, -200f), new Vector2(0f, 200f));
+            var road = Stamp(HeightStampKind.Flatten, 4f, 0f, 6f, new Vector2(-150f, 0f), new Vector2(150f, 0f));
+            road.maxGrade = 0.5f;
+            var graded = Flat(ridge, road);
+
+            var steepest = 0f;
+            for (var x = -149f; x < 149f; x += 1f)
+                steepest = Mathf.Max(steepest, Mathf.Abs(At(graded, x + 1f, 0f) - At(graded, x, 0f)));
+            Assert.That(steepest, Is.LessThanOrEqualTo(0.5f + 1e-3f), "the road never climbs more than its grade");
+            Assert.That(At(graded, 0f, 0f), Is.LessThan(At(Flat(ridge), 0f, 0f) - 5f), "the crest is cut away");
+            Assert.That(At(graded, -150f, 0f), Is.EqualTo(10f).Within(1e-3f), "level ground is left alone");
+            Assert.That(At(graded, 0f, 3f), Is.EqualTo(At(graded, 0f, -3f)).Within(1e-3f), "and it is still level across its width");
+        }
+
+        [Test]
+        public void AGradedRoadMeetsATownSquareAtTheSquaresLevel()
+        {
+            var hill = Stamp(HeightStampKind.Hill, 120f, 40f, 0f, new Vector2(100f, 0f));
+            var road = Stamp(HeightStampKind.Flatten, 4f, 0f, 6f, new Vector2(-200f, 0f), new Vector2(100f, 0f));
+            road.maxGrade = 0.5f;
+            var square = Stamp(HeightStampKind.Flatten, 30f, 0f, 20f, new Vector2(100f, 0f));
+            var source = Flat(hill, road, square);
+
+            Assert.That(At(source, 100f, 0f), Is.EqualTo(50f).Within(1e-3f), "the square's level is the hill's top");
+            Assert.That(At(source, 80f, 0f), Is.EqualTo(50f).Within(0.1f), "the road runs in at that level");
+        }
+
+        [Test]
         public void ClimbableStampsMarkGroundNearTheirLine()
         {
             var source = Flat(Stamp(HeightStampKind.Climbable, 10f, 0f, 0f, new Vector2(0f, 0f), new Vector2(0f, 50f)));

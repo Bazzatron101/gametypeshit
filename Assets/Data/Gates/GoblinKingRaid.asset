@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GoblinKingRaid
   m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GateDefinitionAsset
   id: battlefield
-  displayName: The Battlefield
+  displayName: Piazza Armerina Battlefield
   rank: C
   level: 0
   intel: '[Guild notice: the Battlefield, where goblins and the risen hold the field under the Goblin King. Break his crystals, then shelter from his blast: write me]'

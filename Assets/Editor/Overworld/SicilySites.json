@@ -1,0 +1,71 @@
+{
+  "note": "Where things are on Sicily (tickets 123 and 124, ADR 0028): real towns and places by latitude and longitude. A first pass by the agent on the tickets' suggestions; change a point here and rebuild the continent (the roads follow: python scripts/make-sicily-roads.py). Region ids stay the ones of ticket 36 (they are in saves).",
+  "guildTown": { "name": "Trapani", "lat": 38.0176, "lon": 12.5147 },
+  "places": [
+    { "name": "Erice", "lat": 38.0367, "lon": 12.5876, "castle": true, "was": "North-west castle (the best guild's seat)" },
+    { "name": "Castelvetrano", "lat": 37.6784, "lon": 12.7922, "castle": true, "was": "Westkeep" },
+    { "name": "Marsala", "lat": 37.7986, "lon": 12.4339, "was": "Stiltmoor" },
+    { "name": "Enna", "lat": 37.5676, "lon": 14.2795, "castle": true, "was": "Quarrygate" },
+    { "name": "Taormina", "lat": 37.8516, "lon": 15.2853, "castle": true, "was": "Saltreach" },
+    { "name": "Catania", "lat": 37.5079, "lon": 15.0830, "castle": true, "was": "Ember crossing" },
+    { "name": "Agrigento", "lat": 37.3111, "lon": 13.5766, "was": "Southport" },
+    { "name": "Siracusa", "lat": 37.0755, "lon": 15.2866, "castle": true, "was": "Farwatch" },
+    { "name": "Gela", "lat": 37.0667, "lon": 14.2500, "was": "Island port" },
+    { "name": "Paceco", "lat": 37.9830, "lon": 12.5500, "was": "West island village" },
+    { "name": "Custonaci", "lat": 38.0786, "lon": 12.6667, "was": "Bay town" },
+    { "name": "Alcamo", "lat": 37.9778, "lon": 12.9647, "was": "Greenmarch village" },
+    { "name": "Cefalu", "lat": 38.0386, "lon": 14.0222, "was": "North road village" },
+    { "name": "Milazzo", "lat": 38.2200, "lon": 15.2400, "castle": true, "was": "North-east town" },
+    { "name": "Caltanissetta", "lat": 37.4900, "lon": 14.0625, "was": "Midland town" },
+    { "name": "Randazzo", "lat": 37.8836, "lon": 14.9486, "was": "Snowfoot village" },
+    { "name": "Sciacca", "lat": 37.5086, "lon": 13.0836, "castle": true, "was": "Peninsula castle" }
+  ],
+  "gates": [
+    { "name": "Trapani's mill cellar", "lat": 37.9900, "lon": 12.5000, "region": "greenmarch", "known": true, "gateId": "goblin-warren", "gateName": "Trapani's Goblin Warren", "was": "Mill cellar" },
+    { "name": "Erice barrow", "lat": 38.0450, "lon": 12.6200, "region": "greenmarch", "known": true, "was": "Barrow" },
+    { "name": "Dattilo bridge gate", "lat": 37.9700, "lon": 12.6300, "region": "greenmarch", "known": false, "was": "Bridge gate" },
+    { "name": "Scorace thornwood hollow", "lat": 38.0000, "lon": 12.7800, "region": "greenmarch", "known": false, "gateId": "thornwood-hollow", "gateName": "Scorace Thornwood Hollow", "was": "Thornwood hollow" },
+    { "name": "Segesta old well", "lat": 37.9411, "lon": 12.8333, "region": "greenmarch", "known": false, "was": "Old well" },
+
+    { "name": "Selinunte's drowned temple", "lat": 37.5838, "lon": 12.8297, "region": "fenward", "known": true, "was": "Drowned chapel" },
+    { "name": "Stagnone causeway gate", "lat": 37.8700, "lon": 12.4600, "region": "fenward", "known": false, "was": "Causeway gate" },
+    { "name": "Marsala saltpan camp", "lat": 37.8500, "lon": 12.5000, "region": "fenward", "known": false, "was": "Peat camp" },
+    { "name": "Isola Lunga heron isle", "lat": 37.8950, "lon": 12.4650, "region": "fenward", "known": true, "was": "Heron isle" },
+
+    { "name": "Gessolungo great quarry", "lat": 37.4833, "lon": 14.0167, "region": "brokenstone", "known": true, "was": "Great quarry" },
+    { "name": "Floristella deep mine", "lat": 37.4936, "lon": 14.3347, "region": "brokenstone", "known": true, "was": "Deep mine" },
+    { "name": "Pietrarossa watchtower", "lat": 37.5200, "lon": 14.0900, "region": "brokenstone", "known": false, "was": "Watchtower" },
+    { "name": "Monte Cammarata cairns", "lat": 37.6000, "lon": 13.6400, "region": "brokenstone", "known": false, "was": "Cairns" },
+    { "name": "Salso riverbed gate", "lat": 37.4500, "lon": 13.9700, "region": "brokenstone", "known": false, "was": "Riverbed gate" },
+
+    { "name": "Morgantina stone ring", "lat": 37.4500, "lon": 14.5700, "region": "ashen", "known": true, "was": "Stone ring" },
+    { "name": "Piazza Armerina battlefield", "lat": 37.3600, "lon": 14.7200, "region": "ashen", "known": true, "gateId": "battlefield", "gateName": "Piazza Armerina Battlefield", "was": "Battlefield" },
+    { "name": "Plain of Catania herd grounds", "lat": 37.3500, "lon": 14.9500, "region": "ashen", "known": false, "was": "Herd grounds" },
+
+    { "name": "Capo Peloro lighthouse", "lat": 38.2650, "lon": 15.6450, "region": "saltreach", "known": true, "was": "Lighthouse" },
+    { "name": "Capo d'Orlando coast quest", "lat": 38.1600, "lon": 14.7300, "region": "saltreach", "known": true, "was": "Class quest: north coast" },
+    { "name": "Capo Milazzo coast quest", "lat": 38.2650, "lon": 15.2300, "region": "saltreach", "known": true, "was": "Class quest: north-east coast" },
+    { "name": "Taormina wreck cove", "lat": 37.8800, "lon": 15.3000, "region": "saltreach", "known": false, "was": "Wreck cove" },
+    { "name": "Isola Bella coast quest", "lat": 37.8467, "lon": 15.2950, "region": "saltreach", "known": true, "was": "Class quest: south island north" },
+    { "name": "Capo Schiso coast quest", "lat": 37.8200, "lon": 15.2800, "region": "saltreach", "known": true, "was": "Class quest: south island south" },
+
+    { "name": "Etna snow pass", "lat": 37.7400, "lon": 15.0000, "region": "riftlands", "known": true, "was": "Snow pass" },
+    { "name": "Noto south gate", "lat": 36.8900, "lon": 15.0800, "region": "riftlands", "known": false, "was": "South gate" },
+    { "name": "Valle del Bove rift", "lat": 37.7300, "lon": 15.0500, "region": "riftlands", "known": true, "was": "The Rift" }
+  ],
+  "roads": [
+    { "name": "Erice road", "via": ["Trapani", "Erice"] },
+    { "name": "West coast road", "via": ["Trapani", "Paceco", "Custonaci"] },
+    { "name": "Greenmarch road", "via": ["Trapani", "Alcamo"] },
+    { "name": "North road", "via": ["Alcamo", "Cefalu", "Milazzo"] },
+    { "name": "Main road", "via": ["Alcamo", "Caltanissetta", "Enna", "Catania", "Taormina"] },
+    { "name": "Quarrygate road", "via": ["Cefalu", "Enna"] },
+    { "name": "Mire road", "via": ["Trapani", "Marsala", "Castelvetrano"] },
+    { "name": "Peninsula road", "via": ["Castelvetrano", "Sciacca", "Agrigento"] },
+    { "name": "Midland road", "via": ["Agrigento", "Caltanissetta"] },
+    { "name": "South coast road", "via": ["Agrigento", "Gela", "Siracusa"] },
+    { "name": "East coast road", "via": ["Catania", "Siracusa"] },
+    { "name": "Snowfoot road", "via": ["Catania", "Randazzo"] },
+    { "name": "Ember road", "via": ["Taormina", "Randazzo"] }
+  ]
+}

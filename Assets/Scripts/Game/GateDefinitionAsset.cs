@@ -159,6 +159,9 @@ namespace HunterSystem.Game
         /// <summary>For editor tooling (ticket 80).</summary>
         public void SetLightingMood(LightingMoodAsset mood) => lightingMood = mood;
 
+        /// <summary>For editor tooling (ticket 124): the name the gate board shows. The id never changes.</summary>
+        public void SetDisplayName(string name) => displayName = name;
+
         /// <summary>For editor tooling (ticket 77): names the gate's theme kit.</summary>
         public void SetThemeKit(GateThemeKitAsset kit) => themeKit = kit;
         [System.Serializable]

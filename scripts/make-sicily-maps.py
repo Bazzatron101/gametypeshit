@@ -45,6 +45,7 @@ W, H = int(GAME_W_M / M_PER_PX), int(GAME_H_M / M_PER_PX)   # 4200 x 3200
 HEIGHT_SCALE = 900.0         # game metres for white in the heights PNG (ContinentSetup.HeightScale)
 SEA_LEVEL = 4.0
 SHALLOW = SEA_LEVEL - 1.5    # the height of the shallows
+LAND_FLOOR = SEA_LEVEL + 2.0 # the lowest land
 SHALLOW_WIDTH = 15.0         # game metres of wadeable shallows along every coast
 MIN_RIVER_WIDTH_PX = 1       # one pixel is 5 m, over the 3 m a river is drawn at least
 MIN_LAKE_KM2 = 0.3           # real square kilometres
@@ -336,7 +337,7 @@ def make(download=True, dem_only=False):
         water, osm_water_stamp = water_mask(land)
 
     game = dem * (HEIGHT_STRETCH / SCALE)
-    h = np.where(land, np.maximum(game, SEA_LEVEL + 1.0), 0.0)
+    h = np.where(land, np.maximum(game, LAND_FLOOR), 0.0)   # the recipe adds up to 1 m of noise: 2 m over the sea keeps lowland from dipping under it
     offshore = ndi.distance_transform_edt(~land) * M_PER_PX       # game metres from the coast, at sea
     shallows = np.clip(SHALLOW - np.maximum(offshore - SHALLOW_WIDTH, 0.0) * 0.1, 0.0, SHALLOW)
     h = np.where(land, h, shallows)
@@ -392,7 +393,7 @@ def write_sources(wanted, bbox, osm_stamp):
              f"- Box {GAME_W_M:g} x {GAME_H_M:g} game metres ({GAME_W_M * SCALE / 1000:g} x {GAME_H_M * SCALE / 1000:g} real km), centred on lon {LON0}, lat {LAT0}; {W} x {H} pixels of {M_PER_PX:g} m, north up.",
              f"- Overpass bounding box (south, west, north, east): `{bbox}`.",
              f"- Flat metre grid, true along each row: lat = {LAT0} + y / {METRES_PER_DEG_LAT:g}; lon = {LON0} + x / ({METRES_PER_DEG_LON_EQUATOR:g} * cos(lat)); x and y real metres from the centre. `ContinentSetup.GeoToWorld` is the same formula.",
-             f"- Sea level {SEA_LEVEL:g} m; land is at least {SEA_LEVEL + 1:g} m; a band of shallows {SHALLOW_WIDTH:g} m wide at {SHALLOW:g} m runs along every coast, then the floor falls to 0.",
+             f"- Sea level {SEA_LEVEL:g} m; land is at least {LAND_FLOOR:g} m; a band of shallows {SHALLOW_WIDTH:g} m wide at {SHALLOW:g} m runs along every coast, then the floor falls to 0.",
              f"- Rivers are one pixel (5 m) wide; lakes under {MIN_LAKE_KM2:g} km2 real are left out.", "",
              "## Sources (not committed: `Data/Source/` is ignored)", "",
              "- **Copernicus DEM GLO-30**, 30 m, from the public bucket `copernicus-dem-30m` (AWS Open Data). Tiles:"]

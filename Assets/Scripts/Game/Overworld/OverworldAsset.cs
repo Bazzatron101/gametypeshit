@@ -119,8 +119,7 @@ namespace HunterSystem.Game
         [SerializeField] private float seaLevel = 4f;
         [SerializeField, Min(0f), Tooltip("Ground this far above the sea is drawn as sand")] private float sandAboveSea = 1.2f;
 
-        [NonSerialized] private List<(List<Vector2> line, float halfWidth)> _roadLines;
-        [NonSerialized] private List<(Vector2 min, Vector2 max)> _roadBounds;
+        [NonSerialized] private SegmentGrid _roadGrid;
 
         /// <summary>Beyond this many metres from every road's edge, <see cref="DistanceToRoad"/> answers infinity: every caller asks only about nearby roads.</summary>
         public const float RoadReach = 60f;
@@ -170,25 +169,10 @@ namespace HunterSystem.Game
         /// <summary>How far (x, z) is outside the nearest road's width: 0 or less on a road, infinity with none within <see cref="RoadReach"/>. Safe off the main thread once called once on it.</summary>
         public float DistanceToRoad(float x, float z)
         {
-            _roadLines ??= roads.Concat(streets ?? new List<RoadData>()).Where(r => r != null && r.points.Count > 0)
-                .Select(r => (r.points.ConvertAll(q => new Vector2(q.x, q.z)), r.halfWidth)).ToList(); // streets are drawn as road too
-            _roadBounds ??= _roadLines.ConvertAll(r =>
-            {
-                var min = new Vector2(float.MaxValue, float.MaxValue);
-                var max = new Vector2(float.MinValue, float.MinValue);
-                foreach (var q in r.line) { min = Vector2.Min(min, q); max = Vector2.Max(max, q); }
-                return (min - Vector2.one * (r.halfWidth + RoadReach), max + Vector2.one * (r.halfWidth + RoadReach));
-            });
-            var best = float.PositiveInfinity;
-            var p = new Vector2(x, z);
-            for (var i = 0; i < _roadLines.Count; i++)
-            {
-                var (min, max) = _roadBounds[i];
-                if (p.x < min.x || p.x > max.x || p.y < min.y || p.y > max.y) continue; // far from this road: skip it (hundreds of streets)
-                var (line, halfWidth) = _roadLines[i];
-                best = Mathf.Min(best, HeightSource.DistanceToLine(p, line, out _) - halfWidth);
-            }
-            return best;
+            // Only the road segments near (x, z): Sicily's roads have about 22,000 points (ticket 124). Streets are drawn as road too.
+            _roadGrid ??= new SegmentGrid(roads.Concat(streets ?? new List<RoadData>()).Where(r => r != null && r.points.Count > 0)
+                .Select(r => ((IReadOnlyList<Vector2>)r.points.ConvertAll(q => new Vector2(q.x, q.z)), r.halfWidth, RoadReach)));
+            return _roadGrid.DistanceToEdge(new Vector2(x, z));
         }
 
         /// <summary>Whether a building stands on (x, z). Safe off the main thread once called once on it.</summary>
@@ -359,8 +343,7 @@ namespace HunterSystem.Game
             townCentre = townAt;
             townRadius = townReach;
             roads = roadList ?? new List<RoadData>();
-            _roadLines = null;
-            _roadBounds = null;
+            _roadGrid = null;
             landmarks = landmarkList ?? new List<LandmarkData>();
             seaLevel = sea;
             meshCellSize = nearCell;

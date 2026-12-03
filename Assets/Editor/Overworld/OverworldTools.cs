@@ -450,7 +450,7 @@ namespace HunterSystem.Editor
         public const float BridgeRamp = 16f;
 
         /// <summary>
-        /// A deck for every bridge stamp: points every few metres along it, level with its higher bank and at least
+        /// A deck for every bridge stamp: points every few metres along it, level with its lower bank (ticket 124) and at least
         /// <see cref="BridgeClearance"/> over the water it crosses (the sea, or a river's surface), so it never sags into
         /// a river that runs well below the land (developer playtest, 2026-11-17); the lower bank ramps up to it. The
         /// ground under it is left as it is, so the water flows on under the deck.
@@ -474,20 +474,28 @@ namespace HunterSystem.Editor
                 }
                 if (float.IsNegativeInfinity(top)) top = ground.Max();
                 top += BridgeClearance;
-                var banks = Enumerable.Range(0, line.Count).Where(i => !wet[i]).Select(i => ground[i]).DefaultIfEmpty(top).Max();
-                top = Mathf.Max(top, banks); // level with the higher bank: no dip down into the gorge
+                // Level with the lower of its two banks, if that is higher than the water needs: no dip down into a gorge, and the higher bank's
+                // ground falls to the deck. (Level with the higher bank, a bridge between banks 10 m apart in height left its low end too
+                // steep to walk, ticket 124.)
+                var ends = new[] { 0, line.Count - 1 }.Where(i => !wet[i]).Select(i => ground[i]).ToList();
+                if (ends.Count > 0) top = Mathf.Max(top, ends.Min());
 
                 var along = new float[line.Count];
                 for (var i = 1; i < line.Count; i++) along[i] = along[i - 1] + Vector2.Distance(line[i - 1], line[i]);
                 var length = along[line.Count - 1];
-                // Each end ramps down to its bank; an end still over the water (a road that stops there) stays level.
+                // Each end ramps down to its bank; an end still over the water (a road that stops there) stays level. A ramp is done by the
+                // water's edge, where the deck is at its full height: on a short bridge it is shorter and steeper, never a step (ticket 124).
                 var start = wet[0] ? top : ground[0];
                 var end = wet[line.Count - 1] ? top : ground[line.Count - 1];
+                var firstWet = Array.IndexOf(wet, true);
+                var lastWet = Array.LastIndexOf(wet, true);
+                var startRamp = firstWet < 0 ? BridgeRamp : Mathf.Clamp(along[firstWet], 0.01f, BridgeRamp);
+                var endRamp = lastWet < 0 ? BridgeRamp : Mathf.Clamp(length - along[lastWet], 0.01f, BridgeRamp);
                 var points = new List<Vector3>();
                 for (var i = 0; i < line.Count; i++)
                 {
-                    var fromStart = start + (top - start) * Mathf.Clamp01(along[i] / BridgeRamp);
-                    var fromEnd = end + (top - end) * Mathf.Clamp01((length - along[i]) / BridgeRamp);
+                    var fromStart = start + (top - start) * Mathf.Clamp01(along[i] / startRamp);
+                    var fromEnd = end + (top - end) * Mathf.Clamp01((length - along[i]) / endRamp);
                     var y = wet[i] ? top : Mathf.Max(ground[i], Mathf.Min(top, Mathf.Min(fromStart, fromEnd))); // over the water, always the full height
                     points.Add(new Vector3(line[i].x, y, line[i].y));
                 }

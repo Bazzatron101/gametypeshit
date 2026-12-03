@@ -25,19 +25,9 @@ namespace HunterSystem.Editor
             EnvironmentArtSetup.SetUp(); // nature and buildings (ticket 49)
             var min = source.origin;
             var size = source.AreaSize;
-            Vector3 At(Vector2 pixel)
-            {
-                var w = ContinentLayout.World(pixel, min, size);
-                return new Vector3(w.x, 0f, w.y);
-            }
-            var bare = ContinentLayout.BareLand(source);
-            Vector3 SiteAt(Vector2 pixel)
-            {
-                var w = ContinentLayout.Site(pixel, source, bare); // a site on land, moved if the drawing's spot is in the sea (ticket 126)
-                return new Vector3(w.x, 0f, w.y);
-            }
-            foreach (var (name, metres) in ContinentLayout.MovedSites(source)) Debug.Log($"Site moved onto land: {name}, {metres:0} m");
-            var town = SiteAt(ContinentLayout.GuildTown.Pixel);
+            Vector3 At(Vector2 world) => new Vector3(world.x, 0f, world.y); // sites and roads are in world metres (tickets 123, 124)
+            foreach (var (name, metres) in ContinentLayout.MovedSites()) Debug.Log($"Site moved off its real place to ground that can be built on: {name}, {metres:0} m");
+            var town = At(ContinentLayout.GuildTown.Position);
 
             BuildScene(ContinentScenePath, simulation =>
             {
@@ -77,7 +67,7 @@ namespace HunterSystem.Editor
                 var environment = AssetDatabase.LoadAssetAtPath<EnvironmentAsset>(EnvironmentArtSetup.EnvironmentPath);
                 var overworld = new GameObject("Overworld").AddComponent<OverworldScene>();
                 overworld.Set(null, source, surfaces, sea, gateMarker, environment);
-                PlaceContinentMarkers(overworld.transform, At, SiteAt);
+                PlaceContinentMarkers(overworld.transform, At);
 
                 var baked = OverworldTools.BakeFromRecipe(source);
                 overworld.Set(baked, source, surfaces, sea, gateMarker, environment);
@@ -91,7 +81,7 @@ namespace HunterSystem.Editor
             });
         }
 
-        private static void PlaceContinentMarkers(Transform parent, System.Func<Vector2, Vector3> at, System.Func<Vector2, Vector3> site)
+        private static void PlaceContinentMarkers(Transform parent, System.Func<Vector2, Vector3> at)
         {
             OverworldMarker Marker(string name, Vector3 position)
             {
@@ -101,12 +91,12 @@ namespace HunterSystem.Editor
                 return go.AddComponent<OverworldMarker>();
             }
 
-            Marker("Town: " + ContinentLayout.GuildTown.Name, site(ContinentLayout.GuildTown.Pixel))
+            Marker("Town: " + ContinentLayout.GuildTown.Name, at(ContinentLayout.GuildTown.Position))
                 .Set(OverworldMarkerKind.Town, markerRadius: 80f, markerLabel: ContinentLayout.GuildTown.Name); // a bigger town with a wall (ticket 89)
             // Villages and castle towns get buildings from the bake (ticket 49), inside their flattened squares.
             foreach (var place in ContinentLayout.Settlements)
-                Marker((place.Castle ? "Castle: " : "Village: ") + place.Name, site(place.Pixel))
-                    .Set(OverworldMarkerKind.Village, markerRegion: ContinentLayout.RegionNear(place.Pixel), markerRadius: place.Castle ? 66f : 48f, // bigger places (ticket 84)
+                Marker((place.Castle ? "Castle: " : "Village: ") + place.Name, at(place.Position))
+                    .Set(OverworldMarkerKind.Village, markerRegion: ContinentLayout.RegionNear(place.Position), markerRadius: place.Castle ? 66f : 48f, // bigger places (ticket 84)
                         markerLabel: place.Name, isCastle: place.Castle, markerTrade: place.Trade); // a trade set by hand, or worked out at bake (ticket 85)
 
             var gates = AssetDatabase.FindAssets("t:GateDefinitionAsset")
@@ -115,21 +105,19 @@ namespace HunterSystem.Editor
             foreach (var spot in ContinentLayout.Gates)
             {
                 if (spot.GateId != null && gates.TryGetValue(spot.GateId, out var gate))
-                    Marker($"Gate: {spot.Name} ({gate.DisplayName})", site(spot.Pixel)).Set(OverworldMarkerKind.Gate, gate, spot.Region, known: spot.Known);
+                {
+                    if (!string.IsNullOrEmpty(spot.GateName) && gate.DisplayName != spot.GateName) { gate.SetDisplayName(spot.GateName); EditorUtility.SetDirty(gate); } // the real place and what it is (ticket 124)
+                    Marker($"Gate: {spot.Name} ({gate.DisplayName})", at(spot.Position)).Set(OverworldMarkerKind.Gate, gate, spot.Region, known: spot.Known);
+                }
                 else
-                    Marker($"Gate spot: {spot.Name}", site(spot.Pixel)).Set(OverworldMarkerKind.Landmark, markerLabel: $"Gate spot: {spot.Name} ({spot.Region})");
+                    Marker($"Gate spot: {spot.Name}", at(spot.Position)).Set(OverworldMarkerKind.Landmark, markerLabel: $"Gate spot: {spot.Name} ({spot.Region})");
             }
 
             foreach (var road in ContinentLayout.Roads)
             {
-                var marker = Marker("Road: " + road.Name, at(road.Pixels[0]));
+                var marker = Marker("Road: " + road.Name, at(road.Points[0]));
                 marker.Set(OverworldMarkerKind.Road, markerRadius: 4f, markerLabel: road.Name);
-                for (var i = 1; i < road.Pixels.Length; i++)
-                {
-                    var point = new GameObject($"Point {i}");
-                    point.transform.SetParent(marker.transform, false);
-                    point.transform.position = at(road.Pixels[i]);
-                }
+                marker.SetRoadPoints(road.Points.Skip(1).Select(p => at(p))); // stored on the marker, not a GameObject a point (ticket 124)
             }
         }
     }

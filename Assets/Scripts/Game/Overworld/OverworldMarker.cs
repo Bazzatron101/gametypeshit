@@ -35,6 +35,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Landmark or village: its name")] private string label;
         [SerializeField, Tooltip("Village: a castle town (a keep and towers) rather than a village")] private bool castle;
         [SerializeField, Tooltip("Village: what it lives by (ticket 85); Auto works it out from the land round it at bake time")] private SettlementTrade trade;
+        [SerializeField, HideInInspector, Tooltip("Road: its points after this marker's own, in order (a road found on Sicily has thousands, ticket 124)")] private List<Vector3> roadPoints = new List<Vector3>();
 
         public OverworldMarkerKind Kind => kind;
         public GateDefinitionAsset Gate => gate;
@@ -45,12 +46,23 @@ namespace HunterSystem.Game
         public bool Castle => castle;
         public SettlementTrade Trade => trade;
 
-        /// <summary>A road's points: this marker, then its children in order.</summary>
+        /// <summary>
+        /// A road's points: this marker, then its stored points, or else its children in order (roads drawn by hand). The continent's roads are
+        /// stored, not children: a GameObject for each of Sicily's 22,000 road points made the scene take six minutes to load (ticket 124).
+        /// </summary>
         public IEnumerable<Vector3> RoadPoints()
         {
             yield return transform.position;
+            if (roadPoints != null && roadPoints.Count > 0)
+            {
+                foreach (var p in roadPoints) yield return p;
+                yield break;
+            }
             foreach (Transform child in transform) yield return child.position;
         }
+
+        /// <summary>For editor tooling: a road's points after this marker's own, stored on the marker.</summary>
+        public void SetRoadPoints(IEnumerable<Vector3> points) => roadPoints = new List<Vector3>(points);
 
         /// <summary>For editor tooling that places markers in code.</summary>
         public void Set(OverworldMarkerKind markerKind, GateDefinitionAsset markerGate = null, string markerRegion = null, bool known = false, float markerRadius = 40f, string markerLabel = null, bool isCastle = false,

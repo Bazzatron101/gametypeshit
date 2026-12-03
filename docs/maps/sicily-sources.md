@@ -8,7 +8,7 @@ Made by `scripts/make-sicily-maps.py` (ticket 122, ADR 0028) on 2026-11-25.
 - Box 21000 x 16000 game metres (315 x 240 real km), centred on lon 13.95, lat 37.75; 4200 x 3200 pixels of 5 m, north up.
 - Overpass bounding box (south, west, north, east): `36.6699,12.1338,38.8301,15.7662`.
 - Flat metre grid, true along each row: lat = 37.75 + y / 111100; lon = 13.95 + x / (111320 * cos(lat)); x and y real metres from the centre. `ContinentSetup.GeoToWorld` is the same formula.
-- Sea level 4 m; land is at least 5 m; a band of shallows 15 m wide at 2.5 m runs along every coast, then the floor falls to 0.
+- Sea level 4 m; land is at least 6 m; a band of shallows 15 m wide at 2.5 m runs along every coast, then the floor falls to 0.
 - Rivers are one pixel (5 m) wide; lakes under 0.3 km2 real are left out.
 
 ## Sources (not committed: `Data/Source/` is ignored)
