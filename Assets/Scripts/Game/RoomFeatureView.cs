@@ -156,13 +156,14 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
             if (world == null || !world.HasGate || !me.HasValue || !world.HasPlayer(me.Value)) return;
             var chest = world.ChestInReach(me.Value);
             if (chest == null) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-            GUI.Label(new Rect(0, Screen.height - 150, Screen.width, 24), world.HasOpenedChest(me.Value, chest.Room, chest.Index) ? "You have opened this chest." : "Press E to open the chest", _style);
+            GUI.Label(new Rect(0, UiScale.Height - 150, UiScale.Width, 24), world.HasOpenedChest(me.Value, chest.Room, chest.Index) ? "You have opened this chest." : "Press E to open the chest", _style);
         }
     }
 }

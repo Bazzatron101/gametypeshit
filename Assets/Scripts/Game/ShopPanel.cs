@@ -71,18 +71,19 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var shop = InReach;
             if (shop == null) return;
             EnsureStyles();
             if (!IsOpen)
             {
-                GUI.Label(new Rect(0, Screen.height - 150, Screen.width, 24), $"Press E to trade at the {shop.Name}", _title);
+                GUI.Label(new Rect(0, UiScale.Height - 150, UiScale.Width, 24), $"Press E to trade at the {shop.Name}", _title);
                 return;
             }
 
             var world = _runner.World;
             var me = world.GetPlayer(_runner.LocalPlayerId.Value);
-            var area = new Rect(Screen.width / 2f - 260, Screen.height / 2f - 210, 520, 420);
+            var area = new Rect(UiScale.Width / 2f - 260, UiScale.Height / 2f - 210, 520, 420);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(shop.Name.ToUpperInvariant(), _title);
             GUILayout.Label($"Pays {shop.SellPercent}% of an item's value.   Your gold: {me.Gold}", _label);

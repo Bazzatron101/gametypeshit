@@ -69,9 +69,10 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (_message == null || Time.unscaledTime > _until) return;
             _style ??= new GUIStyle(GUI.skin.box) { fontSize = 18, alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            GUI.Box(new Rect(Screen.width / 2f - 300f, Screen.height - 160f, 600f, 48f), _message, _style);
+            GUI.Box(new Rect(UiScale.Width / 2f - 300f, UiScale.Height - 160f, 600f, 48f), _message, _style);
         }
     }
 }

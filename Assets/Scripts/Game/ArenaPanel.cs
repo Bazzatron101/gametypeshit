@@ -165,21 +165,22 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (_runner == null || _runner.World == null || !_runner.World.HasPlayer(Player)) return;
             EnsureStyles();
             if (!IsOpen)
             {
-                GUI.Label(new Rect(Screen.width - 220, 12, 210, 22), "[F1] Arena panel", _label);
+                GUI.Label(new Rect(UiScale.Width - 220, 12, 210, 22), "[F1] Arena panel", _label);
                 return;
             }
             if (Content == null)
             {
-                GUI.Label(new Rect(Screen.width - 380, 12, 370, 22), "Arena: no GameContent on the runner.", _label);
+                GUI.Label(new Rect(UiScale.Width - 380, 12, 370, 22), "Arena: no GameContent on the runner.", _label);
                 return;
             }
 
             var state = _runner.World.GetPlayer(Player);
-            var area = new Rect(Screen.width - 380, 12, 368, Screen.height - 140);
+            var area = new Rect(UiScale.Width - 380, 12, 368, UiScale.Height - 140);
             GUI.Box(area, GUIContent.none);
             GUILayout.BeginArea(new Rect(area.x + 8, area.y + 8, area.width - 16, area.height - 16));
             _scroll = GUILayout.BeginScrollView(_scroll);

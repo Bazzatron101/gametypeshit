@@ -65,6 +65,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
@@ -72,7 +73,7 @@ namespace HunterSystem.Game
             var state = world.GetPlayer(me.Value);
             EnsureStyles();
 
-            var area = new Rect(Screen.width / 2f - 340, Screen.height / 2f - 240, 680, 480);
+            var area = new Rect(UiScale.Width / 2f - 340, UiScale.Height / 2f - 240, 680, 480);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label((InReach?.Name ?? "Chest").ToUpperInvariant(), _title);
             GUILayout.BeginHorizontal();

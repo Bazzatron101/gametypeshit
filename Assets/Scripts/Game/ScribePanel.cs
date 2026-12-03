@@ -82,6 +82,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
@@ -91,7 +92,7 @@ namespace HunterSystem.Game
             _pickedScrolls.RemoveAll(i => i >= state.Scrolls.Count);
             if (_catalyst != null && !state.Materials.ContainsKey(_catalyst)) _catalyst = null;
 
-            var area = new Rect(Screen.width / 2f - 400, Screen.height / 2f - 250, 800, 500);
+            var area = new Rect(UiScale.Width / 2f - 400, UiScale.Height / 2f - 250, 800, 500);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label((InReach?.Name ?? "Scribe").ToUpperInvariant(), _title);
             GUILayout.Label("Pick two scrolls and a material. Only some pairs fuse: try and see.", _label);

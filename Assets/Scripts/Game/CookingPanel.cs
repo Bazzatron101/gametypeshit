@@ -68,6 +68,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
@@ -77,7 +78,7 @@ namespace HunterSystem.Game
             EnsureStyles();
             var bonus = SimulationWorld.CookingBonusPercent(state.MealsCooked);
 
-            GUILayout.BeginArea(new Rect(Screen.width / 2f - 340, Screen.height / 2f - 250, 680, 500), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(UiScale.Width / 2f - 340, UiScale.Height / 2f - 250, 680, 500), GUI.skin.box);
             GUILayout.Label(kitchen.Name.ToUpperInvariant(), _title);
             GUILayout.Label($"Meals cooked: {state.MealsCooked}.  Your cooking adds +{bonus}% to a meal's buff (+10% at 25, +20% at 50, +30% at 100).   Gold: {state.Gold}", _label);
             _scroll = GUILayout.BeginScrollView(_scroll, GUILayout.Height(400));

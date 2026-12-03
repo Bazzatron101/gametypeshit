@@ -432,8 +432,9 @@ namespace HunterSystem.Online
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             EnsureStyles();
-            GUILayout.BeginArea(new Rect(16, Screen.height - 356, 420, 340), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, UiScale.Height - 356, 420, 340), GUI.skin.box);
             GUILayout.Label("CO-OP (netcode spike)", _header);
 
             if (_network == null)

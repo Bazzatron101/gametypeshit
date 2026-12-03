@@ -55,6 +55,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
             if (world == null || !me.HasValue || !world.HasPlayer(me.Value)) return;
@@ -62,7 +63,7 @@ namespace HunterSystem.Game
             if (page == null) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             var name = page.GearRecipeId != null ? world.GearById(world.GearRecipeById(page.GearRecipeId)?.OutputGearId)?.Name + " (a smith's recipe)" : world.RecipeById(page.MealRecipeId)?.Name + " (a meal)";
-            GUI.Label(new Rect(0, Screen.height - 180, Screen.width, 24), world.HasReadPage(me.Value, page) ? $"You know the recipe for {name}." : $"Press E to read the page: {name}", _style);
+            GUI.Label(new Rect(0, UiScale.Height - 180, UiScale.Width, 24), world.HasReadPage(me.Value, page) ? $"You know the recipe for {name}." : $"Press E to read the page: {name}", _style);
         }
     }
 }

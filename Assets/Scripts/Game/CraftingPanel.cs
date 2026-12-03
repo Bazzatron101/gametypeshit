@@ -204,7 +204,7 @@ namespace HunterSystem.Game
             var pop = _forge.PopGrade;
             if (pop.HasValue)
             {
-                if (pop == ForgeGrade.Perfect) { var old = GUI.color; GUI.color = new Color(1f, 0.9f, 0.4f, 0.35f); GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture); GUI.color = old; } // sparks
+                if (pop == ForgeGrade.Perfect) { var old = GUI.color; GUI.color = new Color(1f, 0.9f, 0.4f, 0.35f); GUI.DrawTexture(new Rect(0, 0, UiScale.Width, UiScale.Height), Texture2D.whiteTexture); GUI.color = old; } // sparks
                 GUILayout.Label(pop == ForgeGrade.Perfect ? "PERFECT" : pop == ForgeGrade.Good ? "Good" : "Miss", _big);
             }
             var done = _forge.Grades.Count;
@@ -216,6 +216,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
@@ -224,7 +225,7 @@ namespace HunterSystem.Game
             var state = world.GetPlayer(me.Value);
             EnsureStyles();
 
-            GUILayout.BeginArea(new Rect(Screen.width / 2f - 360, Screen.height / 2f - 260, 720, 520), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(UiScale.Width / 2f - 360, UiScale.Height / 2f - 260, 720, 520), GUI.skin.box);
             if (_forge != null)
             {
                 DrawForge(world);

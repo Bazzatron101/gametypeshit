@@ -178,6 +178,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var gate = Gate;
             if (gate == null) return;
             EnsureStyles();
@@ -187,9 +188,9 @@ namespace HunterSystem.Game
             for (var i = 0; i < rooms; i++) if (gate.RoomState(i) == RoomState.Cleared) cleared++;
             var header = $"{gate.Definition.Name}    Rooms cleared {cleared}/{rooms}    Checkpoint {gate.LatestCheckpoint + 1}/{gate.Layout.Checkpoints.Count}";
             if (gate.IsSolo && Me.HasValue) header += $"    Revives {gate.RevivesLeft(Me.Value)}/{gate.Definition.SoloRevives}";
-            GUI.Label(new Rect(0, 10, Screen.width, 26), header, _title);
+            GUI.Label(new Rect(0, 10, UiScale.Width, 26), header, _title);
 
-            if (CurrentNotice != null) GUI.Label(new Rect(0, 40, Screen.width, 24), CurrentNotice, _notice);
+            if (CurrentNotice != null) GUI.Label(new Rect(0, 40, UiScale.Width, 24), CurrentNotice, _notice);
             DrawBossBar();
             DrawRaid(gate);
             DrawWayHome(gate);
@@ -202,8 +203,8 @@ namespace HunterSystem.Game
             if (!_boss.HasValue || !_runner.World.HasEnemy(_boss.Value)) return;
             {
                 var enemy = _runner.World.GetEnemy(_boss.Value);
-                var width = Mathf.Min(560f, Screen.width - 40f);
-                var area = new Rect((Screen.width - width) / 2f, 70, width, 18);
+                var width = Mathf.Min(560f, UiScale.Width - 40f);
+                var area = new Rect((UiScale.Width - width) / 2f, 70, width, 18);
                 var shielded = Gate?.Raid != null && Gate.Raid.IsBossShielded;
                 var title = enemy.Definition.Name + (shielded ? "  (SHIELDED)" : enemy.IsEnraged ? "  (ENRAGED)" : "");
                 GUI.Label(new Rect(area.x, area.y - 22, width, 20), title, _title);
@@ -228,7 +229,7 @@ namespace HunterSystem.Game
             if (line == null) return;
             var old = GUI.color;
             GUI.color = raid.Shelter.HasValue ? new Color(1f, 0.55f, 0.45f) : new Color(0.6f, 0.9f, 1f);
-            GUI.Label(new Rect(0, 94, Screen.width, 24), line, _title);
+            GUI.Label(new Rect(0, 94, UiScale.Width, 24), line, _title);
             GUI.color = old;
         }
 
@@ -255,12 +256,12 @@ namespace HunterSystem.Game
             if (_runner.World.Hub == null) return;
             var home = gate.SecondsUntilReturn;
             if (home.HasValue)
-                GUI.Label(new Rect(0, Screen.height - 150, Screen.width, 24),
+                GUI.Label(new Rect(0, UiScale.Height - 150, UiScale.Width, 24),
                     $"The way home is open: walk into the portal, or you return in {Mathf.CeilToInt(home.Value)} s.", _title);
             if (_runner.Host == null) return;
             var confirming = Time.unscaledTime < _confirmLeaveUntil;
             var label = confirming ? (gate.IsCleared ? "Go home now?" : "Leave? This run is lost.") : "Leave gate";
-            if (GUI.Button(new Rect(Screen.width - 196, 12, 180, 30), label, _button))
+            if (GUI.Button(new Rect(UiScale.Width - 196, 12, 180, 30), label, _button))
             {
                 if (!confirming) _confirmLeaveUntil = Time.unscaledTime + 4f;
                 else
@@ -292,7 +293,7 @@ namespace HunterSystem.Game
 
         private void DrawDeathPanel(GateState gate)
         {
-            var area = new Rect(Screen.width / 2f - 220, Screen.height / 2f - 80, 440, 160);
+            var area = new Rect(UiScale.Width / 2f - 220, UiScale.Height / 2f - 80, 440, 160);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label("YOU HAVE FALLEN", _title);
             GUILayout.Space(8);

@@ -31,7 +31,7 @@ between machines (ADR 0004). Whole numbers are still used for what is counted (h
 | Keep something on the character | `CharacterRecord` (`Simulation/CharacterRecord.cs`): add one to its `Version` constant (read the number there; it changes often), read old versions with defaults, capture and apply it in `SimulationWorld.Characters.cs` (`CaptureCharacter`, `ReplaceCharacter`). Test in `CharacterRecordTest` |
 | Keep something on the host's world | `WorldRecord` in `Game/Saves.cs`: add one to its `Version` constant, read old versions. Test in `SaveFilesTest` |
 | Show it to guests | Snapshots (`SimulationWorld.Snapshot.cs`, test `SimulationSnapshotTest`) for state; events (`SimulationEvents.cs` + `SimulationEventCodec.cs`) for things that happened |
-| Add a screen | An IMGUI `MonoBehaviour` in `Assets/Scripts/Game/` like `GearPanel.cs`: open and close with `ThirdPersonCamera.ReleaseCursorForMenu` / `EndMenu`, close on Escape |
+| Add a screen | An IMGUI `MonoBehaviour` in `Assets/Scripts/Game/` like `GearPanel.cs`: begin `OnGUI` with `using var uiScale = UiScale.Begin();` and lay it out in `UiScale.Width` × `UiScale.Height` (a 1080-high screen), never `Screen.width`/`Screen.height`; a label over something in the world goes through `UiScale.FromScreen`. Open and close with `ThirdPersonCamera.ReleaseCursorForMenu` / `EndMenu`, close on Escape |
 | Add a scene object | The scene builder (`GreyboxSceneBuilder.cs` `CreateSimulation`, or the continent builder in `Assets/Editor/Overworld/`), not by editing `.unity` files |
 | Change the overworld's layout | `Assets/Editor/Overworld/ContinentLayout.cs` |
 

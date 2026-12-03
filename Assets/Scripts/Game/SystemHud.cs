@@ -113,6 +113,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (_runner == null || _runner.World == null || !_runner.World.HasPlayer(PlayerId)) return;
             EnsureStyles();
             var state = _runner.World.GetPlayer(PlayerId);
@@ -186,7 +187,7 @@ namespace HunterSystem.Game
 
         private void DrawAnnouncement(AnnouncementQueue.Announcement announcement)
         {
-            var box = new Rect((Screen.width - 520) / 2f, 70, 520, 86);
+            var box = new Rect((UiScale.Width - 520) / 2f, 70, 520, 86);
 
             var previous = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, announcement.Alpha);
@@ -247,7 +248,7 @@ namespace HunterSystem.Game
             if (!state.ChargingSlot.HasValue) return;
             var skill = state.SkillSlots[state.ChargingSlot.Value].Skill;
             var full = state.ChargeFraction >= 1f;
-            var rect = new Rect((Screen.width - 300) / 2f, Screen.height - 140, 300, 18);
+            var rect = new Rect((UiScale.Width - 300) / 2f, UiScale.Height - 140, 300, 18);
             Bar(rect, Mathf.RoundToInt(state.ChargeFraction * 100), 100, full ? Color.white : SystemBlue,
                 full ? $"{skill?.Name}  FULL CHARGE" : $"Charging {skill?.Name}");
         }
@@ -258,7 +259,7 @@ namespace HunterSystem.Game
             if (Time.time - _counterShownAt < CounterSeconds)
             {
                 _toastTitle.normal.textColor = Color.white;
-                GUI.Label(new Rect(0, Screen.height * 0.35f, Screen.width, 40), "PERFECT DODGE  —  COUNTER!", _toastTitle);
+                GUI.Label(new Rect(0, UiScale.Height * 0.35f, UiScale.Width, 40), "PERFECT DODGE  —  COUNTER!", _toastTitle);
             }
         }
 
@@ -267,8 +268,8 @@ namespace HunterSystem.Game
         {
             const float size = 78f, gap = 8f;
             var width = SimulationWorld.SkillSlotCount * size + (SimulationWorld.SkillSlotCount - 1) * gap;
-            var x0 = (Screen.width - width) / 2f;
-            var y = Screen.height - size - 18f;
+            var x0 = (UiScale.Width - width) / 2f;
+            var y = UiScale.Height - size - 18f;
             var tickRate = 1f / _runner.World.TickDelta;
 
             for (var i = 0; i < SimulationWorld.SkillSlotCount; i++)
@@ -312,7 +313,7 @@ namespace HunterSystem.Game
         {
             const float rowHeight = 34f;
             var speciesRow = state.Species != null ? 24f : 0f; // ticket 81: the species and its perk
-            var box = new Rect((Screen.width - 500) / 2f, (Screen.height - 330) / 2f, 500, 120 + speciesRow + StatRows.Length * rowHeight);
+            var box = new Rect((UiScale.Width - 500) / 2f, (UiScale.Height - 330) / 2f, 500, 120 + speciesRow + StatRows.Length * rowHeight);
             Fill(box, PanelColor);
             Outline(box, SystemBlue);
 

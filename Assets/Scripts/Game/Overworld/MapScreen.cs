@@ -64,7 +64,7 @@ namespace HunterSystem.Game
             {
                 var at = world.GetPlayer(me.Value).Position;
                 _centre = new Vector2(at.X, at.Z);
-                _metresPerPixel = Mathf.Max(1f, _scene.Overworld.TileSize * _scene.Overworld.TilesX / Mathf.Max(600f, Screen.height - 120f));
+                _metresPerPixel = Mathf.Max(1f, _scene.Overworld.TileSize * _scene.Overworld.TilesX / Mathf.Max(600f, UiScale.Height - 120f));
                 BuildLand(world);
             }
             if (_camera == null) return;
@@ -140,12 +140,13 @@ namespace HunterSystem.Game
             _fog.Apply();
         }
 
-        private Vector2 ToScreen(float x, float z) => new Vector2(Screen.width / 2f + (x - _centre.x) / _metresPerPixel, Screen.height / 2f - (z - _centre.y) / _metresPerPixel);
+        private Vector2 ToScreen(float x, float z) => new Vector2(UiScale.Width / 2f + (x - _centre.x) / _metresPerPixel, UiScale.Height / 2f - (z - _centre.y) / _metresPerPixel);
 
-        private Vector2 ToWorld(Vector2 screen) => new Vector2(_centre.x + (screen.x - Screen.width / 2f) * _metresPerPixel, _centre.y - (screen.y - Screen.height / 2f) * _metresPerPixel);
+        private Vector2 ToWorld(Vector2 screen) => new Vector2(_centre.x + (screen.x - UiScale.Width / 2f) * _metresPerPixel, _centre.y - (screen.y - UiScale.Height / 2f) * _metresPerPixel);
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
             if (world == null || !me.HasValue || !world.HasPlayer(me.Value)) return;
@@ -161,7 +162,7 @@ namespace HunterSystem.Game
 
             var previous = GUI.color;
             GUI.color = new Color(0.04f, 0.04f, 0.06f, 1f);
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(0, 0, UiScale.Width, UiScale.Height), Texture2D.whiteTexture);
             GUI.color = previous;
 
             var topLeft = ToScreen(overworld.Origin.x, overworld.Origin.y + sizeZ);
@@ -205,7 +206,7 @@ namespace HunterSystem.Game
                 GUI.color = previous;
             }
             GUI.Label(new Rect(16, 12, 600, 22), "MAP   drag to pan, wheel to zoom, click to set or clear your waypoint   [M] or [Esc] to close", _name);
-            GUI.Label(new Rect(Screen.width - 236, Screen.height - 26, 220, 18), GameCredits.MapLine, _credit ??= new GUIStyle(_small) { alignment = TextAnchor.MiddleRight }); // ticket 149: the map's data credit
+            GUI.Label(new Rect(UiScale.Width - 236, UiScale.Height - 26, 220, 18), GameCredits.MapLine, _credit ??= new GUIStyle(_small) { alignment = TextAnchor.MiddleRight }); // ticket 149: the map's data credit
 
             var e = Event.current;
             if (e.type == EventType.ScrollWheel)
@@ -237,9 +238,10 @@ namespace HunterSystem.Game
             var distance = (new Vector2(at.X, at.Z) - _waypoint.Value).magnitude;
             var previous = GUI.color;
             GUI.color = new Color(1f, 0.3f, 0.3f);
-            GUI.DrawTexture(new Rect(screen.x - 6, Screen.height - screen.y - 6, 12, 12), Texture2D.whiteTexture);
+            var spot = UiScale.FromScreen(screen); // the camera's pixels in the scaled space (ticket 154)
+            GUI.DrawTexture(new Rect(spot.x - 6, spot.y - 6, 12, 12), Texture2D.whiteTexture);
             GUI.color = previous;
-            GUI.Label(new Rect(screen.x - 60, Screen.height - screen.y + 8, 120, 18), $"{distance:0} m", _small);
+            GUI.Label(new Rect(spot.x - 60, spot.y + 8, 120, 18), $"{distance:0} m", _small);
         }
     }
 }

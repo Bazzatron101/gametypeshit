@@ -82,14 +82,15 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!BannerShown) return;
             EnsureStyles();
             var t = (Time.time - _bannerShownAt) / BannerSeconds;
             var old = GUI.color;
             GUI.color = new Color(0.55f, 0.95f, 1f, t < 0.7f ? 1f : 1f - (t - 0.7f) / 0.3f);
-            var top = Screen.height * 0.28f - 30f * Mathf.Min(1f, t * 6f); // a small lift as it appears
-            GUI.Label(new Rect(0, top, Screen.width, 50), "PERFECT DODGE", _banner);
-            if (_streak > 1) GUI.Label(new Rect(0, top + 48, Screen.width, 28), "x" + _streak, _sub);
+            var top = UiScale.Height * 0.28f - 30f * Mathf.Min(1f, t * 6f); // a small lift as it appears
+            GUI.Label(new Rect(0, top, UiScale.Width, 50), "PERFECT DODGE", _banner);
+            if (_streak > 1) GUI.Label(new Rect(0, top + 48, UiScale.Width, 28), "x" + _streak, _sub);
             GUI.color = old;
         }
 

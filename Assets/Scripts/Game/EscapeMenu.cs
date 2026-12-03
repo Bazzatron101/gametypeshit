@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 namespace HunterSystem.Game
 {
     /// <summary>
-    /// The Escape menu: Resume, a tester's class swap, the credits (ticket 149), and Exit game. Escape opens it when no other menu or
+    /// The Escape menu: Resume, a tester's class swap, the camera, graphics and UI scale (ticket 154), the credits (ticket 149), and Exit game. Escape opens it when no other menu or
     /// story scene has the screen (those close on Escape first), and Escape or Resume closes it. The class
     /// swap uses the arena's <see cref="SimulationWorld.ChangeClassForTesting"/>, so it works offline and for
     /// the host; a guest's world belongs to the host, so a guest is told to swap in a solo game. The swap is
@@ -24,6 +24,7 @@ namespace HunterSystem.Game
         private bool _showClasses;
         private bool _showCredits;
         private Vector2 _creditsScroll;
+        private Vector2 _menuScroll;
 
         /// <summary>True while the menu is open (for tests).</summary>
         public bool IsOpen { get; private set; }
@@ -114,17 +115,19 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             EnsureStyles();
             if (_showCredits) { DrawCredits(); return; }
             var classes = _runner != null ? _runner.Classes : null;
             var rows = _showClasses && classes != null ? classes.Count : 0;
-            var width = Mathf.Min(420f, Screen.width - 40f);
-            var height = 384f + rows * 40f;
-            var area = new Rect((Screen.width - width) / 2f, Mathf.Max(20f, (Screen.height - height) / 2f), width, height);
+            var width = Mathf.Min(420f, UiScale.Width - 40f);
+            var height = Mathf.Min(428f + rows * 40f, UiScale.Height - 40f); // taller than the screen (a large UI scale): it scrolls (ticket 154)
+            var area = new Rect((UiScale.Width - width) / 2f, Mathf.Max(20f, (UiScale.Height - height) / 2f), width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin
             GUILayout.BeginArea(new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24));
+            _menuScroll = GUILayout.BeginScrollView(_menuScroll);
             GUILayout.Label("Paused", _title);
             GUILayout.Space(6);
 
@@ -138,6 +141,8 @@ namespace HunterSystem.Game
                 _camera.SetFirstPerson(!_camera.IsFirstPerson); // ticket 138; V does the same in play
             var quality = GraphicsQuality.Current; // ticket 80: Low, Medium or High, kept between sessions, at once
             if (GUILayout.Button($"Graphics: {quality} (click for {GraphicsQuality.Next(quality)})", _button, GUILayout.Height(40))) GraphicsQuality.Set(GraphicsQuality.Next(quality));
+            var scale = UiScale.SettingPercent; // ticket 154: the size of every screen and HUD, kept between sessions
+            if (GUILayout.Button($"Text and menus: {scale}% (click for {UiScale.Next(scale)}%)", _button, GUILayout.Height(40))) UiScale.SetPercent(UiScale.Next(scale));
             if (GUILayout.Button("Credits", _button, GUILayout.Height(40))) ShowCredits(true);
             GUILayout.Space(6);
             if (!_confirmExit)
@@ -152,15 +157,16 @@ namespace HunterSystem.Game
                 if (GUILayout.Button("Cancel", _button, GUILayout.Height(36))) _confirmExit = false;
                 GUILayout.EndHorizontal();
             }
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
 
         /// <summary>The credits, scrolling, with a Back button (Escape goes back too).</summary>
         private void DrawCredits()
         {
-            var width = Mathf.Min(640f, Screen.width - 40f);
-            var height = Mathf.Min(520f, Screen.height - 40f);
-            var area = new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height);
+            var width = Mathf.Min(640f, UiScale.Width - 40f);
+            var height = Mathf.Min(520f, UiScale.Height - 40f);
+            var area = new Rect((UiScale.Width - width) / 2f, (UiScale.Height - height) / 2f, width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none);
             GUILayout.BeginArea(new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24));

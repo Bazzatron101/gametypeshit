@@ -67,6 +67,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (Event.current.type != EventType.Repaint || (_shown.Count == 0 && _elites.Count == 0)) return;
             var camera = Camera.main;
             if (camera == null) return;
@@ -84,7 +85,8 @@ namespace HunterSystem.Game
                 if (state.IsDefeated) alpha *= 0.5f;
 
                 var size = _style.CalcSize(new GUIContent(name));
-                var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y, size.x, size.y);
+                var at = UiScale.FromScreen(screen); // the camera's pixels in the scaled space (ticket 154)
+                var rect = new Rect(at.x - size.x / 2f, at.y - size.y, size.x, size.y);
                 GUI.color = new Color(0f, 0f, 0f, alpha * 0.8f);
                 GUI.Label(new Rect(rect.x + 1, rect.y + 1, rect.width, rect.height), name, _shadow);
                 var colour = CharacterLooks.Colour(state.Look);
@@ -100,7 +102,8 @@ namespace HunterSystem.Game
                 if (screen.z <= 0f || screen.z > HiddenAfterMetres) continue;
                 var alpha = Mathf.Clamp01(1f - (screen.z - FullUntilMetres) / (HiddenAfterMetres - FullUntilMetres));
                 var size = _style.CalcSize(new GUIContent(name));
-                var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y, size.x, size.y);
+                var at = UiScale.FromScreen(screen); // the camera's pixels in the scaled space (ticket 154)
+                var rect = new Rect(at.x - size.x / 2f, at.y - size.y, size.x, size.y);
                 GUI.color = new Color(0f, 0f, 0f, alpha * 0.8f);
                 GUI.Label(new Rect(rect.x + 1, rect.y + 1, rect.width, rect.height), name, _shadow);
                 var colour = EliteDefinitionAsset.AuraColorOf(enemy.Definition.Elite);

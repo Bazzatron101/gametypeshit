@@ -112,18 +112,19 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var world = _runner != null ? _runner.World : null;
             if (world == null || !world.InHub) return;
             EnsureStyles();
             if (!IsOpen)
             {
-                if (BoardInReach) GUI.Label(new Rect(0, Screen.height - 120, Screen.width, 24), "Press E to read the gate board", _title);
-                else if (EntranceInReach != null) GUI.Label(new Rect(0, Screen.height - 120, Screen.width, 24), "Press E at the gate", _title);
+                if (BoardInReach) GUI.Label(new Rect(0, UiScale.Height - 120, UiScale.Width, 24), "Press E to read the gate board", _title);
+                else if (EntranceInReach != null) GUI.Label(new Rect(0, UiScale.Height - 120, UiScale.Width, 24), "Press E at the gate", _title);
                 return;
             }
 
             var me = _runner.LocalPlayerId;
-            var area = new Rect(Screen.width / 2f - 280, Screen.height / 2f - 230, 560, 460);
+            var area = new Rect(UiScale.Width / 2f - 280, UiScale.Height / 2f - 230, 560, 460);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(_site != null ? "GATE" : "GATE BOARD", _title);
             if (world.WorldRank != null) GUILayout.Label($"The guild licenses this party at {world.WorldRank}-rank", _intel); // the host's world's rank (ticket 25)

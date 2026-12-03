@@ -119,11 +119,12 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (_scene == null) return;
             EnsureStyles();
             var line = _scene.Lines[_line];
-            var width = Mathf.Min(900f, Screen.width - 40f);
-            var area = new Rect((Screen.width - width) / 2f, Screen.height - 220, width, 190);
+            var width = Mathf.Min(900f, UiScale.Width - 40f);
+            var area = new Rect((UiScale.Width - width) / 2f, UiScale.Height - 220, width, 190);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin
             var inner = new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24);

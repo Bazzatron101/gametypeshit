@@ -35,12 +35,13 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (!IsOpen) return;
             EnsureStyles();
             var species = _runner.Species;
-            var width = Mathf.Min(760f, Screen.width - 40f);
-            var height = Mathf.Min(Screen.height - 40f, 100f + species.Count * 66f);
-            var area = new Rect((Screen.width - width) / 2f, Mathf.Max(20f, (Screen.height - height) / 2f), width, height);
+            var width = Mathf.Min(760f, UiScale.Width - 40f);
+            var height = Mathf.Min(UiScale.Height - 40f, 100f + species.Count * 66f);
+            var area = new Rect((UiScale.Width - width) / 2f, Mathf.Max(20f, (UiScale.Height - height) / 2f), width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin (as the class picker does)
             GUILayout.BeginArea(new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24));

@@ -131,8 +131,9 @@ namespace HunterSystem.Game
         /// <summary>A small cross at the middle of the screen shows where the aim points, in both camera modes (ticket 140).</summary>
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (target == null || InMenu || Cursor.lockState != CursorLockMode.Locked) return;
-            var centre = new Vector2(Screen.width / 2f, Screen.height / 2f);
+            var centre = new Vector2(UiScale.Width / 2f, UiScale.Height / 2f);
             var old = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, 0.8f);
             GUI.DrawTexture(new Rect(centre.x - 1f, centre.y - 8f, 2f, 16f), Texture2D.whiteTexture);

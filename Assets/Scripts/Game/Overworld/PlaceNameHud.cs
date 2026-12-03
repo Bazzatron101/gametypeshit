@@ -43,12 +43,13 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (_message == null || Time.unscaledTime > _until) return;
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = 26, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
             var fade = Mathf.Clamp01((_until - Time.unscaledTime) / 0.8f);
             var colour = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, fade);
-            GUI.Label(new Rect(0f, 70f, Screen.width, 40f), _message, _style);
+            GUI.Label(new Rect(0f, 70f, UiScale.Width, 40f), _message, _style);
             GUI.color = colour;
         }
     }

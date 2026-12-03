@@ -57,12 +57,13 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (Time.unscaledTime < _fadeUntil)
             {
                 var alpha = Mathf.Clamp01(Mathf.Min(1f, (_fadeUntil - Time.unscaledTime) * 2f));
                 var previous = GUI.color;
                 GUI.color = new Color(0f, 0f, 0f, alpha);
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(0, 0, UiScale.Width, UiScale.Height), Texture2D.whiteTexture);
                 GUI.color = previous;
             }
 
@@ -75,7 +76,7 @@ namespace HunterSystem.Game
 
             var forecast = world.ForecastCamp();
             var votes = world.CampVotes;
-            var area = new Rect(Screen.width / 2f - 260, Screen.height / 2f - 190, 520, 380);
+            var area = new Rect(UiScale.Width / 2f - 260, UiScale.Height / 2f - 190, 520, 380);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(world.Gate.CampDirection > 0 ? "STAIRS DOWN" : "STAIRS UP", _title);
             GUILayout.Label("Camp here, or push on?", _label);
@@ -121,11 +122,11 @@ namespace HunterSystem.Game
             if (state.MealName != null)
             {
                 var stats = string.Join(", ", System.Enum.GetValues(typeof(Stat)).Cast<Stat>().Where(s => state.MealStats[s] != 0).Select(s => $"+{state.MealStats[s]} {s}"));
-                GUI.Label(new Rect(12, Screen.height - 54, 520, 24), $"Meal: {state.MealName} ({stats}{(state.MealPercent < 100 ? $", {state.MealPercent}% of its buff" : "")})", _label);
+                GUI.Label(new Rect(12, UiScale.Height - 54, 520, 24), $"Meal: {state.MealName} ({stats}{(state.MealPercent < 100 ? $", {state.MealPercent}% of its buff" : "")})", _label);
             }
             if (!world.IsEntranceMealOpen || world.IsCampVoteOpen) return;
             var hunters = world.PlayerIds.Count(i => !world.GetPlayer(i).IsAway);
-            GUILayout.BeginArea(new Rect(Screen.width - 380, 80, 360, 300), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(UiScale.Width - 380, 80, 360, 300), GUI.skin.box);
             GUILayout.Label("EAT BEFORE YOU GO IN?", _title);
             GUILayout.Label("A meal's buff lasts to the first camp. No healing, no ration used toward a camp.", _label);
             MealChoices(world, me, world.EntranceMealVotes, hunters);

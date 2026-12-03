@@ -104,6 +104,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var showing = Showing;
             if (showing == Mode.Closed) return;
             EnsureStyles();
@@ -116,9 +117,9 @@ namespace HunterSystem.Game
                 _createLoaded = true;
             }
 
-            var width = Mathf.Min(560f, Screen.width - 40f);
+            var width = Mathf.Min(560f, UiScale.Width - 40f);
             var height = showing == Mode.Create ? 360f : 300f;
-            var area = new Rect((Screen.width - width) / 2f, Mathf.Max(20f, (Screen.height - height) / 2f), width, height);
+            var area = new Rect((UiScale.Width - width) / 2f, Mathf.Max(20f, (UiScale.Height - height) / 2f), width, height);
             GUI.Box(area, GUIContent.none);
             GUI.Box(area, GUIContent.none); // twice: a darker panel with the default skin (as the class picker does)
             GUILayout.BeginArea(new Rect(area.x + 18, area.y + 12, area.width - 36, area.height - 24));

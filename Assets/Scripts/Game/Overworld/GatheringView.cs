@@ -84,6 +84,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             var world = _runner != null ? _runner.World : null;
             var me = _runner != null ? _runner.LocalPlayerId : null;
             if (world == null || !me.HasValue || !world.HasPlayer(me.Value)) return;
@@ -91,7 +92,7 @@ namespace HunterSystem.Game
             if (vein.HasValue)
             {
                 _style ??= new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-                GUI.Label(new Rect(0, Screen.height - 150, Screen.width, 24), world.IsVeinFull(me.Value, vein.Value.Id) ? "Press E to mine" : "Worked out. It refills in a day.", _style);
+                GUI.Label(new Rect(0, UiScale.Height - 150, UiScale.Width, 24), world.IsVeinFull(me.Value, vein.Value.Id) ? "Press E to mine" : "Worked out. It refills in a day.", _style);
                 return;
             }
             var spot = world.GatherSpotInReach(me.Value);
@@ -99,7 +100,7 @@ namespace HunterSystem.Game
             _style ??= new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             var material = world.MaterialById(spot.MaterialId);
             var text = world.IsSpotFull(me.Value, spot) ? $"Press E to gather {material?.Name ?? spot.MaterialId}" : "Empty. It grows back in a day.";
-            GUI.Label(new Rect(0, Screen.height - 150, Screen.width, 24), text, _style);
+            GUI.Label(new Rect(0, UiScale.Height - 150, UiScale.Width, 24), text, _style);
         }
     }
 }

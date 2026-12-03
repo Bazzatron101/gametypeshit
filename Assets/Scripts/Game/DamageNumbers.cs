@@ -95,6 +95,7 @@ namespace HunterSystem.Game
 
         private void OnGUI()
         {
+            using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
             if (Event.current.type != EventType.Repaint || _popups.Count == 0) return;
             var camera = Camera.main;
             if (camera == null) return;
@@ -114,7 +115,8 @@ namespace HunterSystem.Game
                 var shadow = p.Healed ? _shadowHealed : p.Blocked ? (p.Mine ? _shadowMine : _shadowOthers) : loud ? (p.Mine ? _shadowStrongMine : _shadowStrongOthers) : p.Mine ? _shadowMine : _shadowOthers;
                 var pop = p.Mine ? 1f + 0.5f * Mathf.Clamp01(1f - t * 6f) : 1f; // your own numbers pop in big, then settle
                 var size = style.CalcSize(new GUIContent(text)) * pop;
-                var rect = new Rect(screen.x - size.x / 2f, Screen.height - screen.y - size.y / 2f, size.x, size.y);
+                var spot = UiScale.FromScreen(screen); // the camera's pixels in the scaled space (ticket 154)
+                var rect = new Rect(spot.x - size.x / 2f, spot.y - size.y / 2f, size.x, size.y);
                 var alpha = t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f;
 
                 var matrix = GUI.matrix;
