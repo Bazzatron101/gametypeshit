@@ -6,7 +6,7 @@
 
 **Blocked by:** 56: The Cleric, a support class that heals
 
-**Status:** ready-for-human (play a gate beside a bot Cleric)
+**Status:** done (play-test moved to ticket 164)
 
 - [x] A bot with a heal bolt heals a hurt ally, and never wastes it on someone at full health
 - [x] The heal bolt goes to the most hurt ally in range
@@ -24,3 +24,5 @@
 - Not done: a bot does not walk toward a hurt ally who is out of range, and it never charges a heal.
 
 Evidence: `CompanionHealingTest` (6 tests: heals a hurt ally with the bolt; heals nobody at full health; the most hurt ally in range first; never fires through an ally who is fine; the area for itself and an ally inside it, not one outside; a real-content bot Cleric heals a hurt Warrior in the first gate). **789 EditMode tests pass** (`scripts/test.ps1`), the `CompanionTest` gate playthroughs among them.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

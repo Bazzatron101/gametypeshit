@@ -4,7 +4,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (watch a boss fight with an Elite party: the Warrior should run in first and stay on the Warlord)
+**Status:** done (play-test moved to ticket 164)
 
 - [x] Find why a little extra XP before the boss changes who holds it
 - [x] Fix the companion's behaviour so the tank holds the boss for over half the fight on most seeds, with or without the extra XP
@@ -41,3 +41,5 @@ Breaking down every boss-fight tick (an Elite party led by an archer, seeds 0 to
 | Goblin Archer in the Great Hall, plus 35 XP | – | 8/8, 54–79% |
 
 The Goblin Archer can now go back into the Goblin Warren as far as the tank is concerned.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

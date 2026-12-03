@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (press I: worn pieces, the bag, scrolls, materials and meals have pictures, gear framed in its rarity's colour; open a store, the chest, the anvil, the scribe and the kitchen; clear a gate and see the reward's picture beside the notice)
+**Status:** done (play-test moved to ticket 168)
 
 - [x] An icon field on each item asset (`GearDefinitionAsset`, `ScrollDefinitionAsset`, `MaterialDefinitionAsset`, `FoodAsset`, `PotionAsset`, `CampingGearAsset`), read by the screens
 - [x] Placeholder icons generated in code: a shape by kind (a blade, a bow, a scroll, an ore, a bottle...) tinted by what it is, with a border coloured by rarity; each file labelled `AI` with an `_AI` suffix
@@ -36,3 +36,5 @@
 
 *Tests.* New: `ContentValidationTest.EveryItemHasAnIconAndEveryPlaceholderIsLabelled`, `ItemIconsTest` (rarity copies and meals find their item's picture), `ItemIconSceneTest`. EditMode 1327 of 1328, PlayMode 58 of 59 (the skips as before). `working-a-ticket.md` says how a new kind of item gets its icon. Refresh Content also re-saved a few older material assets with their default fields written out (no value changed).
 
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168. Its open box (seeing the icons drawn on the gear screen) can't be automated, since IMGUI does not draw in batch mode, so it is part of the play-test.

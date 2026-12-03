@@ -4,7 +4,7 @@
 
 **Blocked by:** 63: Enemy races as data, and at least one of 64-67
 
-**Status:** ready-for-human (in the test arena, press F1 and spawn each elite next to an ordinary one: check it is bigger, stands in a pulsing coloured ring and has its name over its head, hits harder and drops loot. Then run Thornwood Hollow a few times: some runs should meet Bonecruncher or Snagtooth (15% per goblin or hobgoblin spawn), never more than one per run)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] An elite is data: which enemy it is based on, a name, and multipliers (health, damage, size), plus extra XP and loot
 - [x] Gates say how likely an elite is and how many can appear
@@ -38,3 +38,5 @@
 - **EditMode:** 958 of 958 pass. **PlayMode:** 46 of 46 pass. These runs included the uncommitted ticket 92 and 93 changes from other sessions.
 
 Not verified: nobody has seen the aura, the size or the nameplates in the editor, or played Thornwood Hollow with an elite. The elite assets were written by hand, not by the scene builder. Elites keep their base's guard break damage and attack reach; only health, damage, height and XP change.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

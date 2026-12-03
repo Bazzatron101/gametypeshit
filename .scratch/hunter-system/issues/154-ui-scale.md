@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (press Escape and click "Text and menus" up to 200%: every screen and the HUD grow, buttons still click where they are drawn; and run UiScaleSceneTest from the editor's Test Runner)
+**Status:** done (play-test moved to ticket 169)
 
 - [x] One UI scale: by default the screen's height over 1080, and a setting in the Escape menu (for example 75% to 200%) kept between sessions like the graphics setting
 - [x] Every screen and HUD in `Assets/Scripts/Game/` (and the co-op launcher's panel) draws at that scale, through one shared helper rather than each screen doing its own sums
@@ -35,3 +35,5 @@
 
 *Tests.* EditMode 1324 of 1325 (the measurement skipped), PlayMode 57 of 58 (the probe skipped in batch mode).
 
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169. Its open boxes (clicks land where drawn at every scale; the gear, store and map screens at 100% and 200%) need a person at the editor, since IMGUI does not draw in batch mode, so they are part of the play-test.

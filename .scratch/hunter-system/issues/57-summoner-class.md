@@ -4,7 +4,7 @@
 
 **Blocked by:** 54: Fill the four classes' specialty trees
 
-**Status:** ready-for-human (play and rename: working names; trial words blank)
+**Status:** ready-for-human (rename: the names are working names; write the trial notices and scenes)
 
 - [x] A skill can summon a creature that fights for its summoner and then goes
 - [x] Summons work in co-op: they are in snapshots, and enemies and party scaling treat them sensibly
@@ -45,3 +45,5 @@ Evidence: `SummonTest` (10 tests: appearing, the nearest enemy and the summoner'
 Not done here:
 - A boss's charge does not hit summons; only its sweeps and slams do. Enemies tied to a gate's home never go for summons.
 - Summons are capsules, not creatures.
+
+**2026-12-04 (developer, recorded by agent):** The play part moved to ticket 164. This ticket stays open for the renaming and the trial words.

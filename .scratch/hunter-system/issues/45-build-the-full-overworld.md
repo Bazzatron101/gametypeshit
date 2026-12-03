@@ -4,7 +4,7 @@
 
 **Blocked by:** 39: Terrain pipeline and a 1 km test patch, 40: Load the overworld in tiles around players
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and walk; cross a bridge and watch the river run under it)
+**Status:** needs-triage (the walk moved to ticket 167; the open boxes may be overtaken by Sicily, tickets 122 to 126)
 
 - [ ] Every region's ground generated and baked into tiles, with the sea, the mountain ranges, passes and climbable faces where ticket 36 puts them (ground, sea, ranges, rivers and bridges done; no climbable faces or passes yet)
 - [x] Every settlement and gate from ticket 36 placed as a marker (all 26 numbered sites; see ticket 36)
@@ -68,3 +68,7 @@
 - **Over the water it is always level,** never sagging.
 
 Re-baked: still 17 bridges. `ContinentCrossingTest.EveryBridgeDeckClearsItsWaterAndMeetsItsBanks` now checks the 4 m and that each deck is level over the water. **843 EditMode and 45 PlayMode tests pass.** Not checked by eye.
+
+## Comments
+
+**2026-12-04 (developer, recorded by agent):** The walk moved to ticket 167. Left open: climbable faces and passes, the timed crossing (167 asks for it too), and the hours against ticket 39's estimate. These were written for the drawn continent; Sicily (tickets 122 to 126) replaced it, so triage whether they still apply or can be dropped.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-human (spawn an Armoured Boar in the test arena: hit its front and see "Blocked", get round it, and break its guard with heavy attacks)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] A "guard" on the enemy definition: the arc it blocks from the front, how much damage it blocks, and how much heavy damage breaks the guard (and for how long), all data
 - [x] Hits into its front are blocked (shown clearly, for example a spark and "Blocked"); hits from the side or back land in full
@@ -38,3 +38,5 @@ Not covered:
 - The guard's break damage is not scaled for party size; health is.
 - The netcode test bot (`BotBrain`) still just walks at its nearest enemy.
 - Nobody has seen the plate or the "Blocked" numbers in the editor.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

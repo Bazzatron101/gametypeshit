@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (walk the overworld for a while: the sun should move, nights go blue and dim; the HUD shows the day and time)
+**Status:** done (play-test moved to ticket 167)
 
 ## Decided
 
@@ -34,3 +34,5 @@
 
 **2026-11-22 (agent):** Built. `SimulationWorld.Time.cs`: `Day`, `TickOfDay`, `HourOfDay`, `GameDay`, `SetWorldTime`; config `DayLengthMinutes` (60) and `StartHour` (7). Snapshots and `WorldRecord` (Version 6) carry it; the runner saves the clock whenever the world saves and on exit. `DayNightLight` is added to the overworld scene at runtime (no scene rebuild) and drives the first directional light and the ambient light; its colours are Inspector fields on the component, not a separate asset, and it leaves gates alone. The HUD status box shows day, time and sun or moon as text.
 - Not checked: how the lighting looks in the overworld (no scene was opened).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

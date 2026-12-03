@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls; 129: Ore and special materials in dungeons
 
-**Status:** ready-for-human (in the hub, find the scribe beside the chest (left of the store); press E; give yourself scrolls in the arena and try Rending Slash + Ground Slam + Iron Ore)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -42,3 +42,5 @@
 - Decided: the scribe stands in the hub's guild town beside the chest, drawn as a placeholder pillar with an existing material (no new art). The overworld's guild towns do not exist yet (ticket 89), so they get a scribe when it lands. "Hail of Arrows" was taken by a specialty skill, so that fusion is "Arrow Deluge".
 - Tests: `FusionTest` (a listed pair fuses and is recorded, order does not matter, an unlisted try and a wrong catalyst lose the catalyst only, missing items or away from the scribe do nothing, saves and snapshots, bad data refused); the codec test covers the event; the content check allows a scroll that only a fusion makes. Not checked by hand: the scribe's screen.
 - EditMode 1147 and PlayMode 52 pass, except `SpreadOutStressTest`'s speed limit (1.1 ms against 1.0), which also fails at the commit before this work on this machine.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 11: Decide mid-gate joining, 12: Netcode spike
 
-**Status:** ready-for-human (the two-PC Steam test)
+**Status:** done (play-test moved to ticket 169)
 
 - [ ] Invite and join flow works through Steam with no manual network setup
 - [x] Both players see and damage the same enemy, with the host authoritative
@@ -77,3 +77,5 @@ Still open:
 **2026-11-15 (developer playtest, recorded by agent):** "The coop test feels fun to play." The main attack feels very difficult to use; that is followed up in ticket 47.
 
 **2026-11-16 (developer, recorded by agent):** Not ready for a friend to test yet; the game still feels too basic. Box 1 waits for that and for the Steam app ID.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169. Its open boxes (the invite and join flow, the mid-gate joining rule) are checked by that play-test.

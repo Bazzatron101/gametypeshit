@@ -4,7 +4,7 @@
 
 **Blocked by:** 26: B-rank specialty quests
 
-**Status:** ready-for-human (play and rename: the names are working names; the trial notices and scenes are blank)
+**Status:** ready-for-human (rename: the names are working names; write the trial notices and scenes)
 
 - [x] The Warrior's four stubs are built (Sentinel, Champion, Guardian, Bulwark)
 - [x] The Rogue, Archer and Wizard each have a full tree of six and their D and B trials
@@ -28,3 +28,5 @@
 Evidence: `EveryClassesSpecialtyTreeHasATrialPerTier` checks every class has the tree's shape and all six built. **779 EditMode and 40 PlayMode tests pass**, and the solo-gate playthrough passes for all eight classes.
 
 Not done here: the trials are greybox (E-rank enemies); the trial notices and scene lines are blank markers for the developer.
+
+**2026-12-04 (developer, recorded by agent):** The play part moved to ticket 164. This ticket stays open for the renaming and the trial words.

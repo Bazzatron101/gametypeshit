@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (open any scene and press Play: warm tonemapped look with a vignette and bloom, a darker torch-lit mood in each gate; Escape > Graphics cycles Low, Medium and High; the screenshots and frame-time numbers still need a person at the editor)
+**Status:** done (play-test moved to ticket 169)
 
 - [x] One shared post-processing look on a global Volume: tonemapping, warm colour grading, gentle bloom, light vignette. Motion blur, film grain, lens distortion and chromatic aberration stay off.
 - [x] Ambient occlusion (URP SSAO renderer feature) on `PC_Renderer`, so the bases of shapes sit on the ground
@@ -61,3 +61,5 @@ Context: `Assets/Settings/` holds `PC_RPAsset` (HDR on, MSAA off, 2048 shadow ma
 - **Before and after screenshots** of the hub, overworld, each gate and the raid: none. Same reason. Everything above is tested as settings and values (`LightingTest`, 11 tests), not looked at, so how the look reads (bloom strength, the fog colours, how dark the warren is) needs your eyes, and the numbers are all in the mood assets and the look to tune.
 
 *Tests.* New `LightingTest` (11). EditMode and PlayMode pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169. Its open boxes (the frame time, the screenshots, and whether to warm the day clock's sun) need a person at the editor and are part of the play-test.

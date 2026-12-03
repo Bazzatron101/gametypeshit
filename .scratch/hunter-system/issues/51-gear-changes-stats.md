@@ -4,7 +4,7 @@
 
 **Blocked by:** 23: Gear and tag synergies (done)
 
-**Status:** ready-for-human (try the Warlord's Plate: Tab shows the Vitality from gear; I compares pieces)
+**Status:** done (play-test moved to ticket 164)
 
 - [x] A gear definition can list stat bonuses (stat and amount), set in the gear asset like its modifiers
 - [x] Worn gear's stat bonuses count everywhere a stat already has an effect (Strength and Intelligence and Agility damage scaling, Vitality max health, Agility move speed), and stop counting when the piece is taken off
@@ -57,3 +57,5 @@ What was built:
 Evidence: `GearStatsTest` (23 tests) covers equip and unequip, pieces adding up, max health, speed, Strength damage, the floors, Sense and Luck, no heal from swapping, cut to the new max, spent points and the save unchanged, a loaded character, the snapshot round trip, the content rules, the real armour, the gear screen's lines and compare view, and bots. The full EditMode run: 740 of 743 pass. The 3 failures are in `ContentValidationTest`, in the ticket 54 specialty content another session is adding at the same time (its new skills and trial scenes not yet in the content list), not in this ticket's code.
 
 Not done: the numbers are starting values, to tune by playing. Gear descriptions were left as written; the bonuses show as their own lines under them.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

@@ -4,7 +4,7 @@
 
 **Blocked by:** none (builds on 17: Gate runtime, done)
 
-**Status:** split into 72-79 (this ticket is done when they are)
+**Status:** done (every child ticket is closed)
 
 **Child tickets:**
 - 72: Encounters separate from rooms
@@ -76,3 +76,5 @@ Suggested split, in order, each as its own ticket:
 **2026-11-18 (agent):** 73 (turns, branches and loops, and the content check for broken gates) is built and waiting for a look in the editor. Next in order: 74, the top-down gate view in the editor.
 
 **2026-11-18 (agent):** 74 (the top-down gate view) is built and waiting for a look in the editor. Next in order: 75, new room shapes.
+
+**2026-12-04 (developer, recorded by agent):** Closed: every ticket it was split into is closed (their play-tests are in tickets 166 and 167).

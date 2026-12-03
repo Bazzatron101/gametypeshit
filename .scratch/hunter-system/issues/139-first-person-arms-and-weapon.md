@@ -6,7 +6,7 @@
 
 **Blocked by:** 138: A first-person camera and the switch
 
-**Status:** ready-for-human (press V, swing a weapon, cast a skill, dodge; arms and weapon should move with each; the clipping box is open)
+**Status:** done (play-test moved to ticket 169)
 
 - [x] A first-person view of the hunter's arms, in their species' look and colours (ADR 0024)
 - [x] The equipped weapon (ADR 0018) in hand, built from its gear look; changing weapon changes it
@@ -33,3 +33,5 @@
 - Test: `GreyboxCameraTest` (PlayMode). Not seen by eye.
 
 **2026-12-04 (developer, recorded by agent):** The clipping box moved to its own ticket: 158.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169.

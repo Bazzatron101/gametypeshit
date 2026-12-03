@@ -4,7 +4,7 @@
 
 **Blocked by:** 14: Bot clients and 10-bot stress test, 18: Handcrafted boss and gate clear reward, 27: Party-size enemy scaling
 
-**Status:** ready-for-human (play the raid with friends)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] Raid supports up to ten players through the existing session flow
 - [x] Split objectives require groups to act at the same time in different places
@@ -67,3 +67,5 @@ Not done:
 **2026-11-18 (developer, recorded by agent):** The game's 10-player raid is now the **A to S promotion at Snow pass** (ticket 106), with a dragon kin boss. The Battlefield is no longer the raid site (ticket 111). What becomes of the Goblin King's raid is to settle there.
 
 **2026-11-18 (developer, recorded by agent):** The Goblin King becomes the **Battlefield's boss** (ticket 111), sized for a normal party. His raid leaves the guild board; the 10-player raid rules go on at Snow pass (ticket 106).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

@@ -4,7 +4,7 @@
 
 **Blocked by:** none (parent: 82)
 
-**Status:** ready-for-human (walk places in different regions on the continent)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] New kinds, each with a role: smithy, chapel, stables, barn, warehouse, workshop, market hall, and the trade buildings tickets 85 and 86 need (placeholder meshes, labelled AI)
 - [x] Sizes vary within a kind (a cottage, a long house, a two-storey house) so streets do not repeat
@@ -51,3 +51,5 @@ Not done here:
 - The test patch's guild town is still small (20 buildings, 40 m reach); ticket 89 grows it.
 - Only 3 of the 9 castles have room for their keep (0 before); ticket 88.
 - No Fenward stilts.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

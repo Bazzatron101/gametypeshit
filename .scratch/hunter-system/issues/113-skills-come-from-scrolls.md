@@ -6,7 +6,7 @@
 
 **Blocked by:** none (112 can land in either order)
 
-**Status:** ready-for-human (open the arena, press "Give every scroll", press I and read a scroll; try giving one to a bot teammate or a second player)
+**Status:** done (play-test moved to ticket 164)
 
 ## Decided
 
@@ -55,3 +55,5 @@ Many existing tests assume starter skills (for example `ClassPickerSceneTest` ex
 - Tests changed: ClassTest (starts with no skills; class swap; classless), SpecialtyTest (a pick teaches nothing), SimulationSkillsTest (learning tests; removed the starter and unlock-level cases), SimulationChargeTest, SimulationArenaControlsTest, CharacterRecordTest, GearTest, CompanionTest, CompanionHealingTest, ContentValidationTest (removed the unlock-level checks), PlayMode: ArenaChargeTest, ArenaTest, CharacterSaveSceneTest, ClassPickerSceneTest, GreyboxModifiersTest, GreyboxSkillsTest. New: ScrollTest and a content check that every skill has one scroll.
 - Not done: no placeholder scroll icons (scrolls show as text). Not checked by hand: how the bag screen looks. `CharacterCodec.Encode(record, version)` is now public so a test can write an old version.
 - Both suites pass (EditMode 1120, PlayMode 52).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

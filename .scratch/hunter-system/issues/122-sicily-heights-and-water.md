@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (open docs/maps/sicily-preview.png: land, rivers, lakes, a 1 km grid and the real town names)
+**Status:** done (play-test moved to ticket 167)
 
 ## Decided
 
@@ -60,3 +60,5 @@ Downloading needs network access. If the script can't download, have it print th
 **2026-11-25, later** (Claude): rivers and lakes done. With your OK I downloaded the Geofabrik extract `isole-latest.osm.pbf` (https://download.geofabrik.de/europe/italy/isole/, Sicily and Sardinia, 217 MB, snapshot of 23 November 2026, in `Data/Source/osm/`, git-ignored) and the script reads the coast (`natural=coastline`), rivers (`waterway=river`) and lakes (`natural=water` that are not rivers, canals, streams or ditches) out of it with `pyosmium` (`pip install osmium`). The maps are made again: the coast is now OpenStreetMap's (726 ways), 201 river ways are drawn one pixel (5 m) wide, 32 lakes of 0.3 km2 or more are filled, and the water map holds them (32,768 pixels). The script no longer needs Overpass; the `--dem-only` switch stays for a run without OpenStreetMap. `docs/maps/sicily-sources.md` records the extract. Not read: multipolygon relations (a few big lakes), and a thin strip of mainland Italy on the box's east edge is not drawn.
 
 The earlier comment's list of tests left failing is superseded by ticket 126's comment.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

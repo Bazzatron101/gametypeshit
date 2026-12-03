@@ -4,7 +4,7 @@
 
 **Blocked by:** 73: Gate layouts that turn, branch and loop
 
-**Status:** ready-for-human (in Unity, open Hunter System > Gate Layout and click Goblin Warren in the Project window: it should show its nine rooms in a line, goblins in green, the Warlord, three checkpoint rings and the entrance. Then on Thornwood Hollow try the doorway recipe from ticket 73 and watch the drawing turn as you edit; give a doorway a wrong label to see the red outline and the problem listed underneath. Undo afterwards)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] Pick a gate and see its layout from above, updating as you edit its assets
 - [x] Shows rooms, doorways, enemy spawns (coloured by race, ticket 63), checkpoints, the boss and room features (room features do not exist yet; ticket 76 adds them to the drawing)
@@ -45,3 +45,5 @@
 - **EditMode:** 997 of 997 pass. **PlayMode:** 46 of 46 pass.
 
 Not verified: nobody has opened the window. Tests run without graphics, so how it looks (colours, labels, zoom and pan) is unchecked.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166. Its open box (roll a shuffled layout) was moved to ticket 78, which has it.

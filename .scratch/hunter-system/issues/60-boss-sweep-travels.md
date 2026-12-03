@@ -4,7 +4,7 @@
 
 **Blocked by:** 18: Boss and clear reward (done)
 
-**Status:** ready-for-human (fight the Warlord in the Goblin Warren: stand at the far end of its sweep and step out or dodge as the blade comes round)
+**Status:** done (play-test moved to ticket 164)
 
 - [x] The sweep covers 180° round the boss, and its hit travels from one end of the arc to the other over time
 - [x] A player is hit only when the travelling hit passes where they stand; one at the far end can dodge or step out before it arrives (jumping does not clear it)
@@ -37,3 +37,5 @@ The developer: "have the damage point move around the boss in 180 degrees so you
 - **PlayMode:** 44 of 45 pass. The one failure, `ContinentSceneTest.TheRoadReachesSaltreachOnTheEastCoast`, fails on main without this change too.
 
 Not verified: nobody has looked at the floor marking or fought the Warlord in the editor. The 1 s speed is the triage starting value and may need tuning once it has been played.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

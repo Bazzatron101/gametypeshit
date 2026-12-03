@@ -6,7 +6,7 @@
 
 **Blocked by:** 72: Encounters separate from rooms, 73: Gate layouts that turn, branch and loop
 
-**Status:** ready-for-human (open a gate asset, tick Shuffled and fill its entrance, boss and pool; in Hunter System > Gate Layout, press "Roll another layout" to see them; no gate in the game is shuffled yet)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] A gate is marked fixed or shuffled
 - [x] A shuffled gate lists the pieces it can draw from (room shapes, encounters, features) and rules (how many rooms, how many branches, where checkpoints go, the boss room last)
@@ -33,3 +33,5 @@
 - Not done in content: no gate in the game is shuffled yet (ticket 79 converts the existing ones). Party scaling and solo play are untouched: each drawn room brings its own enemies as authored.
 - Decided: "a new layout every run" as the default; the seed rolls from the world tick and a counter, so it is never the same twice in a session.
 - Tests: `GateShuffleTest` (same seed same layout, different seeds differ, 400 seeds all pass the check with the boss at an end and a checkpoint and every room reachable, fixed gates unchanged, a new layout each run in a world, a guest builds the host's layout mid-run and stays in step, an asset gate's sample layout). EditMode 1252 and PlayMode 56 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

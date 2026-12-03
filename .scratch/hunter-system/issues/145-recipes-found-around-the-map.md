@@ -6,7 +6,7 @@
 
 **Blocked by:** 130: Craft your own gear; 134: Cooking in town
 
-**Status:** ready-for-human (walk out into the overworld; yellow slabs stand off to the side of the gates, brightest near the hardest; press E at one to read it, then try the recipe at the smith or the kitchen)
+**Status:** done (play-test moved to ticket 167)
 
 ## Decided
 
@@ -32,3 +32,5 @@
 - Decided differently: the pages are planned from the gate sites in code rather than written into `ContinentLayout.cs`: the Sicily map (tickets 122 to 126) will move every site, and a planner follows them for free. If you want hand-placed pages, `OverworldDefinition.RecipePages` takes a list and wins over the planner. Also, 8 gear pages, not 6: every Legendary weapon's recipe is found only.
 - Not checked by hand: the slabs and the prompt in the real overworld (tests cover the planner and the read with a small overworld).
 - Tests: `RecipePageTest` (a page for each unsold recipe, hardest gate first, gear and meal reads teach once and then work at the smith and kitchen, out of reach and wrong id do nothing, once per character and kept in the save) and a content check of the page counts. EditMode 1193 and PlayMode 52 pass, except `SpreadOutStressTest`'s speed limit (1.01 ms against 1.0), which also fails at earlier commits here.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

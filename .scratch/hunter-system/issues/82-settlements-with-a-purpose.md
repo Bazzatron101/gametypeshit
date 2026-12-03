@@ -4,7 +4,7 @@
 
 **Blocked by:** none (builds on 49: Dress the overworld, and 45: Build the full overworld)
 
-**Status:** split into 83-89 (this ticket is done when they are)
+**Status:** done (every child ticket is closed)
 
 **Child tickets:**
 - 83: Streets instead of rings
@@ -28,3 +28,7 @@
 - **Placeholder art first,** labelled AI (memory rule), made by `EnvironmentArtSetup`. Real art swaps the mesh in `Environment.asset`.
 - **The continent bakes in about 3 to 7 minutes** (`GreyboxSceneBuilder.BuildContinent`). The test patch has the guild town only.
 - **Mind frame time:** 177 buildings today. Many more pieces means instancing per kind, as the nature does.
+
+## Comments
+
+**2026-12-04 (developer, recorded by agent):** Closed: every ticket it was split into is closed (their play-tests are in tickets 166 and 167).

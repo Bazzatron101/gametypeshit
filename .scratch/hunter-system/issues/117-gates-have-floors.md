@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (enter "Cellar Warren" from the board or its entrance: clear the den, walk everyone onto the stairs in its last room, then back up from the lower floor's entrance)
+**Status:** done (play-test moved to ticket 166)
 
 ## Decided
 
@@ -49,3 +49,5 @@
 **2026-11-22 (agent):** Built. `GateDefinition.Floors` holds the floors below the first (each a gate-shaped definition of rooms and doorways); the definition's own rooms are floor 1, so existing gates are unchanged. `FloorAt(i)` gives each floor as a gate of its own with the parent's rank, rewards, revives and elites. A run holds a `GateRun` per floor; `_gate` is the floor the party is on, so every existing rule (rooms, checkpoints, wipes, restarts, revives, joiners) works on the current floor unchanged. Stairs: `StairsRoom` and `StairsOffset` on a floor place its stairs down; the stairs up are at the floor's entrance. When every living present hunter is within `StairsRadius` (3 m) of a staircase, everyone moves (a `FloorChanged` event); a lock stops the arrival from bouncing the party back until everyone steps off the stairs (also set when someone is revived or joins onto stairs). Leaving a floor puts it away: rooms mid-fight start over and nothing of it stays in the world. The gate is cleared only on the last floor. Snapshots carry the floor and every floor's state. `GateView` redraws on a floor change; the gate editor window has a floor picker. "Cellar Warren" is the two-floor test gate (goblin den, stairs, antechamber and the Warlord); it has no overworld site.
 - Decided: stairs are walked onto, not pressed; the stairs up sit at the lower floor's entrance (no separate placement). A solo restart sends the hunter to the current floor's entrance, which counts as its first checkpoint (the existing rule).
 - Not seen in play: how the stairs look (there is no marker for them yet, only the rule), or the lower floor's drawing. The camp (120) can build on `Floor` and the stairs positions.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

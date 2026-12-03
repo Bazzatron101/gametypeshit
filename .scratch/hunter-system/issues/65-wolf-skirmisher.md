@@ -4,7 +4,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-human (spawn three Dire Wolves in the test arena: watch them spread round you, crouch, lunge and back off; sidestep or dodge the lunges)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] A "skirmisher" behaviour on the enemy definition: lunge distance and speed, how far it backs off, how long it circles before the next lunge, all data
 - [x] The lunge is telegraphed (a crouch or glow before it springs) so a player can dodge it
@@ -35,3 +35,5 @@
 - **EditMode:** 930 of 930 pass. **PlayMode:** 45 of 45 pass.
 
 Not verified: nobody has watched a pack in the editor. No test covers a wolf and a summon (wolves go for hunters only), or companions fighting wolves; they use the same dodge timing as other enemies.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

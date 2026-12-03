@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (cast skills until the mana bar empties; leave a gate and watch health and mana refill; die and revive)
+**Status:** done (play-test moved to ticket 164)
 
 ## Decided
 
@@ -44,3 +44,5 @@
 - Not done: the HUD shows the player's mana bar and greys skills they cannot pay for, but there are no mana bars for teammates yet. Not seen in play.
 - **Heads-up:** with 100 mana and no refill in gates, a hunter can cast only a handful of skills per gate until camping (120) and potions (142) exist. Bot playthrough and companion tests use a huge mana pool (`PlayerMaxMana = 100000`) to stay as winnable as before.
 - `SimulationWorld.OutOfGateRefill` also now heals health outside gates (the ticket said both refill).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

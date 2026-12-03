@@ -4,7 +4,7 @@
 
 **Blocked by:** none (parent: 82)
 
-**Status:** ready-for-human (walk a village or town on the continent: streets out from the square, buildings along them)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] `TownPlanner` lays out streets from the square: the roads that reach a place become its main streets, and short lanes branch off them
 - [x] Buildings line the streets, doors facing the street, keeping off the street itself and each other; bigger or more important buildings (hall, inn, keep) take the spots on the square
@@ -30,3 +30,5 @@
   - no building stands on a street.
 
 Evidence: **846 EditMode and 45 PlayMode tests pass**; the test patch and the continent were re-baked. Not checked by eye.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

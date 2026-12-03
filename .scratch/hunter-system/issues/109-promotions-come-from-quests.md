@@ -6,7 +6,7 @@
 
 **Blocked by:** none for the switch itself; each rank-up quest comes with its gate: 69/70 Thornwood hollow, 110 Deep mine, 111 Battlefield, 102 Drowned chapel, 106 Snow pass
 
-**Status:** ready-for-human (take a rank-up quest on a gate that carries one and see the promotion; none carries one until its gate ticket lands)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] Reaching a level band no longer promotes the host's world
 - [x] Clearing the gate that carries a promotion's rank-up quest, through that quest, promotes the host's world to the next rank straight away, with its promotion scene, and opens what that rank opens (ticket 25)
@@ -75,3 +75,5 @@
 **2026-11-22 (agent):** Built the switch. `GateDefinition.RankUpQuest` (boss health and damage percent) marks a quest gate; `GateDefinitionAsset` has `carriesRankUpQuest` plus the two percents. The quest promotes from the gate's own rank to the next. `StartGate`, `TryStartGateFromHub` and `TryStartGateAtEntrance` take a `takeRankUpQuest` flag (ignored unless `IsRankUpQuestOffered`: the world is at the gate's rank); the gate board shows a tick box for the host. On the clear, `PromoteByQuest` promotes the world if the host is present and in the run (a guest-only clear never does), opening the rank's regions at once; the promotion scene still waits for home. Level bands no longer promote. `RankOf` and the species bonus, flight ceiling and trial checks use the world's rank (`CharacterRankIndex`); in a world with no host (arena) they fall back to the level band. The first mount comes with the world reaching D, for everyone in it. New story trigger `RankUpQuestTaken` (plays on entering the gate). The run's quest flag is in snapshots (no version bump: the snapshot format has none).
 - Decided: boss harder = a health and damage percent per gate, as party scaling does. Each gate ticket sets its numbers.
 - Not checked: no gate in the content carries a quest yet (they come with 69/70, 110, 111, 102, 106), so the board tick box and the quest scene asset were not seen in the game. `SpecialtyTest` and `TravelTest` now stand the world at a rank directly, since levels no longer move it; one specialty test changed meaning (a guest uses the world's rank).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

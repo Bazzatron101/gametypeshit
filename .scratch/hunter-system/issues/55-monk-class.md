@@ -4,7 +4,7 @@
 
 **Blocked by:** 54: Fill the four classes' specialty trees
 
-**Status:** ready-for-human (play and rename: working names; trial words blank)
+**Status:** ready-for-human (rename: the names are working names; write the trial notices and scenes)
 
 - [x] The Monk can be picked when a character is made, with its own skills, stats per level and weapon
 - [x] The Monk has a full tree of six specialties and its two trials
@@ -21,3 +21,5 @@
 - **Bots:** a Monk teammate plays as a skirmisher.
 
 Evidence: the solo-gate playthrough passes for the Monk. **779 EditMode and 40 PlayMode tests pass**, and the solo-gate playthrough passes for all eight classes.
+
+**2026-12-04 (developer, recorded by agent):** The play part moved to ticket 164. This ticket stays open for the renaming and the trial words.

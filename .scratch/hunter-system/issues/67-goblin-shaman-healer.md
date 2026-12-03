@@ -4,7 +4,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-human (in the test arena, spawn a Goblin Shaman with a few Goblins: hurt one and watch the green cast and "+N" heal, interrupt a cast by hitting it, and see an unhurt goblin pulse red when strengthened)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] A "support" behaviour on the enemy definition: heal amount, buff (for example more damage or speed), range, cast time and cooldown, all data
 - [x] The shaman keeps back from players and casts on the most hurt ally in range (or buffs one if none are hurt)
@@ -33,3 +33,5 @@
 - **EditMode:** 944 of 944 pass. **PlayMode:** 45 of 45 pass. These runs included the tank session's uncommitted `CompanionBrain.cs` changes (ticket 92).
 
 Not covered: nobody has seen the glows or numbers in the editor; no test covers companions choosing shamans; and nothing places shamans in a gate yet.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

@@ -6,7 +6,7 @@
 
 **Blocked by:** none. Bounties are added later (see below). Parts of a level that belong to unbuilt tickets (trades 85, life 87, castles 88, the bigger guild town 89) are added to it as those land.
 
-**Status:** ready-for-human (the rules, saving and place-name text are done and testable; two boxes are open, see the comment: what a level brings and how it shows in the town)
+**Status:** ready-for-agent (what a level brings, and how it shows; the walk moved to ticket 167)
 
 - [x] Each town has a development level, starting at its generated look
 - [x] **Levels:** an ordinary town has 2 levels above its starting look; a castle (ticket 88) in a dangerous area has up to 4. The counts are configuration values.
@@ -66,3 +66,5 @@ Moved to ready-for-agent.
 - Open: **What a level brings** (more buildings, trades, shops and gear, reach, people, guild work) and **how it shows** (new buildings on new plots, and prepared stages such as a damaged building and its restored one). Both are generator and art work on the baked town layouts (`TownPlanner`, `SettlementTrade`), and the parts that belong to unbuilt tickets (85, 87, 88, 89) are not there to hook into; the Sicily move (122 to 126) will also re-lay every town. The level and the war damage are there to read from any of them (`TownLevel`, `TownWarDamagePercent`), so each can pick it up as it lands.
 - Decided: the starting war damage and the level caps come from where a town stands; a castle in the north-west is therefore an ordinary town with 2 levels. Story progress develops every town alike, as no scene names a region.
 - Tests: `TownDevelopmentTest` (clears in and outside the region, a repeat clear, story points, levels and caps, the damage gradient and its restoration, growth only, the bounty way in, save and snapshot, the old-save upgrade). EditMode 1214 and PlayMode 55 pass.
+
+**2026-12-04 (developer, recorded by agent):** The walk moved to ticket 167. The two open boxes can now be built: the tickets they hook into (83 to 89) and the Sicily towns (122 to 126) have landed.

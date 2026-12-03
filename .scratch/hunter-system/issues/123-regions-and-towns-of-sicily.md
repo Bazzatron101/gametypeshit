@@ -4,7 +4,7 @@
 
 **Blocked by:** 122: Sicily's heights and water (for the preview to place things on)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and ride: towns are Sicily's, roads wind up the hills, M shows the names; change any place in Assets/Editor/Overworld/SicilySites.json)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] Every region keeps its rank, what opens it and its feel (ticket 36), and gets a real area and a real name
 - [x] Each guild town, rival guild town, castle and village gets a real town or landmark
@@ -56,3 +56,5 @@
 *Not checked.* Nobody has walked or ridden the new map; the tests walk every road and check every bridge and town.
 
 *Tests.* EditMode 1317 of 1318 pass (the one skipped is `WorldTickCostTest`, run on request); PlayMode 57 of 57. The spread-out stress test runs again (it found no rideable roads before): ten riders, host tick 1.07 ms on average.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167. The fourth box is dropped: the region ids stay as they are because saves hold them (decided above).

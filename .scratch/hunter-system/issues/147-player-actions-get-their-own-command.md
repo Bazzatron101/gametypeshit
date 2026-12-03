@@ -16,7 +16,7 @@ Why it needs reworking:
 
 **Blocked by:** none
 
-**Status:** ready-for-human (play through a store, the chest, the anvil, the kitchen, the scribe and a camp with a friend: every button should do what it did)
+**Status:** done (play-test moved to ticket 169)
 
 - [x] `PlayerCommand` carries one typed action (a kind plus its arguments, for example kind `Craft` with recipe id and forge score) in place of `SellItemId`; selling is one kind among the others
 - [x] `Step` sends each kind straight to its handler: no chain of tries, no prefix parsing in the simulation
@@ -56,3 +56,5 @@ Why it needs reworking:
 - **Box 5 stays open:** I kept the constructor. All its arguments are named and optional, and every caller (hundreds, across the game and the tests) names what it sets, so it is not the positional list the ticket describes; the `With...` methods were. Adding a field now means the property, one constructor parameter and one line in it. If you want a builder anyway, say so.
 
 *Tests.* New: `PlayerActionTest` (the drink ambiguity, every kind round-trips through `Wire`, an unknown kind throws, the `With...` methods keep everything else), `NetSessionTest.ACommandWithAnActionTheHostDoesNotKnowIsDroppedAndCounted`. Changed only in how they build the command: the tests for camping, camp supplies, cooking, crafting, fatigue, fusion, gate floors, gathering, ingredients, loot, materials, meal buffs, mining, potions, recipe pages, room features, scrolls and storage. One assertion changed form: `LootTest.ASaleCommandIsTheSameAfterTheWire` compares `Action` where it compared `SellItemId`. EditMode: 1308 of 1316 pass, 1 skipped. Six fail, none in this ticket's code: the five continent road and trade tests that the uncommitted Sicily road work changes (see ticket 148's comment), and `GuildTownTest.TheBakedGuildTownIsWalled...` timing out at 3 minutes while it read the baked map (it passed at ticket 148 and steps no commands). Rerun alone, `GuildTownTest` passes (6 of 6). PlayMode: 55 of 56 pass; the one failure is `ContinentSceneTest.TheRoadReachesTaorminaOnTheEastCoast`, new in the uncommitted road work.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169. Box 5 is dropped: the constructor's arguments are all named and optional, and the `With...` methods no longer repeat them (see the comment above).

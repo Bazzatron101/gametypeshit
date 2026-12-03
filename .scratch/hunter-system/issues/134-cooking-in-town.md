@@ -6,7 +6,7 @@
 
 **Blocked by:** 133: Ingredients; 119: Food and camping gear
 
-**Status:** ready-for-human (in the hub find the kitchen counter right of the scribe; press E; cook a simple recipe with ingredients from the market and the wild, and learn a stronger one for 300 gold)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -38,3 +38,5 @@
 - Decided: "meals cooked" counts servings (a cook of 2 servings adds 2), and the bonus is the one in force when the cook starts. The buff rounds to the nearest whole stat point (+2 at +30% is +3, +2 at +10% stays +2). Inns in the overworld's towns and villages do not exist yet (ticket 89 and the town planner), so only the guild town has a kitchen for now.
 - Not done: applying the buff at camp is ticket 135. Not checked by hand: the kitchen screen.
 - Tests: `CookingTest` (cooking uses ingredients and gives servings that count as rations, refusals, the keeper teaching, the buff growing at 25, 50 and 100 and fixed into each meal, meals eaten at camp, saves and snapshots, bad recipes) and a content check of the 12 recipes. EditMode 1162 and PlayMode 52 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

@@ -6,7 +6,7 @@
 
 **Blocked by:** 72, 73, 75 (and 76, 77 for features and looks)
 
-**Status:** ready-for-human (the straight-line path stays; a person has to walk the two rebuilt gates)
+**Status:** done (play-test moved to ticket 166)
 
 - [ ] Every gate uses encounters and the new layout description; the straight-line-only code path is removed once none use it
 - [x] Goblin Warren and Thornwood Hollow get turns, a side room and features; the class trials stay short and simple
@@ -40,3 +40,5 @@
 *Tests.* EditMode 1252 and PlayMode 56 pass.
 
 **2026-12-03** (Claude, from ticket 150's code review): the first box's "straight-line-only code path is removed once none use it" will not come true as things stand. The 16 class trials, the Cellar Warren and the Battlefield have no doorways on purpose (this ticket kept the trials short and straight), so `GateLayout`'s straight line (`PlaceInALine`, `IsStraightLine`) is in use and stays; many tests build gates that way too. If the trials should also get doorway layouts, that is a new ticket; otherwise the box can be dropped.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166. The first box is dropped, as the 2026-12-03 comment suggests: the class trials, Cellar Warren and the Battlefield stay straight on purpose, so the straight-line path stays. If the trials should get doorway layouts, that is a new ticket.

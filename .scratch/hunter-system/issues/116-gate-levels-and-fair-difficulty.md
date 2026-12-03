@@ -6,7 +6,7 @@
 
 **Blocked by:** 112: The level cap is 20
 
-**Status:** ready-for-human (the gate board shows [rank, Lv N]; play a D-rank trial and the Battlefield and judge whether the tables feel fair)
+**Status:** done (play-test moved to ticket 166)
 
 ## Decided
 
@@ -38,3 +38,5 @@
 - Decided differently: enemy definitions keep their raw numbers, which now mean level 1 numbers, instead of being turned into multipliers; the table multiplies them, so nothing was converted. No builder gate sets an explicit level yet, so each gate is at its rank's first level (the trials at D are level 5, the Battlefield level 9); that makes them much tougher than before, which the tables should be tuned against in play.
 - The bot test (`GateLevelTest`) shows a level 7 bot takes clearly less damage than a level 5 one at a level 5 gate. `RaidBotTest` now runs the Battlefield at level 1 and three hunters a crystal, as it is the ten-bot crystal split. The tables are first guesses: tune them in play.
 
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

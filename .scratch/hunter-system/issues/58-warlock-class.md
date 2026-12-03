@@ -4,7 +4,7 @@
 
 **Blocked by:** 54: Fill the four classes' specialty trees
 
-**Status:** ready-for-human (play and rename: working names; trial words blank)
+**Status:** ready-for-human (rename: the names are working names; write the trial notices and scenes)
 
 - [x] The Warlock can be picked when a character is made, with its own skills, stats per level and weapon
 - [x] The Warlock plays differently from the Wizard
@@ -35,3 +35,5 @@
 - **Magic:** ADR 0012's rule is now "magic belongs to the caster classes" (Wizard, Warlock, Cleric), and the content check follows.
 
 Evidence: `HealingTest.DrainLifeHealsTheCasterForPartOfTheDamage`, and the solo-gate playthrough passes for the Warlock. **779 EditMode and 40 PlayMode tests pass**, and the solo-gate playthrough passes for all eight classes.
+
+**2026-12-04 (developer, recorded by agent):** The play part moved to ticket 164. This ticket stays open for the renaming and the trial words.

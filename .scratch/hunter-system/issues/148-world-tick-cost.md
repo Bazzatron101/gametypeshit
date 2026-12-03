@@ -14,7 +14,7 @@ The cost grew before Sicily too (0.25 to 1.6 ms), so it is likely several things
 
 **Blocked by:** none
 
-**Status:** ready-for-human (once the new Sicily roads are baked, run `SpreadOutStressTest` and note its run time; in the editor, ride across a bridge and watch a friend's map fill in)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] A repeatable measurement: an EditMode test or editor tool that runs a world with ten players spread over Sicily for a fixed number of ticks and prints the time per step of `SimulationWorld.Step` (operations, players, projectiles, enemies, ground, gates, leaks, map, story...)
 - [x] The numbers before and after go in `docs/measurements/` with the commit they were taken at
@@ -57,3 +57,5 @@ The cost grew before Sicily too (0.25 to 1.6 ms), so it is likely several things
 - What is left of the host tick: enemies about 0.02 ms each (way-finding), and 0.55 ms of snapshots and command handling for nine clients.
 
 **2026-12-03** (Claude): with Sicily's roads laid (tickets 123 and 124) both suites pass in full (EditMode 1317 of 1318, the skipped one being the measurement; PlayMode 57 of 57), so the third box is ticked. `SpreadOutStressTest` runs again: host tick 1.07 ms mean, 9.2 ms p99, under the 3 ms guard; the whole EditMode suite with it takes 6 minutes.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167. The allocations box is dropped: what LINQ is left in `Step` costs about 0.03 ms a step. The stress test's run time is recorded in the 2026-12-03 comment.

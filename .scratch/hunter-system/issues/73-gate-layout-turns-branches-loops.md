@@ -4,7 +4,7 @@
 
 **Blocked by:** none (parent: 71)
 
-**Status:** ready-for-human (no real gate uses doorways yet; ticket 79 converts them. To see one, open Thornwood Hollow in the Inspector, give its rooms the labels `hall`, `corridor` and `den`, give `hall` a doorway East to `corridor`, tick **Turned** on `corridor` and give it a doorway East to `den`. The Console should stay free of warnings. Play it: the corridor should run east, with a wall everywhere but the two doorways. Then put the gate back with git, or keep it for ticket 79)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] A gate describes its rooms and how they connect (which doorway of one room leads to which room), not just an order
 - [x] A layout step places the rooms on a grid from that description; the result is the same on host and guests
@@ -56,3 +56,5 @@
 Not verified:
 - Nobody has seen a gate with doorways drawn or played in the editor, and no real gate uses one yet (ticket 79).
 - Companions have no test in a turning gate of their own. They route through the same code the bot test covers.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

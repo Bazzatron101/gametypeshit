@@ -6,7 +6,7 @@
 
 **Blocked by:** 73: Gate layouts that turn, branch and loop
 
-**Status:** ready-for-human (open Hunter System > Gate Layout and add the L Room, Round Chamber, Alcove Hall and T Junction pieces to a gate to see them; walk one in a run)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] A room's floor can be made of several rectangles (L-shapes, alcoves) or a circle, as data
 - [x] A room says where its doorways are, so the layout step (ticket 73) can join it
@@ -30,3 +30,5 @@
 - Decided: a doorway into a Round room is on a side's middle; shifted far off the middle it would meet the curve too far from the wall and the content check does not catch that yet. Spawns, checkpoints and features are placed from the box's centre and kept in the box, not on the shape's floor, so keep them on the floor yourself; the ground pushes anyone off the void to the nearest floor.
 - Editor view: the Gate Layout window draws a shaped room's floor over a dimmed box.
 - Tests: `RoomShapeTest` (floor and no floor in the L, round, alcove and T; the walls push people back inside; a doorway on the floor lines up and one over the L's empty corner is refused; parts that stick out or are missing; walking through a doorway into a round chamber with no gap; the outline's length; a turned room turns its shape; the four pieces exist). EditMode 1240 and PlayMode 55 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

@@ -6,7 +6,7 @@
 
 **Blocked by:** 83: Streets instead of rings (parent: 82)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and walk through Westkeep or the guild town: lamps along the streets, stalls and benches on the square, signs at inns and shops, crates and barrels by the stores, fenced yards)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] A set of small props (placeholder meshes, labelled AI): fence runs, stalls, carts, crates, barrels, lamp posts, hanging signs, benches, washing lines
 - [x] Props are placed by rules: lamps along streets, crates and barrels by shops and warehouses, a sign over each inn and shop, fences round gardens and yards
@@ -36,3 +36,5 @@
 *Not checked.* I have not looked at it in the editor, so how the props read (lamp spacing, stall facing, how many fences) is untested by eye, and I have not measured frame time with the props drawn. The continent was rebaked with them (1591 buildings in all). The test patch was not rebaked (ticket 89 rebuilds the guild town there).
 
 *Tests.* `TownPropsTest` (9): same props every time, nothing on a street, in a doorway or in a building, board and arrival point clear, no overlaps, lamps along streets, signs and crates by the right buildings, stalls on the square, fences leave doors open, buildable ground only, and the asset's kinds are instanced, walkable except the fence, and labelled AI. EditMode 1261 and PlayMode 56 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

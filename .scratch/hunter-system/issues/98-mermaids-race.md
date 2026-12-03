@@ -6,7 +6,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses; 97: Fish creatures (adds the lightning tag)
 
-**Status:** ready-for-human (test arena: spawn a Mermaid Siren and stand in front of her: after the telegraph her song drags you toward her; dodge to break it. Also the Singer and the Spear Thrower)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] The race is data (a race asset, ticket 63), with its weakness by tag
 - [x] Its own signature types, built on the existing behaviours (archer, skirmisher, brute, healer/buffer) or new ones
@@ -41,3 +41,5 @@
 
 **2026-11-22 (agent):** Built from the settled triage. Race `mermaids` (blue placeholder, lightning 150 %, drops mermaid pearls, ticket 129). **Mermaid Singer** (the shaman's support behaviour: heals 30 %, strengthens 25 % damage and 20 % speed), **Mermaid Spear Thrower** (the archer behaviour, a longer, faster throw than a goblin's) and **Mermaid Siren**, a new behaviour (`SirenDefinition`, `SimulationWorld.Sirens.cs`): she keeps 7 m from her target and, when ready, begins her song, a 1.1 s windup sent as an `EnemyAttackStarted` (the same telegraph every enemy has). When it lands, each hunter inside her 70 degree cone and 9 m reach is pulled toward her for 1.2 s at 4 m/s; a hunter dodging as it lands is untouched (`AttackDodged`, a perfect dodge counters), a dodge during the pull breaks it, and anyone out of the cone when it lands is left alone (so stepping aside during the windup avoids it). The pull stops 1.2 m from her. Definitions and each hunter's pull ride snapshots. Tests: `SirenTest` (telegraph, pull, out of cone, dodge, snapshot, validation) and a content test.
 - Numbers are first guesses; none of the three is in a gate yet. EnemyView has no special look for the song beyond the usual windup glow. Bots fight her as any enemy. Not seen in play.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

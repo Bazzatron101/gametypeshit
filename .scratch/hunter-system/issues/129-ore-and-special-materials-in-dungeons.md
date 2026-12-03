@@ -6,7 +6,7 @@
 
 **Blocked by:** 127: Crafting materials; 141: The day clock
 
-**Status:** ready-for-human (run the Goblin Warren: blue blocks are ore veins, press E to mine; kill goblins and watch for goblin trinkets in the gear screen)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -33,3 +33,5 @@
 **2026-11-22 (agent):** Built. Veins are `RoomDefinition.Veins` (set on `RoomPieceAsset`); mining is the command text `mine` (nearest vein in reach, 2 to 4 ore: iron for E and D gates, steel for C and B, starmetal above), once per vein per hunter per game day, using the same per-character "last gathered" record as spots (so it is saved, in snapshots, and holds across runs of the gate). Veins sit in the Entrance Hall and each fighting room piece, giving the Warren three and every other gate two. `RaceDefinition.SpecialMaterialId` (goblins: goblin trinket; beasts: wolf pelt; set once by `RefreshContent`): a kill drops it for each hunter present at about 1 in 4 (a hash of tick, hunter and enemy), 1 for an elite, 3 to 5 for a boss. `GatheringView` shows the veins (code-made blue blocks named `_AI`) and the E prompt.
 - Decided: a general "room features" system is ticket 76's; this adds only veins as a list on the room, which 76 can absorb. Each gate's own drop list holding materials needs no change (a material is loot; list support comes when a gate asks for one). The boar's tusk is unused: the Beasts drop wolf pelts as one race material.
 - Not seen in play; the vein positions are guesses in each room.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

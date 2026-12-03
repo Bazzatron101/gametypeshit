@@ -8,7 +8,7 @@ ADR 0028 says "a credits entry in the game and a note beside the source files". 
 
 **Blocked by:** none
 
-**Status:** ready-for-human (press Escape, then Credits: the map credits, scrolling, with Back; press M on the overworld: "© OpenStreetMap contributors" bottom right)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] A Credits screen opens from the Escape menu (and from the main menu, if there is one)
 - [x] It shows the exact wording in `docs/maps/CREDITS.md` for Copernicus DEM GLO-30 and for OpenStreetMap (with the link to openstreetmap.org/copyright), and the line that gates named after real places are fiction
@@ -33,3 +33,5 @@ ADR 0028 says "a credits entry in the game and a note beside the source files". 
 
 *Tests.* New: `CreditsTest` (the file carries both map credits, the link and the fiction line; every credit line of `docs/maps/CREDITS.md` is in it word for word) and `EscapeMenuSceneTest.TheMenuShowsTheCreditsAndGoesBack`. EditMode 1311 of 1318 pass (1 skipped); PlayMode 56 of 57. The six failures are the continent road and trade tests that the uncommitted Sicily road work changes, as at tickets 147 and 148. No scene needs rebuilding.
 
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

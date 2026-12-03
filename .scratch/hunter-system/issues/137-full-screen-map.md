@@ -6,7 +6,7 @@
 
 **Blocked by:** 136: The map is revealed by exploring
 
-**Status:** ready-for-human (in the overworld press M: fog, names of found places, found gates, players; click to set a waypoint and look for its marker and distance in the world)
+**Status:** done (play-test moved to ticket 167)
 
 ## Decided
 
@@ -39,3 +39,5 @@
 **2026-11-22 (agent):** Built. `MapScreen` (added to the overworld scene at runtime): M opens and closes it (out of gates only; Esc also closes), drag to pan, wheel to zoom, opens on the player. Revealed ground is lit and the rest dark, from ticket 136's grid. Found places show their names, found gates a mark (gold for guild-known, blue for found) with name and rank, every player a marker (yours larger), one waypoint per player (click to set, click it again to clear) kept in `PlayerPrefs` and drawn in the world as a red marker with the distance.
 - Decided differently from the ticket: the land picture is painted at runtime (256 px wide) from the world's own ground (heights, sea level) and the asset's roads, rather than by a bake step, so it needs no bake and follows the ground (including Sicily's, ticket 122). Rivers, towns' footprints and landmarks are not drawn on it, only roads and place names. Waystones and fast travel do not exist yet, so none show.
 - Test: `MapScreenSceneTest` (PlayMode) opens it in the patch scene, checks the underfoot ground is revealed and the waypoint sets and clears. Not seen by eye.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

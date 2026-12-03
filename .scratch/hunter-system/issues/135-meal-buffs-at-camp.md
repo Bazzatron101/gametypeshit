@@ -6,7 +6,7 @@
 
 **Blocked by:** 120: Camping at the stairs; 134: Cooking in town
 
-**Status:** ready-for-human (cook a meal, enter a gate: a "Eat before you go in?" box appears; at the stairs the camp box lists meals under camp or push on; the corner of the screen shows the meal you are under)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -38,3 +38,5 @@
 - Decided: the entrance vote has no timeout, so it stays open until everyone has voted or the party takes stairs (it does not hold anyone back); a hunter who is down or away does not need to vote. The healing scale applies on top of the shortage scale already there.
 - Not checked by hand: the three boxes. The HUD line is in the camp panel's code, not the system HUD.
 - Tests: `MealBuffTest` (everyone gets the buff and eats a serving, 3 servings for 4 gives 75% buff and healing with plain food filling in, a tie goes to the host and plain food gives no buff, a new meal replaces the old and pushing on keeps it, the entrance meal buffs without healing and skip closes it, no vote without a meal and the buff ends with the run, snapshots, a meal the party does not have is ignored). EditMode 1170 and PlayMode 52 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

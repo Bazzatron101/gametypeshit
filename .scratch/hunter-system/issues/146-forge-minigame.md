@@ -6,7 +6,7 @@
 
 **Blocked by:** 130: Craft your own gear at the blacksmith (this ticket produces the score 130's craft command takes)
 
-**Status:** ready-for-human (at the anvil block press Craft on a recipe and play the forge: hold Space or the left mouse button to heat, press on the strikes and the quench; say if it feels too easy or too hard)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -57,3 +57,5 @@ The windows and stage counts are a first pass. Play a few crafts at each rank an
 - Decided: "recipe rank" is read from the piece's rarity (Common and Rare are E to D, Epic C to B, Legendary A to S), as recipes carry no rank. The heat and quench windows are the same milliseconds as the strikes' (the bars' speeds turn distances into time), so Perfect and Good feel alike at each rank. Heat gives up after 6 s of not pressing.
 - Tests: `ForgeRunTest` (centre scores 100, misses 0, windows inclusive and a Good worth 60, average rounded down, the rank table gives 4, 6 and 8 strikes and the second heat at the top, a perfectly played run scores 100 at every rank, no input scores 0 in under 45 s, a late press, cancelling until the quench, the sound hook) and `ForgeSceneTest` (Craft opens the forge, a perfect scripted run puts 100 in the craft command and makes a piece, no input is a ruin that still counts and keeps the fee, cancelling spends nothing). EditMode 1207 and PlayMode 55 pass.
 - Not checked by hand: how it plays and looks, and the real mouse and key input (the tests drive the run with scripted time). The numbers are a first pass, all on `ForgeTuning.asset`.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

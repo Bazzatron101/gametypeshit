@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls
 
-**Status:** ready-for-human (clear a few gates and see roughly one in three give a scroll; the gate board lists them as "Scroll, Rare" etc. once revealed)
+**Status:** done (play-test moved to ticket 166)
 
 ## Decided
 
@@ -42,3 +42,5 @@
 - Not done: "boss clear rewards that are skills become scrolls": no boss reward is a skill today, so there was nothing to convert.
 - Tests: `ScrollDropTest` (about 33% over 600 clears, only the gate's list, replay is identical, unreadable and readable scrolls); content check that every gate has a scroll and every scroll drops somewhere. `GatePlaythroughTest` now counts the clear's usual reward apart from a scroll. A decoder bug (reading the scroll id once per scroll) was caught by `RaidBotTest`.
 - Both suites pass (EditMode 1127, PlayMode 52).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

@@ -6,7 +6,7 @@
 
 **Blocked by:** 127: Crafting materials
 
-**Status:** ready-for-human (in the guild town, walk to the chest beside the Guild Exchange and press E; store and take gear and materials)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -30,3 +30,5 @@
 **2026-11-22 (agent):** Built. `StorageDefinition` (config list, `StorageAsset`, a "Guild Chest" made by the builder at the hub's centre plus 7 m east and 5 m north, mirroring the Guild Exchange) and `SimulationWorld.Storage.cs`. Stored gear and material stacks are per character: `CharacterRecord` Version 10, snapshots and `PlayerState` carry them. `StoragePanel` (E at the chest) shows bag and chest with Store/Take and "all" for stacks. Scenes rebuilt (`BuildAll`).
 - Decided: the store/take commands ride the existing sell command's text (`store:ID`, `take-all:ID`...), so no wire change. A worn piece must come off before it can be stored. Scrolls, ingredients and food are not items yet; they join when their tickets add them.
 - Not done: the chest has no model in the world (like the stores, only its position exists), so the placeholder "AI" art is still to come. Not seen in the game.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

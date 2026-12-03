@@ -4,7 +4,7 @@
 
 **Blocked by:** 123: Regions and towns on Sicily
 
-**Status:** ready-for-human (open the gate board: Trapani's Goblin Warren, Scorace Thornwood Hollow, Piazza Armerina Battlefield; ride to each)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] Every gate (ticket 36's list, tickets 69 and 100 to 111) keeps its rank, race, boss, kind (known, hidden, story-appearing) and quests, and gets a real site in its region
 - [x] A gate's name is the real place plus what it is (for example "Selinunte's drowned temple"); its id stays, so saves still work
@@ -32,3 +32,5 @@
 All 26 gate spots of ticket 36 have a real site in their region (`SicilySites.json`, `gates`), with names after the tickets' suggestions: Selinunte's drowned temple, Floristella deep mine (sulphur mines by Enna), Gessolungo great quarry, Piazza Armerina battlefield, Capo Peloro lighthouse, Etna snow pass, Valle del Bove rift and so on. The three gates with content are renamed on their assets by the continent build (`GateDefinitionAsset.SetDisplayName`); their ids (`goblin-warren`, `thornwood-hollow`, `battlefield`) are unchanged, so saves, rank-up quests and the board keep working. Leaks follow each gate's entrance, so they moved with it; gates sit off the roads as before (no road is laid to a gate). Spots more than 500 m off their real place: Capo Peloro lighthouse 3.8 km and the Capo Milazzo coast quest 2.3 km (narrow, steep capes).
 
 Ticket 126's three ignored road tests (`ContinentCrossingTest`) and `ContinentSceneTest.TheRoadReachesTaorminaOnTheEastCoast` (it was Saltreach) run again and pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

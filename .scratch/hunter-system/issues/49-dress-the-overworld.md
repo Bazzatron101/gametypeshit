@@ -4,7 +4,7 @@
 
 **Blocked by:** 39: Terrain pipeline and a 1 km test patch
 
-**Status:** ready-for-human (walk the test patch: an old forest, and boulders under the ridge and hill)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] Decide where the art comes from (asset store packs, made by hand, or placeholders first) and the art style
 - [x] The guild town has buildings
@@ -83,3 +83,5 @@ Not checked by eye; denser woods may cost frame time.
 - **Placeholder meshes,** labelled AI: `Env_Flowers*_AI`, `Env_RedMushroom_AI`, `Env_BrownMushroom_AI`.
 
 `EnvironmentTest.TheTestPatchHasAnOldForestAndBouldersUnderItsMountains` now also checks that each grows on the patch. **843 EditMode and 45 PlayMode tests pass.** Not checked by eye.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

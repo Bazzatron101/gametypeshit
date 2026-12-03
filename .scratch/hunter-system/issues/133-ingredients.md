@@ -6,7 +6,7 @@
 
 **Blocked by:** 127: Crafting materials; 128: Gathering spots; 129: Ore and special materials in dungeons
 
-**Status:** ready-for-human (the guild exchange sells flour, salt, oil and rice; press I for the Ingredients list; in the overworld gather lemon, olive, fennel and caper near the town; kill beasts and fish creatures for meat and fish)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -36,3 +36,5 @@
 - Not checked: the overworld spots in the real game (the continent asset is what turns on the planner; tests cover the planner with a small overworld) and the shop and bag screens by hand.
 - Tests: `IngredientTest` (planner spots, gathering, market buying, drop rates, rare drops from elites and bosses only, saves) and a content check. The old material count check now counts crafting materials only.
 - EditMode 1154 and PlayMode 52 pass, except `SpreadOutStressTest`'s speed limit (1.0 ms), which also fails at an earlier commit here.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

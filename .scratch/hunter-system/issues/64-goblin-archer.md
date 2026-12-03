@@ -4,7 +4,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-human (spawn Goblin Archers in the test arena: watch it keep its distance, then sidestep, dodge and jump its shots)
+**Status:** done (play-test moved to ticket 165)
 
 - [x] A "ranged" behaviour on the enemy definition: preferred distance, shot speed, damage, windup, cooldown, all data
 - [x] The archer keeps to its preferred distance and backs off when a player closes in
@@ -41,3 +41,5 @@
 - Where archers go is left for a decision, along with that tank finding.
 
 Not verified: nobody has seen the aim line, the darts or the bow in the editor, and no test covers bots choosing archers.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

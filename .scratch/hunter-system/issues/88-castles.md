@@ -10,7 +10,7 @@
 
 **Blocked by:** 83: Streets instead of rings, 84: More building kinds (parent: 82)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and walk up to Westkeep or Farwatch: an eight-sided stone wall with corner towers, gatehouses where the roads meet it, a big keep, a small town inside and cottages and farms outside)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] A castle's curtain wall follows the ground round its keep and inner town, with towers at the corners and along long runs
 - [x] A gatehouse where each road meets the wall; the road runs through it and stays walkable. The walls themselves block (footprints), so the only ways in are the gates
@@ -45,3 +45,5 @@
 *Not checked.* I have not looked at it in the editor: how the wall reads against the terrain, whether the gates line up with the painted roads by eye, and whether the interior feels like a town (it is small). Frame time not measured.
 
 *Tests.* `CastleWallsTest` (9): the ring closes and gates are the only way in (walked on a metre grid), the same on a slope or by water, every road into the castle passes through a gate and no wall cuts one, towers at the corners and on long runs and two at every gate, the town inside and cottages outside with nothing in the wall, no overlaps and the same wall every time, no wall without a wall radius, the asset's kinds, and every castle of the baked continent walled and closed. One existing test changed: a castle no longer has four loose towers. EditMode 1279 and PlayMode 56 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

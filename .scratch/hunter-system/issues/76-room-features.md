@@ -6,7 +6,7 @@
 
 **Blocked by:** none (parent: 71). Ledges/stairs use the ground model from ticket 37 (done)
 
-**Status:** ready-for-human (add features to a room piece in the Inspector, then run the gate: pillars, traps that flash before they hurt, chests, ledges and stairs; one box is open, see the comment)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] A room lists its features with a position (and turn); features are reusable assets
 - [x] **Cover/pillars:** block movement, and block enemy shots (pairs with the goblin archer, ticket 64)
@@ -42,3 +42,5 @@
 - Tests: `RoomFeatureTest` (pillar blocks and slides, shots stop, a trap's rest/warning/hurt cycle, no harm from a warning or outside, hurts enemies, same phase after a snapshot, chest once per hunter and guarded, chest kept in a snapshot, ledge and jump, tall ledge, stairs up and down, enemies on stairs and ledges, features turn with the room, the content check, bots and traps). EditMode 1229 and PlayMode 55 pass.
 
 **2026-12-04 (developer, recorded by agent):** Yes to the planned route round cover: ticket 159.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166. Its open box (bots go round cover) is ticket 159.

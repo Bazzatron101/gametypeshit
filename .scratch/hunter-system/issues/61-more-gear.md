@@ -9,7 +9,7 @@
 
 **Blocked by:** 34: Gear shows on the character (done), 51: Gear that changes stats (done)
 
-**Status:** ready-for-human (press I in the arena to see the new gear and its colours; clear Thornwood Hollow, a class trial or the raid for drops)
+**Status:** done (play-test moved to ticket 168)
 
 - [x] Four new armour sets, one per style: heavy plate, medium, light leathers, robes; each with its own look
 - [x] Two new weapons for each of the eight classes (16 in all), locked to their class
@@ -74,3 +74,5 @@ Not done here:
 **2026-11-18 (developer, recorded by agent):** After the Watchtower event the E, D and C gates are remade at A and B (ticket 36), and ~~their old drops are sold in shops~~ (changed the same day) **their old drops are lost for good**; pieces already owned are kept.
 
 **2026-11-18 (developer, recorded by agent):** The remade gates **drop new gear of their own** at their new rank: ten new drop lists (five at A, five at B), for the Goblin Warren, Thornwood hollow, Old well, Barrow, Deep mine (A) and the Lighthouse, Great quarry, Peat camp, Causeway gate, Battlefield (B).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

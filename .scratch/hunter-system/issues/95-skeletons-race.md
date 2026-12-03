@@ -6,7 +6,7 @@
 
 **Blocked by:** 63: Enemy races as data, with weaknesses
 
-**Status:** ready-for-human (spawn Skeleton Archers and Swordsmen in the test arena: shoot arrows (weak), hit with holy skills (strong))
+**Status:** done (play-test moved to ticket 165)
 
 - [x] The race is data (a race asset, ticket 63), with its weakness by tag
 - [x] Its own signature types, built on the existing behaviours (archer, skirmisher, brute, healer/buffer) or new ones
@@ -39,3 +39,5 @@
 **2026-11-22 (agent):** Built from the settled triage. Race `skeletons` (pale grey placeholder, taller than goblins): holy 150 %, projectile 75 %; special material bone dust (ticket 129). Two enemies on existing behaviours, so no new simulation code: **Skeleton Archer** (the archer behaviour: 32 health, 14 damage, keeps 8 m, shoots up to 15 m) and **Skeleton Swordsman** (the skirmisher behaviour: 44 health, 13 damage, circles at 4.5 m and lunges 6 m). Their telegraph, dodge, party scaling, snapshot and bot handling are those behaviours' own, covered by their tests (`ArcherTest`, `WolfTest`); the new test checks the race, its weaknesses and that each enemy carries its behaviour.
 - Numbers are first guesses to tune. Neither enemy is in a gate yet (Old well, Great quarry, South gate and the Battlefield come with their tickets). Not seen in play.
 
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

@@ -4,7 +4,7 @@
 
 **Blocked by:** none (parent: 62)
 
-**Status:** ready-for-human (play the Goblin Warren as a Cleric: goblins look green and squat, and holy hits show big orange numbers with a "!")
+**Status:** done (play-test moved to ticket 165)
 
 - [x] A race asset holds a name, a look (body colour/shape placeholder) and damage multipliers by tag
 - [x] `EnemyDefinitionAsset` names its race; the simulation's `EnemyDefinition` carries what it needs (the multipliers), not Unity assets
@@ -31,3 +31,5 @@
 - **PlayMode:** 44 of 45 pass. `GreyboxFightTest.GoblinChasesInAndIsDefeatedByLightAttacks` failed once on timing (the goblin's drawn position was 4.95 m from its start, against a 5 m bar). It passed when run again on its own, and it passed in the ticket 60 run.
 
 Not verified: nobody has looked at the race colours or the strong-hit numbers in the editor. The race assets were written by hand, not by rerunning the scene builder.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 165.

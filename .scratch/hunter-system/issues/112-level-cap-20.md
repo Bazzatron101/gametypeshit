@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (start a new game: level cap 20, long first level-up; load an old high-level save)
+**Status:** done (play-test moved to ticket 164)
 
 ## Decided
 
@@ -46,3 +46,5 @@
 - Decided: the simulation's own `ProgressionDefinition` defaults stay at 95 (many unit tests build on them); only the game asset is 20.
 - **Heads-up:** with the new curve the first level-up needs 5,977 XP, but goblins give 25. Hunters will barely level until ticket 116 retunes enemy XP. Tests that need level-ups (bot stress, companions, first-gate playthrough, greybox scene) use the quick curve, or the old power per level for companions; the greybox scene test tops up XP.
 - Not checked in play: the HUD shows "MAX LEVEL" via the existing `IsAtLevelCap`.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

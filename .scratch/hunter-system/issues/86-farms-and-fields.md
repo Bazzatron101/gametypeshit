@@ -6,7 +6,7 @@
 
 **Blocked by:** 84: More building kinds (parent: 82)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and walk out of a farming village such as Midland town or Farwatch: fields of wheat, vegetables, an orchard and a fenced pasture, barns, farmhouses and a windmill)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] Fields are patches of crop on flat open ground round a village or castle: wheat, vegetables, an orchard, a pasture with fences
 - [x] Barns and farmhouses stand among the fields; a farming village has a windmill
@@ -37,3 +37,5 @@
 *Not checked.* I have not looked at it in the editor: how the fields sit on real slopes, whether nine fields is too many or too few, and whether the windmill and pastures read well. No frame times measured.
 
 *Tests.* `FarmFieldsTest` (9): kinds and counts by trade and a windmill only for farming, barns and farmhouses among the fields, same land gives same farm and nothing overlaps, outside the place and off streets, off roads and water and steep ground, pastures fenced with a gate, no farmland for the guild town, the asset's kinds, and nature cleared under every field of the baked continent. EditMode 1270 and PlayMode 56 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

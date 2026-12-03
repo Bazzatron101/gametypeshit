@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (at the Guild Exchange buy food and a camping kit, check the gear screen's Camp supplies, and repair a worn kit)
+**Status:** done (play-test moved to ticket 166)
 
 ## Decided
 
@@ -41,3 +41,5 @@
 **2026-11-22 (agent):** Built. `FoodDefinition` (rations, price) and `CampingGearDefinition` (wear per camp, repair cost per point, price) with `FoodAsset` and `CampingGearAsset`, content lists, config. Food stacks per hunter; each kit is its own copy with a condition. Stores sell them through the stock list and `buy:ID` from ticket 142 (the stock now holds potion, food and kit ids). `repair:N` (or `repair:all`) fully repairs a kit at a store whose `Repairs` flag is set, for (100 - condition) x cost per point. The camp helpers (ticket 120 will call them): `PartyRations()`, `TakeRations(n)` (whole items, worst food first, from the lowest player id; refuses with too little), `BestCampKit()`, `WearBestCampKit()`. `CharacterRecord` Version 13 keeps food and each kit's condition; snapshots carry them. First content: Plain Rations (1, 10 gold), Hearty Meal (2, 25), Travel Rations (1, 6); Worn (wear 20, 60 gold), Standard (10, 200), Fine (5, 600) kits. The gear screen shows rations and kit condition; the store panel has Buy and Repair buttons.
 - Decided: the repair trader is the Guild Exchange itself (flagged `Repairs`), since the guild town has no other trader yet; a town smithy trader can set the flag later. Food and kits are bought only for now: nothing drops them (ticket 133 adds ingredients). The consequence of a kit at 0 condition ("not in good shape") belongs to the camp (120).
 - Not done: placeholder icons (no item icon system). Not seen in play.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

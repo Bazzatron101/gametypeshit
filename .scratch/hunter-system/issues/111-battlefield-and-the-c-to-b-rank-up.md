@@ -6,7 +6,7 @@
 
 **Blocked by:** 95: Skeletons race; 109: Promotions come from quests (for the rank-up)
 
-**Status:** ready-for-human (run Hunter System > Overworld > Bake on the Continent scene to place the gate; then from a C-rank world take the Battlefield through its quest)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] The gate's rooms and encounters, made from the room kit, spawning goblins and skeletons; the gate names its races
 - [x] Placed at the Battlefield site in `ContinentLayout` (gate id set); open from the start, known to the guild (NOT done in the baked asset: see the comment)
@@ -51,3 +51,5 @@
 - **The Watchtower:** any clear plays the `watchtower` scene at home (blank lines), whether or not the quest was taken. The rule "enter only after that scene" exists (`GateSite.RequiresSceneId`, `IsGateOpenToEnter`, checked by both start paths), but there is no Watchtower gate yet, only its map spot, so nothing uses it.
 - **Not done: the placement in the baked world.** `ContinentLayout` names the gate and the Continent scene is rebuilt with its marker, but the baked asset (and its 420 MB of tiles) is not rebaked here; run Hunter System > Overworld > Bake. Until then the gate is on no site.
 - Drop list: the gate keeps the old raid's reward pool (and the gear that named it); `RaidBotTest` now sets the world to rank C. Tests: `BattlefieldTest`. Not seen in play.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

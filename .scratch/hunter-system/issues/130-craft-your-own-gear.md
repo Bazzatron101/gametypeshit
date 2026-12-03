@@ -6,7 +6,7 @@
 
 **Blocked by:** 127: Crafting materials
 
-**Status:** ready-for-human (in the hub find the anvil block, right and behind the store; press E; craft a recipe with materials from gathering and gold, and watch the rarity in the bag)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -53,3 +53,5 @@ Rarity per copy changes how gear is stored everywhere. Do that change first, wit
 - Decided: one smith for now, in the hub. Overworld towns' smithies (ticket 84) and "recipes of the town's region rank and below" wait for those towns. Paying the smith for a set rarity is ticket 131. Bots do not craft.
 - Not checked by hand: the crafting screen and the anvil block.
 - Tests: `GearCopyRarityTest` (stats by tier, one object per copy, kept worn, saved and sent, effect on max health) and `CraftingTest` (materials and fee, refusals, found recipes, odds at 0, 50 and 100+ crafts, Luck, scores 100, 75, 30 and 20, ruin, Legendary kept through save and snapshot, duplicates, same roll everywhere). EditMode 1186 and PlayMode 52 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

@@ -6,7 +6,7 @@
 
 **Blocked by:** 122: Sicily's heights and water
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity and press Play: the guild town on the west coast of Sicily, the map streaming as you walk; two road tests wait for ticket 124)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] The baked files go into Git LFS before the full bake (ADR 0020's note)
 - [x] Tiles that are all deep sea are not baked; the coarse map still covers the whole box, and ground off the baked tiles is deep water
@@ -52,3 +52,5 @@
 - I have not walked the new map in the editor, and the time to load tiles from a cold disk is not measured.
 
 *Tests.* New: `DeepSeaAndCornersTest` (9). Changed: `ContinentMapsTest`, `ContinentCrossingTest`, `SpreadOutStressTest`, `SettlementTradeTest`, `ContinentSceneTest`, `OpenWorldSceneTest`.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

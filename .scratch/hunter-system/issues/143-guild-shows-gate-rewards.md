@@ -6,7 +6,7 @@
 
 **Blocked by:** none (works with today's drop lists; scrolls join when 114 lands)
 
-**Status:** ready-for-human (clear a gate five times and read its entry on the gate board)
+**Status:** done (play-test moved to ticket 166)
 
 ## Decided
 
@@ -27,3 +27,5 @@
 ## Comments
 
 **2026-11-22 (agent):** Built. `SimulationWorld.ClearCountOf/AreRewardsRevealed/GateRewardList/OwnsLoot`; the threshold is `SimulationConfig.RewardRevealClears` (5). Counts are in snapshots and `WorldRecord` (Version 5; an older world counts one clear per cleared gate). The board shows rarity for gear and "Modifier" for modifiers, and "- owned". Not seen in the game (IMGUI board); EditMode tests pass. Scrolls will appear in the list once 114 adds them to drop lists.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (open the gear screen: a Materials list; there is no way to find materials yet, so only tests give them)
+**Status:** done (play-test moved to ticket 168)
 
 ## Decided
 
@@ -34,3 +34,5 @@
 **2026-11-22 (agent):** Built. `MaterialDefinition : LootDefinition` (`Tier`, `SellValue`) in `Simulation/Materials.cs`; `MaterialDefinitionAsset`, a materials list on `GameContentAsset`, `SimulationConfig.Materials`. Stacks live on the player as id to count (`GrantMaterial`, `MaterialCount`); `CharacterRecord` Version 9 and snapshots carry them (a material the game no longer has is dropped on load). Selling reuses the sell command: the item id sells one, `all:<id>` sells the stack. The gear screen lists materials in the left column (a list, not a separate tab) and the store panel has "Sell one" and "Sell all". The builder makes the 21 materials (ids like `wood-e`, `wood-c`, `iron`, `wolf-pelt`).
 - Decided: a tier is the band's lowest rank (E for E-D, C for C-B, A for A-S). The special materials' tiers are my guess (goblin, wolf, boar E; bone dust, ichor, fish scale, pearl C; dragon scale A).
 - Not done: icons. There is no icon system for any item yet, so there is nothing to label "AI". The "used by a recipe" check comes with 130. Not seen in the game (IMGUI).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 168.

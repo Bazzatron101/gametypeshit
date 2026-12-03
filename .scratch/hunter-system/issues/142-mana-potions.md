@@ -6,7 +6,7 @@
 
 **Blocked by:** 118: Mana
 
-**Status:** ready-for-human (earn gold, buy a Mana Potion at the Guild Exchange, then press Q anywhere to drink; watch the HUD count and cooldown)
+**Status:** done (play-test moved to ticket 164)
 
 ## Decided
 
@@ -32,3 +32,5 @@
 **2026-11-22 (agent):** Built. `PotionDefinition` (percent, price) with `PotionAsset`, a content list, `SimulationConfig.Potions` and `PotionCooldownSeconds` (20); one potion, "Mana Potion" (25%, 50 gold). The ticket assumed a way to buy things, but stores only buy today ("Gold buys nothing yet"), so this adds buying: `ShopDefinition.Stock` (potion ids), the `buy:ID` command, and Buy buttons in the store panel. The Guild Exchange stocks it (set once by `RefreshContent`). Ticket 119 (food, camping gear) can reuse the stock list. Drinking is the command text `drink` (Q in the HUD), instant, with the cooldown kept per hunter. `CharacterRecord` Version 12 keeps the count; snapshots carry count and cooldown. The HUD shows `[Q] potions xN` with the seconds left.
 - Decided: the ticket says "markets" and the guild store is the only store, so the Guild Exchange sells it. Nothing earns gold yet beyond selling duplicates and materials.
 - Not done: the placeholder icon (no item icons exist). Not seen in play.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 164.

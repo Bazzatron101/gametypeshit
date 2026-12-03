@@ -4,7 +4,7 @@
 
 **Blocked by:** 84: More building kinds (parent: 82)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity, press Play and walk into Westkeep or Bay town (lumber), Snowfoot village (mining) and West island village (fishing); a banner names each place and its trade as you walk in)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] **The trade comes from the place:** by the forest, lumber; by the mountains or steep ground, mining; by the sea, a river or a lake, fishing; on open flat land, farming (ticket 86). Worked out from the ground and the nature at bake time, and it can be set by hand per place in `ContinentLayout`
 - [x] **Lumber:** a sawmill, log piles, a woodcutter's yard, felled stumps at the forest edge
@@ -71,3 +71,5 @@ Not done here, for the developer to decide:
   Set these by hand in `ContinentLayout`, or rename the places. A place set to mining or fishing still gets no mine or docks if there is no rock face or water near it.
 - The test patch was not re-baked. Its guild town has no trade, so nothing changes there except that the walk-in banner will not show until it is re-baked.
 - No Fenward stilts (from ticket 84).
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

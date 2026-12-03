@@ -6,7 +6,7 @@
 
 **Blocked by:** 83: Streets instead of rings, 87: The life round the buildings (parent: 82)
 
-**Status:** ready-for-human (open Assets/Scenes/Continent.unity or OverworldPatch.unity, press Play: a walled guild town with gates on the roads, a market square with stalls, benches and a fountain, the hall behind the board, 40+ buildings)
+**Status:** done (play-test moved to ticket 167)
 
 - [x] Bigger: about 40 to 60 buildings on streets (ticket 83) round the square, with the guild hall on the square behind the board
 - [x] A market square: stalls, a fountain, benches (ticket 87's props); the gate board stays where it is and stays clear
@@ -36,3 +36,5 @@
 *Not checked.* I have not looked at it in the editor: how the wall, fountain and square read, and whether the hall stands well behind the board on the real roads.
 
 *Tests.* `GuildTownTest` (6): a big town with the hall north of the board and houses on streets, the square's stalls, bench and fountain with the board, arrival point and middle clear, a gate on every road and no other way in (walked on a grid), nothing overlapping, and both baked overworlds (continent and test patch) walled with gates, a fountain, stalls, 40+ buildings, and an open board and square. Two older tests were adjusted for props and thin fences. EditMode 1285 and PlayMode 56 pass.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

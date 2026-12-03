@@ -6,7 +6,7 @@
 
 **Blocked by:** 127: Crafting materials; 141: The day clock
 
-**Status:** ready-for-human (in the overworld, find the green markers round the guild town and each gate; press E at one; it goes grey for a game day)
+**Status:** done (play-test moved to ticket 167)
 
 ## Decided
 
@@ -37,3 +37,5 @@
 **2026-11-22 (agent):** Built the rules, not the bake. `GatherSpotPlanner` (`Simulation/Gathering.cs`) places five spots (wood, stone, herb, hide, fibre) round the guild town and each gate site, the same on every machine: E-tier ones just outside an E or D gate's leak zone and in the town, C-tier ones inside the leak zone of a C-or-higher gate. `OverworldAsset.ToDefinition` turns the planner on, so a re-bake loses nothing. Gathering is the command text `gather` (no wire change): the nearest spot in reach (2.5 m), 2 to 4 of its material from a hash of tick, player and spot, once per spot per hunter per game day (tracked as ticks into the world, saved on the character, `CharacterRecord` Version 11, and in snapshots). `GatheringView` draws code-made markers (named `_AI`) and the "Press E to gather" line.
 - Decided differently from the ticket: spots are not in tile data and are not ground-aware (no woods for wood or hills for stone yet), because that needs the bake; and snapshots carry every spot's time, not only near ones, since the list is small. Both can be revisited with the bake.
 - Not seen in play: the markers' look, placement against the real terrain (a spot could land in water or a wall), or the prompt.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 167.

@@ -6,7 +6,7 @@
 
 **Blocked by:** none
 
-**Status:** ready-for-human (in a gate or the overworld, look up and fire a bolt at something on a ledge, then look down; the cross in the middle of the screen is the aim)
+**Status:** done (play-test moved to ticket 169)
 
 - [x] `PlayerCommand` carries the aim's pitch in steps like the yaw (two bytes on the wire); the host replays exactly what the guest predicted
 - [x] Projectiles (bolts, arrows, aimed skills) fly along the aim in 3D and hit by height: a shot passes over a low enemy and can hit one on a ledge
@@ -33,3 +33,5 @@
 - Tests: `AimPitchTest` (aimed up hits a ledge, level misses it, aimed up passes over a flat target, level still hits, a cone ignores pitch, the pitch survives the wire and the limit). Not tested directly: enemy shots' rise (the existing archer and gate tests still pass). Not checked by hand: the cross and the camera's feel.
 - Also fixed: the gate HUD notice showed only the last reward event, so a scroll (tickets 114 and 115) hid the usual reward and failed `GateSceneTest` by chance; a scroll is now a line added to it.
 - EditMode 1140 and PlayMode 52 pass, except `SpreadOutStressTest` (average host tick 1.1 ms against a limit of 1.0), which also fails at the previous commit on this machine: it is a speed check, not rules.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 169.

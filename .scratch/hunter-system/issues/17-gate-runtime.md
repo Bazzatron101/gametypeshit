@@ -4,7 +4,7 @@
 
 **Blocked by:** 04: Dodge, enemy damage and player defeat, 13: Two-player Steam co-op
 
-**Status:** ready-for-human (play the gate solo and with a friend)
+**Status:** done (play-test moved to ticket 166)
 
 - [x] Rooms from a reusable kit chain into one playable gate
 - [x] Checkpoints are reached and saved during a run
@@ -71,3 +71,5 @@ Limits:
   - Whether "reaches a checkpoint" should count earlier checkpoints or only new ones.
   - Whether co-op deaths are too cheap, since nothing limits them.
   - Whether a solo restart of the whole gate is too harsh for a long gate.
+
+**2026-12-04 (developer, recorded by agent):** Closed: the code is built and tested; the play-test moved to ticket 166.

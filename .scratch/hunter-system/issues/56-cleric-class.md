@@ -4,7 +4,7 @@
 
 **Blocked by:** 54: Fill the four classes' specialty trees
 
-**Status:** ready-for-human (play and rename: working names; trial words blank)
+**Status:** ready-for-human (rename: the names are working names; write the trial notices and scenes)
 
 - [x] Skills can heal the caster and other players
 - [x] The Cleric can be picked when a character is made, with its own skills, stats per level and weapon
@@ -43,3 +43,5 @@
 Evidence: `HealingTest` (8 tests: the bolt, never the caster, the area, max and the fallen, Sense, drain life, content rules, the wire), and the solo-gate playthrough passes for the Cleric. **779 EditMode and 40 PlayMode tests pass**, and the solo-gate playthrough passes for all eight classes.
 
 Not done here: **bot teammates do not heal yet.** A bot Cleric fights with its smites but never casts a heal (`CompanionBrain` skips healing skills). Teaching bots to heal hurt allies would be a follow-up.
+
+**2026-12-04 (developer, recorded by agent):** The play part moved to ticket 164. This ticket stays open for the renaming and the trial words.
