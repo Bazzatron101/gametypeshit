@@ -143,6 +143,10 @@ namespace HunterSystem.Simulation
             foreach (var id in _seenStoryScenes) w.Write(id);
             w.Write(_townPoints.Count);
             foreach (var pair in _townPoints) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(_ferryWaiting.Count);
+            foreach (var pair in _ferryWaiting) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(_sideQuests.Count);
+            foreach (var pair in _sideQuests.OrderBy(p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Write(_foundGates.Count);
             foreach (var id in _foundGates) w.Write(id);
             w.Write(_openRegions.Count);
@@ -211,6 +215,9 @@ namespace HunterSystem.Simulation
             _seenStoryScenes.Clear();
             _seenStoryScenes.AddRange(parsed.SeenStoryScenes);
             SetTownDevelopment(parsed.TownPoints);
+            SetSideQuests(parsed.SideQuests);
+            _ferryWaiting.Clear();
+            foreach (var pair in parsed.FerryWaiting) _ferryWaiting[pair.Key] = pair.Value;
             _foundGates.Clear();
             _foundGates.AddRange(parsed.FoundGates);
             _openRegions.Clear();
@@ -280,7 +287,6 @@ namespace HunterSystem.Simulation
             w.Write(p.Sprinting);
             w.Write(p.SprintResumesAtTick);
             WriteNullable(w, p.Class?.Id);
-            WriteNullable(w, p.Species?.Id);
             w.Write(p.LastFightTick);
             w.Write(p.Gold);
             w.Write(p.Duplicates.Count);
@@ -316,7 +322,7 @@ namespace HunterSystem.Simulation
             w.Write((byte)p.Look.Build);
             w.Write(p.HasMount);
             w.Write(p.Mounted);
-            w.Write(p.FlightHeight);
+            w.Write((byte)p.HorseCoat);
             w.Write(p.Specialties.Count);
             foreach (var s in p.Specialties) w.Write(s.Id);
             w.Write(p.PassedTrials.Count);
@@ -331,6 +337,9 @@ namespace HunterSystem.Simulation
             foreach (var fusionId in p.FoundFusions) w.Write(fusionId);
             w.Write(p.QuestRewards.Count);
             foreach (var gateId in p.QuestRewards) w.Write(gateId);
+            w.Write(p.Pets.Count);
+            foreach (var pet in p.Pets) { w.Write(pet.Definition.Id); w.Write(pet.Xp); }
+            WriteNullable(w, p.PetOutId);
         }
 
         private static void WriteEnemyDefinition(BinaryWriter w, EnemyDefinition d, List<EnemyDefinition> table)
@@ -516,6 +525,8 @@ namespace HunterSystem.Simulation
             public readonly Dictionary<string, int> ClearCounts = new Dictionary<string, int>();
             public readonly List<string> SeenStoryScenes = new List<string>();
             public readonly Dictionary<string, int> TownPoints = new Dictionary<string, int>();
+            public readonly Dictionary<string, int> SideQuests = new Dictionary<string, int>();
+            public readonly Dictionary<int, string> FerryWaiting = new Dictionary<int, string>();
             public readonly List<string> FoundGates = new List<string>();
             public readonly List<string> OpenRegions = new List<string>();
             public ParsedMap Map;
@@ -644,6 +655,8 @@ namespace HunterSystem.Simulation
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.ClearCounts[r.ReadString()] = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.SeenStoryScenes.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.TownPoints[r.ReadString()] = r.ReadInt32();
+            for (int i = 0, n = ReadCount(r); i < n; i++) parsed.FerryWaiting[r.ReadInt32()] = r.ReadString();
+            for (int i = 0, n = ReadCount(r); i < n; i++) parsed.SideQuests[r.ReadString()] = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.FoundGates.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) parsed.OpenRegions.Add(r.ReadString());
             parsed.WorldRank = r.ReadInt32();
@@ -711,9 +724,6 @@ namespace HunterSystem.Simulation
             var classId = ReadNullable(r);
             if (classId != null)
                 p.Class = _config.ClassById(classId) ?? throw new FormatException($"The snapshot names class '{classId}', which this world does not have.");
-            var speciesId = ReadNullable(r);
-            p.Species = speciesId == null ? null
-                : _config.SpeciesById(speciesId) ?? throw new FormatException($"The snapshot names species '{speciesId}', which this world does not have.");
             p.LastFightTick = r.ReadInt32();
             p.Gold = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++)
@@ -783,7 +793,7 @@ namespace HunterSystem.Simulation
             p.Look = new CharacterLook(r.ReadByte(), (Build)r.ReadByte());
             p.HasMount = r.ReadBoolean();
             p.Mounted = r.ReadBoolean();
-            p.FlightHeight = r.ReadSingle();
+            p.HorseCoat = r.ReadByte();
             for (int i = 0, n = ReadCount(r); i < n; i++)
             {
                 var specialtyId = r.ReadString();
@@ -796,6 +806,13 @@ namespace HunterSystem.Simulation
             p.MealsCooked = r.ReadInt32();
             for (int i = 0, n = ReadCount(r); i < n; i++) p.FoundFusions.Add(r.ReadString());
             for (int i = 0, n = ReadCount(r); i < n; i++) p.QuestRewards.Add(r.ReadString());
+            for (int i = 0, n = ReadCount(r); i < n; i++)
+            {
+                var petId = r.ReadString();
+                var xp = r.ReadInt32();
+                GivePet(p, _config.PetById(petId) ?? throw new FormatException($"The snapshot names pet '{petId}', which this world does not have."), xp);
+            }
+            p.PetOutId = ReadNullable(r);
             return p;
         }
 

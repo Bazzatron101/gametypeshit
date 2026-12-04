@@ -133,6 +133,7 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("The lighting mood of this gate (ticket 80): sun, ambient light, fog and a few post-processing nudges. Empty takes the overworld's")] private LightingMoodAsset lightingMood;
         [SerializeField, Tooltip("The theme kit that dresses this gate (ticket 77): floors, walls, doorways, features and props. Empty is the plain look")] private GateThemeKitAsset themeKit;
         [SerializeField, Tooltip("Scrolls this gate can drop (ticket 114), a fixed list. Each must also be in the game content's scrolls")] private ScrollDefinitionAsset[] scrollPool = new ScrollDefinitionAsset[0];
+        [SerializeField, Tooltip("A pet (its id) every hunter who clears this gate gets, if they do not have it yet (ticket 157). Empty for none")] private string rewardPetId = "";
         [SerializeField, Tooltip("Quest reward (ticket 115): the scroll each class gets the first time a hunter clears this gate. A class with no scroll gets nothing. The developer picks these.")]
         private ClassScroll[] classScrolls = new ClassScroll[0];
         [SerializeField, Tooltip("Leave off for a normal gate")] private RaidSettings raid;
@@ -173,6 +174,12 @@ namespace HunterSystem.Game
 
         /// <summary>The quest reward table, one entry per class (the scroll may be empty until the developer picks it).</summary>
         public IReadOnlyList<ClassScroll> ClassScrolls => classScrolls;
+
+        /// <summary>The pet a clear gives (ticket 157), or empty.</summary>
+        public string RewardPetId => rewardPetId;
+
+        /// <summary>For editor tooling (ticket 157).</summary>
+        public void SetRewardPet(string petId) => rewardPetId = petId ?? "";
 
         /// <summary>For editor tooling (ticket 115): gives the gate a quest reward table with every class and no scrolls, if it has none.</summary>
         public void SetEmptyQuestTable(IEnumerable<ClassDefinitionAsset> classes)
@@ -229,7 +236,7 @@ namespace HunterSystem.Game
         {
             var gate = new GateDefinition
             {
-                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, ThemeId = themeKit != null ? themeKit.Id : null, MoodId = lightingMood != null ? lightingMood.Id : null, Level = level, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
+                Id = id, Name = displayName, Rank = string.IsNullOrEmpty(rank) ? null : rank, ThemeId = themeKit != null ? themeKit.Id : null, MoodId = lightingMood != null ? lightingMood.Id : null, Level = level, RewardPetId = string.IsNullOrEmpty(rewardPetId) ? null : rewardPetId, SoloRevives = soloRevives, CheckpointRadius = checkpointRadius, WipeDelaySeconds = wipeDelaySeconds,
                 EliteChancePercent = eliteChancePercent, MaxElites = maxElites,
             };
             if (carriesRankUpQuest)

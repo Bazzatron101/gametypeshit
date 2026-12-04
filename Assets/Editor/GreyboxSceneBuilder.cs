@@ -701,7 +701,7 @@ namespace HunterSystem.Editor
             var bosses = new[] { GetOrCreateGoblinWarlord(), GetOrCreateGoblinKing() };
             var hub = GetOrCreateSingle<HubAsset>(HubPath);
             var battlefield = gates.First(g => g.Id == "battlefield");
-            var scenes = new[] { GetOrCreateArrivalScene(), GetOrCreateBattlefieldQuestScene(battlefield), GetOrCreateWatchtowerScene(battlefield) }.Concat(GetOrCreatePromotionScenes())
+            var scenes = new[] { GetOrCreateArrivalScene(), GetOrCreateBattlefieldQuestScene(battlefield), GetOrCreateWatchtowerScene(battlefield) }.Concat(GetOrCreatePromotionScenes()).Concat(GetOrCreateFriendScenes())
                 .Concat(classes.Where(c => trials.ContainsKey(c.Id)).SelectMany(c => trials[c.Id].Select(t => GetOrCreateTrialScene(t, c.DisplayName)))).ToArray();
             var scaling = GetOrCreateSingle<PartyScalingAsset>(PartyScalingPath); // its defaults are the starting tiers
 
@@ -717,6 +717,26 @@ namespace HunterSystem.Editor
 
             GiveRacesTheirMaterialsAndRoomsTheirVeins(races); // ticket 129
             content.SetRaces(WithEveryProjectAsset(content.Races, races));
+            content.SetFriendLines(GetOrCreateFriendLines()); // ticket 52
+            content.FillPetDefaults(); // ticket 157: pets that can be tamed
+            Vector3 Dock(double lat, double lon) { var p = ContinentSetup.GeoToWorld(lat, lon); return new Vector3(p.x, 0f, p.y); } // ticket 125: docks on flat coast, found on the heights map
+            content.SetFerries(WithEveryProjectAsset(content.Ferries, new[]
+            {
+                GetOrCreate<FerryAsset>("Ferries", "Egadi Ferry", a => a.Set("egadi-ferry", "Ferry to the Egadi islands", "Trapani", Dock(38.0160, 12.5048), "Favignana", Dock(37.9296, 12.3297), null)),
+                GetOrCreate<FerryAsset>("Ferries", "Aeolian Ferry", a => a.Set("aeolian-ferry", "Ferry to the Aeolian islands", "Milazzo", Dock(38.2273, 15.2373), "Lipari", Dock(38.4656, 14.9533), "riftlands")),
+            }));
+            var warrenGate = gates.First(g => g.Id == "goblin-warren");
+            var hollowGate = gates.First(g => g.Id == "thornwood-hollow");
+            content.SetSideQuests(WithEveryProjectAsset(content.SideQuests, new[] // ticket 161: the first side quest
+            {
+                GetOrCreate<SideQuestAsset>("SideQuests", "Leak at the Village", a => a.Set("leak-at-the-village", "[side quest name: write me]", "E", "[villager: write me]", hollowGate, warrenGate, hollowGate, 150, townPoints: 6)),
+            }));
+            foreach (var firstQuest in content.SideQuests.Where(q => q != null && q.Id == "leak-at-the-village"))
+                if (firstQuest.FillTownPointsIfUnset(6)) EditorUtility.SetDirty(firstQuest);
+            foreach (var promotion in scenes.Where(sc => sc.Id == "promotion-d")) // ticket 162: a later scene that knows the village was helped
+                if (promotion.AddLineIfMissing(new TextSceneAsset.Line { speaker = "[Guild NPC]", text = $"[the guild has heard what became of the village by the leak: {TextSceneAsset.Unwritten}]", ifQuestDone = "leak-at-the-village" })) EditorUtility.SetDirty(promotion);
+            var thornwood = gates.First(g => g.Id == "thornwood-hollow");
+            if (string.IsNullOrEmpty(thornwood.RewardPetId)) { thornwood.SetRewardPet("tasmanian-devil"); EditorUtility.SetDirty(thornwood); } // a reward-only pet; the developer may move it
             var manaPotion = GetOrCreate<PotionAsset>("Potions", "Mana Potion", a => a.Set("mana-potion", "Mana Potion", 25, 50));
             var foodAssets = new[]
             {
@@ -1458,6 +1478,46 @@ namespace HunterSystem.Editor
                 Blank("[Guild NPC]", "Points the hunter to the gate board"),
             }));
         }
+
+        /// <summary>
+        /// The friends' story scenes (ticket 52): the bot teammates set out with the hunter, then talk with them as the ranks go
+        /// up, and little by little the hunter's past and the missing older sibling come out. Every line sits in a friend's seat
+        /// (one per class; only the friends in the party speak), and every line is a blank marker: the words are the developer's.
+        /// </summary>
+        private static IEnumerable<TextSceneAsset> GetOrCreateFriendScenes()
+        {
+            var beats = new (string id, string title, StoryTrigger trigger, string rank, string narration, string what)[]
+            {
+                ("friends-set-out", "Friends Set Out", StoryTrigger.FirstHubArrival, null, "Narration: the hunter's friends set out with them", "greets the hunter and says why they came along"),
+                ("friends-d", "Friends After D", StoryTrigger.RankPromotion, "D", "Narration: after the D-rank licence, the friends sit down together", "asks the hunter why they hunt at all; what the hunter's old life was like"),
+                ("friends-c", "Friends After C", StoryTrigger.RankPromotion, "C", "Narration: after the C-rank licence, a quiet night between gates", "talks of the hunter's missing older sibling, and what is known of where they went"),
+                ("friends-b", "Friends After B", StoryTrigger.RankPromotion, "B", "Narration: after the B-rank licence, a clue turns up", "says what they make of the clue, and what they each hope to find"),
+                ("friends-a", "Friends After A", StoryTrigger.RankPromotion, "A", "Narration: after the A-rank licence, the search closes in", "tells the hunter they will see it through, whatever the sibling's trail turns out to be"),
+            };
+            foreach (var beat in beats)
+            {
+                var b = beat;
+                yield return GetOrCreate<TextSceneAsset>("Scenes", b.title, a =>
+                {
+                    var lines = new List<TextSceneAsset.Line>
+                    {
+                        new TextSceneAsset.Line { speaker = "", text = $"[{b.narration}: {TextSceneAsset.Unwritten}]" },
+                    };
+                    foreach (var classId in HunterSystem.Netcode.FriendCast.ClassIds)
+                        lines.Add(new TextSceneAsset.Line { speaker = HunterSystem.Netcode.FriendCast.Seat(classId), text = $"[The {classId} friend {b.what}: {TextSceneAsset.Unwritten}]" });
+                    lines.Add(new TextSceneAsset.Line { speaker = "[Hunter]", text = $"[The hunter answers: {TextSceneAsset.Unwritten}]" });
+                    a.Set(b.id, b.trigger, lines.ToArray(), forRank: b.rank);
+                });
+            }
+        }
+
+        /// <summary>The friends' short lines in runs (ticket 52): one for entering a gate and one for clearing it, per class, all blank.</summary>
+        private static FriendLinesAsset GetOrCreateFriendLines() => GetOrCreate<FriendLinesAsset>("Friends", "Friend Lines", a =>
+            a.Set(HunterSystem.Netcode.FriendCast.ClassIds.SelectMany(classId => new[]
+            {
+                new FriendLinesAsset.Entry { classId = classId, moment = FriendMoment.EnteringGate, text = $"[The {classId} friend on entering a gate: {TextSceneAsset.Unwritten}]" },
+                new FriendLinesAsset.Entry { classId = classId, moment = FriendMoment.ClearingGate, text = $"[The {classId} friend on clearing a gate: {TextSceneAsset.Unwritten}]" },
+            }).ToArray()));
 
         /// <summary>
         /// The rank promotion scenes (ticket 25), D to A: each plays once the host's world is promoted and the party

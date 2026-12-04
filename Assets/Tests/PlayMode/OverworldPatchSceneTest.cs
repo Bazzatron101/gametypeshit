@@ -23,7 +23,7 @@ namespace HunterSystem.Tests
         [UnitySetUp]
         public IEnumerator HostOnThePatch()
         {
-            TestSaves.UseFreshFolder(speciesId: "wombat"); // a wombat rides a bicycle, drawn as "Mount" (ticket 90)
+            TestSaves.UseFreshFolder();
             yield return SceneManager.LoadSceneAsync("OverworldPatch", LoadSceneMode.Single);
             yield return null;
             _runner = Object.FindAnyObjectByType<SimulationRunner>();
@@ -115,11 +115,93 @@ namespace HunterSystem.Tests
             Assert.That(world.GetPlayer(me).IsMounted, Is.True, "riding, in the town where a hunter starts");
             var view = Object.FindObjectsByType<PlayerView>(FindObjectsSortMode.None).First(v => v.PlayerId.Equals(me));
             var mount = view.transform.Find("Mount");
-            Assert.That(mount != null && mount.gameObject.activeSelf, Is.True, "the rider is drawn on the bicycle");
+            Assert.That(mount != null && mount.gameObject.activeSelf, Is.True, "the rider is drawn on a horse (ticket 156)");
 
             _runner.RequestToggleMount(me);
             yield return new WaitForSeconds(0.1f);
             Assert.That(world.GetPlayer(me).IsMounted, Is.False, "R again gets off");
+        }
+
+        [UnityTest]
+        public IEnumerator TheHorsesCoatIsPickedOnceAndTheHorseTakesItsColour()
+        {
+            var world = _runner.World;
+            var me = _runner.LocalPlayerId.Value;
+            var picker = Object.FindAnyObjectByType<HorsePicker>();
+            Assert.That(picker, Is.Not.Null, "every scene with a runner can ask for the coat (ticket 156)");
+            Assert.That(picker.IsOpen, Is.False, "no horse yet, nothing to ask");
+            world.GrantMount(me);
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(picker.IsOpen, Is.True, "a horse and no coat: asked");
+
+            picker.Choose(3);
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(world.GetPlayer(me).HorseCoat, Is.EqualTo(3));
+            Assert.That(picker.IsOpen, Is.False, "asked once");
+
+            _runner.RequestToggleMount(me);
+            yield return new WaitForSeconds(0.2f);
+            var view = Object.FindObjectsByType<PlayerView>(FindObjectsSortMode.None).First(v => v.PlayerId.Equals(me));
+            var body = view.transform.Find("Mount/Body_AI");
+            Assert.That(body, Is.Not.Null, "the greybox horse is drawn");
+            var block = new MaterialPropertyBlock();
+            body.GetComponent<Renderer>().GetPropertyBlock(block);
+            var drawn = block.GetColor("_BaseColor");
+            var coat = HorseCoats.Colour(3);
+            Assert.That(new[] { drawn.r, drawn.g, drawn.b }, Is.EqualTo(new[] { coat.r, coat.g, coat.b }).Within(0.001f), "in the coat's colour");
+        }
+
+        [UnityTest]
+        public IEnumerator APetOutFollowsTheHunterAndTheWildOnesAreDrawn()
+        {
+            var world = _runner.World;
+            var me = _runner.LocalPlayerId.Value;
+            Assert.That(Object.FindAnyObjectByType<PetView>(), Is.Not.Null, "every scene with a runner draws pets (ticket 157)");
+            Assert.That(Object.FindAnyObjectByType<PetMenu>(), Is.Not.Null);
+            Assert.That(world.GivePetAndSetOut(me, "kangaroo"), Is.True);
+            yield return new WaitForSeconds(0.3f);
+
+            var pet = GameObject.Find("Pet kangaroo_AI");
+            Assert.That(pet, Is.Not.Null, "the pet out is drawn behind the hunter");
+            Assert.That(pet.activeSelf, Is.True);
+            Assert.That(GameObject.FindObjectsByType<Transform>(FindObjectsSortMode.None).Count(t => t.name.StartsWith("Wild pet ")), Is.EqualTo(world.WildPets.Count), "each wild pet stands in the world");
+
+            world.SetPetOut(me, null);
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(GameObject.Find("Pet kangaroo_AI"), Is.Null, "put away, it is gone");
+        }
+
+        [UnityTest]
+        public IEnumerator EveryFerryHasItsTwoDocksDrawn()
+        {
+            Assert.That(Object.FindAnyObjectByType<FerryView>(), Is.Not.Null, "every scene with a runner shows ferries (ticket 125)");
+            yield return null;
+            foreach (var ferry in _runner.World.Ferries)
+            {
+                Assert.That(GameObject.Find($"Dock {ferry.PortName}_AI"), Is.Not.Null, $"{ferry.Id}: the port dock");
+                Assert.That(GameObject.Find($"Dock {ferry.HarbourName}_AI"), Is.Not.Null, $"{ferry.Id}: the harbour dock");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TheQuestGiverStandsInTheirVillageOnceTheQuestIsOffered()
+        {
+            var world = _runner.World;
+            var view = Object.FindAnyObjectByType<SideQuestView>();
+            Assert.That(view, Is.Not.Null, "every scene with a runner shows side quests (ticket 161)");
+            var quest = world.SideQuestList.Single(q => q.Id == "leak-at-the-village");
+            Assert.That(world.IsSideQuestOffered(quest.Id), Is.False, "not before the Goblin Warren is cleared");
+            yield return null;
+            Assert.That(GameObject.Find("Quest giver leak-at-the-village_AI"), Is.Null.Or.Matches<GameObject>(g => !g.activeSelf), "nobody asks yet");
+
+            world.SetClearedGates(new[] { quest.AfterGateId });
+            yield return new WaitForSeconds(0.2f);
+            var at = world.SideQuestGiverPosition(quest);
+            Assert.That(at.HasValue, Is.True, "a village stands near the leak");
+            var figure = GameObject.Find("Quest giver leak-at-the-village_AI");
+            Assert.That(figure, Is.Not.Null);
+            Assert.That(figure.activeSelf, Is.True);
+            Assert.That(Vector2.Distance(new Vector2(figure.transform.position.x, figure.transform.position.z), new Vector2(at.Value.X, at.Value.Z)), Is.LessThan(0.1f));
         }
     }
 }

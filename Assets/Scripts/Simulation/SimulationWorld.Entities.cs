@@ -30,8 +30,8 @@ namespace HunterSystem.Simulation
             /// <summary>Riding it now.</summary>
             public bool Mounted;
 
-            /// <summary>Flying (ticket 90): how high above the ground. 0 for anyone not in the air on wings.</summary>
-            public float FlightHeight;
+            /// <summary>The coat of the hunter's horse (ticket 156): 1 to the config's count, or 0 when not chosen yet.</summary>
+            public int HorseCoat;
             public int Health;
             public int MaxHealth;
 
@@ -41,6 +41,7 @@ namespace HunterSystem.Simulation
 
             /// <summary>Their connection dropped: still in the run, but no teammate for the gate's rules and ignored by enemies.</summary>
             public bool Away;
+            public bool SoloOut; // away only because a solo side quest took the host alone (ticket 161)
 
             /// <summary>In the hub: ready for the next gate.</summary>
             public bool Ready;
@@ -48,8 +49,17 @@ namespace HunterSystem.Simulation
             /// <summary>The character's class, or null.</summary>
             public ClassDefinition Class;
 
-            /// <summary>The hunter's species (ticket 81), or null (one from before species, a bare test player).</summary>
-            public SpeciesDefinition Species;
+            /// <summary>The pets this hunter has tamed or won (ticket 157), saved with the character.</summary>
+            public readonly List<OwnedPet> Pets = new List<OwnedPet>();
+
+            /// <summary>The id of the pet that is out, or null; its perk is the hunter's while it is out.</summary>
+            public string PetOutId;
+
+            /// <summary>The pet that is out, or null.</summary>
+            public OwnedPet PetOut => PetOutId == null ? null : Pets.Find(p => p.Definition.Id == PetOutId);
+
+            /// <summary>When this pet may nip again (not saved).</summary>
+            public int PetNipAtTick;
 
             /// <summary>The last tick this player hit or was hit (ticket 81: the koala's healing waits for a quiet spell). 0: never.</summary>
             public int LastFightTick;

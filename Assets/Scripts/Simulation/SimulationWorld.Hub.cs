@@ -225,6 +225,7 @@ namespace HunterSystem.Simulation
             _gate = null;
             foreach (var player in _players)
             {
+                if (player.SoloOut) { player.SoloOut = false; player.Away = false; } // back from a solo run's wait (ticket 161)
                 GetUp(player);
                 player.Position = site != null ? ComingOutPosition(player.Id, site) : HubJoinPosition(player.Id);
                 player.Ready = false;

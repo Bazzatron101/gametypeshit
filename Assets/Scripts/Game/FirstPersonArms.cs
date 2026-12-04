@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HunterSystem.Simulation;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace HunterSystem.Game
 {
@@ -10,7 +11,7 @@ namespace HunterSystem.Game
     /// weapon in the right hand built from its gear look, and motion timed to the simulation's events: a swing for each light or heavy
     /// attack, a thrust for a cast with the charge shown as a pull back while a skill is held, a dip for the dodge, a punch for fists, and a
     /// kick for a bow or staff shot. Everything is a placeholder shape made in code and named with the AI suffix. It rides on the camera and is
-    /// shown only in first person; it is drawn at arm's length, close to the eyes.
+    /// shown only in first person; it is drawn at arm's length, close to the eyes by an overlay camera of its own that clears depth (ticket 158), so a wall never cuts through it.
     /// </summary>
     [DefaultExecutionOrder(110)] // after the camera has moved this frame
     public sealed class FirstPersonArms : MonoBehaviour
@@ -18,7 +19,11 @@ namespace HunterSystem.Game
         private const float SwingSeconds = 0.28f;
         private const float DipSeconds = 0.35f;
 
+        /// <summary>The layer the arms and weapon are on: only the overlay camera draws it.</summary>
+        public const string LayerName = "FirstPersonArms";
+
         private ThirdPersonCamera _camera;
+        private Camera _main, _overlay;
         private SimulationRunner _runner;
         private Transform _root, _right, _left;
         private Material _skin;
@@ -27,6 +32,9 @@ namespace HunterSystem.Game
         private float _swingAt = -10f, _swingSize = 1f, _dipAt = -10f, _castAt = -10f;
         private bool _punchLeft;
         private bool _ranged;
+
+        /// <summary>The overlay camera that draws the arms, or null before first person was first used (for tests).</summary>
+        public Camera OverlayCamera => _overlay;
 
         /// <summary>The root of the arms (for tests).</summary>
         public Transform Root => _root;
@@ -51,7 +59,13 @@ namespace HunterSystem.Game
                 if (!show) return;
                 Build();
             }
-            _root.gameObject.SetActive(show && !world.GetPlayer(me.Value).IsDefeated);
+            var visible = show && !world.GetPlayer(me.Value).IsDefeated;
+            _root.gameObject.SetActive(visible);
+            if (_overlay != null)
+            {
+                _overlay.enabled = visible;
+                _overlay.fieldOfView = _main.fieldOfView; // the same view as the world (the graphics setting, ticket 80, sets the main one)
+            }
             if (!show) return;
 
             var state = world.GetPlayer(me.Value);
@@ -85,6 +99,39 @@ namespace HunterSystem.Game
             _skin = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard")) { name = "FirstPersonArms_AI" };
             _right = Arm("Right arm_AI", new Vector3(0.28f, -0.3f, 0.55f));
             _left = Arm("Left arm_AI", new Vector3(-0.28f, -0.3f, 0.55f));
+            BuildOverlayCamera();
+            SetLayer(_root);
+        }
+
+        /// <summary>Draws the arms layer on top of the world: an overlay camera stacked on the main one, which stops drawing that layer.</summary>
+        private void BuildOverlayCamera()
+        {
+            var layer = LayerMask.NameToLayer(LayerName);
+            _main = GetComponent<Camera>();
+            if (layer < 0 || _main == null) return;
+            _main.cullingMask &= ~(1 << layer);
+            var go = new GameObject("First-person arms camera_AI");
+            go.transform.SetParent(transform, false);
+            _overlay = go.AddComponent<Camera>();
+            _overlay.cullingMask = 1 << layer;
+            _overlay.clearFlags = CameraClearFlags.Depth;
+            _overlay.nearClipPlane = 0.05f;
+            _overlay.farClipPlane = 5f;
+            _overlay.fieldOfView = _main.fieldOfView;
+            var data = go.AddComponent<UniversalAdditionalCameraData>();
+            data.renderType = CameraRenderType.Overlay;
+            // an overlay camera always clears depth: nothing in the world is ever in front of the arms
+            var stack = _main.GetUniversalAdditionalCameraData().cameraStack;
+            if (!stack.Contains(_overlay)) stack.Add(_overlay);
+            _overlay.enabled = false;
+        }
+
+        /// <summary>Puts a thing and everything under it on the arms layer.</summary>
+        private static void SetLayer(Transform t)
+        {
+            var layer = LayerMask.NameToLayer(LayerName);
+            if (layer < 0) return;
+            foreach (var child in t.GetComponentsInChildren<Transform>(true)) child.gameObject.layer = layer;
         }
 
         private Transform Arm(string name, Vector3 at)
@@ -118,6 +165,7 @@ namespace HunterSystem.Game
             _weaponLook.transform.localPosition = new Vector3(0f, 2.2f, 0.2f); // out past the hand, in the arm's own (stretched) space
             _weaponLook.transform.localRotation = Quaternion.Euler(-60f, 0f, 0f);
             _weaponLook.transform.localScale = new Vector3(2.5f, 1.2f, 2.5f); // the arm is 0.1 wide and 0.22 long: undo the squash
+            SetLayer(_weaponLook.transform);
         }
 
         private void Pose(PlayerState state)

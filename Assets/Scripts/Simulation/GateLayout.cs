@@ -261,10 +261,11 @@ namespace HunterSystem.Simulation
         /// </summary>
         public Vec3 NextWaypoint(Vec3 from, Vec3 to)
         {
-            if (IsStraightLine) return to;
+            if (IsStraightLine) return RoundCover(from, to);
             var start = RoomAt(from);
             var goal = RoomAt(to);
-            if (start == goal || GroundPath.IsClear(Ground, from, to)) return to;
+            if (start == goal) return RoundCover(from, to);
+            if (GroundPath.IsClear(Ground, from, to)) return to;
 
             var route = Route(start, goal);
             if (route == null) return to;
@@ -272,7 +273,17 @@ namespace HunterSystem.Simulation
             var next = route.Value.next;
             var beyond = Approach(doorway, next);
             if (doorway.Floor.Contains(from) || GroundPath.IsClear(Ground, from, beyond)) return beyond;
-            return Approach(doorway, start);
+            return RoundCover(from, Approach(doorway, start));
+        }
+
+        /// <summary>
+        /// <paramref name="to"/> when the line to it is clear, else the first corner of a planned way round the cover (ticket 159) in the room;
+        /// a small search, a pure function of the layout, so every machine plans the same way. Rooms with no cover never search.
+        /// </summary>
+        private Vec3 RoundCover(Vec3 from, Vec3 to)
+        {
+            if (Ground.Pillars.Count == 0 || GroundPath.IsClear(Ground, from, to)) return to;
+            return GroundPath.NextWaypoint(Ground, from, to, 1.5f, 20f, 4000, clearance: 0.7f);
         }
 
         /// <summary>A point just inside <paramref name="room"/>, square in front of <paramref name="doorway"/>.</summary>

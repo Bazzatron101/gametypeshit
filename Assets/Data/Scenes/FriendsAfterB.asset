@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1313cb7fcb6f264fa2efc12e8f7c64d, type: 3}
+  m_Name: FriendsAfterB
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.TextSceneAsset
+  id: friends-b
+  trigger: 2
+  gate: {fileID: 0}
+  rank: B
+  lines:
+  - speaker: 
+    text: '[Narration: after the B-rank licence, a clue turns up: write me]'
+  - speaker: '{friend:warrior}'
+    text: '[The warrior friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:rogue}'
+    text: '[The rogue friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:archer}'
+    text: '[The archer friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:wizard}'
+    text: '[The wizard friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:monk}'
+    text: '[The monk friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:cleric}'
+    text: '[The cleric friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:warlock}'
+    text: '[The warlock friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '{friend:summoner}'
+    text: '[The summoner friend says what they make of the clue, and what they each hope to find: write me]'
+  - speaker: '[Hunter]'
+    text: '[The hunter answers: write me]'

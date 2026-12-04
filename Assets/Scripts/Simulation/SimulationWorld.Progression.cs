@@ -13,21 +13,10 @@ namespace HunterSystem.Simulation
         private const int MinStatScalePerMille = 100;
 
         /// <summary>
-        /// The stat as it counts in play: the character's own value plus what worn gear adds (ticket 51) plus
-        /// the species' bonus (ticket 81). Every stat effect goes through here, so both reach them all at once.
+        /// The stat as it counts in play: the character's own value plus what worn gear adds (ticket 51) and meals add.
+        /// Every stat effect goes through here, so they reach them all at once.
         /// </summary>
-        private int EffectiveStat(Player player, Stat stat) => player.Stats[(int)stat] + GearStatBonus(player, stat) + SpeciesStatBonus(player, stat) + MealStatBonus(player, stat);
-
-        /// <summary>
-        /// What the player's species adds to <paramref name="stat"/> (ticket 81): its bonus at the hunter's own rank
-        /// (the world's rank, ticket 109), so it grows at each promotion by itself. Never saved into the stats.
-        /// </summary>
-        private int SpeciesStatBonus(Player player, Stat stat)
-        {
-            var species = player.Species;
-            if (species == null || species.BonusStat != stat) return 0;
-            return species.BonusAtRank(Math.Max(0, CharacterRankIndex(player)));
-        }
+        private int EffectiveStat(Player player, Stat stat) => player.Stats[(int)stat] + GearStatBonus(player, stat) + MealStatBonus(player, stat);
 
         /// <summary>What the gear the player wears adds to <paramref name="stat"/> (negative for a loss).</summary>
         private static int GearStatBonus(Player player, Stat stat)
@@ -146,7 +135,7 @@ namespace HunterSystem.Simulation
         {
             if (player.Class != null)
                 for (var i = 0; i < player.Stats.Length; i++) player.Stats[i] += player.Class.StatPerLevel(i);
-            player.MaxHealth = ComputeMaxHealth(player); // a new rank raises the species' bonus too (ticket 81)
+            player.MaxHealth = ComputeMaxHealth(player); 
         }
 
         private void TryAllocateStat(Player player, Stat stat, int tick)

@@ -75,6 +75,21 @@ namespace HunterSystem.Simulation
 
         /// <summary>At a store: sell a whole stack of a material (ticket 127). Id: the material.</summary>
         SellAll = 22,
+
+        /// <summary>Choose the coat of the hunter's horse, once (ticket 156). <see cref="PlayerAction.Number"/>: the coat, from 1.</summary>
+        HorseCoat = 23,
+
+        /// <summary>Offer the wild pet in reach its food (ticket 157). Id: the wild pet.</summary>
+        Tame = 24,
+
+        /// <summary>Bring a pet out, or put it away (ticket 157). Id: the pet, or null to put away.</summary>
+        SetPet = 25,
+
+        /// <summary>Take a side quest, or hand in its errand (ticket 161). Id: the quest. At its giver or the board.</summary>
+        SideQuest = 26,
+
+        /// <summary>Mark yourself ready to sail on a ferry, or take it back (ticket 125). Id: the ferry. At either end of it.</summary>
+        Ferry = 27,
     }
 
     /// <summary>
@@ -87,7 +102,7 @@ namespace HunterSystem.Simulation
         public static readonly PlayerAction None = default;
 
         /// <summary>The last kind there is: the host refuses a command naming any other (ADR 0004, untrusted input).</summary>
-        public const ActionKind LastKind = ActionKind.SellAll;
+        public const ActionKind LastKind = ActionKind.Ferry;
 
         public readonly ActionKind Kind;
         public readonly string Id, Id2, Id3;
@@ -132,6 +147,11 @@ namespace HunterSystem.Simulation
         public static PlayerAction Craft(string recipeId, int score) => new PlayerAction(ActionKind.Craft, recipeId, number: score);
         public static PlayerAction Smith(string recipeId, Rarity rarity) => new PlayerAction(ActionKind.Smith, recipeId, number: (int)rarity);
         public static PlayerAction ReadPage(string pageId) => new PlayerAction(ActionKind.ReadPage, pageId);
+        public static PlayerAction ChooseHorseCoat(int coat) => new PlayerAction(ActionKind.HorseCoat, number: coat);
+        public static PlayerAction Tame(string wildPetId) => new PlayerAction(ActionKind.Tame, wildPetId);
+        public static PlayerAction SetPet(string petId) => new PlayerAction(ActionKind.SetPet, petId);
+        public static PlayerAction SideQuest(string questId) => new PlayerAction(ActionKind.SideQuest, questId);
+        public static PlayerAction Ferry(string ferryId) => new PlayerAction(ActionKind.Ferry, ferryId);
         public static PlayerAction OpenChest(int room, int index) => new PlayerAction(ActionKind.OpenChest, number: room, number2: index);
 
         public bool Equals(PlayerAction other) =>

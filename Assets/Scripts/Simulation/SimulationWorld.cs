@@ -66,7 +66,9 @@ namespace HunterSystem.Simulation
             _damagePerMillePerSense = (int)MathF.Round(config.StatEffects.DamagePerSense * 1000f);
             _knownTags = new HashSet<string>(config.KnownTags ?? SkillTags.Standard, StringComparer.OrdinalIgnoreCase);
             ValidateSkills(config.Skills, progression.LevelCap, _knownTags, config.Classes);
-            SpeciesDefinition.Validate(config.Species); // ticket 81
+            ValidatePets(); // ticket 157
+            ValidateSideQuests(); // ticket 161
+            ValidateFerries(); // ticket 125
             ValidateSpecialties();
             IndexLootAndValidateShops();
             IndexAndValidateGear();
@@ -140,18 +142,11 @@ namespace HunterSystem.Simulation
                 p.Charge?.Slot, p.IsCharging ? ChargeFraction(p.Charge, Tick) : 0f, p.Away, p.Ready, p.IsAirborne, p.Sprinting, p.Class, p.JumpHeightPercent, p.Gold, p.Duplicates.ToArray(),
                 p.Bag.ToArray(), (GearDefinition[])p.Worn.Clone(), p.Name, p.Look,
                 hasMount: p.HasMount, isMounted: p.Mounted, specialties: p.Specialties.ToArray(), passedTrials: p.PassedTrials.ToArray(), specialtyPickWaiting: PickWaiting(p),
-                gearStats: GearStatsOf(p), species: p.Species, speciesStats: SpeciesStatsOf(p), flightHeight: p.FlightHeight,
+                gearStats: GearStatsOf(p), horseCoat: p.HorseCoat, pets: p.Pets.Select(o => new PetState(o.Definition, o.Level, o.Xp, o.Definition.Id == p.PetOutId)).ToArray(),
                 mana: ManaOf(p), maxMana: ComputeMaxMana(p), materials: new Dictionary<string, int>(p.Materials),
                 storedGear: p.StoredGear.ToArray(), storedMaterials: new Dictionary<string, int>(p.StoredMaterials),
                 potions: new Dictionary<string, int>(p.PotionStacks), potionCooldownTicks: Math.Max(0, p.PotionReadyAtTick - (Tick + 1)),
                 food: new Dictionary<string, int>(p.FoodStacks), campKits: p.CampKits.Select(k => new CampKitState(k.Id, k.Condition)).ToArray(), campDamagePercent: p.CampDamagePercent, scrolls: p.Scrolls.ToArray(), foundFusions: p.FoundFusions.ToArray(), knownRecipes: p.KnownRecipes.ToArray(), mealsCooked: p.MealsCooked, mealName: p.MealName, mealPercent: p.MealPercent, mealStats: new PlayerStats(p.MealStats), knownGearRecipes: p.KnownGearRecipes.ToArray(), craftCount: p.CraftCount);
-        }
-
-        private PlayerStats SpeciesStatsOf(Player p)
-        {
-            var bonuses = new int[PlayerStats.Count];
-            for (var i = 0; i < bonuses.Length; i++) bonuses[i] = SpeciesStatBonus(p, (Stat)i);
-            return new PlayerStats(bonuses);
         }
 
         private static PlayerStats GearStatsOf(Player p)
@@ -389,12 +384,11 @@ namespace HunterSystem.Simulation
                     continue; // charging: slowed, no attacks or other skills
                 }
 
-                if (cmd.Jump && !IsFlying(player)) TryJump(player, tick); // a flyer's jump key climbs instead (ticket 90)
+                if (cmd.Jump) TryJump(player, tick);
                 // Sprint while held, except just after an attack or skill has started: fighting breaks the run.
                 var sprinting = cmd.Sprint && tick >= player.SprintResumesAtTick && !player.Mounted;
                 MovePlayer(player, cmd, sprinting ? _config.SprintSpeedPercent / 100f : 1f);
                 player.Sprinting = sprinting && TryGetMoveDirection(cmd, out _, out _);
-                if (IsFlying(player)) Fly(player, cmd.Climb); // ticket 90
                 if (player.IsAirborne) continue; // no attacks or skills in the air (a jump keeps its run-up)
                 var eventsBefore = _events.Count;
                 if (cmd.UseSkillSlot.HasValue && TryUseSkill(player, cmd.UseSkillSlot.Value, cmd.IsSkillHeld(cmd.UseSkillSlot.Value), tick)) { }
@@ -412,6 +406,7 @@ namespace HunterSystem.Simulation
             {
                 UpdateJump(player, tick);
                 UpdateRestfulHealing(player, tick); // the koala's perk (ticket 81)
+                UpdatePet(player, tick); // the pet's nip (ticket 157)
             }
             UpdatePulls(tick); // a siren's song (ticket 98)
             UpdateHazards(tick); // sickness clouds and puddles (ticket 96)
@@ -444,6 +439,7 @@ namespace HunterSystem.Simulation
             observer?.PhaseDone("map");
             AdvanceDayClock();
             UpdateStory(tick);
+            UpdateFerries(tick); // ticket 125
             observer?.PhaseDone("story");
 
             Tick = tick;

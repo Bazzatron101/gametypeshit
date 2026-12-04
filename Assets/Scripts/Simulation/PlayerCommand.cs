@@ -91,12 +91,6 @@ namespace HunterSystem.Simulation
         /// </summary>
         public string ChooseSpecialtyId { get; private set; }
 
-        /// <summary>
-        /// While flying (ticket 90): +1 to climb, -1 to dive, 0 to hold the height. Held, like movement. Ignored
-        /// on foot and by riders and runners.
-        /// </summary>
-        public sbyte Climb { get; private set; }
-
         /// <summary>Steps of the aim's yaw in a full turn. The aim is stored in these steps, so it is exactly the same after the wire.</summary>
         public const int AimSteps = 65536;
 
@@ -141,10 +135,9 @@ namespace HunterSystem.Simulation
             Stat? allocateStat = null, int? useSkillSlot = null, SkillAssignment? assignSkill = null, int heldSkillSlots = 0,
             bool respawn = false, bool? setReady = null, bool jump = false, bool sprint = false, float? aimYawDegrees = null, PlayerAction action = default,
             string equipGearId = null, GearSlot? unequipSlot = null, CharacterLook? changeLook = null, bool toggleMount = false,
-            string chooseSpecialtyId = null, int climb = 0, float? aimPitchDegrees = null) : this()
+            string chooseSpecialtyId = null, float? aimPitchDegrees = null) : this()
         {
             AimPitch = HasPitch(aimYawDegrees, aimPitchDegrees) ? ToPitchSteps(aimPitchDegrees.Value) : (short)0;
-            Climb = (sbyte)Math.Sign(climb);
             ChooseSpecialtyId = chooseSpecialtyId;
             ToggleMount = toggleMount;
             ChangeLook = changeLook;

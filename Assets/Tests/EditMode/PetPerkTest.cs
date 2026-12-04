@@ -10,11 +10,10 @@ using UnityEditor;
 namespace HunterSystem.Tests
 {
     /// <summary>
-    /// Species (ticket 81, ADR 0024). Every hunter is an Australian animal: the species adds to one stat (+2 at
-    /// E-rank, +1 more each rank, never saved into the stats) and brings one small perk. It is chosen once and
-    /// saved; a hunter from before species gets one without losing anything; snapshots carry it.
+    /// Species perks (ticket 81, ADR 0024; ticket 155). Hunters are human, with no species and no stat bonus. The eight perks stay
+    /// in the simulation for pets to carry (ticket 157), and are tested here by giving a hunter one directly.
     /// </summary>
-    public class SpeciesTest
+    public class PetPerkTest
     {
         private static readonly PlayerId P = new PlayerId(1);
 
@@ -33,6 +32,7 @@ namespace HunterSystem.Tests
         { KnowEverySkillAtStart = true,
             TickRate = 60,
             PlayerMaxHealth = 1000,
+            PetNipDamage = 0, // the nip is tested in PetTest; here only the perks
             SoftLockOn = new SoftLockOnDefinition { Enabled = false },
             Skills = new[] { Smash },
         };
@@ -40,7 +40,8 @@ namespace HunterSystem.Tests
         private static SimulationWorld World(string speciesId, SimulationConfig config = null, Vec3? at = null)
         {
             var world = new SimulationWorld(config ?? Config());
-            world.AddPlayer(P, at ?? Vec3.Zero, new CharacterRecord { IsNew = true, SpeciesId = speciesId, Name = "Tester" });
+            world.AddPlayer(P, at ?? Vec3.Zero, new CharacterRecord { IsNew = true, Name = "Tester" });
+            if (speciesId != null) world.GivePetAndSetOut(P, speciesId); // a pet out (ticket 157)
             Step(world);
             return world;
         }
@@ -62,97 +63,53 @@ namespace HunterSystem.Tests
 
         private static readonly PlayerCommand UseSmash = new PlayerCommand(0f, 0f, useSkillSlot: 0);
 
-        // --- The stat bonus -------------------------------------------------------------------------------
+        // --- Hunters are human ------------------------------------------------------------------------------
 
         [Test]
-        public void TheBonusIsTwoAtERankAndGrowsByOneAtEachPromotion()
+        public void AHunterHasNoSpeciesAndNoStatBonus()
         {
-            var world = World("kangaroo");
-            var own = Me(world).Stats[Stat.Strength];
-            Assert.That(Me(world).SpeciesStats[Stat.Strength], Is.EqualTo(2), "E-rank");
-            Assert.That(Me(world).TotalStat(Stat.Strength), Is.EqualTo(own + 2));
-            Assert.That(Me(world).SpeciesStats[Stat.Agility], Is.Zero, "only the species' own stat");
-
+            var world = World(null);
+            var bare = Me(world).Stats[Stat.Strength];
+            Assert.That(Me(world).TotalStat(Stat.Strength), Is.EqualTo(bare), "only the hunter's own stats");
             world.RaiseToLevel(P, 16);
             Step(world);
-            Assert.That(Me(world).SpeciesStats[Stat.Strength], Is.EqualTo(3), "D-rank");
-            world.RaiseToLevel(P, 36);
-            Step(world);
-            Assert.That(Me(world).SpeciesStats[Stat.Strength], Is.EqualTo(4), "C-rank");
-            world.RaiseToLevel(P, 95); // the level cap: A-rank (S is above it until the S-rank story raises the cap)
-            Step(world);
-            Assert.That(Me(world).SpeciesStats[Stat.Strength], Is.EqualTo(6), "A-rank: +2 and four promotions");
-
-            var saved = world.CaptureCharacter(P);
-            Assert.That(saved.Stats[(int)Stat.Strength] - own, Is.EqualTo(Me(world).Stats[Stat.Strength] - own), "never saved into the stats");
-            Assert.That(saved.SpeciesId, Is.EqualTo("kangaroo"));
+            Assert.That(Me(world).TotalStat(Stat.Vitality), Is.EqualTo(Me(world).Stats[Stat.Vitality]), "a promotion adds nothing either");
         }
 
         [Test]
-        public void AVitalitySpeciesHasMoreHealthAndMoreAtTheNextRank()
+        public void AnOlderSaveWithASpeciesLoadsWithNoneAndTheSameStatsAndProgress()
         {
-            var config = Config();
-            var none = World(null, config);
-            var wombat = World("wombat", config);
-            Assert.That(Me(wombat).MaxHealth - Me(none).MaxHealth, Is.EqualTo(2 * config.StatEffects.HealthPerVitality));
-            Assert.That(Me(wombat).Health, Is.EqualTo(Me(wombat).MaxHealth), "arrives at full health");
-
-            wombat.RaiseToLevel(P, 16);
-            none.RaiseToLevel(P, 16);
-            Step(wombat);
-            Step(none);
-            Assert.That(Me(wombat).MaxHealth - Me(none).MaxHealth, Is.EqualTo(3 * config.StatEffects.HealthPerVitality), "the promotion raised it");
-        }
-
-        // --- Choosing, saving and snapshots ----------------------------------------------------------------
-
-        [Test]
-        public void TheSpeciesIsSavedAndAHunterFromBeforeSpeciesLoadsWithNone()
-        {
-            var record = new CharacterRecord { IsNew = false, Name = "Ayla", ClassId = "warrior", SpeciesId = "koala", Level = 9 };
-            Assert.That(CharacterCodec.Decode(CharacterCodec.Encode(record)).SpeciesId, Is.EqualTo("koala"));
-            var old = CharacterCodec.Decode(CharacterCodec.EncodeVersion7ForTests(record));
-            Assert.That(old.SpeciesId, Is.Null, "a format 7 save has no species: the game asks for one");
+            var record = new CharacterRecord { IsNew = false, Name = "Ayla", ClassId = "warrior", Level = 9, Xp = 40, Gold = 300, Stats = new[] { 12, 13, 14, 15, 16, 17 } };
+            var old = CharacterCodec.Decode(CharacterCodec.EncodeVersion8ForTests(record)); // format 8 wrote a species (null here: the field is gone)
             Assert.That(old.Level, Is.EqualTo(9));
+            Assert.That(old.Xp, Is.EqualTo(40));
+            Assert.That(old.Gold, Is.EqualTo(300));
+            Assert.That(old.Stats, Is.EqualTo(record.Stats), "the species bonus was never in the saved stats");
+            Assert.That(CharacterCodec.Decode(CharacterCodec.Encode(record)).Level, Is.EqualTo(9), "and the current format round-trips");
         }
 
         [Test]
-        public void AHunterFromBeforeSpeciesKeepsClassAndProgressAndTheChoiceIsPermanent()
+        public void ASpeciesInAnOldSaveIsReadAndDropped()
         {
-            var old = new CharacterRecord { Name = "Brann", ClassId = "archer", Level = 12, Xp = 40, Gold = 300, Stats = new[] { 12, 13, 14, 15, 16, 17 } };
-            var upgraded = old.WithSpecies(SpeciesDefinition.Standard().First(s => s.Id == "platypus"));
-            Assert.That(upgraded.SpeciesId, Is.EqualTo("platypus"));
-            Assert.That(upgraded.ClassId, Is.EqualTo("archer"));
-            Assert.That(upgraded.Level, Is.EqualTo(12));
-            Assert.That(upgraded.Xp, Is.EqualTo(40));
-            Assert.That(upgraded.Gold, Is.EqualTo(300));
-            Assert.That(upgraded.Stats, Is.EqualTo(old.Stats), "the bonus is worked out, not stored");
-            Assert.That(old.SpeciesId, Is.Null, "the original is left alone");
-            Assert.Throws<InvalidOperationException>(() => upgraded.WithSpecies(SpeciesDefinition.Standard()[0]));
-            var classed = new CharacterRecord { IsNew = true, SpeciesId = "quokka" }.WithClass(new ClassDefinition { Id = "rogue" }, new ProgressionDefinition());
-            Assert.That(classed.SpeciesId, Is.EqualTo("quokka"), "picking the class afterwards keeps the species");
+            // A format 8 to 18 save has the species as a nullable string after the specialties: build one by hand from a current encoding.
+            var record = new CharacterRecord { IsNew = false, Name = "Brann", ClassId = "archer", Level = 12, Stats = new[] { 12, 13, 14, 15, 16, 17 } };
+            var older = CharacterCodec.Decode(CharacterCodec.EncodeVersion12ForTests(record));
+            Assert.That(older.Level, Is.EqualTo(12));
+            Assert.That(older.ClassId, Is.EqualTo("archer"));
         }
 
         [Test]
-        public void SnapshotsCarryEachPlayersSpecies()
+        public void SnapshotsCarryNoSpeciesAndPetDefinitionsAreStillChecked()
         {
-            var host = World("cockatoo");
+            var host = World(null);
             var client = new SimulationWorld(Config());
             client.RestoreSnapshot(host.CaptureSnapshot());
-            Assert.That(client.GetPlayer(P).Species.Id, Is.EqualTo("cockatoo"));
-            Assert.That(client.GetPlayer(P).SpeciesStats[Stat.Intelligence], Is.EqualTo(2));
-        }
-
-        [Test]
-        public void AnUnknownSpeciesInASaveIsDroppedAndTheContentIsChecked()
-        {
-            var world = World("bunyip");
-            Assert.That(Me(world).Species, Is.Null, "one the game does not have");
+            Assert.That(client.GetPlayer(P).Name, Is.EqualTo("Tester"));
             var twice = Config();
-            twice.Species = new[] { new SpeciesDefinition { Id = "emu" }, new SpeciesDefinition { Id = "emu" } };
+            twice.Pets = new[] { new PetDefinition { Id = "emu" }, new PetDefinition { Id = "emu" } };
             Assert.Throws<ArgumentException>(() => new SimulationWorld(twice));
             var negative = Config();
-            negative.Species = new[] { new SpeciesDefinition { Id = "emu", PerkAmount = -1f } };
+            negative.Pets = new[] { new PetDefinition { Id = "emu", PerkAmount = -1f } };
             Assert.Throws<ArgumentException>(() => new SimulationWorld(negative));
         }
 
@@ -288,41 +245,31 @@ namespace HunterSystem.Tests
         public void QuokkasDrawWithMoreLuck()
         {
             Assert.That(World("kangaroo").DropLuck(P), Is.Zero);
-            Assert.That(World("quokka").DropLuck(P), Is.EqualTo(2 + 5), "the species' Luck bonus plus the perk's five");
+            Assert.That(World("quokka").DropLuck(P), Is.EqualTo(5), "the perk's five");
         }
 
-        // --- Bots and the game's content -------------------------------------------------------------------
+        // --- The game's content ------------------------------------------------------------------------------
 
         [Test]
-        public void BotTeammatesGetASpeciesThatSuitsTheirRole()
-        {
-            var config = new SimulationConfig();
-            Assert.That(CompanionParty.SpeciesFor("warrior", config), Is.EqualTo("wombat"));
-            Assert.That(CompanionParty.SpeciesFor("cleric", config), Is.EqualTo("koala"));
-            Assert.That(CompanionParty.SpeciesFor("wizard", config), Is.EqualTo("cockatoo"));
-            Assert.That(CompanionParty.SpeciesFor("archer", config), Is.EqualTo("platypus"));
-            config.Species = Array.Empty<SpeciesDefinition>();
-            Assert.That(CompanionParty.SpeciesFor("warrior", config), Is.Null, "a game without species");
-        }
-
-        [Test]
-        public void TheGameHasEightAustralianSpeciesAndEveryClassHasTwoThatSuitIt()
+        public void TheGameKeepsEightPerksForPets()
         {
             var content = AssetDatabase.FindAssets("t:GameContentAsset")
                 .Select(guid => AssetDatabase.LoadAssetAtPath<GameContentAsset>(AssetDatabase.GUIDToAssetPath(guid))).Single();
             var config = new SimulationConfig();
             content.ApplyTo(config);
-            Assert.That(config.Species.Select(s => s.Id), Is.EquivalentTo(new[]
+            Assert.That(config.Pets.Select(s => s.Id), Is.EquivalentTo(new[]
                 { "kangaroo", "tasmanian-devil", "sugar-glider", "wombat", "koala", "cockatoo", "platypus", "quokka" }));
-            Assert.That(config.Species, Has.All.Matches<SpeciesDefinition>(s => s.Perk != SpeciesPerk.None && !string.IsNullOrEmpty(s.Name) && !string.IsNullOrEmpty(s.Description)));
-            Assert.That(config.Species.Select(s => s.Perk).Distinct().Count(), Is.EqualTo(8), "a perk each");
+            Assert.That(config.Pets, Has.All.Matches<PetDefinition>(s => s.Perk != PetPerk.None && !string.IsNullOrEmpty(s.Name) && !string.IsNullOrEmpty(s.Description)));
+            Assert.That(config.Pets.Select(s => s.Perk).Distinct().Count(), Is.EqualTo(8), "a perk each");
             Assert.DoesNotThrow(() => new SimulationWorld(config));
+        }
 
-            foreach (var c in config.Classes)
-            {
-                var suits = config.Species.Count(s => c.StatPerLevel((int)s.BonusStat) > 0);
-                Assert.That(suits, Is.GreaterThanOrEqualTo(2), $"{c.Name}: no species is the only right pick");
-            }
+        [Test]
+        public void BotTeammatesAreHumanToo()
+        {
+            var party = CompanionParty.NewParty("warrior", new SimulationConfig());
+            Assert.That(party, Is.Not.Empty);
+            Assert.That(party.Select(c => c.Name), Is.All.Not.Null, "named friends, with no species to give");
         }
     }
 }

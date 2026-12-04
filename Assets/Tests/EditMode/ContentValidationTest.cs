@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HunterSystem.Game;
+using HunterSystem.Netcode;
 using HunterSystem.Simulation;
 using NUnit.Framework;
 using UnityEditor;
@@ -280,6 +281,75 @@ namespace HunterSystem.Tests
                     Assert.That(RankIds(content), Has.Member(scene.Rank).And.Not.EqualTo(RankIds(content).FirstOrDefault()),
                         $"{scene.name}: plays on a promotion to a rank the progression does not have");
             }
+        }
+
+        [Test]
+        public void EveryFriendSeatNamesARealClassAndEveryClassHasItsRunLines()
+        {
+            // Ticket 52: scene lines name a friend by class; a typo would silence that friend for good.
+            var content = Content();
+            var classes = content.Classes.Select(c => c.Id).ToList();
+            foreach (var scene in content.Scenes)
+                foreach (var line in scene.Lines.Where(l => FriendCast.IsSeat(l.speaker, out _)))
+                {
+                    FriendCast.IsSeat(line.speaker, out var classId);
+                    Assert.That(classes, Has.Member(classId), $"{scene.name}: a friend seat for a class the game does not have");
+                }
+            Assert.That(content.Scenes.Select(s => s.Id), Has.Member("friends-set-out"), "the friends set out with the hunter");
+            Assert.That(content.FriendLines, Is.Not.Null, "the friends' lines in runs");
+            foreach (var classId in classes)
+                foreach (var moment in new[] { FriendMoment.EnteringGate, FriendMoment.ClearingGate })
+                    Assert.That(content.FriendLines.LineFor(classId, moment, 0), Is.Not.Null.And.Not.Empty, $"{classId} has a line for {moment}");
+        }
+
+        [Test]
+        public void EveryPetCanBeGotAndAsksForRealFood()
+        {
+            var content = Content();
+            var pets = content.PetList;
+            Assert.That(pets.Count, Is.GreaterThan(0));
+            var rewards = content.Gates.Select(g => g.RewardPetId).Where(id => !string.IsNullOrEmpty(id)).ToList();
+            foreach (var pet in pets)
+            {
+                Assert.That(!string.IsNullOrEmpty(pet.tameIngredient) || rewards.Contains(pet.id), $"{pet.id} can be tamed or is a gate reward");
+                if (!string.IsNullOrEmpty(pet.tameIngredient))
+                    Assert.That(content.Materials.Any(m => m.Id == pet.tameIngredient && m.IsIngredient), $"{pet.id}'s food '{pet.tameIngredient}' is an ingredient in the game");
+            }
+            foreach (var id in rewards) Assert.That(pets.Any(p => p.id == id), $"a gate rewards the pet '{id}'");
+        }
+
+        [Test]
+        public void EveryFerryHasTwoDocksApart()
+        {
+            var config = new SimulationConfig();
+            Content().ApplyTo(config);
+            Assert.That(config.Ferries.Count, Is.GreaterThanOrEqualTo(2), "an Egadi and an Aeolian ferry");
+            foreach (var ferry in config.Ferries)
+            {
+                Assert.That((ferry.Port - ferry.Harbour).Length, Is.GreaterThan(ferry.Radius * 4f), $"{ferry.Id}: the docks are apart");
+                Assert.That(string.IsNullOrEmpty(ferry.OpenRegionId) || ferry.OpenRegionId == "riftlands", $"{ferry.Id}: a region the story opens");
+            }
+        }
+
+        [Test]
+        public void TheFirstSideQuestIsAnEClassLeakOfferedAfterTheWarren()
+        {
+            var content = Content();
+            var config = new SimulationConfig();
+            content.ApplyTo(config);
+            var quest = config.SideQuests.Single(q => q.Id == "leak-at-the-village");
+            Assert.That(quest.Rank, Is.EqualTo("E"));
+            Assert.That(quest.AfterGateId, Is.EqualTo("goblin-warren"), "offered once the training mission is cleared");
+            Assert.That(config.Gates.Single(g => g.Id == quest.GateId).Rank, Is.EqualTo("E"), "an E-rank gate");
+            Assert.That(quest.GiverNearGateId, Is.EqualTo(quest.GateId), "a village near the leak asks");
+            Assert.That(quest.RewardGold, Is.GreaterThan(0), "it pays");
+            Assert.That(content.SideQuests.Single(q => q.Id == quest.Id).OfferText, Does.Contain(TextSceneAsset.Unwritten), "its words are blank markers (ADR 0009)");
+            Assert.That(config.SideQuests.Select(q => q.Id).Distinct().Count(), Is.EqualTo(config.SideQuests.Count));
+            Assert.That(quest.RewardTownPoints, Is.GreaterThan(0), "its village grows when it is helped (ticket 162)");
+            Assert.That(content.Scenes.SelectMany(sc => sc.Lines).Any(l => l.ifQuestDone == quest.Id), "a later scene has a line only a helped world hears (ticket 162)");
+            foreach (var line in content.Scenes.SelectMany(sc => sc.Lines))
+                foreach (var named in new[] { line.ifQuestDone, line.ifQuestNotDone }.Where(n => !string.IsNullOrEmpty(n)))
+                    Assert.That(config.SideQuests.Any(q => q.Id == named), $"a scene line names the side quest '{named}', which the game has");
         }
 
         [Test]
@@ -573,6 +643,9 @@ namespace HunterSystem.Tests
                 .Concat(content.Scenes.SelectMany(s => s.Lines.Select((l, i) => (s, l, i)))
                     .Where(x => (x.l.text ?? "").Contains(TextSceneAsset.Unwritten) || (x.l.speaker ?? "").StartsWith("["))
                     .Select(x => $"scene {x.s.Id}, line {x.i + 1}: {x.l.text}"))
+                .Concat(content.SideQuests.Where(q => q.DisplayName.Contains(TextSceneAsset.Unwritten) || q.OfferText.Contains(TextSceneAsset.Unwritten) || q.ThanksText.Contains(TextSceneAsset.Unwritten)).Select(q => $"side quest {q.Id}: name, offer or thanks"))
+                .Concat((content.FriendLines?.Entries ?? new FriendLinesAsset.Entry[0]).Where(e => (e.text ?? "").Contains(TextSceneAsset.Unwritten))
+                    .Select(e => $"friend line, {e.classId}, {e.moment}: {e.text}"))
                 .ToList();
             TestContext.WriteLine(unwritten.Count == 0 ? "All text is written." : $"{unwritten.Count} text slots to write:\n  " + string.Join("\n  ", unwritten));
             Assert.Pass($"{unwritten.Count} text slots to write");

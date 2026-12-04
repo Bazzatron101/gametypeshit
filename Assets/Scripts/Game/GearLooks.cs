@@ -69,6 +69,11 @@ namespace HunterSystem.Game
             return look;
         }
 
+        private static MaterialPropertyBlock _tint;
+
+        /// <summary>The one block pieces are tinted with (SetPropertyBlock copies it): not a new one each time (ticket 170).</summary>
+        private static MaterialPropertyBlock Tint => _tint ??= new MaterialPropertyBlock();
+
         /// <summary>A plain shape for a piece with no look yet, in a colour from its id so two pieces differ.</summary>
         private static void StandIn(GearDefinition gear, GameObject parent, Material material)
         {
@@ -76,7 +81,8 @@ namespace HunterSystem.Game
             void Part(PrimitiveType shape, Vector3 position, Vector3 scale)
             {
                 var r = GreyboxVisuals.CreateVisual(parent, shape, "Stand-in", position, scale, material);
-                var props = new MaterialPropertyBlock();
+                var props = Tint;
+                props.Clear();
                 props.SetColor(Shader.PropertyToID("_BaseColor"), colour);
                 r.SetPropertyBlock(props);
             }

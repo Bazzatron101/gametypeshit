@@ -151,7 +151,7 @@ namespace HunterSystem.Simulation
             {
                 Id = Id, Name = Name, Rank = Rank, RankUpQuest = RankUpQuest, ThemeId = ThemeId, MoodId = MoodId, Level = Level, SoloRevives = SoloRevives, CheckpointRadius = CheckpointRadius,
                 WipeDelaySeconds = WipeDelaySeconds, Raid = Raid, EliteChancePercent = EliteChancePercent, MaxElites = MaxElites,
-                StairsRoom = StairsRoom, StairsOffset = StairsOffset, StairsRadius = StairsRadius,
+                StairsRoom = StairsRoom, StairsOffset = StairsOffset, StairsRadius = StairsRadius, RewardPetId = RewardPetId,
             };
             clone.Rooms.AddRange(rooms);
             clone.Doorways.AddRange(doorways);

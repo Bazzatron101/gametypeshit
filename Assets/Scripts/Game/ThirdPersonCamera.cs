@@ -47,7 +47,7 @@ namespace HunterSystem.Game
         /// <summary>True while the camera is at the hunter's eyes.</summary>
         public bool IsFirstPerson => _firstPerson;
 
-        /// <summary>How high the eyes are above the hunter's feet (a species' own, ticket 138).</summary>
+        /// <summary>How high the eyes are above the hunter's feet (the config's, ticket 138).</summary>
         public float EyeHeight
         {
             get => _eyeHeight;
@@ -164,8 +164,7 @@ namespace HunterSystem.Game
             {
                 _runner ??= FindAnyObjectByType<SimulationRunner>();
                 var me = _runner != null && _runner.World != null ? _runner.LocalPlayerId : null;
-                if (me.HasValue && _runner.World.HasPlayer(me.Value) && _runner.World.GetPlayer(me.Value).Species != null)
-                    _eyeHeight = _runner.World.GetPlayer(me.Value).Species.EyeHeight; // set per species (ADR 0024)
+                if (_runner != null && _runner.World != null) _eyeHeight = _runner.HunterEyeHeight; // one height for every hunter (ticket 155)
                 if (_hiddenFor != target || --_bodyRefreshIn < 0) { _bodyRefreshIn = 60; ShowBody(false); } // a new target or new parts: hide again
                 var eye = new Vector3(target.position.x, _followHeight, target.position.z) + Vector3.up * _eyeHeight;
                 transform.position = eye;

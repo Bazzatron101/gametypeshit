@@ -182,7 +182,6 @@ namespace HunterSystem.Netcode
                 character.Name = record.Name;
                 character.Look = CompanionParty.LookFor(_companions.Count, character.ClassId);
             }
-            if (character.SpeciesId == null) character.SpeciesId = CompanionParty.SpeciesFor(character.ClassId, _config); // a teammate from before species (ticket 81)
             World.AddPlayer(id, _spawnPoint(id), character);
             CompanionParty.TeachClassSkills(World, id, _config);
             _companions.Add((id, new CompanionBrain(record, seed) { Leader = LocalPlayerId }));
@@ -214,7 +213,14 @@ namespace HunterSystem.Netcode
             if (World.HasPlayer(LocalPlayerId)) _commands[LocalPlayerId] = localCommand;
             foreach (var remote in _remotes) _commands[remote.Id] = NextCommand(remote);
             KeepCompanionsWithTheirLeader();
-            foreach (var (id, brain) in _companions) _commands[id] = brain.Next(World, id, World.Events); // the last step's events
+            foreach (var (id, brain) in _companions)
+            {
+                var next = brain.Next(World, id, World.Events); // the last step's events
+                var mate = World.GetPlayer(id);
+                if (mate.HasMount && mate.HorseCoat == 0 && next.Action.IsNone) // a teammate picks a coat of its own (ticket 156)
+                    next = next.WithAction(PlayerAction.ChooseHorseCoat(2 + _companions.FindIndex(c => c.id == id) % Math.Max(1, World.HorseCoatCount - 1)));
+                _commands[id] = next;
+            }
 
             World.Step(_commands);
             _eventsSinceSnapshot.AddRange(World.Events);

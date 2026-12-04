@@ -45,7 +45,7 @@ namespace HunterSystem.Simulation
             if (!player.IsAirborne) return;
             var elapsed = tick - player.JumpStartTick + 1;
             var peak = _config.JumpHeight * player.JumpHeightPercent / 100f;
-            if (HasPerk(player, SpeciesPerk.Glide))
+            if (HasPerk(player, PetPerk.Glide))
             {
                 // The sugar glider (ticket 81): up as anyone does, then a slower way down.
                 var rise = JumpTicks / 2f;
@@ -77,11 +77,10 @@ namespace HunterSystem.Simulation
 
         /// <summary>How high <paramref name="player"/> is above the ground under them: 0 unless jumping.</summary>
         private float HeightAboveGround(Player player) =>
-            IsFlying(player) ? player.FlightHeight // ticket 90
-            : player.IsAirborne ? MathF.Max(0f, player.Position.Y - Ground.HeightAt(player.Position)) : 0f;
+            player.IsAirborne ? MathF.Max(0f, player.Position.Y - Ground.HeightAt(player.Position)) : 0f;
 
         /// <summary>Whether <paramref name="player"/> is high enough in a jump to pass over <paramref name="enemy"/>.</summary>
-        private bool AboveEnemy(Player player, Enemy enemy) => (player.IsAirborne || IsFlying(player)) && HeightAboveGround(player) >= enemy.Definition.Height; // a flyer high enough too (ticket 90)
+        private bool AboveEnemy(Player player, Enemy enemy) => player.IsAirborne && HeightAboveGround(player) >= enemy.Definition.Height;
 
         /// <summary>
         /// Sets how high this player jumps, as a percentage of the base jump: the hook for classes

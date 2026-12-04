@@ -6,7 +6,7 @@
 
 **Blocked by:** 113: Skills come from scrolls; 109: Promotions come from quests
 
-**Status:** ready-for-agent (draft the picks: an existing scroll per class for every rank-up quest and class trial gate; then ready-for-human for the developer to tweak)
+**Status:** ready-for-human (change any pick you don't like: the gate assets' Class Scrolls lists)
 
 ## Decided
 
@@ -44,3 +44,20 @@ Fill each quest's table (one scroll per class) once scrolls exist; until then th
 - Both suites pass (EditMode 1134, PlayMode 52).
 
 **2026-12-04 (developer, recorded by agent):** An agent drafts the tables: for each rank-up quest gate and class trial gate, one fitting existing scroll per class (suited to the class and the gate's rank, no repeats for a class across gates where avoidable), so `ListTheQuestScrollsStillToPick` prints nothing. List the picks in a comment here, then set the ticket back to ready-for-human for the developer to change any they don't like.
+
+**2026-12-04 (agent):** Drafted the picks, as the developer asked. Every rank-up quest gate (the Battlefield) and class trial gate now has a scroll for all eight classes, so `ListTheQuestScrollsStillToPick` lists nothing. Each class's pick depends on the gate's rank only (every D trial gives a class the same scroll, and so on), since a hunter only meets its own class's trial; picks never repeat for a class across D, C and B. They are the class's own scrolls, lowest rarity first, so a later rank gives a rarer one (all are Common today, there being enough Commons). Specialty-locked scrolls are not used.
+
+| Class | D (trials) | C (Battlefield) | B (trials) |
+|---|---|---|---|
+| Warrior | Scroll of Ground Slam (Common) | Scroll of Rending Slash (Common) | Scroll of Shield Bash (Common) |
+| Rogue | Scroll of Eviscerate (Common) | Scroll of Shadow Flurry (Common) | Scroll of Throwing Knives (Common) |
+| Archer | Scroll of Arrow Rain (Common) | Scroll of Hunter's Javelin (Common) | Scroll of Quick Shot (Common) |
+| Wizard | Scroll of Arcane Orb (Common) | Scroll of Fireball (Common) | Scroll of Flame Burst (Common) |
+| Monk | Scroll of Dragon's Descent (Common) | Scroll of Flurry of Fists (Common) | Scroll of Force Wave (Common) |
+| Cleric | Scroll of Holy Nova (Common) | Scroll of Judgement (Common) | Scroll of Mending Light (Common) |
+| Warlock | Scroll of Abyssal Wave (Common) | Scroll of Drain Touch (Common) | Scroll of Hex Nova (Common) |
+| Summoner | Scroll of Call Golem (Common) | Scroll of Call Imp (Common) | Scroll of Call Wolves (Common) |
+
+Change any of them on the gate assets' `Class Scrolls` list. Not run by hand in the game.
+
+Both suites pass (EditMode 1333, PlayMode 59, the picks included).

@@ -133,8 +133,10 @@ namespace HunterSystem.Simulation
             _gate.Seed = seed;
             _gate.TakingQuest = takeRankUpQuest && IsRankUpQuestOffered(gateId);
             if (_config.Overworld != null) _gate.XpPercent = XpPercentFor(definition);
+            var soloHost = IsSoloRun(gateId) ? _players.OrderBy(p => p.Id.Value).FirstOrDefault() : null; // a solo side quest (ticket 161): only the host goes in
             foreach (var player in _players)
             {
+                if (soloHost != null && player != soloHost) { player.Away = true; player.SoloOut = true; continue; }
                 StandUp(player, _gate.Layout.Entrance);
                 player.Ready = false; // readiness is for the hub
                 player.CampDamagePercent = 100; // no leftover penalty from a camp in another run (ticket 120)
@@ -376,6 +378,7 @@ namespace HunterSystem.Simulation
             var pool = _gate.Definition.RewardPool.Where(item => !(item is ScrollDefinition)).ToList();
             var scrolls = _gate.Definition.RewardPool.OfType<ScrollDefinition>().ToList();
             GrantQuestScrolls(tick);
+            GrantPetReward(tick); // ticket 157
             if (pool.Count == 0 && scrolls.Count == 0) return;
             var rankSteps = Math.Max(0, _config.Progression.RankIndexOf(_gate.Definition.Rank));
             foreach (var player in _players)
@@ -734,6 +737,7 @@ namespace HunterSystem.Simulation
                 _clearCounts[_gate.Definition.Id] = ClearCountOf(_gate.Definition.Id) + 1;
                 _events.Add(new GateCleared(tick, _gate.Definition.Id));
                 GrantClearRewards(tick);
+                NoteSideQuestsForClearedGate(_gate.Definition.Id, tick); // ticket 161
                 PassTrials(tick);
                 PromoteByQuest(tick);
             }

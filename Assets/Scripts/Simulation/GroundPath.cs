@@ -18,10 +18,10 @@ namespace HunterSystem.Simulation
         /// itself when the line between them is clear, else the first corner of a found way round, else (no way found
         /// within the search's bounds) <paramref name="to"/>, to slide along whatever is in the way.
         /// </summary>
-        public static Vec3 NextWaypoint(IGround ground, Vec3 from, Vec3 to, float cellSize = DefaultCellSize, float margin = 60f, int maxNodes = 8000)
+        public static Vec3 NextWaypoint(IGround ground, Vec3 from, Vec3 to, float cellSize = DefaultCellSize, float margin = 60f, int maxNodes = 8000, float clearance = 0f)
         {
             if (IsClear(ground, from, to)) return to;
-            var path = Find(ground, from, to, cellSize, margin, maxNodes);
+            var path = Find(ground, from, to, cellSize, margin, maxNodes, clearance);
             if (path == null || path.Count == 0) return to;
             // The furthest corner in plain sight: smooths the grid's zigzag.
             for (var i = path.Count - 1; i > 0; i--)
@@ -43,7 +43,7 @@ namespace HunterSystem.Simulation
         /// A way from <paramref name="from"/> to <paramref name="to"/> as cell centres (ending at <paramref name="to"/>), searched
         /// within the box round both points widened by <paramref name="margin"/>; null when there is none in reach.
         /// </summary>
-        public static List<Vec3> Find(IGround ground, Vec3 from, Vec3 to, float cellSize = DefaultCellSize, float margin = 60f, int maxNodes = 8000)
+        public static List<Vec3> Find(IGround ground, Vec3 from, Vec3 to, float cellSize = DefaultCellSize, float margin = 60f, int maxNodes = 8000, float clearance = 0f)
         {
             var minX = Math.Min(from.X, to.X) - margin;
             var minZ = Math.Min(from.Z, to.Z) - margin;
@@ -59,7 +59,7 @@ namespace HunterSystem.Simulation
             bool CanStand(int cell)
             {
                 if (cell == start || cell == goal) return true;
-                if (!walkable.TryGetValue(cell, out var ok)) walkable[cell] = ok = ground.IsWalkable(Centre(cell));
+                if (!walkable.TryGetValue(cell, out var ok)) walkable[cell] = ok = IsRoomy(ground, Centre(cell), clearance);
                 return ok;
             }
 
@@ -95,6 +95,15 @@ namespace HunterSystem.Simulation
                 }
             }
             return null;
+        }
+
+        /// <summary>Whether <paramref name="p"/> can be stood on with <paramref name="clearance"/> to spare in each of the four directions (so a way keeps off the edges of cover).</summary>
+        private static bool IsRoomy(IGround ground, Vec3 p, float clearance)
+        {
+            if (!ground.IsWalkable(p)) return false;
+            if (clearance <= 0f) return true;
+            return ground.IsWalkable(new Vec3(p.X + clearance, p.Y, p.Z)) && ground.IsWalkable(new Vec3(p.X - clearance, p.Y, p.Z))
+                && ground.IsWalkable(new Vec3(p.X, p.Y, p.Z + clearance)) && ground.IsWalkable(new Vec3(p.X, p.Y, p.Z - clearance));
         }
 
         private static float Heuristic(int cell, int goal, int columns)

@@ -17,9 +17,31 @@ MonoBehaviour:
   gate: {fileID: 0}
   rank: D
   lines:
-  - speaker:
+  - speaker: 
     text: '[Narration: the guild calls the hunter in for the D-rank licence: write me]'
+    ifQuestDone: 
+    ifQuestNotDone: 
   - speaker: '[Guild NPC]'
     text: '[The guild grants the D-rank licence: write me]'
+    ifQuestDone: 
+    ifQuestNotDone: 
   - speaker: '[Guild NPC]'
     text: '[What the D-rank licence opens: work in Fenward mire, and the first mount: write me]'
+    ifQuestDone: 
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 

@@ -91,48 +91,11 @@ namespace HunterSystem.Game
         /// </summary>
         public bool NeedsCreation => !IsOnline && Character != null && Character.Name == null;
 
-        /// <summary>The species a hunter can be (ticket 81), in the order the picker shows them.</summary>
-        public IReadOnlyList<SpeciesDefinition> Species => _config.Species;
+        /// <summary>How high every hunter's eyes are above their feet, for the first-person camera (ticket 155).</summary>
+        public float HunterEyeHeight => _config.HunterEyeHeight;
 
-        /// <summary>The species with this id, or null.</summary>
-        public SpeciesDefinition SpeciesById(string id) => _config.SpeciesById(id);
-
-        /// <summary>
-        /// True while the local hunter has no species (ticket 81): a new hunter, or one saved before species, and
-        /// the game has species. Asked after the name and looks and before the class; play and going online wait for it.
-        /// </summary>
-        public bool NeedsSpecies => !IsOnline && _config.Species.Count > 0 && Character != null && _config.SpeciesById(Character.SpeciesId) == null;
-
-        /// <summary>True until the local character is made: named, dressed, given a species and a class. Play and going online wait for it.</summary>
-        public bool NeedsSetup => NeedsCreation || NeedsSpecies || NeedsClass;
-
-        /// <summary>
-        /// Makes the local hunter a <paramref name="speciesId"/>, permanently, and saves it at once (ticket 81). A hunter
-        /// from before species keeps its class and progress. Only at the menu or offline.
-        /// </summary>
-        public void ChooseSpecies(string speciesId)
-        {
-            if (IsOnline) throw new InvalidOperationException("Pick a species at the menu, before going online.");
-            if (!NeedsSpecies) throw new InvalidOperationException("This hunter already has a species; the choice is permanent.");
-            var chosen = _config.SpeciesById(speciesId) ?? throw new ArgumentException($"There is no species '{speciesId}'.", nameof(speciesId));
-            CharacterRecord record;
-            if (_offlineLocalId is { } me && _offlineWorld.HasPlayer(me))
-            {
-                var current = _offlineWorld.CaptureCharacter(me);
-                current.IsNew = Character.IsNew;
-                current.SpeciesId = null; // one the game no longer has
-                record = current.WithSpecies(chosen);
-                _offlineWorld.ReplaceCharacter(me, record);
-            }
-            else
-            {
-                var copy = CharacterCodec.Decode(CharacterCodec.Encode(Character)); // the loaded record is left alone
-                copy.SpeciesId = null;
-                record = copy.WithSpecies(chosen);
-            }
-            Character = record;
-            Autosave.SaveNow(record);
-        }
+        /// <summary>True until the local character is made: named and dressed, and given a class. Play and going online wait for it.</summary>
+        public bool NeedsSetup => NeedsCreation || NeedsClass;
 
         /// <summary>The player on this machine: the online one, or the scene's local player offline; null if none.</summary>
         public PlayerId? MyPlayerId => SavedPlayerId;
@@ -215,7 +178,11 @@ namespace HunterSystem.Game
             if (GetComponent<CharacterCreator>() == null) gameObject.AddComponent<CharacterCreator>(); // and make a hunter, and restyle in the hub (ticket 28)
             if (GetComponent<Nameplates>() == null) gameObject.AddComponent<Nameplates>();
             if (GetComponent<DamageNumbers>() == null) gameObject.AddComponent<DamageNumbers>(); // a landed hit shows its number (ticket 47)
-            if (GetComponent<SpeciesPicker>() == null) gameObject.AddComponent<SpeciesPicker>(); // a hunter's species, before the class (ticket 81)
+            if (GetComponent<HorsePicker>() == null) gameObject.AddComponent<HorsePicker>(); // the horse's coat, once (ticket 156)
+            if (GetComponent<PetView>() == null) gameObject.AddComponent<PetView>(); // pets that follow and wild ones (ticket 157)
+            if (GetComponent<PetMenu>() == null) gameObject.AddComponent<PetMenu>();
+            if (GetComponent<FerryView>() == null) gameObject.AddComponent<FerryView>(); // ferries to the islands (ticket 125)
+            if (GetComponent<SideQuestView>() == null) gameObject.AddComponent<SideQuestView>(); // side quests (ticket 161)
             if (GetComponent<SpecialtyPicker>() == null) gameObject.AddComponent<SpecialtyPicker>(); // the pick after a class's trial (ticket 26)
             if (GetComponent<CampPanel>() == null) gameObject.AddComponent<CampPanel>(); // the camp vote at stairs (ticket 120)
             if (GetComponent<RoomFeatureView>() == null) gameObject.AddComponent<RoomFeatureView>(); // cover, traps, chests, ledges (ticket 76)
@@ -284,6 +251,7 @@ namespace HunterSystem.Game
             Host.World.SetFoundGates(HostWorld.FoundGates); // the overworld's found gates and open regions are the host's world's (ticket 38)
             Host.World.SetOpenRegions(HostWorld.OpenRegions);
             Host.World.SetTownDevelopment(HostWorld.TownDevelopment); // how far the towns have grown (ticket 91)
+            Host.World.SetSideQuests(HostWorld.SideQuests); // the side quests taken and done (ticket 161)
             Host.World.SetMap(HostWorld.MapBits, HostWorld.FoundPlaces); // the revealed map (ticket 136); an old world has only its start
             if (HostWorld.Day > 0) Host.World.SetWorldTime(HostWorld.Day, HostWorld.TickOfDay); // the clock carries on (ticket 141)
             Host.World.SetWorldRank(HostWorld.Rank); // a host already past it is promoted again on the first tick, one rank at a time
@@ -611,6 +579,11 @@ namespace HunterSystem.Game
                     SaveHostWorld();
                     continue;
                 }
+                if (e is SideQuestChanged)
+                {
+                    SaveHostWorld(); // a side quest taken or done is the host's world's (ticket 161)
+                    continue;
+                }
                 if (e is StorySceneStarted scene && !HostWorld.SeenStoryScenes.Contains(scene.SceneId))
                 {
                     HostWorld.SeenStoryScenes.Add(scene.SceneId);
@@ -638,6 +611,7 @@ namespace HunterSystem.Game
                     HostWorld.MapBits = Host.World.RevealedBits();
                     HostWorld.FoundPlaces = Host.World.FoundPlaces.ToList();
                     HostWorld.TownDevelopment = Host.World.TownDevelopment.ToDictionary(p => p.Key, p => p.Value);
+                    HostWorld.SideQuests = Host.World.SideQuests.ToDictionary(p => p.Key, p => p.Value);
                 }
                 new WorldSaves(_saveRoot).Save(HostWorld);
             }

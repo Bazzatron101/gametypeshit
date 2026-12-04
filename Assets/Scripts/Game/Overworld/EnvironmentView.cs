@@ -148,7 +148,7 @@ namespace HunterSystem.Game
                             group.Params = new RenderParams[0];
                             break;
                         }
-                        group.Params[i] = new RenderParams(materials[i]) { shadowCastingMode = ShadowCastingMode.On, receiveShadows = true };
+                        group.Params[i] = new RenderParams(materials[i]) { shadowCastingMode = ShadowCastingMode.Off, receiveShadows = true }; // small town props cast no shadow (ticket 170)
                     }
                     _townProps[key] = group;
                 }
@@ -187,6 +187,16 @@ namespace HunterSystem.Game
         }
 
         /// <summary>Puts every building in the overworld into the scene under <paramref name="parent"/>, standing on the ground.</summary>
+        /// <summary>The LOD bias the High level is set to in the quality settings; the lower levels set less, so they draw nearer.</summary>
+        public const float HighLodBias = 2f;
+
+        /// <summary>
+        /// The screen height (a fraction of the screen) below which a thing of <paramref name="size"/> metres is not drawn, so that on High
+        /// (<see cref="HighLodBias"/>) it is drawn out to <paramref name="distance"/> metres (ticket 170). A 60 degree view.
+        /// </summary>
+        public static float CullHeight(float size, float distance) =>
+            Mathf.Clamp(HighLodBias * size / (2f * Mathf.Max(1f, distance) * Mathf.Tan(30f * Mathf.Deg2Rad)), 0.0001f, 1f);
+
         public static int PlaceBuildings(EnvironmentAsset environment, OverworldAsset overworld, Transform parent)
         {
             if (environment == null || overworld == null) return 0;
@@ -201,8 +211,14 @@ namespace HunterSystem.Game
                 go.transform.SetParent(root.transform, false);
                 go.transform.SetPositionAndRotation(b.position, Quaternion.Euler(0f, b.yaw, 0f));
                 go.AddComponent<MeshFilter>().sharedMesh = kind.mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterials = environment.MaterialsFor(kind, b.region); // its region's look (ticket 84)
-                go.isStatic = true;
+                var renderer = go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials = environment.MaterialsFor(kind, b.region); // its region's look (ticket 84)
+                // Drawn out to its own distance, then not at all (ticket 170): one LOD whose height is where it stops. The GPU Resident Drawer batches the
+                // buildings by mesh, so the old runtime "static" flag (which did nothing) is gone.
+                var group = go.AddComponent<LODGroup>();
+                var size = Mathf.Max(kind.mesh.bounds.size.x, kind.mesh.bounds.size.y, kind.mesh.bounds.size.z);
+                group.SetLODs(new[] { new LOD(CullHeight(size, kind.farDistance), new Renderer[] { renderer }) });
+                group.RecalculateBounds();
                 made++;
             }
             return made;

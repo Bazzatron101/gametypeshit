@@ -37,6 +37,7 @@ namespace HunterSystem.Simulation
             EnemyCastStarted, EnemyHealed, EnemyBuffed,
             FloorChanged, CampMade,
             FusionAttempted, ItemCrafted,
+            PetJoined, PetLeveledUp, SideQuestChanged, FerryCrossed,
         }
 
         // What a reward is, in GateRewardGranted.
@@ -160,6 +161,18 @@ namespace HunterSystem.Simulation
                     break;
                 case CampMade c:
                     Head(w, Code.CampMade, e); w.Write(c.RationsUsed); w.Write(c.RationsNeeded); w.Write(c.KitCondition); w.Write(c.RestorePercent); w.Write(c.DamagePercent);
+                    break;
+                case FerryCrossed x:
+                    Head(w, Code.FerryCrossed, e); w.Write(x.FerryId ?? ""); w.Write(x.ToHarbour);
+                    break;
+                case SideQuestChanged x:
+                    Head(w, Code.SideQuestChanged, e); w.Write(x.QuestId ?? ""); w.Write(x.State);
+                    break;
+                case PetJoined x:
+                    Head(w, Code.PetJoined, e); w.Write(x.Player.Value); w.Write(x.PetId ?? "");
+                    break;
+                case PetLeveledUp x:
+                    Head(w, Code.PetLeveledUp, e); w.Write(x.Player.Value); w.Write(x.PetId ?? ""); w.Write(x.Level);
                     break;
                 case ItemCrafted x:
                     Head(w, Code.ItemCrafted, e); w.Write(x.Player.Value); w.Write(x.RecipeId ?? ""); SimulationWorld.WriteNullable(w, x.GearId);
@@ -374,6 +387,10 @@ namespace HunterSystem.Simulation
                 case Code.PlayerRevived: return new PlayerRevived(tick, Player(), r.ReadInt32(), r.ReadInt32());
                 case Code.GateWiped: return new GateWiped(tick, r.ReadInt32());
                 case Code.CampMade: return new CampMade(tick, r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32());
+                case Code.FerryCrossed: return new FerryCrossed(tick, r.ReadString(), r.ReadBoolean());
+                case Code.SideQuestChanged: return new SideQuestChanged(tick, r.ReadString(), r.ReadInt32());
+                case Code.PetJoined: return new PetJoined(tick, Player(), r.ReadString());
+                case Code.PetLeveledUp: return new PetLeveledUp(tick, Player(), r.ReadString(), r.ReadInt32());
                 case Code.ItemCrafted: return new ItemCrafted(tick, Player(), r.ReadString(), SimulationWorld.ReadNullable(r));
                 case Code.FusionAttempted: return new FusionAttempted(tick, Player(), SimulationWorld.ReadNullable(r));
                 case Code.FloorChanged: return new FloorChanged(tick, r.ReadInt32());

@@ -134,6 +134,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6393388b09b26574a9e023cea3d153b9, type: 2}
   - {fileID: 11400000, guid: 79ec141f18c045340aa2bfae3609c731, type: 2}
   - {fileID: 11400000, guid: 4471f073cb6bc404eacd0a4fb3d43dd6, type: 2}
+  rewardPetId: tasmanian-devil
   classScrolls: []
   raid:
     isRaid: 0

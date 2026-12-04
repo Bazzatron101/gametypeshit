@@ -3,29 +3,33 @@ using UnityEngine;
 namespace HunterSystem.Game
 {
     /// <summary>
-    /// Greybox travel looks (ticket 90): a bicycle made from cylinders and boxes, until there is a model. Made in
-    /// code, so there is no art file to label "AI" yet.
+    /// Greybox travel looks (tickets 90, 156): a horse made from boxes and cylinders, until there is a model. Made in code
+    /// at run time, so there is no art file to label "AI" yet (its parts are named "_AI" all the same).
     /// </summary>
     public static class TravelLooks
     {
-        private static readonly Color Frame = new Color(0.75f, 0.2f, 0.15f);
-        private static readonly Color Tyre = new Color(0.12f, 0.12f, 0.12f);
-        private static readonly Color Metal = new Color(0.7f, 0.7f, 0.72f);
+        private static MaterialPropertyBlock _tint;
 
-        /// <summary>A bicycle under the hunter, facing their way. Named "Mount", like the mount it stands in for.</summary>
-        public static GameObject Bicycle(Transform hunter, Material material)
+        private static readonly Color Dark = new Color(0.1f, 0.09f, 0.09f);
+
+        /// <summary>
+        /// A horse under the hunter, facing their way, its body in the coat's colour (ticket 156). Named "Mount", like the
+        /// mount it is. The hunter sits on its back.
+        /// </summary>
+        public static GameObject Horse(Transform hunter, Material material, int coat)
         {
-            var bike = new GameObject("Mount");
-            bike.transform.SetParent(hunter, false);
-            Part(bike, material, Tyre, PrimitiveType.Cylinder, new Vector3(0f, 0.4f, 0.65f), new Vector3(0.8f, 0.04f, 0.8f), new Vector3(0f, 0f, 90f), "Front wheel");
-            Part(bike, material, Tyre, PrimitiveType.Cylinder, new Vector3(0f, 0.4f, -0.65f), new Vector3(0.8f, 0.04f, 0.8f), new Vector3(0f, 0f, 90f), "Back wheel");
-            Part(bike, material, Frame, PrimitiveType.Cube, new Vector3(0f, 0.65f, 0f), new Vector3(0.08f, 0.08f, 1.1f), Vector3.zero, "Top tube");
-            Part(bike, material, Frame, PrimitiveType.Cube, new Vector3(0f, 0.55f, 0.1f), new Vector3(0.08f, 0.5f, 0.08f), new Vector3(35f, 0f, 0f), "Down tube");
-            Part(bike, material, Frame, PrimitiveType.Cube, new Vector3(0f, 0.6f, -0.3f), new Vector3(0.08f, 0.45f, 0.08f), new Vector3(-15f, 0f, 0f), "Seat tube");
-            Part(bike, material, Tyre, PrimitiveType.Cube, new Vector3(0f, 0.85f, -0.35f), new Vector3(0.2f, 0.06f, 0.3f), Vector3.zero, "Seat");
-            Part(bike, material, Metal, PrimitiveType.Cube, new Vector3(0f, 0.65f, 0.6f), new Vector3(0.06f, 0.55f, 0.06f), new Vector3(-15f, 0f, 0f), "Fork");
-            Part(bike, material, Metal, PrimitiveType.Cylinder, new Vector3(0f, 0.95f, 0.55f), new Vector3(0.04f, 0.3f, 0.04f), new Vector3(0f, 0f, 90f), "Handlebars");
-            return bike;
+            var horse = new GameObject("Mount");
+            horse.transform.SetParent(hunter, false);
+            var colour = HorseCoats.Colour(coat);
+            Part(horse, material, colour, PrimitiveType.Cube, new Vector3(0f, 0.8f, 0f), new Vector3(0.5f, 0.5f, 1.3f), Vector3.zero, "Body_AI");
+            Part(horse, material, colour, PrimitiveType.Cube, new Vector3(0f, 1.2f, 0.7f), new Vector3(0.24f, 0.7f, 0.28f), new Vector3(30f, 0f, 0f), "Neck_AI");
+            Part(horse, material, colour, PrimitiveType.Cube, new Vector3(0f, 1.5f, 1.05f), new Vector3(0.22f, 0.26f, 0.55f), new Vector3(-15f, 0f, 0f), "Head_AI");
+            Part(horse, material, Dark, PrimitiveType.Cube, new Vector3(0f, 1.2f, 0.55f), new Vector3(0.06f, 0.5f, 0.22f), new Vector3(30f, 0f, 0f), "Mane_AI");
+            Part(horse, material, Dark, PrimitiveType.Cube, new Vector3(0f, 0.9f, -0.75f), new Vector3(0.1f, 0.5f, 0.1f), new Vector3(-25f, 0f, 0f), "Tail_AI");
+            foreach (var (x, z) in new[] { (-0.18f, 0.5f), (0.18f, 0.5f), (-0.18f, -0.5f), (0.18f, -0.5f) })
+                Part(horse, material, colour, PrimitiveType.Cylinder, new Vector3(x, 0.28f, z), new Vector3(0.12f, 0.3f, 0.12f), Vector3.zero, "Leg_AI");
+            Part(horse, material, Dark, PrimitiveType.Cube, new Vector3(0f, 1.08f, -0.05f), new Vector3(0.52f, 0.06f, 0.4f), Vector3.zero, "Saddle_AI");
+            return horse;
         }
 
         private static void Part(GameObject root, Material material, Color colour, PrimitiveType shape, Vector3 position, Vector3 scale, Vector3 euler, string name)
@@ -39,7 +43,8 @@ namespace HunterSystem.Game
             part.transform.localScale = scale;
             var renderer = part.GetComponent<Renderer>();
             renderer.sharedMaterial = material;
-            var block = new MaterialPropertyBlock();
+            var block = _tint ??= new MaterialPropertyBlock(); // kept and refilled: SetPropertyBlock copies it (ticket 170)
+            block.Clear();
             block.SetColor("_BaseColor", colour);
             block.SetColor("_Color", colour);
             renderer.SetPropertyBlock(block);

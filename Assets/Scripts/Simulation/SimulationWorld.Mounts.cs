@@ -13,7 +13,7 @@ namespace HunterSystem.Simulation
     }
 
     /// <summary>
-    /// Mounts (ticket 42). A character that owns one can ride it out in the overworld, at
+    /// Mounts (ticket 42), always a horse (ticket 156). A character that owns one can ride it out in the overworld, at
     /// <see cref="SimulationConfig.MountSpeed"/> (2× sprint), whatever their agility. There is no fighting
     /// from the saddle: a hit, or starting an attack, a skill or a dodge, puts the rider on foot. So does
     /// entering a gate, or going down (riding in the town is allowed for now). Jumping is fine. A mount does not climb: climbable
@@ -69,12 +69,11 @@ namespace HunterSystem.Simulation
         {
             if (p.Mounted)
             {
-                if (CanLandAt(p)) Dismount(p, tick); // a flyer lands only on ground they can stand on (ticket 90)
+                Dismount(p, tick);
                 return;
             }
             if (!p.HasMount || !p.IsAlive || p.IsAirborne || p.IsDodging(tick) || p.IsWindingUp || p.IsCharging || !CanRideAt(p)) return;
             p.Mounted = true;
-            TakeOff(p);
             _events.Add(new MountChanged(tick, p.Id, true));
         }
 
@@ -82,7 +81,6 @@ namespace HunterSystem.Simulation
         {
             if (!p.Mounted) return;
             p.Mounted = false;
-            Touchdown(p); // a flyer drops to the ground below (ticket 90)
             _events.Add(new MountChanged(tick, p.Id, false));
         }
 

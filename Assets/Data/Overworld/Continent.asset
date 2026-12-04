@@ -23210,26 +23210,6 @@ MonoBehaviour:
     - {x: -8381.4375, y: 5.8269424, z: 1960.2158}
     - {x: -8400.712, y: 5.8269424, z: 1939.9054}
   landmarks:
-  - label: 'Gate spot: Valle del Bove rift (riftlands)'
-    position: {x: 6477.5, y: 417.84616, z: -257.5}
-  - label: 'Gate spot: Noto south gate (riftlands)'
-    position: {x: 6697.5, y: 21.663479, z: -6342.5}
-  - label: 'Gate spot: Etna snow pass (riftlands)'
-    position: {x: 6432.5, y: 427.61896, z: -272.5}
-  - label: 'Gate spot: Capo Schiso coast quest (saltreach)'
-    position: {x: 7657.5, y: 9.993524, z: 562.5}
-  - label: 'Gate spot: Isola Bella coast quest (saltreach)'
-    position: {x: 7652.5, y: 15.45679, z: 637.5}
-  - label: 'Gate spot: Taormina wreck cove (saltreach)'
-    position: {x: 7627.5, y: 15.45679, z: 662.5}
-  - label: 'Gate spot: Capo Milazzo coast quest (saltreach)'
-    position: {x: 5402.5, y: 44.4322, z: 2857.5}
-  - label: 'Gate spot: Capo d''Orlando coast quest (saltreach)'
-    position: {x: 4437.5, y: 5.9669757, z: 2682.5}
-  - label: 'Gate spot: Capo Peloro lighthouse (saltreach)'
-    position: {x: 6997.5, y: 101.38534, z: 1292.5}
-  - label: 'Gate spot: Plain of Catania herd grounds (ashen)'
-    position: {x: 5897.5, y: 6.2196636, z: -2942.5}
   - label: 'Gate spot: Morgantina stone ring (ashen)'
     position: {x: 3617.5, y: 58.814472, z: -2207.5}
   - label: 'Gate spot: Salso riverbed gate (brokenstone)'
@@ -23290,6 +23270,26 @@ MonoBehaviour:
     position: {x: -6802.5, y: 51.59964, z: -532.5}
   - label: Erice, a mining castle town
     position: {x: -7822.5, y: 68.952255, z: 2137.5}
+  - label: 'Gate spot: Valle del Bove rift (riftlands)'
+    position: {x: 6477.5, y: 417.84616, z: -257.5}
+  - label: 'Gate spot: Noto south gate (riftlands)'
+    position: {x: 6697.5, y: 21.663479, z: -6342.5}
+  - label: 'Gate spot: Etna snow pass (riftlands)'
+    position: {x: 6432.5, y: 427.61896, z: -272.5}
+  - label: 'Gate spot: Capo Schiso coast quest (saltreach)'
+    position: {x: 7657.5, y: 9.993524, z: 562.5}
+  - label: 'Gate spot: Isola Bella coast quest (saltreach)'
+    position: {x: 7652.5, y: 15.45679, z: 637.5}
+  - label: 'Gate spot: Taormina wreck cove (saltreach)'
+    position: {x: 7627.5, y: 15.45679, z: 662.5}
+  - label: 'Gate spot: Capo Milazzo coast quest (saltreach)'
+    position: {x: 5402.5, y: 44.4322, z: 2857.5}
+  - label: 'Gate spot: Capo d''Orlando coast quest (saltreach)'
+    position: {x: 4437.5, y: 5.9669757, z: 2682.5}
+  - label: 'Gate spot: Capo Peloro lighthouse (saltreach)'
+    position: {x: 6997.5, y: 101.38534, z: 1292.5}
+  - label: 'Gate spot: Plain of Catania herd grounds (ashen)'
+    position: {x: 5897.5, y: 6.2196636, z: -2942.5}
   settlements:
   - label: Sciacca
     centre: {x: -5117.5, y: 24.16783, z: -1752.5}

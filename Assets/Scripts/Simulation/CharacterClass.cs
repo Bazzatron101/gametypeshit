@@ -96,7 +96,6 @@ namespace HunterSystem.Simulation
                 Name = Name,
                 Look = Look,
                 ClassId = chosen.Id,
-                SpeciesId = SpeciesId,
                 Specialties = new List<string>(Specialties ?? new List<string>()),
                 PassedTrials = new List<string>(PassedTrials ?? new List<string>()),
                 Level = Level,
@@ -115,6 +114,9 @@ namespace HunterSystem.Simulation
                 MealsCooked = MealsCooked,
                 KnownGearRecipes = new List<string>(KnownGearRecipes ?? new List<string>()),
                 CraftCount = CraftCount,
+                PetIds = new List<string>(PetIds ?? new List<string>()),
+                PetXp = new List<int>(PetXp ?? new List<int>()),
+                PetOutId = PetOutId,
                 Gear = new List<string>(Gear ?? new List<string>()),
                 Worn = (string[])(Worn ?? new string[GearDefinition.SlotCount]).Clone(),
             };

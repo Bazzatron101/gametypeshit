@@ -1,6 +1,6 @@
 # 0024: Hunters are Australian animals
 
-**Status:** Accepted (2026-11-17)
+**Status:** Superseded for hunters by ADR 0033 (2026-12-04). The species and their perks live on as pets; the stat bonus, the picker and the looks are gone. (Accepted 2026-11-17.)
 
 ## Context
 

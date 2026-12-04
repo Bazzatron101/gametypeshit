@@ -41,7 +41,7 @@ namespace HunterSystem.Game
                 if (me.HasValue && id == me.Value) continue;
                 var player = world.GetPlayer(id);
                 if (string.IsNullOrEmpty(player.Name)) continue;
-                yield return (id, player.Species != null ? $"{player.Name} · {player.Species.Name}" : player.Name); // the species too (ticket 81)
+                yield return (id, player.Name);
             }
         }
 

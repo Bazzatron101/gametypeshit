@@ -73,23 +73,17 @@ namespace HunterSystem.Simulation
         /// <summary>What worn gear adds to each stat right now (ticket 51); negative for a loss. Never saved.</summary>
         public PlayerStats GearStats { get; }
 
-        /// <summary>What the species adds to each stat at the hunter's rank right now (ticket 81). Never saved: it grows with rank.</summary>
-        public PlayerStats SpeciesStats { get; }
+        /// <summary>The pets this hunter has (ticket 157), the one out marked.</summary>
+        public IReadOnlyList<PetState> Pets { get; }
 
-        /// <summary>The hunter's species (ticket 81), or null.</summary>
-        public SpeciesDefinition Species { get; }
+        /// <summary>The pet out, or null.</summary>
+        public PetState PetOut { get { foreach (var pet in Pets) if (pet.IsOut) return pet; return null; } }
 
-        /// <summary>How the hunter travels when mounted (ticket 90): their species' style, or a run with none.</summary>
-        public TravelStyle Travel => Species?.Travel ?? TravelStyle.Run;
+        /// <summary>The coat of the hunter's horse (ticket 156): 1 to <see cref="SimulationConfig.HorseCoatCount"/>, or 0 until they choose.</summary>
+        public int HorseCoat { get; }
 
-        /// <summary>Mounted and flying (ticket 90).</summary>
-        public bool IsFlying => IsMounted && Travel == TravelStyle.Fly;
-
-        /// <summary>While flying, how high above the ground (ticket 90); 0 otherwise.</summary>
-        public float FlightHeight { get; }
-
-        /// <summary>A stat as it counts in play: the character's own plus worn gear's plus the species'.</summary>
-        public int TotalStat(Stat stat) => Stats[stat] + GearStats[stat] + SpeciesStats[stat];
+        /// <summary>A stat as it counts in play: the character's own plus worn gear's.</summary>
+        public int TotalStat(Stat stat) => Stats[stat] + GearStats[stat];
 
         /// <summary>The six-slot skill bar (keys 1 to 6).</summary>
         public readonly IReadOnlyList<SkillSlotState> SkillSlots;
@@ -187,7 +181,7 @@ namespace HunterSystem.Simulation
             IReadOnlyList<GearDefinition> bag = null, IReadOnlyList<GearDefinition> worn = null, string name = null, CharacterLook look = default,
             bool hasMount = false, bool isMounted = false,
             IReadOnlyList<SpecialtyDefinition> specialties = null, IReadOnlyList<string> passedTrials = null, string specialtyPickWaiting = null,
-            PlayerStats gearStats = default, SpeciesDefinition species = null, PlayerStats speciesStats = default, float flightHeight = 0f, int mana = 0, int maxMana = 0, IReadOnlyDictionary<string, int> materials = null,
+            PlayerStats gearStats = default, int horseCoat = 0, IReadOnlyList<PetState> pets = null, int mana = 0, int maxMana = 0, IReadOnlyDictionary<string, int> materials = null,
             IReadOnlyList<GearDefinition> storedGear = null, IReadOnlyDictionary<string, int> storedMaterials = null,
             IReadOnlyDictionary<string, int> potions = null, int potionCooldownTicks = 0,
             IReadOnlyDictionary<string, int> food = null, IReadOnlyList<CampKitState> campKits = null, int campDamagePercent = 100,
@@ -215,9 +209,8 @@ namespace HunterSystem.Simulation
             Materials = materials ?? new Dictionary<string, int>();
             Mana = mana;
             MaxMana = maxMana;
-            FlightHeight = flightHeight;
-            Species = species;
-            SpeciesStats = speciesStats;
+            HorseCoat = horseCoat;
+            Pets = pets ?? System.Array.Empty<PetState>();
             GearStats = gearStats;
             Specialties = specialties ?? System.Array.Empty<SpecialtyDefinition>();
             PassedTrials = passedTrials ?? System.Array.Empty<string>();

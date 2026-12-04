@@ -724,6 +724,52 @@ namespace HunterSystem.Simulation
         }
     }
 
+    /// <summary>A hunter got a pet (ticket 157): tamed a wild one, or won it from a gate.</summary>
+    /// <summary>A side quest was taken, moved on, or finished (ticket 161): <see cref="State"/> 1, 2 or 3.</summary>
+    public sealed class SideQuestChanged : SimulationEvent
+    {
+        public string QuestId { get; }
+        public int State { get; }
+
+        public SideQuestChanged(int tick, string questId, int state) : base(tick) { QuestId = questId; State = state; }
+    }
+
+    /// <summary>The party crossed on a ferry (ticket 125): <see cref="ToHarbour"/> true going out to the island, false coming back.</summary>
+    public sealed class FerryCrossed : SimulationEvent
+    {
+        public string FerryId { get; }
+        public bool ToHarbour { get; }
+
+        public FerryCrossed(int tick, string ferryId, bool toHarbour) : base(tick) { FerryId = ferryId; ToHarbour = toHarbour; }
+    }
+
+    public sealed class PetJoined : SimulationEvent
+    {
+        public PlayerId Player { get; }
+        public string PetId { get; }
+
+        public PetJoined(int tick, PlayerId player, string petId) : base(tick)
+        {
+            Player = player;
+            PetId = petId;
+        }
+    }
+
+    /// <summary>A hunter's pet out gained a level (ticket 157).</summary>
+    public sealed class PetLeveledUp : SimulationEvent
+    {
+        public PlayerId Player { get; }
+        public string PetId { get; }
+        public int Level { get; }
+
+        public PetLeveledUp(int tick, PlayerId player, string petId, int level) : base(tick)
+        {
+            Player = player;
+            PetId = petId;
+            Level = level;
+        }
+    }
+
     /// <summary>A player got on their mount, or off it (ticket 42): by choice, a hit, fighting, or riding where riding ends.</summary>
     public sealed class MountChanged : SimulationEvent
     {

@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "HunterSystem.Simulation",
         "HunterSystem.Game",
-        "HunterSystem.Netcode"
+        "HunterSystem.Netcode",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

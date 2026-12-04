@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ee8e0007de7624f99a2de294c63ebe, type: 3}
+  m_Name: LeakattheVillage
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.SideQuestAsset
+  id: leak-at-the-village
+  displayName: '[side quest name: write me]'
+  rank: E
+  giver: '[villager: write me]'
+  giverNearGate: {fileID: 11400000, guid: 80328a60c46581d44968c1af6689f3ef, type: 2}
+  onBoard: 0
+  afterGate: {fileID: 11400000, guid: d5eca38938261a44dbd68e555dfdd752, type: 2}
+  gate: {fileID: 11400000, guid: 80328a60c46581d44968c1af6689f3ef, type: 2}
+  errandMaterial: {fileID: 0}
+  errandCount: 0
+  solo: 0
+  rewardGold: 150
+  rewardPlaceId: 
+  rewardTownPoints: 6
+  offerText: '[side quest offer: write me]'
+  thanksText: '[side quest thanks: write me]'

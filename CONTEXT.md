@@ -5,12 +5,8 @@ A co-op action RPG in the manhwa tradition: a weak hunter climbs from E-rank to 
 ## People and worlds
 
 **Hunter**:
-A player's character: a named, upright Australian animal with a species, a class and a level (ADR 0019, ADR 0024).
+A player's human character: a named hunter with a class and a level (ADR 0019, ADR 0033).
 _Avoid_: player character, avatar
-
-**Species**:
-The kind of animal a hunter is, chosen at creation; it gives a small stat bonus, one perk and a way of travelling (tickets 81, 90).
-_Avoid_: race (enemies have races)
 
 **Host**:
 The player whose world a session runs in; guests join it (ADR 0004, ADR 0008).
@@ -69,7 +65,16 @@ A place on the overworld where hunters gather a material; it regrows after a gam
 A page lying on the overworld that teaches a gear or meal recipe for good when read (ticket 145).
 
 **Mount**:
-How a hunter travels fast from D-rank: flying, running or a bicycle, by species (tickets 42, 90).
+A horse, ridden to travel fast from D-rank; its coat is the rider's choice (tickets 42, 156).
+
+**Side quest**:
+Optional work for someone in the world: a gate run, a hub errand, or both, asked by a person in a village or on the gate board, paid once, and kept in the host's world (ticket 161, ADR 0035). Some are solo (only the host goes in). Skipping one blocks nothing.
+
+**Ferry**:
+A boat between a port on the main island and an island harbour. The party boards together with a ready check at the dock and arrives together; it sails only when its region is open (ticket 125, ADR 0036).
+
+**Pet**:
+An animal a hunter owns, one out at a time (menu, P; not mid-fight). It follows, nips the hunter's foe for a little damage, gives its perk (grown by its level), and cannot be hurt or lost. Got by offering a wild one its favourite ingredient, or as a gate's first-clear reward. Hunters only; bots have none (ticket 157, ADR 0034).
 
 ## Gates
 
@@ -153,7 +158,6 @@ What skills spend; refilled by camping and mana potions (ADR 0027, ticket 142).
 
 **Race**:
 An enemy's kind (goblins, skeletons, mermaids...), with weaknesses to some damage tags (ticket 63).
-_Avoid_: species (hunters have species)
 
 **Elite**:
 A tougher, named version of an ordinary enemy (ticket 68).

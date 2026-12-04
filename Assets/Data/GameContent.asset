@@ -351,6 +351,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cb6ac94df111bb94e9f5e45a64b84a5e, type: 2}
   kitchens:
   - {fileID: 11400000, guid: 85d9d178a1eb37a42865ad9ca3617d9c, type: 2}
+  sideQuests:
+  - {fileID: 11400000, guid: dc56692c9830c2f42aa7d9cfc516cb8a, type: 2}
+  ferries:
+  - {fileID: 11400000, guid: 9ddd13fe35c47fb4085f6b168e440a79, type: 2}
+  - {fileID: 11400000, guid: 8709549be34b33c4197a622ce3dcd1ca, type: 2}
   fusions:
   - {fileID: 11400000, guid: 887ddef857bef364c96bb1effc3f15b9, type: 2}
   - {fileID: 11400000, guid: bfbb7c74f8e6c2f48ba9df9008f0ab13, type: 2}
@@ -650,6 +655,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7f9a054aa1138ab43957f11c2db0c5d1, type: 2}
   - {fileID: 11400000, guid: 6dd4ddcca12669043a149c17324cd5f3, type: 2}
   hub: {fileID: 11400000, guid: 18193dd91d58c354d8fbd5393665ae35, type: 2}
+  friendLines: {fileID: 11400000, guid: bb82395779fe3074a8d190e829a6fa35, type: 2}
   scenes:
   - {fileID: 11400000, guid: b384ddddeda9e7b48baea347225fdcec, type: 2}
   - {fileID: 11400000, guid: 917f6a2727f1490f8e8f9405bda70f20, type: 2}
@@ -674,6 +680,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 67e256fed12a81d41ab76ec9bac9f9be, type: 2}
   - {fileID: 11400000, guid: 745949393be730742a18157e0af45ea1, type: 2}
   - {fileID: 11400000, guid: 05829ff2c5d53ab40a99e7915245fa61, type: 2}
+  - {fileID: 11400000, guid: af0f88f0e0f9c8e43a4694f98f1a38fe, type: 2}
+  - {fileID: 11400000, guid: d10c6f793cbabff47934d66e0883e0a1, type: 2}
+  - {fileID: 11400000, guid: 6354bd2e192e18e4b9889c7f6243dd5c, type: 2}
+  - {fileID: 11400000, guid: 2ad76d4e3faff0145bf59ee248a97830, type: 2}
+  - {fileID: 11400000, guid: a540c8bb34e5965449aa3ab9ea3ed1bd, type: 2}
   partyScaling: {fileID: 11400000, guid: 0c27ba66a0ac06047b8392d97a5c6987, type: 2}
   shops:
   - {fileID: 11400000, guid: c6ba4d36de34ccc44ad57a2dd63db4dd, type: 2}
@@ -697,84 +708,84 @@ MonoBehaviour:
     smithFeeMultiplier: 5
     smithRareMultiplier: 5
     smithEpicMultiplier: 25
-  species:
+  pets:
   - id: kangaroo
     displayName: Kangaroo
     description: Powerful legs and a solid tail. Hits push ordinary enemies back.
-    stat: 0
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 1
-    travel: 0
     perkAmount: 1.2
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: wild-fennel
+    wildRegion: greenmarch
   - id: tasmanian-devil
     displayName: Tasmanian devil
     description: Small, loud and relentless. Hits on badly hurt enemies do more damage.
-    stat: 0
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 2
-    travel: 0
     perkAmount: 15
     perkThreshold: 30
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: 
+    wildRegion: 
   - id: sugar-glider
     displayName: Sugar glider
     description: Light and quick. Glides on the way down from a jump.
-    stat: 1
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 3
-    travel: 2
     perkAmount: 60
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: almond
+    wildRegion: fenward
   - id: wombat
     displayName: Wombat
     description: Built like a barrel, with a hard rump. Takes less damage from behind.
-    stat: 2
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 4
-    travel: 1
     perkAmount: 20
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: flour
+    wildRegion: brokenstone
   - id: koala
     displayName: Koala
     description: Calm and unhurried. Slowly regains health out of a fight.
-    stat: 2
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 5
-    travel: 1
     perkAmount: 1
     perkThreshold: 6
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: lemon
+    wildRegion: saltreach
   - id: cockatoo
     displayName: Cockatoo
     description: Clever and noisy. Skills cool down a little faster.
-    stat: 3
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 6
-    travel: 2
     perkAmount: 8
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: olive
+    wildRegion: greenmarch
   - id: platypus
     displayName: Platypus
     description: Feels the world through its bill. Senses hidden things from further away.
-    stat: 4
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 7
-    travel: 1
     perkAmount: 50
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: fish-fillet
+    wildRegion: fenward
   - id: quokka
     displayName: Quokka
     description: Always smiling, somehow. Slightly better drops.
-    stat: 5
-    bonusAtFirstRank: 2
-    bonusPerRank: 1
     perk: 8
-    travel: 1
     perkAmount: 5
     perkThreshold: 0
+    perkGrowthPercent: 10
+    animal: 
+    tameIngredient: orange
+    wildRegion: saltreach

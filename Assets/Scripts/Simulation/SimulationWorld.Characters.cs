@@ -15,12 +15,13 @@ namespace HunterSystem.Simulation
                 Name = player.Name,
                 Look = player.Look,
                 ClassId = player.Class?.Id,
-                SpeciesId = player.Species?.Id,
                 Level = player.Level,
                 Xp = player.Xp,
                 UnspentStatPoints = player.UnspentStatPoints,
                 Stats = (int[])player.Stats.Clone(),
                 HasMount = player.HasMount,
+                HorseCoat = player.HorseCoat,
+                PetOutId = player.PetOutId,
             };
             record.Specialties.AddRange(player.Specialties.Select(s => s.Id));
             record.PassedTrials.AddRange(player.PassedTrials);
@@ -30,6 +31,7 @@ namespace HunterSystem.Simulation
             record.Gold = player.Gold;
             record.Scrolls.AddRange(player.Scrolls.Select(s => s.Id));
             record.QuestRewards.AddRange(player.QuestRewards);
+            foreach (var pet in player.Pets) { record.PetIds.Add(pet.Definition.Id); record.PetXp.Add(pet.Xp); }
             record.FoundFusions.AddRange(player.FoundFusions);
             record.KnownRecipes.AddRange(player.KnownRecipes);
             record.KnownGearRecipes.AddRange(player.KnownGearRecipes);
@@ -66,9 +68,8 @@ namespace HunterSystem.Simulation
             var player = _playersById[id];
             player.Name = HunterNames.Clean(character.Name);
             player.Look = new CharacterLook(character.Look.Colour, character.Look.Build);
-            player.Species = _config.SpeciesById(character.SpeciesId); // even a new hunter has one (ticket 81)
             if (!character.IsNew) Apply(player, character);
-            player.MaxHealth = ComputeMaxHealth(player); // the species may count towards Vitality
+            player.MaxHealth = ComputeMaxHealth(player);
             player.Health = player.MaxHealth;
         }
 
@@ -106,10 +107,9 @@ namespace HunterSystem.Simulation
             if (!_playersById.TryGetValue(id, out var player)) throw new ArgumentException($"{id} is not in the simulation.", nameof(id));
             player.Name = HunterNames.Clean(character.Name);
             player.Look = new CharacterLook(character.Look.Colour, character.Look.Build);
-            player.Species = _config.SpeciesById(character.SpeciesId);
             if (character.IsNew)
             {
-                player.MaxHealth = ComputeMaxHealth(player); // the species may count towards Vitality (ticket 81)
+                player.MaxHealth = ComputeMaxHealth(player);
                 player.Health = player.MaxHealth;
                 return;
             }
@@ -214,6 +214,10 @@ namespace HunterSystem.Simulation
             player.FoundFusions.Clear();
             foreach (var fusionId in character.FoundFusions ?? Enumerable.Empty<string>())
                 if (FusionById(fusionId) != null && !player.FoundFusions.Contains(fusionId)) player.FoundFusions.Add(fusionId);
+            player.Pets.Clear(); // a pet the game no longer has is dropped (ticket 157)
+            for (var i = 0; i < (character.PetIds?.Count ?? 0); i++)
+                if (_config.PetById(character.PetIds[i]) is { } owned) GivePet(player, owned, i < character.PetXp.Count ? Math.Max(0, character.PetXp[i]) : 0);
+            player.PetOutId = player.Pets.Any(p => p.Definition.Id == character.PetOutId) ? character.PetOutId : null;
             player.QuestRewards.Clear();
             foreach (var gateId in character.QuestRewards ?? Enumerable.Empty<string>())
                 if (!player.QuestRewards.Contains(gateId)) player.QuestRewards.Add(gateId);
@@ -228,7 +232,7 @@ namespace HunterSystem.Simulation
             // Gold, and duplicates the game still drops (one it no longer has cannot be priced, so it is dropped).
             player.HasMount = character.HasMount;
             player.Mounted = false; // a character arrives on foot
-            player.FlightHeight = 0f;
+            player.HorseCoat = character.HorseCoat;
             player.Gold = Math.Max(0, character.Gold);
             player.Materials.Clear();
             foreach (var pair in character.Materials ?? new System.Collections.Generic.Dictionary<string, int>())

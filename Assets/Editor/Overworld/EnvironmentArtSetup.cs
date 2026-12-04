@@ -101,8 +101,8 @@ namespace HunterSystem.Editor
                 Tree(Prop("pine", Save("Pine", Pine()), M("Bark", "Pine"), 110f, 0.45f, 260f, 1, 1.1f, 1.9f, 30f, 4f, 0.3f, 900f, true)),
                 Tree(Prop("old-pine", Save("OldPine", OldPine()), M("Bark", "Pine"), 45f, 0.45f, 260f, 1, 0.9f, 1.35f, 28f, 5f, 0.5f, 1000f, true)),
                 Tree(Prop("leafy-tree", Save("LeafyTree", LeafyTree()), M("Bark", "Leaves"), 40f, 0.45f, 220f, 2, 1.1f, 1.8f, 22f, 4f, 0.3f, 900f, true)),
-                Prop("bush", Save("Bush", Bush()), M("Bush"), 60f, 0.5f, 160f, 1, 0.7f, 1.4f, 30f, 2f, 0.2f, 250f, true),
-                Prop("rock", Save("Rock", Rock(3)), M("Rock"), 6f, 0.6f, 90f, 3, 0.6f, 1.6f, 45f, 2f, 0.3f, 400f, true),
+                Prop("bush", Save("Bush", Bush()), M("Bush"), 60f, 0.5f, 160f, 1, 0.7f, 1.4f, 30f, 2f, 0.2f, 250f, false),
+                Prop("rock", Save("Rock", Rock(3)), M("Rock"), 6f, 0.6f, 90f, 3, 0.6f, 1.6f, 45f, 2f, 0.3f, 400f, false),
                 Prop("boulder", Save("Boulder", Rock(11)), M("Rock"), 1.2f, 0.5f, 140f, 4, 2f, 3.5f, 40f, 4f, 0.6f, 600f, true),
                 Prop("grass", Save("Grass", GrassTuft()), M("Grass"), 900f, 0.75f, 60f, 5, 0.7f, 1.3f, 35f, 0.5f, 0.05f, 90f, false),
                 // Flowers in meadow patches and mushrooms in the woods (developer playtest, 2026-11-17): colour on the ground.
@@ -203,12 +203,14 @@ namespace HunterSystem.Editor
                 {
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
                     have.tree |= made.tree; // forest, for a place's trade (ticket 85)
+                    if (!made.castShadows && (have.id == "bush" || have.id == "rock")) have.castShadows = false; // small dressing casts none (ticket 170)
                 });
                 environment.buildings = Merge(environment.buildings, buildings, k => k.id, (have, made) =>
                 {
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
                     have.walkable |= made.walkable;
                     have.instanced |= made.instanced; // small props (ticket 87)
+                    if (!have.instanced && LongReach.Contains(have.role) && have.farDistance <= 900f) have.farDistance = 2500f; // towns read from afar (ticket 170)
                     if (have.id == "keep" && have.footprint == new Vector2(11f, 11f)) have.footprint = made.footprint; // the bigger keep (ticket 88)
                     if (have.id == "fence" && have.footprint.y < 1.5f) have.footprint = made.footprint; // thick enough to block the ground's cells (ticket 89)
                 });
@@ -218,6 +220,8 @@ namespace HunterSystem.Editor
             AssetDatabase.SaveAssets();
             return environment;
         }
+
+        private static readonly System.Collections.Generic.HashSet<string> LongReach = new System.Collections.Generic.HashSet<string> { "keep", "castle", "wall", "tower", "hall", "gate" };
 
         private static T[] Merge<T>(T[] have, T[] made, Func<T, string> id, Action<T, T> fill) where T : class
         {

@@ -27,8 +27,6 @@ namespace HunterSystem.Simulation
         /// <summary>The class chosen when the character was made, or null (a character from before classes).</summary>
         public string ClassId;
 
-        /// <summary>The species chosen when the hunter was made (ticket 81), or null (a hunter from before species). Permanent.</summary>
-        public string SpeciesId;
 
         /// <summary>The specialties picked (ticket 26), one per tier, lowest first. Permanent.</summary>
         public List<string> Specialties = new List<string>();
@@ -100,6 +98,16 @@ namespace HunterSystem.Simulation
         /// <summary>The character owns a mount (ticket 42): given at the D-rank promotion (ticket 25).</summary>
         public bool HasMount;
 
+        /// <summary>The coat of the character's horse (ticket 156): 1 up, or 0 when they have not chosen one yet. Saved in format 20.</summary>
+        public int HorseCoat;
+
+        /// <summary>The pets the character has (ticket 157), by id, and the experience each has earned (the same order). Saved in format 21.</summary>
+        public List<string> PetIds = new List<string>();
+        public List<int> PetXp = new List<int>();
+
+        /// <summary>The pet that is out, or null.</summary>
+        public string PetOutId;
+
         /// <summary>
         /// True for a character that has never been played. Bringing one in gives exactly what a
         /// player with no save gets: level 1, starting stats, the starter skills on the bar.
@@ -130,8 +138,8 @@ namespace HunterSystem.Simulation
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSCH");
 
-        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had. Version 16: and the fusions found. Version 17: and the recipes known and meals cooked. Version 18: and the gear recipes found and crafts made.</summary>
-        public const byte Version = 18;
+        /// <summary>Version 1: level, XP, unspent points, stats, known skills, bar, modifiers. Version 2: and the class. Version 3: and gold and duplicates. Version 4: and gear, and modifiers that count worn gear. Version 5: and the name and look. Version 6: and the mount. Version 7: and the specialty. Version 8: and the species. Version 9: and crafting materials. Version 10: and the town chest. Version 11: and when each gathering spot was last gathered. Version 12: and potions. Version 13: and food and camping kits. Version 14: and held scrolls. Version 15: and the quest rewards had. Version 16: and the fusions found. Version 17: and the recipes known and meals cooked. Version 18: and the gear recipes found and crafts made. Version 19: and no species (ticket 155: hunters are human; an older save's species is read and dropped). Version 20: and the horse's coat (ticket 156). Version 21: and the pets (ticket 157).</summary>
+        public const byte Version = 21;
 
         public static byte[] Encode(CharacterRecord c) => Encode(c, Version);
 
@@ -220,7 +228,7 @@ namespace HunterSystem.Simulation
                 w.Write(c.PassedTrials.Count);
                 foreach (var rank in c.PassedTrials) w.Write(rank ?? "");
             }
-            if (version >= 8) SimulationWorld.WriteNullable(w, c.SpeciesId);
+            if (version >= 8 && version < 19) SimulationWorld.WriteNullable(w, null); // the species went in version 19 (ticket 155)
             if (version >= 9)
             {
                 w.Write(c.Materials.Count);
@@ -276,6 +284,13 @@ namespace HunterSystem.Simulation
                 w.Write(c.KnownGearRecipes.Count);
                 foreach (var id in c.KnownGearRecipes) w.Write(id ?? "");
                 w.Write(c.CraftCount);
+            }
+            if (version >= 20) w.Write((byte)c.HorseCoat);
+            if (version >= 21)
+            {
+                w.Write(c.PetIds.Count);
+                for (var i = 0; i < c.PetIds.Count; i++) { w.Write(c.PetIds[i] ?? ""); w.Write(i < c.PetXp.Count ? c.PetXp[i] : 0); }
+                SimulationWorld.WriteNullable(w, c.PetOutId);
             }
             w.Flush();
             return stream.ToArray();
@@ -333,7 +348,7 @@ namespace HunterSystem.Simulation
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.Specialties.Add(r.ReadString());
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.PassedTrials.Add(r.ReadString());
                 }
-                if (version >= 8) c.SpeciesId = SimulationWorld.ReadNullable(r);
+                if (version >= 8 && version < 19) SimulationWorld.ReadNullable(r); // an older hunter loses its species (ticket 155)
                 if (version >= 9)
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.Materials[r.ReadString()] = r.ReadInt32();
                 if (version >= 13)
@@ -365,6 +380,12 @@ namespace HunterSystem.Simulation
                 {
                     for (int i = 0, n = Count(r, bytes); i < n; i++) c.KnownGearRecipes.Add(r.ReadString());
                     c.CraftCount = r.ReadInt32();
+                }
+                if (version >= 20) c.HorseCoat = r.ReadByte();
+                if (version >= 21)
+                {
+                    for (int i = 0, n = Count(r, bytes); i < n; i++) { c.PetIds.Add(r.ReadString()); c.PetXp.Add(r.ReadInt32()); }
+                    c.PetOutId = SimulationWorld.ReadNullable(r);
                 }
                 return c;
             }

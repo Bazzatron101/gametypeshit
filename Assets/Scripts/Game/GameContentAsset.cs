@@ -31,6 +31,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Smiths who craft gear (ticket 130)")] private SmithAsset[] smiths = new SmithAsset[0];
         [SerializeField, Tooltip("Meal recipes (ticket 134)")] private MealRecipeAsset[] mealRecipes = new MealRecipeAsset[0];
         [SerializeField, Tooltip("Inn kitchens (ticket 134)")] private KitchenAsset[] kitchens = new KitchenAsset[0];
+        [SerializeField, Tooltip("Side quests (ticket 161)")] private SideQuestAsset[] sideQuests = new SideQuestAsset[0];
+        [SerializeField, Tooltip("Ferries to the islands (ticket 125)")] private FerryAsset[] ferries = new FerryAsset[0];
         [SerializeField, Tooltip("Scroll fusions (ticket 132)")] private FusionAsset[] fusions = new FusionAsset[0];
         [SerializeField, Tooltip("Scribes who fuse scrolls (ticket 132)")] private ScribeAsset[] scribes = new ScribeAsset[0];
         [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
@@ -42,41 +44,45 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Every gate, each a chain of room pieces from the kit")] private GateDefinitionAsset[] gates = new GateDefinitionAsset[0];
         [SerializeField, Tooltip("Every boss; room pieces place them in gates")] private BossDefinitionAsset[] bosses = new BossDefinitionAsset[0];
         [SerializeField, Tooltip("The hub the party gathers in between gates (used by scenes that ask for it)")] private HubAsset hub;
+        [SerializeField, Tooltip("The short lines a friend says during a run (ticket 52)")] private FriendLinesAsset friendLines;
         [SerializeField, Tooltip("Text-only story scenes and what makes each play")] private TextSceneAsset[] scenes = new TextSceneAsset[0];
         [SerializeField, Tooltip("How gates' enemies scale with party size")] private PartyScalingAsset partyScaling;
         [SerializeField, Tooltip("Stores that buy duplicates, wherever they stand")] private ShopAsset[] shops = new ShopAsset[0];
         [SerializeField, Tooltip("The odds of each rarity in a gate's clear draw, and how gate rank and Luck tip them (ticket 61)")] private RarityOdds rarityOdds = RarityOdds.Default;
-        [SerializeField, Tooltip("The species a hunter can be (ticket 81), in the order the picker shows them. Saves name them by id: never rename an id")] private Species[] species = Species.Standard();
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("species"), Tooltip("Every pet (tickets 81, 157): the animals, their perks, and where they come from. Saves name them by id: never rename one")] private Pet[] pets = Pet.Standard();
 
-        /// <summary>One species as authored (ticket 81). See <see cref="SpeciesDefinition"/> and <see cref="SpeciesPerk"/> for what the perk numbers mean.</summary>
+        /// <summary>One pet as authored (tickets 81, 157). See <see cref="PetDefinition"/> and <see cref="PetPerk"/> for what the perk numbers mean.</summary>
         [System.Serializable]
-        public struct Species
+        public struct Pet
         {
-            [Tooltip("Stable, unique id. Saves and snapshots refer to it; never rename it once players have hunters")] public string id;
+            [Tooltip("Stable, unique id. Saves and snapshots refer to it; never rename it once players have pets")] public string id;
             public string displayName;
-            [TextArea, Tooltip("Shown in the species picker and on the stat screen")] public string description;
-            [Tooltip("The stat the species is good at")] public Stat stat;
-            [Min(0), Tooltip("Added to the stat at E-rank")] public int bonusAtFirstRank;
-            [Min(0), Tooltip("Added on top at each rank promotion")] public int bonusPerRank;
-            [Tooltip("The species' small perk")] public SpeciesPerk perk;
-            [Tooltip("Ticket 90: how the hunter travels when they mount up. Every style goes at the same speed")] public TravelStyle travel;
-            [Min(0), Tooltip("The perk's size: metres for knockback; Luck points for Lucky; a percentage for the rest")] public float perkAmount;
+            [TextArea, Tooltip("Shown with the pet")] public string description;
+            [Tooltip("The pet's small perk")] public PetPerk perk;
+            [Min(0), Tooltip("The perk's size at level 1: metres for knockback; Luck points for Lucky; a percentage for the rest")] public float perkAmount;
             [Min(0), Tooltip("FinishingBlow: the enemy's health %, at or below. RestfulHealing: quiet seconds first. Unused by the rest")] public float perkThreshold;
+            [Min(0), Tooltip("How much bigger the perk is at each level above the first, as a percentage of its base")] public float perkGrowthPercent;
+            [Tooltip("Which animal is drawn: empty means the id")] public string animal;
+            [Tooltip("The ingredient (a material id) a wild one takes as an offer; empty when it cannot be tamed")] public string tameIngredient;
+            [Tooltip("The region its wild ones roam (such as greenmarch); empty for a pet that is only a reward")] public string wildRegion;
 
-            public SpeciesDefinition ToDefinition() => new SpeciesDefinition
+            public PetDefinition ToDefinition() => new PetDefinition
             {
-                Id = id, Name = displayName, Description = description, BonusStat = stat, BonusAtFirstRank = bonusAtFirstRank, BonusPerRank = bonusPerRank,
-                Perk = perk, PerkAmount = perkAmount, PerkThreshold = perkThreshold, Travel = travel,
+                Id = id, Name = displayName, Description = description,
+                Perk = perk, PerkAmount = perkAmount, PerkThreshold = perkThreshold, PerkGrowthPercent = perkGrowthPercent,
+                Animal = string.IsNullOrEmpty(animal) ? null : animal,
+                TameIngredientId = string.IsNullOrEmpty(tameIngredient) ? null : tameIngredient, WildRegion = string.IsNullOrEmpty(wildRegion) ? null : wildRegion,
             };
 
-            public static Species From(SpeciesDefinition d) => new Species
+            public static Pet From(PetDefinition d) => new Pet
             {
-                id = d.Id, displayName = d.Name, description = d.Description, stat = d.BonusStat, bonusAtFirstRank = d.BonusAtFirstRank, bonusPerRank = d.BonusPerRank,
-                perk = d.Perk, perkAmount = d.PerkAmount, perkThreshold = d.PerkThreshold, travel = d.Travel,
+                id = d.Id, displayName = d.Name, description = d.Description,
+                perk = d.Perk, perkAmount = d.PerkAmount, perkThreshold = d.PerkThreshold, perkGrowthPercent = d.PerkGrowthPercent,
+                animal = d.Animal, tameIngredient = d.TameIngredientId, wildRegion = d.WildRegion,
             };
 
-            /// <summary>The eight the game ships with (ticket 81).</summary>
-            public static Species[] Standard() => System.Array.ConvertAll(SpeciesDefinition.Standard(), From);
+            /// <summary>The eight the game ships with (tickets 81, 157).</summary>
+            public static Pet[] Standard() => System.Array.ConvertAll(PetDefinition.Standard(), From);
         }
 
         /// <summary>The rarity odds as authored (ticket 61). See <see cref="RarityOddsDefinition"/>.</summary>
@@ -155,6 +161,15 @@ namespace HunterSystem.Game
             smiths = smithAssets ?? new SmithAsset[0];
         }
         public IReadOnlyList<KitchenAsset> Kitchens => kitchens;
+        public IReadOnlyList<FerryAsset> Ferries => ferries ?? new FerryAsset[0];
+
+        /// <summary>For editor tooling (ticket 125).</summary>
+        public void SetFerries(FerryAsset[] assets) => ferries = assets ?? new FerryAsset[0];
+
+        public IReadOnlyList<SideQuestAsset> SideQuests => sideQuests ?? new SideQuestAsset[0];
+
+        /// <summary>For editor tooling (ticket 161).</summary>
+        public void SetSideQuests(SideQuestAsset[] assets) => sideQuests = assets ?? new SideQuestAsset[0];
 
         /// <summary>For editor tooling (ticket 134).</summary>
         public void SetCooking(MealRecipeAsset[] recipeAssets, KitchenAsset[] kitchenAssets)
@@ -200,9 +215,31 @@ namespace HunterSystem.Game
         public IReadOnlyList<BossDefinitionAsset> Bosses => bosses;
         public HubAsset Hub => hub;
         public IReadOnlyList<TextSceneAsset> Scenes => scenes;
+
+        /// <summary>The friends' short lines during runs (ticket 52); null when none are made.</summary>
+        public FriendLinesAsset FriendLines => friendLines;
         public PartyScalingAsset PartyScaling => partyScaling;
         public IReadOnlyList<ShopAsset> Shops => shops;
-        public IReadOnlyList<Species> SpeciesList => species ?? new Species[0];
+        public IReadOnlyList<Pet> PetList => pets ?? new Pet[0];
+
+        /// <summary>
+        /// For editor tooling (ticket 157): a pet from before pets could be tamed (no growth, ingredient or region) takes those from the shipped one of
+        /// its id; anything the developer filled in is kept.
+        /// </summary>
+        public void FillPetDefaults()
+        {
+            var standard = PetDefinition.Standard();
+            for (var i = 0; i < pets.Length; i++)
+            {
+                var have = pets[i];
+                var shipped = System.Array.Find(standard, d => d.Id == have.id);
+                if (shipped == null || !string.IsNullOrEmpty(have.tameIngredient) || !string.IsNullOrEmpty(have.wildRegion) || have.perkGrowthPercent > 0f) continue;
+                have.perkGrowthPercent = shipped.PerkGrowthPercent;
+                have.tameIngredient = shipped.TameIngredientId;
+                have.wildRegion = shipped.WildRegion;
+                pets[i] = have;
+            }
+        }
 
         /// <summary>
         /// Fills the content parts of a simulation config. The runner and the content tests both go
@@ -221,7 +258,7 @@ namespace HunterSystem.Game
                 classList.Add(asset.ToDefinition());
             }
             config.Classes = classList.ToArray();
-            config.Species = species != null && species.Length > 0 ? System.Array.ConvertAll(species, s => s.ToDefinition()) : SpeciesDefinition.Standard(); // ticket 81
+            config.Pets = pets != null && pets.Length > 0 ? System.Array.ConvertAll(pets, s => s.ToDefinition()) : PetDefinition.Standard(); // tickets 81, 157
 
             var list = new List<SkillDefinition>();
             foreach (var asset in skills)
@@ -247,6 +284,8 @@ namespace HunterSystem.Game
             config.Smiths = (smiths ?? new SmithAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.MealRecipes = (mealRecipes ?? new MealRecipeAsset[0]).Where(r => r != null).Select(r => r.ToDefinition()).ToArray();
             config.Kitchens = (kitchens ?? new KitchenAsset[0]).Where(k => k != null).Select(k => k.ToDefinition()).ToArray();
+            config.Ferries = (ferries ?? new FerryAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
+            config.SideQuests = (sideQuests ?? new SideQuestAsset[0]).Where(q => q != null).Select(q => q.ToDefinition()).ToArray();
             config.Fusions = (fusions ?? new FusionAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
             config.Scribes = (scribes ?? new ScribeAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();
@@ -295,6 +334,9 @@ namespace HunterSystem.Game
             config.Potions = (potions ?? new PotionAsset[0]).Where(p => p != null).Select(p => p.ToDefinition()).ToArray();
             config.Storages = (storages ?? new StorageAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
         }
+
+        /// <summary>For editor tooling: the friends' lines (ticket 52).</summary>
+        public void SetFriendLines(FriendLinesAsset asset) => friendLines = asset;
 
         /// <summary>For editor tooling: the elite list (ticket 68).</summary>
         public void SetElites(EliteDefinitionAsset[] eliteAssets) => elites = eliteAssets ?? new EliteDefinitionAsset[0];

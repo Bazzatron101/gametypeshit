@@ -420,6 +420,9 @@ namespace HunterSystem.Game
 
         /// <summary>How far each town has developed (ticket 91): points by place id. An older world has none, so every town starts at its first level.</summary>
         public Dictionary<string, int> TownDevelopment = new Dictionary<string, int>();
+
+        /// <summary>The side quests this world has started and how far each got (ticket 161): 1 taken, 2 gate run done, 3 done. An older world has none.</summary>
+        public Dictionary<string, int> SideQuests = new Dictionary<string, int>();
     }
 
     /// <summary>The host's bot teammates (ADR 0014), beside the world they play in: characters and experience.</summary>
@@ -457,8 +460,8 @@ namespace HunterSystem.Game
     {
         private static readonly byte[] Magic = Encoding.ASCII.GetBytes("HSWD");
 
-        /// <summary>1: cleared gates. 2: and the story scenes seen. 3: and found gates and open regions. 4: and the world's rank. 5: and each gate's clear count. 6: and the day clock. 7: and the revealed map.</summary>
-        private const byte Version = 8;
+        /// <summary>1: cleared gates. 2: and the story scenes seen. 3: and found gates and open regions. 4: and the world's rank. 5: and each gate's clear count. 6: and the day clock. 7: and the revealed map. 8: and town development. 9: and the side quests (ticket 161).</summary>
+        private const byte Version = 9;
 
         private readonly RecordFile<WorldRecord> _file;
 
@@ -530,6 +533,8 @@ namespace HunterSystem.Game
             w.Write(packed);
             w.Write(world.TownDevelopment.Count);
             foreach (var pair in System.Linq.Enumerable.OrderBy(world.TownDevelopment, p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
+            w.Write(world.SideQuests.Count);
+            foreach (var pair in System.Linq.Enumerable.OrderBy(world.SideQuests, p => p.Key, StringComparer.Ordinal)) { w.Write(pair.Key); w.Write(pair.Value); }
             w.Flush();
             return stream.ToArray();
         }
@@ -578,6 +583,8 @@ namespace HunterSystem.Game
                 } // an older world: one clear each, at least
                 if (version >= 8)
                     for (int i = 0, n = Count(); i < n; i++) world.TownDevelopment[r.ReadString()] = r.ReadInt32();
+                if (version >= 9)
+                    for (int i = 0, n = Count(); i < n; i++) world.SideQuests[r.ReadString()] = r.ReadInt32();
                 return world;
             }
             catch (Exception e) when (e is EndOfStreamException || e is IOException || e is FormatException)

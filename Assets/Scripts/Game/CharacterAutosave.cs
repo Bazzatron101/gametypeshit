@@ -78,6 +78,8 @@ namespace HunterSystem.Game
             ModifierGranted m => m.Player == me,
             ModifierRevoked m => m.Player == me,
             GateRewardGranted r => r.Player == me,
+            PetJoined j => j.Player == me,
+            PetLeveledUp p => p.Player == me,
             ItemSold s => s.Player == me,
             GearEquipped g => g.Player == me,
             GearUnequipped g => g.Player == me,

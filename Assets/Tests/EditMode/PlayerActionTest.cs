@@ -59,7 +59,7 @@ namespace HunterSystem.Tests
             PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"), PlayerAction.Cook("stew"), PlayerAction.LearnRecipe("roast"),
             PlayerAction.MealVote("vit@0"), PlayerAction.MealVote(null), PlayerAction.CampVote(true), PlayerAction.CampVote(false),
             PlayerAction.Craft("blade-recipe", 73), PlayerAction.Smith("blade-recipe", Rarity.Epic), PlayerAction.ReadPage("page-1"),
-            PlayerAction.OpenChest(3, 1),
+            PlayerAction.OpenChest(3, 1), PlayerAction.ChooseHorseCoat(4), PlayerAction.Tame("wild-1"), PlayerAction.SetPet("kangaroo"), PlayerAction.SideQuest("leak"), PlayerAction.Ferry("isles"),
         };
 
         [Test]
@@ -90,7 +90,7 @@ namespace HunterSystem.Tests
         public void ChangingOneThingOnACommandKeepsEverythingElse()
         {
             var command = new PlayerCommand(0.6f, 0.8f, lightAttack: true, sprint: true, aimYawDegrees: 90f, aimPitchDegrees: 20f, action: PlayerAction.Cook("stew"),
-                equipGearId: "hood", chooseSpecialtyId: "spec", climb: 1, allocateStat: Stat.Strength);
+                equipGearId: "hood", chooseSpecialtyId: "spec", allocateStat: Stat.Strength);
 
             var moved = command.WithMove(3f, 4f);
             Assert.That((moved.MoveX, moved.MoveZ), Is.EqualTo((0.6f, 0.8f)), "a move is still at most 1 long");
@@ -101,7 +101,6 @@ namespace HunterSystem.Tests
                 Assert.That(changed.LightAttack && changed.Sprint, Is.True);
                 Assert.That(changed.AimYawDegrees, Is.EqualTo(command.AimYawDegrees));
                 Assert.That(changed.AimPitchDegrees, Is.EqualTo(command.AimPitchDegrees));
-                Assert.That(changed.Climb, Is.EqualTo(1));
             }
             Assert.That(command.WithAllocateStat(null).AllocateStat, Is.Null);
             Assert.That(command.WithEquipGear(null).EquipGearId, Is.Null);

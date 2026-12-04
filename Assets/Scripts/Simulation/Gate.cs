@@ -143,6 +143,9 @@ namespace HunterSystem.Simulation
         /// </summary>
         public Dictionary<string, string> ClassScrollIds { get; } = new Dictionary<string, string>();
 
+        /// <summary>A pet this gate gives each hunter on a clear, if they do not have it yet (ticket 157); null for none.</summary>
+        public string RewardPetId { get; set; }
+
         /// <summary>The theme kit that dresses this gate (ticket 77), by id; null for the plain look. Only the views read it.</summary>
         public string ThemeId { get; set; }
 

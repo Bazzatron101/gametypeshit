@@ -22,7 +22,7 @@ namespace HunterSystem.Tests
         [UnitySetUp]
         public IEnumerator PlayThePatchOffline()
         {
-            TestSaves.UseFreshFolder(speciesId: "wombat"); // a wombat rides a bicycle, drawn as "Mount" (ticket 90)
+            TestSaves.UseFreshFolder();
             yield return SceneManager.LoadSceneAsync("OverworldPatch", LoadSceneMode.Single);
             yield return null;
             _runner = Object.FindAnyObjectByType<SimulationRunner>();
@@ -52,7 +52,7 @@ namespace HunterSystem.Tests
             Assert.That(_runner.World.GetPlayer(me).IsMounted, Is.True);
             var view = Object.FindObjectsByType<PlayerView>(FindObjectsSortMode.None).First(v => v.PlayerId.Equals(me));
             var mount = view.transform.Find("Mount");
-            Assert.That(mount != null && mount.gameObject.activeSelf, Is.True, "drawn on the bicycle");
+            Assert.That(mount != null && mount.gameObject.activeSelf, Is.True, "the rider is drawn on a horse (ticket 156)");
         }
 
         [UnityTest]

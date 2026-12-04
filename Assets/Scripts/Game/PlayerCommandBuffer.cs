@@ -28,7 +28,6 @@ namespace HunterSystem.Game
         private CharacterLook? _lookPending;
         private string _specialtyPending;
         private int? _skillSlotPending;
-        private sbyte _climbHeld;
         private readonly Queue<Stat> _statAllocations = new Queue<Stat>();
         private readonly Queue<SkillAssignment> _skillAssignments = new Queue<SkillAssignment>();
 
@@ -45,7 +44,6 @@ namespace HunterSystem.Game
             _jumpPending |= sampled.Jump;
             _mountPending |= sampled.ToggleMount;
             _sprintHeld = sampled.Sprint; // held, like movement: the latest state
-            _climbHeld = sampled.Climb; // flying up or down (ticket 90): held, the latest state
             _aimYawDegrees = sampled.AimYawDegrees; // where the camera looks now
             _aimPitchDegrees = sampled.HasAim ? sampled.AimPitchDegrees : (float?)null;
             if (sampled.SetReady.HasValue) _setReadyPending = sampled.SetReady;
@@ -104,7 +102,7 @@ namespace HunterSystem.Game
                 lightAttack: _lightAttackPending, dodge: _dodgePending, heavyAttack: _heavyAttackPending,
                 allocateStat: allocate, useSkillSlot: _skillSlotPending, assignSkill: assign, heldSkillSlots: _heldSkillSlots, respawn: _respawnPending, setReady: _setReadyPending, jump: _jumpPending, sprint: _sprintHeld, aimYawDegrees: _aimYawDegrees, aimPitchDegrees: _aimPitchDegrees, action: action,
                 equipGearId: gear.equip, unequipSlot: gear.unequip, changeLook: _lookPending, toggleMount: _mountPending,
-                chooseSpecialtyId: _specialtyPending, climb: _climbHeld);
+                chooseSpecialtyId: _specialtyPending);
             _lookPending = null;
             _specialtyPending = null;
             _jumpPending = false;

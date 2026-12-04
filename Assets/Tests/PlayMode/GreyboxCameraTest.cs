@@ -4,6 +4,7 @@ using HunterSystem.Game;
 using HunterSystem.Simulation;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -31,6 +32,34 @@ namespace HunterSystem.Tests
             _camera = Object.FindAnyObjectByType<ThirdPersonCamera>();
             Assert.That(_camera, Is.Not.Null, "Greybox scene needs a ThirdPersonCamera");
             Assert.That(_camera.Target, Is.EqualTo(_player.transform), "camera follows the player");
+        }
+
+        [UnityTest]
+        public IEnumerator TheFirstPersonArmsAreDrawnOnlyByTheirOwnOverlayCameraAndOnlyInFirstPerson()
+        {
+            var layer = LayerMask.NameToLayer(FirstPersonArms.LayerName);
+            Assert.That(layer, Is.GreaterThanOrEqualTo(0), "the arms have a layer of their own (ticket 158)");
+            _camera.SetFirstPerson(true);
+            yield return null;
+            yield return null;
+
+            var arms = _camera.GetComponent<FirstPersonArms>();
+            var main = _camera.GetComponent<Camera>();
+            Assert.That(arms.Root, Is.Not.Null);
+            Assert.That(arms.Root.GetComponentsInChildren<Transform>(true), Has.All.Matches<Transform>(t => t.gameObject.layer == layer), "the arms and the weapon are all on it");
+            Assert.That(main.cullingMask & (1 << layer), Is.EqualTo(0), "the main camera does not draw it");
+            Assert.That(arms.OverlayCamera, Is.Not.Null);
+            Assert.That(arms.OverlayCamera.cullingMask, Is.EqualTo(1 << layer), "the overlay draws only it");
+            Assert.That(arms.OverlayCamera.GetUniversalAdditionalCameraData().clearDepth, Is.True, "and clears depth, so walls never cut through");
+            Assert.That(arms.OverlayCamera.enabled, Is.True);
+            Assert.That(arms.OverlayCamera.fieldOfView, Is.EqualTo(main.fieldOfView).Within(0.01f));
+            Assert.That(main.GetUniversalAdditionalCameraData().cameraStack, Has.Member(arms.OverlayCamera));
+
+            _camera.SetFirstPerson(false);
+            yield return null;
+            yield return null;
+            Assert.That(arms.OverlayCamera.enabled, Is.False, "off in third person");
+            UnityEngine.PlayerPrefs.DeleteKey(ThirdPersonCamera.FirstPersonKey);
         }
 
         [UnityTest]

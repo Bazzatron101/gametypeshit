@@ -15,11 +15,8 @@ namespace HunterSystem.Simulation
         /// <summary>A mounted rider's speed in metres per second (ticket 42: 2× sprint). Sprint and agility do not change it.</summary>
         public float MountSpeed { get; set; } = 16f;
 
-        /// <summary>How high above the ground a flyer skims (ticket 90): where they take off to, and the lowest a dive goes.</summary>
-        public float FlightSkimHeight { get; set; } = 3f;
-
-        /// <summary>How fast a flyer climbs or dives, in metres per second (ticket 90).</summary>
-        public float FlightClimbSpeed { get; set; } = 6f;
+        /// <summary>How many coats a hunter can pick for their horse (ticket 156): they are numbered 1 to this.</summary>
+        public int HorseCoatCount { get; set; } = 6;
 
         /// <summary>Holding sprint: move speed as a percentage of walking.</summary>
         public int SprintSpeedPercent { get; set; } = 160;
@@ -154,16 +151,46 @@ namespace HunterSystem.Simulation
         /// <summary>The classes a character can be (ticket 24). Skills name their class by id.</summary>
         public IReadOnlyList<ClassDefinition> Classes { get; set; } = Array.Empty<ClassDefinition>();
 
-        /// <summary>The species a hunter can be (ticket 81). Saves and snapshots name them by id, so host and clients must hold the same list.</summary>
-        public IReadOnlyList<SpeciesDefinition> Species { get; set; } = SpeciesDefinition.Standard();
+        /// <summary>How high every hunter's eyes are above their feet, in metres: where the first-person camera sits (tickets 138, 155).</summary>
+        public float HunterEyeHeight { get; set; } = 1.6f;
 
-        /// <summary>The species with this id, or null (none given, or not one of the game's).</summary>
-        public SpeciesDefinition SpeciesById(string id)
+        /// <summary>The pets there are (tickets 81, 157). Saves and snapshots name them by id, so host and clients must hold the same list.</summary>
+        public IReadOnlyList<PetDefinition> Pets { get; set; } = PetDefinition.Standard();
+
+        /// <summary>Side quests (ticket 161).</summary>
+        public IReadOnlyList<SideQuestDefinition> SideQuests { get; set; } = Array.Empty<SideQuestDefinition>();
+
+        /// <summary>Ferries to the islands (ticket 125).</summary>
+        public IReadOnlyList<FerryDefinition> Ferries { get; set; } = Array.Empty<FerryDefinition>();
+
+        /// <summary>The pet with this id, or null.</summary>
+        public PetDefinition PetById(string id)
         {
-            if (id == null || Species == null) return null;
-            foreach (var s in Species) if (s != null && s.Id == id) return s;
+            if (id == null || Pets == null) return null;
+            foreach (var p in Pets) if (p != null && p.Id == id) return p;
             return null;
         }
+
+        /// <summary>Experience a pet needs for its first level-up; each further one needs this times its level (ticket 157).</summary>
+        public int PetXpPerLevel { get; set; } = 20;
+
+        /// <summary>The highest level a pet reaches.</summary>
+        public int PetMaxLevel { get; set; } = 10;
+
+        /// <summary>The chance, as a percentage, that a wild pet accepts the food it is offered.</summary>
+        public int PetTameChancePercent { get; set; } = 40;
+
+        /// <summary>A pet's nip at level 1, in damage (it grows with the pet's perk growth).</summary>
+        public int PetNipDamage { get; set; } = 3;
+
+        /// <summary>Seconds between a pet's nips.</summary>
+        public float PetNipIntervalSeconds { get; set; } = 2.5f;
+
+        /// <summary>How far from the hunter a pet reaches a foe, in metres.</summary>
+        public float PetNipRange { get; set; } = 8f;
+
+        /// <summary>A pet nips only within this many seconds of its hunter fighting, and cannot be swapped inside it.</summary>
+        public float PetQuietSeconds { get; set; } = 5f;
 
         /// <summary>A skill by id: one of <see cref="Skills"/>, or a weapon attack's hit (ticket 46). Null when there is none.</summary>
         public SkillDefinition FindSkill(string id)

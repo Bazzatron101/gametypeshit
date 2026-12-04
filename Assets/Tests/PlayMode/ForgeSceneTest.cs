@@ -25,7 +25,7 @@ namespace HunterSystem.Tests
         public IEnumerator HostAtTheSmith()
         {
             var root = TestSaves.UseFreshFolder();
-            new CharacterSaves(root).Save(new CharacterRecord { ClassId = "warrior", Name = "Tester", SpeciesId = "kangaroo" });
+            new CharacterSaves(root).Save(new CharacterRecord { ClassId = "warrior", Name = "Tester" });
             LogAssert.ignoreFailingMessages = true; // Fish-Net's inactive network managers complain in the editor; see GateSceneTest
             yield return SceneManager.LoadSceneAsync("Coop", LoadSceneMode.Single);
             yield return null;

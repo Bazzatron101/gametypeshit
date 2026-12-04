@@ -48,6 +48,7 @@ namespace HunterSystem.Game
             [Tooltip("Walked over rather than round (a stump, a cart track): the bake leaves its ground open (ticket 85)")] public bool walkable;
             [Tooltip("A small prop (lamp, crate, fence…) drawn with GPU instancing, one call per kind, instead of one object each (ticket 87). Its materials need Enable GPU Instancing.")] public bool instanced;
             [Min(10f), Tooltip("An instanced prop is drawn only this close to the camera, in metres")] public float drawDistance = 220f;
+            [Min(50f), Tooltip("A whole building is drawn only this close to the camera on High, in metres; the lower graphics levels draw nearer (ticket 170). Castles and walls keep a long reach so towns read from afar")] public float farDistance = 900f;
         }
 
         /// <summary>

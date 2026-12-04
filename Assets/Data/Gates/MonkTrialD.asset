@@ -105,23 +105,24 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4078a121f13fe3c4fabae514c0d1f656, type: 2}
   - {fileID: 11400000, guid: 7f5b496e55bc7844db10330aa47516f6, type: 2}
   - {fileID: 11400000, guid: 64269fae97cf8bf429b82a4bbcbfee91, type: 2}
+  rewardPetId: 
   classScrolls:
   - characterClass: {fileID: 11400000, guid: 3541ba375ea2d5c48af24b398ddeaa92, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: 7a5fb963524c5b045935b21915b757c5, type: 2}
   - characterClass: {fileID: 11400000, guid: c625030c26ba35b4fa3be6027ec2ced0, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: c8cfea4d5aef67d409a33681698617bb, type: 2}
   - characterClass: {fileID: 11400000, guid: 1a8667069c9c1c94bb386f02f8d45ba5, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: 745d4ec1c1431414abecece3f79f5db5, type: 2}
   - characterClass: {fileID: 11400000, guid: eee3fddc0de53b7479758d35962c5502, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: e01f0aab077d6854986ce4ce014bd1a6, type: 2}
   - characterClass: {fileID: 11400000, guid: 7c1e4f9a7652c87439ed5ef357870b19, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: c29afdfacf10fc44f9a803ca2fa5c5f2, type: 2}
   - characterClass: {fileID: 11400000, guid: a57a4d668ac3b1e489d0d2bafbe57efa, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: c49ec0b98b040e943a8cbc3db4ffb7ec, type: 2}
   - characterClass: {fileID: 11400000, guid: 5e9b48d0e4ea626448b0f58672a104f8, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: c6d1e06c0c7f96241bd334b9c1e8f8ee, type: 2}
   - characterClass: {fileID: 11400000, guid: 18466da3ce65e064eb4096028d12173a, type: 2}
-    scroll: {fileID: 0}
+    scroll: {fileID: 11400000, guid: 79ec141f18c045340aa2bfae3609c731, type: 2}
   raid:
     isRaid: 0
     crystal: {fileID: 0}

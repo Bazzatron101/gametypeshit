@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28511308cd861c24fa04b1a4e44adb17, type: 3}
+  m_Name: FriendLines
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.FriendLinesAsset
+  entries:
+  - classId: warrior
+    moment: 0
+    text: '[The warrior friend on entering a gate: write me]'
+  - classId: warrior
+    moment: 1
+    text: '[The warrior friend on clearing a gate: write me]'
+  - classId: rogue
+    moment: 0
+    text: '[The rogue friend on entering a gate: write me]'
+  - classId: rogue
+    moment: 1
+    text: '[The rogue friend on clearing a gate: write me]'
+  - classId: archer
+    moment: 0
+    text: '[The archer friend on entering a gate: write me]'
+  - classId: archer
+    moment: 1
+    text: '[The archer friend on clearing a gate: write me]'
+  - classId: wizard
+    moment: 0
+    text: '[The wizard friend on entering a gate: write me]'
+  - classId: wizard
+    moment: 1
+    text: '[The wizard friend on clearing a gate: write me]'
+  - classId: monk
+    moment: 0
+    text: '[The monk friend on entering a gate: write me]'
+  - classId: monk
+    moment: 1
+    text: '[The monk friend on clearing a gate: write me]'
+  - classId: cleric
+    moment: 0
+    text: '[The cleric friend on entering a gate: write me]'
+  - classId: cleric
+    moment: 1
+    text: '[The cleric friend on clearing a gate: write me]'
+  - classId: warlock
+    moment: 0
+    text: '[The warlock friend on entering a gate: write me]'
+  - classId: warlock
+    moment: 1
+    text: '[The warlock friend on clearing a gate: write me]'
+  - classId: summoner
+    moment: 0
+    text: '[The summoner friend on entering a gate: write me]'
+  - classId: summoner
+    moment: 1
+    text: '[The summoner friend on clearing a gate: write me]'

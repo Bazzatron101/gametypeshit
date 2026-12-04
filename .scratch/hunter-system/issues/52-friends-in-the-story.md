@@ -4,13 +4,13 @@
 
 **Blocked by:** 33: Bot teammates (done), 20: Mission board and text scenes
 
-**Status:** ready-for-agent (words stay blank "write me" markers for the developer)
+**Status:** ready-for-human (write the words: the five friends' scenes and their run lines are all "write me" markers; see ContentValidationTest.ListTheWritingStillToDo)
 
-- [ ] Each friend has a name and a personality the writing can lean on
-- [ ] Friends can speak in text scenes (as a speaker, like the guild NPC)
-- [ ] Conversations between the player and their friends reveal the main character's past and the search for the sibling, spread across the story rather than told all at once
-- [ ] The friends show their names in the world (ticket 33 notes that the world view shows no names)
-- [ ] Works in co-op: the story still makes sense when real friends play alongside, or instead of, the bots
+- [x] Each friend has a name and a personality the writing can lean on
+- [x] Friends can speak in text scenes (as a speaker, like the guild NPC)
+- [x] Conversations between the player and their friends reveal the main character's past and the search for the sibling, spread across the story rather than told all at once
+- [x] The friends show their names in the world (ticket 33 notes that the world view shows no names)
+- [x] Works in co-op: the story still makes sense when real friends play alongside, or instead of, the bots
 
 ## Notes
 
@@ -35,3 +35,16 @@ From the developer (2026-11-16, ticket 20): "you start your adventure with your 
 - **Words:** blank "write me" markers for the developer (ADR 0009).
 
 **2026-12-04 (developer, recorded by agent):** Ready for an agent: every question under Notes was settled on 2026-11-17. With hunters human again (ticket 155), the friends are human too.
+
+**2026-12-04 (agent):** Built.
+
+- `FriendCast` (`Netcode/Companions/`): every teammate name belongs to one class and has a personality note (16 of them, for whoever writes). A scene line names a friend by seat, `{friend:warrior}`, not by person, so it reads the same whichever of the class's two names the teammate has. The role stays tied to the class, as decided.
+- `TextScenePlayer` fills each seat with the friend of that class who is in the party (read from the player names in the world, so guests see the same cast as the host) and leaves the line out when there is none. A scene made of friends' talk with none of them present does not play at all.
+- Five scenes, all blank markers: `friends-set-out` (first hub arrival) and `friends-d`, `-c`, `-b`, `-a` (on each promotion), so the past and the search for the sibling come out a little at a time. Each has a line per class seat and a `[Hunter]` reply.
+- `FriendLinesAsset` and `FriendBarks`: a friend of the party says a short line across the top of the screen for 5 seconds on entering a gate's first room and on clearing the gate, one per class and moment, blank markers. They take turns.
+- Names in the world already came from ticket 28 (`Nameplates`); that box needed nothing new.
+- Tests: `FriendCastTest`, a content check on seats and run lines, and a PlayMode test that all five friends speak in `friends-set-out` with the bots on.
+
+Decided without asking: the two-names-per-class pool both count as that class's friend; a scene's seats are all eight classes (at most five speak); a scene skipped for having no friends present still counts as played.
+Not checked: how the top-of-screen line looks in a real run (try entering a gate with the bots on). The wording of every scene.
+- Both suites pass (EditMode 1333 passed, PlayMode 59 passed, 1 ignored each, as before).

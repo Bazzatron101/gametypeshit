@@ -106,7 +106,8 @@ namespace HunterSystem.Game
             if (_aura != null)
             {
                 _aura.gameObject.SetActive(body.gameObject.activeSelf);
-                var glow = new MaterialPropertyBlock();
+                var glow = _blocks ??= new MaterialPropertyBlock(); // one block kept, not one per frame (ticket 170)
+                glow.Clear();
                 glow.SetColor(BaseColorId, Color.Lerp(_auraColor, Color.white, 0.25f + 0.25f * Mathf.Sin(Time.time * 4f)));
                 _aura.SetPropertyBlock(glow);
             }
@@ -148,7 +149,8 @@ namespace HunterSystem.Game
                 Destroy(line.GetComponent<Collider>());
                 line.transform.SetParent(transform, false);
                 line.GetComponent<Renderer>().sharedMaterial = body.sharedMaterial;
-                var props = new MaterialPropertyBlock();
+                var props = _blocks ??= new MaterialPropertyBlock();
+                props.Clear();
                 props.SetColor(BaseColorId, windupColor);
                 line.GetComponent<Renderer>().SetPropertyBlock(props);
                 _aimLine = line.transform;
@@ -179,7 +181,8 @@ namespace HunterSystem.Game
                 _plate.sharedMaterial = body.sharedMaterial;
             }
             _plate.gameObject.SetActive(!state.GuardBrokenAt(_runner.World.Tick));
-            var props = new MaterialPropertyBlock();
+            var props = _blocks ??= new MaterialPropertyBlock();
+            props.Clear();
             props.SetColor(BaseColorId, Time.time < _plateFlashUntil ? PlateSparkColor : PlateColor);
             _plate.SetPropertyBlock(props);
         }
@@ -196,7 +199,8 @@ namespace HunterSystem.Game
             bow.transform.SetParent(body.transform, false);
             bow.transform.localPosition = new Vector3(0f, 0.1f, 0.55f);
             bow.transform.localScale = new Vector3(0.08f, 0.9f, 0.08f);
-            var props = new MaterialPropertyBlock();
+            var props = _blocks ??= new MaterialPropertyBlock();
+            props.Clear();
             props.SetColor(BaseColorId, new Color(0.35f, 0.22f, 0.1f));
             var renderer = bow.GetComponent<Renderer>();
             renderer.sharedMaterial = body.sharedMaterial;
@@ -204,6 +208,9 @@ namespace HunterSystem.Game
         }
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        /// <summary>The one block this enemy tints with (SetPropertyBlock copies it, so each use clears and refills it).</summary>
+        private MaterialPropertyBlock _blocks;
 
         /// <summary>Whether its line of fire is drawn now (for tests).</summary>
         public bool ShowsAimLine => _aimLine != null && _aimLine.gameObject.activeSelf;
