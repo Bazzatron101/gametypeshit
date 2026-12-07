@@ -88,6 +88,65 @@ namespace HunterSystem.Tests
             Assert.That(content.Races, Is.Unique.And.All.Not.Null);
         }
 
+        /// <summary>
+        /// Ticket 171: every wild animal is listed once, lives on known land, has some health, drops only listed ingredients (each with its
+        /// icon), and is labelled AI; the townsfolk have species and a line for every role they speak in.
+        /// </summary>
+        [Test]
+        public void EveryAnimalLivesSomewhereAndDropsListedIngredients()
+        {
+            var content = Content();
+            Assert.That(All<AnimalDefinitionAsset>(), Is.SubsetOf(content.Animals), "every animal asset is in the list");
+            Assert.That(content.Animals, Is.Unique.And.All.Not.Null);
+            Assert.That(content.Animals.Select(a => a.Id), Is.Unique.And.All.Not.Empty);
+            Assert.That(content.Animals.Select(a => a.Id), Is.SupersetOf(new[] { "sheep", "goat", "boar", "deer", "hare", "gull", "hawk" }), "Sicily's own");
+            foreach (var animal in content.Animals)
+            {
+                Assert.That(animal.Habitats, Is.Not.Empty, animal.Id);
+                Assert.That(animal.Habitats, Is.SubsetOf(Habitats.All), animal.Id);
+                Assert.That(AssetDatabase.GetLabels(animal), Does.Contain("AI"), animal.Id + " is a placeholder");
+                foreach (var drop in animal.Drops)
+                {
+                    Assert.That(drop.material, Is.Not.Null, $"{animal.Id}: a drop with no material");
+                    Assert.That(content.Materials, Has.Member(drop.material), $"{animal.Id} drops {drop.material.Id}, which is not listed");
+                    Assert.That(drop.material.IsIngredient, Is.True, $"{animal.Id} drops {drop.material.Id}: a cooking ingredient");
+                    Assert.That(drop.material.Icon, Is.Not.Null, drop.material.Id + " has its icon");
+                }
+            }
+            Assert.That(content.Animals.Count(a => a.Drops.Count > 0), Is.GreaterThan(content.Animals.Count / 2), "most drop something");
+            var townsfolk = content.Townsfolk;
+            Assert.That(townsfolk, Is.Not.Null, "the townsfolk asset is in the content");
+            Assert.That(townsfolk.Species, Is.Not.Empty);
+            foreach (var role in TownsfolkRoles.Spoken)
+                Assert.That(townsfolk.Lines.Any(l => l.role == role && l.lines.Length > 0), Is.True, $"a line for a {role}");
+            var world = WorldFromContent(content);
+            Assert.That(world.Animals.Select(a => a.Id), Is.EquivalentTo(content.Animals.Select(a => a.Id)), "they load into the simulation");
+        }
+
+        /// <summary>
+        /// Ticket 172: every business in each baked overworld (a shop, smithy, inn, chapel, market, stall, trade building) has its own stock list,
+        /// every item on it is in the game, and its prices are set.
+        /// </summary>
+        [Test]
+        public void EveryBusinessHasAStockListOfKnownItems()
+        {
+            var content = Content();
+            var world = WorldFromContent(content); // the simulation refuses a business selling an unknown item
+            var shops = content.Shops.Where(s => s != null && s.Business).ToDictionary(s => s.Id);
+            var businesses = 0;
+            foreach (var overworld in All<OverworldAsset>())
+                foreach (var b in overworld.Buildings)
+                {
+                    if (b == null || !Interiors.IsBusiness(b.role) || b.ShopId == null) continue;
+                    businesses++;
+                    Assert.That(shops.TryGetValue(b.ShopId, out var shop), Is.True, $"{overworld.name}: the business {b.ShopId} has no stock list (Assets/Editor/GreyboxSceneBuilder.Shops.cs, then Refresh Content)");
+                    Assert.That(shop.Wares, Is.Not.Empty, $"{b.ShopId} sells nothing");
+                    Assert.That(shop.BuyPercent, Is.GreaterThanOrEqualTo(1));
+                    foreach (var id in shop.Wares) Assert.That(world.WarePrice(world.Shops.First(s => s.Id == shop.Id), id), Is.GreaterThan(0), $"{b.ShopId} sells '{id}', which is no item");
+                }
+            Assert.That(businesses, Is.GreaterThan(50), "the towns have their businesses");
+        }
+
         [Test]
         public void EveryEnemyAndBossHasARaceExceptARaidsCrystals()
         {
@@ -768,7 +827,7 @@ namespace HunterSystem.Tests
             Content().ApplyTo(config);
             var world = new SimulationWorld(config);
             var ingredients = config.Materials.Where(m => m.IsIngredient).ToList();
-            Assert.That(ingredients.Count, Is.InRange(12, 14));
+            Assert.That(ingredients.Count, Is.InRange(18, 20), "ticket 133's thirteen and ticket 171's six that hunted animals drop");
             foreach (var id in new[] { "lemon", "orange", "olive", "wild-fennel", "caper", "almond" })
                 Assert.That(ingredients.Single(i => i.Id == id).Gathered, Is.True, $"{id} is gathered");
             var market = config.Shops.Single(s => s.Id == "guild-exchange");

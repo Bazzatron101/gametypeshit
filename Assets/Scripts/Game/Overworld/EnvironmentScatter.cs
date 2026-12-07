@@ -20,16 +20,22 @@ namespace HunterSystem.Game
             public readonly float PerHectare, Cover, PatchSize, MinScale, MaxScale, MaxSlope, Clearance, Sink, NearSteepWithin, SteepDegrees;
             public readonly int PatchGroup, Salt;
 
+            /// <summary>Variety (ticket 173): the most a piece leans, in degrees; how much its height is stretched; how soft its patches' edges are; the share of a patch left as clearings, and their size.</summary>
+            public readonly float MaxTilt, HeightJitter, EdgeSoftness, Clearings, ClearingSize;
+
             public Rules(float perHectare, float cover, float patchSize, int patchGroup, float minScale, float maxScale, float maxSlope, float clearance, float sink, int salt,
-                float nearSteepWithin = 0f, float steepDegrees = 30f)
+                float nearSteepWithin = 0f, float steepDegrees = 30f, float maxTilt = 0f, float heightJitter = 0f, float edgeSoftness = 0f, float clearings = 0f, float clearingSize = 30f)
             {
                 PerHectare = perHectare; Cover = cover; PatchSize = Math.Max(1f, patchSize); PatchGroup = patchGroup;
                 MinScale = minScale; MaxScale = Math.Max(minScale, maxScale); MaxSlope = maxSlope; Clearance = clearance; Sink = sink; Salt = salt;
                 NearSteepWithin = Math.Max(0f, nearSteepWithin); SteepDegrees = steepDegrees;
+                MaxTilt = Math.Max(0f, maxTilt); HeightJitter = Math.Max(0f, heightJitter); EdgeSoftness = Math.Max(0f, edgeSoftness);
+                Clearings = Math.Max(0f, clearings); ClearingSize = Math.Max(1f, clearingSize);
             }
 
-            public static Rules From(EnvironmentAsset.PropKind kind, int index) => new Rules(kind.perHectare, kind.cover, kind.patchSize, kind.patchGroup,
-                kind.minScale, kind.maxScale, kind.maxSlope, kind.clearance, kind.sink, index * 7919 + 17, kind.nearSteepWithin, kind.steepDegrees);
+            public static Rules From(EnvironmentAsset.PropKind kind, int index, float density = 1f) => new Rules(kind.perHectare * Math.Max(0f, density), kind.cover, kind.patchSize, kind.patchGroup,
+                kind.minScale, kind.maxScale, kind.maxSlope, kind.clearance, kind.sink, index * 7919 + 17, kind.nearSteepWithin, kind.steepDegrees,
+                kind.maxTilt, kind.heightJitter, kind.edgeSoftness, kind.clearings, kind.clearingSize);
         }
 
         /// <summary>A round area kept clear of nature: a town, a building, a gate entrance.</summary>
@@ -77,16 +83,36 @@ namespace HunterSystem.Game
                         var x = (ix + Unit(h)) * spacing;
                         var z = (iz + Unit(Hash(h, 1, 0, 0))) * spacing;
                         if (x < minX || x >= minX + size || z < minZ || z >= minZ + size) continue; // the next tile's
-                        if (Patch(world.Seed, rules.PatchGroup, x / rules.PatchSize, z / rules.PatchSize) > rules.Cover) continue;
+                        if (!InClump(world.Seed, rules, x, z, Unit(Hash(h, 4, 0, 0)))) continue;
                         if (!Grows(ground, x, z, rules, world, out var y)) continue;
                         var yaw = Unit(Hash(h, 2, 0, 0)) * 2f * (float)Math.PI;
                         var scale = rules.MinScale + Unit(Hash(h, 3, 0, 0)) * (rules.MaxScale - rules.MinScale);
-                        found.Add(Transform(x, y - rules.Sink, z, yaw, scale));
+                        var tilt = rules.MaxTilt * Unit(Hash(h, 5, 0, 0)) * (float)Math.PI / 180f;
+                        var tiltToward = Unit(Hash(h, 6, 0, 0)) * 2f * (float)Math.PI;
+                        var stretch = 1f + (Unit(Hash(h, 7, 0, 0)) * 2f - 1f) * rules.HeightJitter;
+                        found.Add(Transform(x, y - rules.Sink, z, yaw, scale, tilt, tiltToward, stretch));
                     }
                 }
                 result[k] = found.ToArray();
             }
             return result;
+        }
+
+        /// <summary>
+        /// Whether a piece with the random number <paramref name="roll"/> (0 to 1) grows at (x, z) for its patches (ticket 173): none outside them, fewer
+        /// towards their edges (by <see cref="Rules.EdgeSoftness"/>), so woods thin out at their edge, and none in the clearings inside them.
+        /// </summary>
+        public static bool InClump(int seed, Rules rules, float x, float z, float roll)
+        {
+            var patch = Patch(seed, rules.PatchGroup, x / rules.PatchSize, z / rules.PatchSize);
+            if (patch > rules.Cover) return false;
+            if (rules.EdgeSoftness > 0f && rules.Cover > 0f)
+            {
+                var inside = (rules.Cover - patch) / (rules.Cover * rules.EdgeSoftness); // 0 at the edge, 1 a soft edge's width in
+                if (inside < 1f && roll > inside * inside * (3f - 2f * inside)) return false;
+            }
+            if (rules.Clearings > 0f && Patch(seed, rules.PatchGroup + 1000, x / rules.ClearingSize, z / rules.ClearingSize) < rules.Clearings) return false;
+            return true;
         }
 
         /// <summary>Whether the kind can stand at (x, z): open grass, gentle enough, clear of roads and the clear areas. Gives the ground's height.</summary>
@@ -147,6 +173,34 @@ namespace HunterSystem.Game
             return m;
         }
 
+        /// <summary>
+        /// As <see cref="Transform(float, float, float, float, float)"/>, then stretched upwards by <paramref name="stretch"/> and leant <paramref name="tilt"/>
+        /// radians towards the bearing <paramref name="toward"/> (ticket 173). Built by hand: safe off the main thread.
+        /// </summary>
+        public static Matrix4x4 Transform(float x, float y, float z, float yaw, float scale, float tilt, float toward, float stretch)
+        {
+            var upright = Transform(0f, 0f, 0f, yaw, scale);
+            upright.m01 *= stretch; upright.m11 *= stretch; upright.m21 *= stretch; // the Y column: only the height grows
+            upright.m11 = scale * stretch;
+            if (tilt > 0f)
+            {
+                // A turn of tilt about the horizontal axis at right angles to the bearing.
+                var ax = (float)Math.Cos(toward);
+                var az = (float)Math.Sin(toward);
+                var c = (float)Math.Cos(tilt);
+                var s = (float)Math.Sin(tilt);
+                var t = 1f - c;
+                var lean = new Matrix4x4();
+                lean.m00 = t * ax * ax + c; lean.m01 = -s * az; lean.m02 = t * ax * az;
+                lean.m10 = s * az; lean.m11 = c; lean.m12 = -s * ax;
+                lean.m20 = t * ax * az; lean.m21 = s * ax; lean.m22 = t * az * az + c;
+                lean.m33 = 1f;
+                upright = lean * upright;
+            }
+            upright.m03 = x; upright.m13 = y; upright.m23 = z; upright.m33 = 1f;
+            return upright;
+        }
+
         /// <summary>Smooth noise from 0 to 1 over a lattice of unit cells: a kind grows where it is under its cover.</summary>
         public static float Patch(int seed, int group, float u, float v)
         {
@@ -170,7 +224,7 @@ namespace HunterSystem.Game
         /// <summary>A well-mixed 32-bit hash of four integers.</summary>
         public static uint Hash(int a, int b, int c, int d) => Hash(unchecked((uint)a), b, c, d);
 
-        private static uint Hash(uint a, int b, int c, int d)
+        public static uint Hash(uint a, int b, int c, int d)
         {
             unchecked
             {

@@ -429,9 +429,18 @@ namespace HunterSystem.Tests
             foreach (var b in patch.Buildings.Where(b => !b.walkable)) // (props and lintels are walked through, ticket 87)
             {
                 Assert.That(Vector3.Distance(b.position, patch.TownCentre), Is.LessThan(patch.TownRadius), b.kindId);
-                var thin = Mathf.Min(b.footprint.x, b.footprint.y) < 2f; // a fence is thinner than the ground's cells are wide, so look a little round it
-                var around = new[] { Vector3.zero, Vector3.right * 0.6f, Vector3.left * 0.6f, Vector3.forward * 0.6f, Vector3.back * 0.6f };
-                Assert.That(around.Take(thin ? around.Length : 1).Any(o => ground.KindAt(new Vec3(b.position.x + o.x, 0f, b.position.z + o.z)) == GroundKind.Blocked), Is.True, $"{b.kindId} blocks its ground");
+                if (Interiors.IsEnterable(b.role))
+                {
+                    // Ticket 172: walked into. Its back wall blocks; its floor is open.
+                    var back = Interiors.ToWorld(b, new Vector2(0f, -b.footprint.y / 2f));
+                    Assert.That(ground.KindAt(new Vec3(back.x, 0f, back.y)), Is.EqualTo(GroundKind.Blocked), $"{b.kindId}'s back wall blocks");
+                }
+                else
+                {
+                    var thin = Mathf.Min(b.footprint.x, b.footprint.y) < 2f; // a fence is thinner than the ground's cells are wide, so look a little round it
+                    var around = new[] { Vector3.zero, Vector3.right * 0.6f, Vector3.left * 0.6f, Vector3.forward * 0.6f, Vector3.back * 0.6f };
+                    Assert.That(around.Take(thin ? around.Length : 1).Any(o => ground.KindAt(new Vec3(b.position.x + o.x, 0f, b.position.z + o.z)) == GroundKind.Blocked), Is.True, $"{b.kindId} blocks its ground");
+                }
                 Assert.That(patch.DistanceToRoad(b.position.x, b.position.z), Is.GreaterThan(0f), $"{b.kindId} is off the road");
                 Assert.That(patch.IsUnderBuilding(b.position.x, b.position.z), Is.True);
             }

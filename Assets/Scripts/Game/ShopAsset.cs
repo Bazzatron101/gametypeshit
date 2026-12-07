@@ -1,3 +1,4 @@
+using System.Linq;
 using HunterSystem.Simulation;
 using UnityEngine;
 
@@ -21,6 +22,28 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Camping gear this store sells (ticket 119)")] private CampingGearAsset[] gearStock = new CampingGearAsset[0];
         [SerializeField, Tooltip("Ingredients this market sells (ticket 133), at each one's price")] private MaterialDefinitionAsset[] ingredientStock = new MaterialDefinitionAsset[0];
         [SerializeField, Tooltip("This store repairs camping gear for gold (ticket 119)")] private bool repairs;
+
+        [Header("A business that sells (ticket 172)")]
+        [SerializeField, Tooltip("A business in a settlement: it stands at its building's counter (its id is the settlement and the building's key, such as Sciacca/smithy), sells its wares by day and is shut at night")] private bool business;
+        [SerializeField, Tooltip("What it sells, by item id: any item (materials, ingredients, gear, potions, food, camping gear, scrolls)")] private string[] wares = new string[0];
+        [SerializeField, Min(1), Tooltip("What it charges, as a percentage of an item's value: 100 is its value, 150 half as much again")] private int buyPercent = 150;
+        [SerializeField, Range(0f, 24f)] private float opensHour = 7f;
+        [SerializeField, Range(0f, 24f)] private float closesHour = 20f;
+
+        public bool Business => business;
+        public System.Collections.Generic.IReadOnlyList<string> Wares => wares ?? new string[0];
+        public int BuyPercent => buyPercent;
+
+        /// <summary>For editor tooling (ticket 172): a business's list, prices and hours.</summary>
+        public void SetBusiness(string[] sold, int chargePercent, int payPercent, float opens = 7f, float closes = 20f)
+        {
+            business = true;
+            wares = sold ?? new string[0];
+            buyPercent = chargePercent;
+            sellPercent = payPercent;
+            opensHour = opens;
+            closesHour = closes;
+        }
 
         public System.Collections.Generic.IReadOnlyList<FoodAsset> FoodStock => foodStock;
         public System.Collections.Generic.IReadOnlyList<CampingGearAsset> GearStock => gearStock;
@@ -53,6 +76,14 @@ namespace HunterSystem.Game
             foreach (var kit in gearStock ?? new CampingGearAsset[0]) if (kit != null) shop.Stock.Add(kit.Id);
             foreach (var ingredient in ingredientStock ?? new MaterialDefinitionAsset[0]) if (ingredient != null) shop.Stock.Add(ingredient.Id);
             shop.Repairs = repairs;
+            shop.Business = business;
+            if (business)
+            {
+                shop.Wares.AddRange((wares ?? new string[0]).Where(w => !string.IsNullOrEmpty(w)));
+                shop.BuyPercent = buyPercent;
+                shop.OpensHour = opensHour;
+                shop.ClosesHour = closesHour;
+            }
             return shop;
         }
 

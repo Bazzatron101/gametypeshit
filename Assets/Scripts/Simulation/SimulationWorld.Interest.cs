@@ -14,16 +14,20 @@ namespace HunterSystem.Simulation
     {
         public static readonly SnapshotInterest Everything = new SnapshotInterest(null, null, null, null);
 
-        private readonly HashSet<int> _players, _enemies, _projectiles;
+        private readonly HashSet<int> _players, _enemies, _projectiles, _townsfolk;
 
-        internal SnapshotInterest(PlayerId? viewer, HashSet<int> players, HashSet<int> enemies, HashSet<int> projectiles, bool includesMapFog = true)
+        internal SnapshotInterest(PlayerId? viewer, HashSet<int> players, HashSet<int> enemies, HashSet<int> projectiles, bool includesMapFog = true, HashSet<int> townsfolk = null)
         {
             Viewer = viewer;
             _players = players;
             _enemies = enemies;
             _projectiles = projectiles;
+            _townsfolk = townsfolk;
             IncludesMapFog = includesMapFog;
         }
+
+        /// <summary>Whether a townsperson goes in (ticket 171): those near the viewer, or all for <see cref="Everything"/>.</summary>
+        public bool IncludesTownsperson(int id) => _players == null || (_townsfolk != null && _townsfolk.Contains(id));
 
         /// <summary>
         /// Whether the map's fog goes in (ticket 148). It is most of a snapshot's bytes on Sicily (about 41 KB) and changes slowly, so the
@@ -32,7 +36,7 @@ namespace HunterSystem.Simulation
         public bool IncludesMapFog { get; }
 
         /// <summary>This interest with the map's fog left out.</summary>
-        public SnapshotInterest WithoutMapFog() => new SnapshotInterest(Viewer, _players, _enemies, _projectiles, includesMapFog: false);
+        public SnapshotInterest WithoutMapFog() => new SnapshotInterest(Viewer, _players, _enemies, _projectiles, includesMapFog: false, townsfolk: _townsfolk);
 
         /// <summary>Whose interest this is; null for <see cref="Everything"/>.</summary>
         public PlayerId? Viewer { get; }
@@ -108,10 +112,14 @@ namespace HunterSystem.Simulation
 
             var players = new HashSet<int> { viewer.Value };
             foreach (var p in _players) if (Near(p.Position)) players.Add(p.Id.Value);
+            // Townsfolk and wild animals are small and only for looks at range: they are sent from nearer (ticket 171), which keeps a busy town's
+            // or a herd's movement out of far viewers' snapshots.
+            var lifeReach = radius * LifeInterestShare;
+            bool NearLife(Vec3 p) => Flat(p - me.Position).Length <= lifeReach;
             var enemies = new HashSet<int>();
             foreach (var e in _enemies)
             {
-                if (!Near(e.Position)) continue;
+                if (e.Definition.Animal != null ? Flat(e.Position - me.Position).Length > radius * AnimalInterestShare : !Near(e.Position)) continue;
                 enemies.Add(e.Id.Value);
                 if (e.AttackTarget != null) players.Add(e.AttackTarget.Id.Value); // a snapshot never names someone it leaves out
             }
@@ -122,8 +130,16 @@ namespace HunterSystem.Simulation
                 projectiles.Add(p.Id);
                 players.Add(p.Owner.Id.Value);
             }
-            return new SnapshotInterest(viewer, players, enemies, projectiles);
+            var townsfolk = new HashSet<int>();
+            foreach (var t in _townsfolk) if (NearLife(t.Position)) townsfolk.Add(t.Id); // ticket 171
+            return new SnapshotInterest(viewer, players, enemies, projectiles, townsfolk: townsfolk);
         }
+
+        /// <summary>The share of a viewer's interest radius out to which townsfolk and wild animals are sent (ticket 171).</summary>
+        public const float LifeInterestShare = 0.6f;
+
+        /// <summary>The share out to which wild animals are sent (ticket 171): nearer still, as a herd that runs is a lot of movement.</summary>
+        public const float AnimalInterestShare = 0.35f;
 
         /// <summary>Where every player stands (on the floor), for a map: the far party members a cut-down snapshot leaves out.</summary>
         public IEnumerable<(PlayerId id, Vec3 position)> PlayerPositions() => _players.Select(p => (p.Id, p.Position));

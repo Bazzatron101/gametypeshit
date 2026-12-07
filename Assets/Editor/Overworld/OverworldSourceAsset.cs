@@ -29,8 +29,18 @@ namespace HunterSystem.Editor
 
         [Header("Bake")]
         public GroundRules rules = new GroundRules();
-        [Min(0.5f), Tooltip("Facet size close up, in metres")] public float meshCellSize = 4f;
-        [Min(1f), Tooltip("Facet size far away, in metres")] public float farMeshCellSize = 16f;
+        [Min(0.5f), Tooltip("Shown ground's cell size close up, in metres (ticket 173: 1 m)")] public float meshCellSize = 1f;
+        [Min(0.5f), Tooltip("Shown ground's cell size in the middle ring, in metres")] public float midMeshCellSize = 2f;
+        [Min(1f), Tooltip("Shown ground's cell size on loaded tiles far off, in metres (ticket 173: 4 m)")] public float farMeshCellSize = 4f;
+        [Min(1f), Tooltip("The coarse map's cell size, in metres: the whole world, always loaded, drawn out to the horizon where no tile is loaded")] public float coarseCellSize = 16f;
+        [Min(0f), Tooltip("Tiles this close to the camera are drawn at the close-up cell size; within the middle reach, the middle one")] public float nearRing = 150f;
+        [Min(0f)] public float midRing = 350f;
+
+        [Header("Detail between the recipe's samples (ticket 173)")]
+        [Min(0f), Tooltip("Small bumps laid on the ground, in metres: the recipe is smoother than the 1 m grid")] public float detailAmplitude = 0.2f;
+        [Min(1f), Tooltip("How wide the bumps are, in metres")] public float detailScale = 7f;
+        [Min(0f), Tooltip("Extra bumpiness on slopes, as a share of the amplitude per unit of slope (rise per metre)")] public float slopeDetail = 1.5f;
+        [Range(0f, 1f), Tooltip("How much a river's or lake's banks are smoothed")] public float bankSoftening = 0.6f;
         [Min(0f), Tooltip("A tile whose ground is nowhere higher than this (the open sea floor) is not baked (ticket 126)")] public float deepSeaBelow = 0.6f;
 
         [Header("Big maps (ticket 45)")]

@@ -79,6 +79,8 @@ namespace HunterSystem.Simulation
             ValidateRecipePages();
             ValidateElites(config); // first: the enemy checks below build each elite's enemy
             ValidateEnemies(config);
+            ValidateAnimals(); // ticket 171
+            ValidateBusinesses(); // ticket 172
             TickDelta = 1f / config.TickRate;
             _attacks = new ResolvedAttack[AttackKindCount];
             _attacks[(int)AttackKind.Light] = Resolve(AttackKind.Light, config.LightAttack);
@@ -428,6 +430,9 @@ namespace HunterSystem.Simulation
             FindGates(tick);
             observer?.PhaseDone("find gates");
             UpdateLeaks(tick);
+            UpdatePacks(tick); // roaming packs (ticket 171)
+            UpdateWildlife(tick); // herds of wild animals (ticket 171)
+            UpdateTownsfolk(tick); // townsfolk (ticket 171)
             observer?.PhaseDone("leaks");
             UpdateGate(tick);
             observer?.PhaseDone("gate");

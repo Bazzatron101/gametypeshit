@@ -64,12 +64,12 @@ namespace HunterSystem.Editor
                 var gateMarker = GetOrCreateMaterial("Greybox_Portal", new Color(0.55f, 0.95f, 1f));
                 var environment = AssetDatabase.LoadAssetAtPath<EnvironmentAsset>(EnvironmentArtSetup.EnvironmentPath);
                 var overworld = new GameObject("Overworld").AddComponent<OverworldScene>();
-                overworld.Set(null, source, surfaces, sea, gateMarker, environment);
+                overworld.Set(null, source, surfaces, sea, gateMarker, environment, EnvironmentArtSetup.GroundMaterial());
                 PlacePatchMarkers(overworld.transform);
 
                 OverworldTools.Generate(overworld, source);
                 var baked = OverworldTools.Bake(overworld, source);
-                overworld.Set(baked, source, surfaces, sea, gateMarker, environment);
+                overworld.Set(baked, source, surfaces, sea, gateMarker, environment, EnvironmentArtSetup.GroundMaterial());
 
                 // The board stands in the town, where the hub puts it.
                 var hub = AssetDatabase.LoadAssetAtPath<HubAsset>(HubPath);

@@ -1,0 +1,13 @@
+level,spot,ms-per-frame (views and drawing, batch mode, 1280x720 offscreen),tiles near,cover pieces
+Low,mountain-foot,6.37,27,8789
+Low,town-edge,8.29,26,10384
+Low,forest,8.62,33,5338
+Low,coast,4.15,21,9457
+Medium,mountain-foot,8.86,27,28060
+Medium,town-edge,13.59,26,32287
+Medium,forest,10.60,33,22592
+Medium,coast,7.08,21,28820
+High,mountain-foot,12.76,27,40061
+High,town-edge,19.25,26,46112
+High,forest,17.09,33,53762
+High,coast,9.36,21,41035

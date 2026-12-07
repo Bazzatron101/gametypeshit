@@ -22,6 +22,9 @@ namespace HunterSystem.Simulation
         {
             if (IsClear(ground, from, to)) return to;
             var path = Find(ground, from, to, cellSize, margin, maxNodes, clearance);
+            // Ticket 172: a narrow way (a building's door) can fall between the coarse grid's cells; then a finer grid, closer in.
+            if ((path == null || path.Count == 0) && cellSize > 1f && new Vec3(to.X - from.X, 0f, to.Z - from.Z).Length < 30f)
+                path = Find(ground, from, to, cellSize / 2f, Math.Min(margin, 25f), maxNodes, clearance);
             if (path == null || path.Count == 0) return to;
             // The furthest corner in plain sight: smooths the grid's zigzag.
             for (var i = path.Count - 1; i > 0; i--)
@@ -85,6 +88,8 @@ namespace HunterSystem.Simulation
                     if (nx < 0 || nz < 0 || nx >= columns || nz >= rows) continue;
                     var next = nz * columns + nx;
                     if (!CanStand(next)) continue;
+                    if (next == goal && !IsClear(ground, current == start ? from : Centre(current), to)) continue; // into the goal's cell only where the goal can be walked to (not through a wall)
+                    if (next != goal && !StepOpen(ground, current == start ? from : Centre(current), Centre(next))) continue; // ticket 172: a building's wall is thinner than a cell
                     if (dx != 0 && dz != 0 && (!CanStand(cz * columns + nx) || !CanStand(nz * columns + cx))) continue; // no cutting corners
                     var step = dx != 0 && dz != 0 ? 1.41421356f : 1f;
                     var tentative = cost[current] + step;
@@ -95,6 +100,17 @@ namespace HunterSystem.Simulation
                 }
             }
             return null;
+        }
+
+        /// <summary>Whether the ground between two neighbouring cells can be crossed: a wall thinner than a cell (a building's, ticket 172) lies between their middles.</summary>
+        private static bool StepOpen(IGround ground, Vec3 a, Vec3 b)
+        {
+            for (var k = 1; k <= 3; k++)
+            {
+                var t = k * 0.25f;
+                if (!ground.IsWalkable(new Vec3(a.X + (b.X - a.X) * t, 0f, a.Z + (b.Z - a.Z) * t))) return false;
+            }
+            return true;
         }
 
         /// <summary>Whether <paramref name="p"/> can be stood on with <paramref name="clearance"/> to spare in each of the four directions (so a way keeps off the edges of cover).</summary>

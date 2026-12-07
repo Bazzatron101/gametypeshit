@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bc173683bb56dd499cf53daa3ebb9f5, type: 3}
+  m_Name: SegestaOldWell
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.GateDefinitionAsset
+  id: segesta-old-well
+  displayName: Segesta's Old Well
+  rank: E
+  level: 0
+  intel: '[board notice: write me]'
+  roomEntries:
+  - room: {fileID: 11400000, guid: 768e8c3926cd11a4ba1fc1b7083418cd, type: 2}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 94ce36ba5c60ae44a8dc9d543636227b, type: 2}
+    encounter: {fileID: 11400000, guid: 92156fa17dd69ad4c8239106fa5e9728, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 7167274c75b91c749abe00d7d9a0bc11, type: 2}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  - room: {fileID: 11400000, guid: 62ca9fc920efb2a4bb78af1ee3480749, type: 2}
+    encounter: {fileID: 11400000, guid: 681a0cab8ea9daf4b8f88c5a8c3beb3a, type: 2}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shuffled: 0
+  shuffleEntrance:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shuffleBoss:
+    room: {fileID: 0}
+    encounter: {fileID: 0}
+    label: 
+    doorways: []
+    turned: 0
+    sideRoom: 0
+  shufflePool: []
+  shuffleMinRooms: 4
+  shuffleMaxRooms: 6
+  shuffleMaxBranches: 1
+  shuffleCheckpointEvery: 3
+  stairsRoom: -1
+  stairsOffset: {x: 0, y: 0, z: 0}
+  lowerFloors: []
+  rooms: []
+  soloRevives: 3
+  checkpointRadius: 2
+  wipeDelaySeconds: 3
+  rewardPool: []
+  gearPool: []
+  lightingMood: {fileID: 11400000, guid: dfe2e79380d5c6c409be80e5ddd2602e, type: 2}
+  themeKit: {fileID: 11400000, guid: ccdd5eb7fcb5dc1439a3beb98a609037, type: 2}
+  scrollPool:
+  - {fileID: 11400000, guid: 06867712c26cdde4bb59643f70a2b982, type: 2}
+  - {fileID: 11400000, guid: 7a5fb963524c5b045935b21915b757c5, type: 2}
+  - {fileID: 11400000, guid: 924b812e47eac454a8576acbd6cb3510, type: 2}
+  - {fileID: 11400000, guid: 22114e90df65b384c9387d9e454df7a3, type: 2}
+  - {fileID: 11400000, guid: 6cba991d78b0e6e40b81ae070d849735, type: 2}
+  - {fileID: 11400000, guid: f333b19ef40c9c94289fcd9c3e70349d, type: 2}
+  - {fileID: 11400000, guid: fdf8599ebbbc1df448814a61855a36ed, type: 2}
+  - {fileID: 11400000, guid: 745d4ec1c1431414abecece3f79f5db5, type: 2}
+  - {fileID: 11400000, guid: a4fe192ef89014e4b8bd5e1585bfe85c, type: 2}
+  - {fileID: 11400000, guid: 894b91a2c0536e84cbcd3d1a7219ed56, type: 2}
+  - {fileID: 11400000, guid: fde1660e6c2d4b841964dc2155c645a4, type: 2}
+  - {fileID: 11400000, guid: e01f0aab077d6854986ce4ce014bd1a6, type: 2}
+  - {fileID: 11400000, guid: 887c368352694604eb73fba5b490a328, type: 2}
+  - {fileID: 11400000, guid: c8cfea4d5aef67d409a33681698617bb, type: 2}
+  - {fileID: 11400000, guid: 25cb7b9700b34ae4fa04dd3f0e6dd196, type: 2}
+  - {fileID: 11400000, guid: 9033186c88ba1e344a6868d27c62c9b0, type: 2}
+  - {fileID: 11400000, guid: 29029d37539a0684b80353876d0c9065, type: 2}
+  - {fileID: 11400000, guid: 2dbdc9de4afd2ec40987a53dc9c55af3, type: 2}
+  - {fileID: 11400000, guid: 26a6e28cde1f89743b896ee004d9842e, type: 2}
+  - {fileID: 11400000, guid: 13e2163c6f57c8042947efe5f341cb8f, type: 2}
+  - {fileID: 11400000, guid: 5fae043fbe329e14dba8f2dc33a65acc, type: 2}
+  - {fileID: 11400000, guid: c29afdfacf10fc44f9a803ca2fa5c5f2, type: 2}
+  - {fileID: 11400000, guid: 9a7df0b8ae45f994488e28aa2e0d4e90, type: 2}
+  - {fileID: 11400000, guid: 5ae7d631becb9f447965b8fc141ca2a2, type: 2}
+  - {fileID: 11400000, guid: c49ec0b98b040e943a8cbc3db4ffb7ec, type: 2}
+  - {fileID: 11400000, guid: 6a5d31f013af4584386fb9fc5e8994f3, type: 2}
+  - {fileID: 11400000, guid: fd6cf8e9c4fb3a84186f561dab8a2c25, type: 2}
+  - {fileID: 11400000, guid: 199c5a9deaf33da47864686f8bee4265, type: 2}
+  - {fileID: 11400000, guid: 8a88d776cf9228f458a86538de656bb9, type: 2}
+  - {fileID: 11400000, guid: 73b7855c97dc61e43b7dce40d54ff6a1, type: 2}
+  - {fileID: 11400000, guid: 4965eea3ec3400a4591194964ad332b7, type: 2}
+  - {fileID: 11400000, guid: 08f407550a4627a44955737641a4531c, type: 2}
+  - {fileID: 11400000, guid: c6d1e06c0c7f96241bd334b9c1e8f8ee, type: 2}
+  - {fileID: 11400000, guid: 6c318cde381ef3c46ad28fb1af767309, type: 2}
+  - {fileID: 11400000, guid: e35bd203260916d4db5dc5de93b35900, type: 2}
+  - {fileID: 11400000, guid: aba597dfebfb9304cb4b9c288b553fcf, type: 2}
+  - {fileID: 11400000, guid: 9088ea565244b3940bb915f292bddfd3, type: 2}
+  - {fileID: 11400000, guid: 6393388b09b26574a9e023cea3d153b9, type: 2}
+  - {fileID: 11400000, guid: 79ec141f18c045340aa2bfae3609c731, type: 2}
+  - {fileID: 11400000, guid: 4471f073cb6bc404eacd0a4fb3d43dd6, type: 2}
+  rewardPetId: 
+  classScrolls: []
+  raid:
+    isRaid: 0
+    crystal: {fileID: 0}
+    crystalPlaces: []
+    playersPerCrystal: 0
+    crystalRegrowSeconds: 0
+    shelterAtHealthPercent: 0
+    firstShelterAfterSeconds: 0
+    shelterEverySeconds: 0
+    shelterWindupSeconds: 0
+    shelterRadius: 0
+    shelterDamagePercent: 0
+    shelterPlaces: []
+  carriesRankUpQuest: 0
+  questBossHealthPercent: 100
+  questBossDamagePercent: 100
+  questBossEnrageAtPercent: 0
+  elites: []
+  eliteChancePercent: 0
+  maxElites: 1

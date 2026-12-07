@@ -33,6 +33,8 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Inn kitchens (ticket 134)")] private KitchenAsset[] kitchens = new KitchenAsset[0];
         [SerializeField, Tooltip("Side quests (ticket 161)")] private SideQuestAsset[] sideQuests = new SideQuestAsset[0];
         [SerializeField, Tooltip("Ferries to the islands (ticket 125)")] private FerryAsset[] ferries = new FerryAsset[0];
+        [SerializeField, Tooltip("Sicily's wild animals (ticket 171): adding one needs no code")] private AnimalDefinitionAsset[] animals = new AnimalDefinitionAsset[0];
+        [SerializeField, Tooltip("The townsfolk's species, lines and numbers (ticket 171)")] private TownsfolkAsset townsfolk;
         [SerializeField, Tooltip("Scroll fusions (ticket 132)")] private FusionAsset[] fusions = new FusionAsset[0];
         [SerializeField, Tooltip("Scribes who fuse scrolls (ticket 132)")] private ScribeAsset[] scribes = new ScribeAsset[0];
         [SerializeField, Tooltip("Every scroll (ticket 113): loot that teaches one skill")] private ScrollDefinitionAsset[] scrolls = new ScrollDefinitionAsset[0];
@@ -166,6 +168,16 @@ namespace HunterSystem.Game
         /// <summary>For editor tooling (ticket 125).</summary>
         public void SetFerries(FerryAsset[] assets) => ferries = assets ?? new FerryAsset[0];
 
+        public IReadOnlyList<AnimalDefinitionAsset> Animals => animals ?? new AnimalDefinitionAsset[0];
+        public TownsfolkAsset Townsfolk => townsfolk;
+
+        /// <summary>For editor tooling (ticket 171).</summary>
+        public void SetWildlife(AnimalDefinitionAsset[] animalAssets, TownsfolkAsset townsfolkAsset)
+        {
+            animals = animalAssets ?? new AnimalDefinitionAsset[0];
+            townsfolk = townsfolkAsset;
+        }
+
         public IReadOnlyList<SideQuestAsset> SideQuests => sideQuests ?? new SideQuestAsset[0];
 
         /// <summary>For editor tooling (ticket 161).</summary>
@@ -286,6 +298,8 @@ namespace HunterSystem.Game
             config.Kitchens = (kitchens ?? new KitchenAsset[0]).Where(k => k != null).Select(k => k.ToDefinition()).ToArray();
             config.Ferries = (ferries ?? new FerryAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
             config.SideQuests = (sideQuests ?? new SideQuestAsset[0]).Where(q => q != null).Select(q => q.ToDefinition()).ToArray();
+            config.Animals = (animals ?? new AnimalDefinitionAsset[0]).Where(a => a != null).Select(a => a.ToDefinition()).ToArray(); // ticket 171
+            config.Townsfolk = townsfolk != null ? townsfolk.ToDefinition() : new TownsfolkDefinition();
             config.Fusions = (fusions ?? new FusionAsset[0]).Where(f => f != null).Select(f => f.ToDefinition()).ToArray();
             config.Scribes = (scribes ?? new ScribeAsset[0]).Where(s => s != null).Select(s => s.ToDefinition()).ToArray();
             config.Materials = (materials ?? new MaterialDefinitionAsset[0]).Where(m => m != null).Select(m => m.ToDefinition()).ToArray();

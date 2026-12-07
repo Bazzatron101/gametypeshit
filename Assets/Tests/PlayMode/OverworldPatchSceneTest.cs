@@ -57,6 +57,149 @@ namespace HunterSystem.Tests
             Assert.That(at.Y, Is.EqualTo(world.Ground.HeightAt(at)).Within(1e-3f), "standing on the ground");
         }
 
+        /// <summary>
+        /// Ticket 173's see-through mountains: on Medium (GPU occlusion culling on, ticket 170) a camera at a slope's foot looking up still
+        /// draws the slope's tile. Every ground tile is kept out of the GPU Resident Drawer (it carries a property block), so its occlusion
+        /// culling cannot drop it. With a graphics device the camera renders and the tile must come out visible.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator OnMediumASlopesTileIsDrawnFromItsFoot()
+        {
+            var level = QualitySettings.GetQualityLevel();
+            QualitySettings.SetQualityLevel(1, true); // Medium
+            try
+            {
+                var world = _runner.World;
+                var scene = Object.FindAnyObjectByType<OverworldScene>();
+                var me = _runner.LocalPlayerId.Value;
+                world.PlacePlayer(me, new Vec3(-250f, 0f, 90f)); // at the foot of Lookout Hill, which rises to the north-east
+                yield return new WaitForSeconds(0.5f);
+                var tile = scene.Ground.TileAt(new Vec3(-180f, 0f, 160f));
+                Assert.That(scene.ShownNear, Has.Member(tile), "the hill's tile is up in full");
+                var tiles = scene.Shown.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Near" || r.name == "Far").ToList();
+                Assert.That(tiles, Is.Not.Empty);
+                Assert.That(tiles.All(r => r.HasPropertyBlock()), Is.True, "every ground tile is left out of the GPU Resident Drawer");
+
+                var near = tiles.First(r => r.name == "Near" && r.transform.parent.name == $"Tile {tile.X},{tile.Z}");
+                Assert.That(near.enabled && near.gameObject.activeInHierarchy, Is.True);
+                if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) yield break; // batch mode without graphics renders nothing
+
+                var foot = world.GetPlayer(me).Position;
+                var follow = Object.FindAnyObjectByType<ThirdPersonCamera>();
+                if (follow != null) follow.enabled = false; // the camera stays where the test puts it
+                var camera = Camera.main;
+                camera.transform.position = new Vector3(foot.X, foot.Y + 1.7f, foot.Z);
+                camera.transform.LookAt(new Vector3(-180f, world.Ground.HeightAt(new Vec3(-180f, 0f, 160f)), 160f));
+                var target = new RenderTexture(640, 360, 24);
+                camera.targetTexture = target; // batch mode draws no frames of its own: the camera renders a few here
+                for (var i = 0; i < 4; i++) { yield return null; camera.Render(); } // the culler works from earlier frames' depth
+                camera.targetTexture = null;
+                Object.Destroy(target);
+                Assert.That(near.isVisible, Is.True, "the slope is drawn, not culled away");
+            }
+            finally { QualitySettings.SetQualityLevel(level, true); }
+        }
+
+        /// <summary>Ticket 173: a tile streams in at the 1 m close-up cell, built off the main thread, without errors.</summary>
+        [UnityTest]
+        public IEnumerator ATileStreamsInAtOneMetre()
+        {
+            var level = QualitySettings.GetQualityLevel();
+            QualitySettings.SetQualityLevel(2, true); // High: the finest close-up cell
+            try
+            {
+                var world = _runner.World;
+                var scene = Object.FindAnyObjectByType<OverworldScene>();
+                var me = _runner.LocalPlayerId.Value;
+                var at = new Vec3(380f, 0f, 380f); // the far corner, not loaded at the start
+                world.PlacePlayer(me, at); // the camera follows the hunter there
+                var tile = scene.Ground.TileAt(at);
+                var started = Time.realtimeSinceStartup;
+                while (!(scene.TileCells.TryGetValue(tile, out var c) && c < 1.01f) && Time.realtimeSinceStartup - started < 10f) yield return null;
+                Assert.That(scene.TileCells.TryGetValue(tile, out var cell), Is.True, "the tile loaded");
+                Assert.That(cell, Is.LessThan(1.01f), "drawn at the close-up cell");
+                var near = scene.Shown.GetComponentsInChildren<MeshFilter>(true).First(f => f.name == "Near" && f.transform.parent.name == $"Tile {tile.X},{tile.Z}");
+                Assert.That(near.sharedMesh.vertexCount, Is.GreaterThan(256 * 256), "a vertex for every ground sample");
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally { QualitySettings.SetQualityLevel(level, true); }
+        }
+
+        /// <summary>Ticket 171: the town has its townsfolk, drawn round the camera, and the land its wild animals, dressed as animals.</summary>
+        [UnityTest]
+        public IEnumerator TheTownHasItsPeopleAndTheLandItsAnimals()
+        {
+            var world = _runner.World;
+            for (var i = 0; i < 60 && world.TownsfolkCount == 0; i++) yield return null;
+            Assert.That(world.TownsfolkCount, Is.GreaterThan(10), "the guild town's people are out");
+            yield return null;
+            var view = Object.FindAnyObjectByType<TownsfolkView>();
+            Assert.That(view, Is.Not.Null);
+            Assert.That(view.DrawnCount, Is.GreaterThan(0), "and drawn");
+            var animals = world.EnemyIds.Select(world.GetEnemy).Where(e => e.Definition.Animal != null).ToList();
+            Assert.That(animals, Is.Not.Empty, "wild animals near the town");
+            Assert.That(animals.All(a => !world.InsideASettlement(a.Position)), Is.True, "none in the town");
+        }
+
+        /// <summary>Ticket 172: a hunter inside a guild town building has its roof hidden and its walls cut down; outside again, both are back.</summary>
+        [UnityTest]
+        public IEnumerator InsideABuildingItsRoofHides()
+        {
+            var world = _runner.World;
+            var scene = Object.FindAnyObjectByType<OverworldScene>();
+            var buildings = scene.Overworld.Buildings;
+            var index = Enumerable.Range(0, buildings.Count).First(i => buildings[i] != null && Interiors.IsEnterable(buildings[i].role) && buildings[i].settlement == "Guild town");
+            var b = buildings[index];
+            var plan = Interiors.PlanFor(b.role, SettlementTrade.Auto, b.footprint, Interiors.IdOf(b));
+            var inside = Interiors.ToWorld(b, plan.Inside);
+            var me = _runner.LocalPlayerId.Value;
+            world.PlacePlayer(me, new Vec3(inside.x, 0f, inside.y));
+            Assert.That(world.Ground.IsWalkable(world.GetPlayer(me).Position), Is.True, "the floor can be stood on");
+            yield return null;
+            yield return null;
+            Assert.That(scene.Interiors.CutAway, Has.Member(index), "cut away");
+            Assert.That(scene.Interiors.RoofOf(index).enabled, Is.False, "its roof is hidden");
+
+            var front = Interiors.ToWorld(b, new Vector2(0f, b.footprint.y / 2f + 4f));
+            world.PlacePlayer(me, new Vec3(front.x, 0f, front.y));
+            var follow = Object.FindAnyObjectByType<ThirdPersonCamera>();
+            if (follow != null) follow.enabled = false;
+            Camera.main.transform.position = new Vector3(front.x, b.position.y + 30f, front.y);
+            yield return null;
+            yield return null;
+            Assert.That(scene.Interiors.CutAway, Has.No.Member(index));
+            Assert.That(scene.Interiors.RoofOf(index).enabled, Is.True, "back on once outside");
+        }
+
+        /// <summary>Ticket 172: a business in the guild town has its keeper at the counter, and its screen sells at its price.</summary>
+        [UnityTest]
+        public IEnumerator AShopkeeperSellsThroughTheShopScreen()
+        {
+            var world = _runner.World;
+            for (var i = 0; i < 60 && world.TownsfolkCount == 0; i++) yield return null;
+            var shop = world.Shops.First(s => s.Business && s.Id.StartsWith("Guild town/") && s.Wares.Any(w => world.MaterialById(w) != null || world.PotionById(w) != null || world.FoodById(w) != null));
+            var folk = new System.Collections.Generic.List<TownspersonState>();
+            world.CopyTownsfolk(folk);
+            Assert.That(folk.Any(p => p.ShopId == shop.Id), Is.True, "its shopkeeper is out");
+            var me = _runner.LocalPlayerId.Value;
+            world.SetGoldForTesting(me, 1000);
+            world.PlacePlayer(me, shop.Position);
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(world.ShopIsOpen(shop), Is.True, "open by day");
+            var panel = Object.FindAnyObjectByType<ShopPanel>();
+            Assert.That(panel, Is.Not.Null, "every overworld has the shop screen");
+            Assert.That(panel.InReach?.Id, Is.EqualTo(shop.Id));
+            panel.SetOpen(true);
+            var ware = shop.Wares.First(w => world.MaterialById(w) != null || world.PotionById(w) != null || world.FoodById(w) != null);
+            var price = world.WarePrice(shop, ware);
+            panel.BuyWare(ware); // the screen's Buy button
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(world.GetPlayer(me).Gold, Is.EqualTo(1000 - price), "its own price");
+            var have = world.MaterialById(ware) != null ? world.MaterialCount(me, ware) : world.PotionById(ware) != null ? world.PotionCount(me, ware) : world.FoodCount(me, ware);
+            Assert.That(have, Is.EqualTo(1), "in the bag");
+            panel.SetOpen(false);
+        }
+
         [UnityTest]
         public IEnumerator TheHostLoadsTheTilesAroundEveryPlayerAndDropsTheRest()
         {

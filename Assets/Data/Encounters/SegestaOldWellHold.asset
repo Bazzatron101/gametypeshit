@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89773fdb35a3736468985ebe99d47648, type: 3}
+  m_Name: SegestaOldWellHold
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.EncounterAsset
+  spawns:
+  - enemy: {fileID: 11400000, guid: 39fae9e0d09349b5b8bf40bf79f8c113, type: 2}
+    offset: {x: -2, y: 0, z: 3}
+  - enemy: {fileID: 11400000, guid: 39fae9e0d09349b5b8bf40bf79f8c113, type: 2}
+    offset: {x: 3, y: 0, z: 3}
+  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
+    offset: {x: -4, y: 0, z: 4.5}
+  - enemy: {fileID: 11400000, guid: a640ad58f7da524439a5f6ca5ad9c95f, type: 2}
+    offset: {x: 5, y: 0, z: 4.5}
+  boss: {fileID: 0}
+  bossOffset: {x: 0, y: 0, z: 0}

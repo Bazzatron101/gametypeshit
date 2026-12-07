@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9078207c9e23e24c8b315351b620586, type: 3}
+  m_Name: Townsfolk
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.TownsfolkAsset
+  species:
+  - kangaroo
+  - koala
+  - wombat
+  - quokka
+  - cockatoo
+  - platypus
+  - tasmanian-devil
+  - sugar-glider
+  - echidna
+  - emu
+  lines:
+  - role: townsperson
+    lines:
+    - Fine weather for it, whatever it is you do.
+    - The guild's hunters keep the roads open. Mostly.
+    - They say a gate opened up past the hills last week.
+    - Mind the cart, it has a wheel that wanders.
+    - The bread's good today. Don't tell the baker I said so.
+  - role: farmer
+    lines:
+    - The wheat's coming on nicely, if the boar leave it be.
+    - Sheep got out again. Seen any?
+    - Rain soon. My knees know it.
+  - role: fisher
+    lines:
+    - The tuna run early this year.
+    - Nets don't mend themselves.
+    - Something big moved under the boats last night. Not a fish.
+  - role: woodcutter
+    lines:
+    - Good oak in these hills. Fewer wolves would be nice.
+    - Mind the stumps, they're sharper than they look.
+    - The sawmill pays by the log. I cut a lot of logs.
+  - role: miner
+    lines:
+    - There's ore deeper down. And things that don't like being dug up.
+    - Dust in everything. Even the soup.
+    - Heard the deep shaft groan again.
+  - role: shopkeeper
+    lines:
+    - Have a look. Everything's priced fair.
+    - Come back in daylight if you want the shutters open.
+    - Hunters always want the same three things.
+  guildTownCount: 26
+  castleCount: 16
+  villageCount: 9
+  percentPerLevel: 20
+  warDamageCutPercent: 50
+  workerPercent: 35
+  walkSpeed: 1.3
+  stepAsideDistance: 1.8
+  talkReach: 2.5
+  morningHour: 6.5
+  nightHour: 21
+  workStartHour: 7
+  workEndHour: 17
+  pauseSecondsMin: 5
+  pauseSecondsMax: 20

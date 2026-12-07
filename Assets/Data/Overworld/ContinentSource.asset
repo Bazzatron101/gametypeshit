@@ -25202,8 +25202,16 @@ MonoBehaviour:
   rules:
     maxWalkableSlopeDegrees: 40
     seaLevel: 4
-  meshCellSize: 4
-  farMeshCellSize: 16
+  meshCellSize: 1
+  midMeshCellSize: 2
+  farMeshCellSize: 4
+  coarseCellSize: 16
+  nearRing: 150
+  midRing: 350
+  detailAmplitude: 0.2
+  detailScale: 7
+  slopeDetail: 1.5
+  bankSoftening: 0.6
   deepSeaBelow: 1.6
   bakeFromRecipe: 1
   sculptTiles: []

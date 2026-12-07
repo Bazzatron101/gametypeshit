@@ -48,6 +48,19 @@ namespace HunterSystem.Simulation
 
         /// <summary>This store repairs camping gear for gold (ticket 119).</summary>
         public bool Repairs { get; set; }
+
+        /// <summary>A business with a keeper behind its counter (ticket 172): it sells its <see cref="Wares"/> by day and is shut at night.</summary>
+        public bool Business { get; set; }
+
+        /// <summary>The items a business sells (ticket 172): its own hand-authored list, any kind of item, as many as are wanted.</summary>
+        public List<string> Wares { get; } = new List<string>();
+
+        /// <summary>What a business charges, as a percentage of an item's value (ticket 172): 100 is its value, 150 half as much again.</summary>
+        public int BuyPercent { get; set; } = 150;
+
+        /// <summary>The hours a business opens and shuts (ticket 172).</summary>
+        public float OpensHour { get; set; } = 7f;
+        public float ClosesHour { get; set; } = 20f;
     }
 
     /// <summary>A player sold a duplicate at a store.</summary>

@@ -157,6 +157,18 @@ namespace HunterSystem.Simulation
         /// <summary>The pets there are (tickets 81, 157). Saves and snapshots name them by id, so host and clients must hold the same list.</summary>
         public IReadOnlyList<PetDefinition> Pets { get; set; } = PetDefinition.Standard();
 
+        /// <summary>Pieces of gear (and camping kits, and scrolls) a hunter's bag holds before a shop will not sell them another (ticket 172).</summary>
+        public int BagCapacity { get; set; } = 40;
+
+        /// <summary>The most of one material, potion or food a hunter carries before a shop will not sell them another (ticket 172).</summary>
+        public int StackLimit { get; set; } = 999;
+
+        /// <summary>Sicily's wild animals (ticket 171). Snapshots name them by id, so host and clients must hold the same list.</summary>
+        public IReadOnlyList<AnimalDefinition> Animals { get; set; } = Array.Empty<AnimalDefinition>();
+
+        /// <summary>The townsfolk's numbers and lines (ticket 171).</summary>
+        public TownsfolkDefinition Townsfolk { get; set; } = new TownsfolkDefinition();
+
         /// <summary>Side quests (ticket 161).</summary>
         public IReadOnlyList<SideQuestDefinition> SideQuests { get; set; } = Array.Empty<SideQuestDefinition>();
 

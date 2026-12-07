@@ -102,7 +102,7 @@ namespace HunterSystem.Simulation
             {
                 var angle = (index + attempt * 0.37f) * GoldenAngleRadians;
                 var p = site.Entrance + new Vec3(MathF.Cos(angle) * overworld.LeakRadius, 0f, MathF.Sin(angle) * overworld.LeakRadius);
-                if (!ground.IsWalkable(p)) continue;
+                if (!ground.IsWalkable(p) || InsideASettlement(p)) continue; // never in a town (ticket 171)
                 at = p;
                 break;
             }
@@ -112,6 +112,9 @@ namespace HunterSystem.Simulation
             enemy.Home = site.Entrance;
             enemy.Leash = overworld.LeakLeash;
         }
+
+        /// <summary>What an overworld enemy belongs to (ticket 171): its gate's id, <c>wild:</c> and its site, or <c>pack:</c> and its region and slot; null for none.</summary>
+        public string LeakedFromOf(EnemyId id) => _enemiesById.TryGetValue(id, out var e) ? e.LeakedFrom : null;
 
         /// <summary>Whether the ground at <paramref name="p"/> is loaded: always, except a tiled world's tiles not streamed in.</summary>
         private bool IsGroundLoaded(Vec3 p) => !(Ground is TiledGround tiled) || tiled.IsLoaded(tiled.TileAt(p));
@@ -124,6 +127,7 @@ namespace HunterSystem.Simulation
             foreach (var player in _players)
             {
                 if (!player.IsAlive || player.Away || Flat(player.Position - enemy.Home.Value).Length > enemy.Leash) continue;
+                if (InsideASettlement(player.Position)) continue; // a town is safe (ticket 171): nothing out here chases anyone into one
                 var d = Flat(player.Position - enemy.Position).Length;
                 if (d < distance) { distance = d; nearest = player; }
             }
@@ -161,7 +165,11 @@ namespace HunterSystem.Simulation
             var offset = Flat(toward - enemy.Position);
             var length = offset.Length;
             if (length < Epsilon) return;
-            enemy.Position += offset * (MathF.Min(step, length) / length);
+            var next = enemy.Position + offset * (MathF.Min(step, length) / length);
+            // Ticket 171: nothing that lives out in the land (a leak, a pack, a wild animal) steps into a settlement's reach. Already inside (put
+            // there by an old save), it may walk out.
+            if (InOverworld && enemy.Home.HasValue && InsideASettlement(next) && !InsideASettlement(enemy.Position)) return;
+            enemy.Position = next;
         }
 
         private void WriteLeaks(BinaryWriter w)

@@ -90,6 +90,9 @@ namespace HunterSystem.Simulation
 
         /// <summary>Mark yourself ready to sail on a ferry, or take it back (ticket 125). Id: the ferry. At either end of it.</summary>
         Ferry = 27,
+
+        /// <summary>At a business: buy one of its wares (ticket 172). Id: the item.</summary>
+        BuyWare = 28,
     }
 
     /// <summary>
@@ -102,7 +105,7 @@ namespace HunterSystem.Simulation
         public static readonly PlayerAction None = default;
 
         /// <summary>The last kind there is: the host refuses a command naming any other (ADR 0004, untrusted input).</summary>
-        public const ActionKind LastKind = ActionKind.Ferry;
+        public const ActionKind LastKind = ActionKind.BuyWare;
 
         public readonly ActionKind Kind;
         public readonly string Id, Id2, Id3;
@@ -152,6 +155,7 @@ namespace HunterSystem.Simulation
         public static PlayerAction SetPet(string petId) => new PlayerAction(ActionKind.SetPet, petId);
         public static PlayerAction SideQuest(string questId) => new PlayerAction(ActionKind.SideQuest, questId);
         public static PlayerAction Ferry(string ferryId) => new PlayerAction(ActionKind.Ferry, ferryId);
+        public static PlayerAction BuyWare(string itemId) => new PlayerAction(ActionKind.BuyWare, itemId);
         public static PlayerAction OpenChest(int room, int index) => new PlayerAction(ActionKind.OpenChest, number: room, number2: index);
 
         public bool Equals(PlayerAction other) =>

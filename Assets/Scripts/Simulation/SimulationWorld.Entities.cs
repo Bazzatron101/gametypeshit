@@ -240,6 +240,10 @@ namespace HunterSystem.Simulation
             public Vec3? Home;
             public float Leash;
 
+            /// <summary>A wild animal grazing (ticket 171): where it is wandering to, and the tick it picks another spot.</summary>
+            public Vec3 WanderGoal;
+            public int WanderAtTick;
+
             /// <summary>Steering's last answer (ticket 43): where to head, for which goal, worked out on which tick. Not in snapshots.</summary>
             public Vec3 Waypoint;
             public Vec3 WaypointGoal;

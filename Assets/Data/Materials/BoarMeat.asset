@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 171ccc1ab19f29e4496ea54b820ab34a, type: 3}
+  m_Name: BoarMeat
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.MaterialDefinitionAsset
+  id: boar-meat
+  icon: {fileID: 2800000, guid: 044b9ee34150b8947bca8faffb043e13, type: 3}
+  displayName: Boar Meat
+  description: Dark, rich meat from a wild boar.
+  tier: E
+  sellValue: 9
+  isIngredient: 1
+  gathered: 0
+  price: 0

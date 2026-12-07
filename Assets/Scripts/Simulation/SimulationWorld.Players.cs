@@ -181,6 +181,7 @@ namespace HunterSystem.Simulation
                 AwardXp(enemy, tick);
                 DropEliteLoot(enemy, tick); // ticket 68
                 DropRaceMaterial(enemy, tick); // ticket 129
+                DropAnimalProduce(enemy, attacker, tick); // a hunted animal's meat (ticket 171)
                 BurstIfBloater(enemy, tick); // ticket 96
             }
             return amount;

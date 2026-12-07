@@ -59,14 +59,26 @@ namespace HunterSystem.Simulation
         /// <summary>How close a player must come to a hidden gate to find it.</summary>
         public float FindRadius { get; set; } = 20f;
 
-        /// <summary>Monsters each gate keeps round its entrance (ticket 43): its own kinds, while its tile is loaded and it is not cleared.</summary>
-        public int LeakCount { get; set; } = 3;
+        /// <summary>Monsters each gate keeps round its entrance (ticket 43): its own kinds, while its tile is loaded and it is not cleared. Ticket 171: more.</summary>
+        public int LeakCount { get; set; } = 5;
 
-        /// <summary>How far from the entrance a leaked monster appears.</summary>
-        public float LeakRadius { get; set; } = 10f;
+        /// <summary>How far from the entrance a leaked monster appears (ticket 171: wider).</summary>
+        public float LeakRadius { get; set; } = 16f;
 
-        /// <summary>A leaked monster only chases players within this many metres of its gate, and walks back otherwise.</summary>
-        public float LeakLeash { get; set; } = 30f;
+        /// <summary>A leaked monster only chases players within this many metres of its gate, and walks back otherwise (ticket 171: further).</summary>
+        public float LeakLeash { get; set; } = 45f;
+
+        /// <summary>Each settlement's spots for its townsfolk (ticket 171). A place with none has no townsfolk.</summary>
+        public List<TownLayout> Towns { get; } = new List<TownLayout>();
+
+        /// <summary>Where herds of wild animals live (ticket 171), planned at bake time.</summary>
+        public List<WildSite> WildSites { get; } = new List<WildSite>();
+
+        /// <summary>Wild animals' numbers (ticket 171).</summary>
+        public WildlifeDefinition Wildlife { get; set; } = new WildlifeDefinition();
+
+        /// <summary>Roaming packs of monsters, not tied to a gate (ticket 171, ADR 0038). Null for none (the overworld asset always sets them).</summary>
+        public RoamingPacksDefinition Packs { get; set; }
 
         /// <summary>How long after one is killed before the gate leaks another.</summary>
         public float LeakRespawnSeconds { get; set; } = 60f;

@@ -198,6 +198,7 @@ namespace HunterSystem.Netcode
             {
                 var enemy = world.GetEnemy(id);
                 if (enemy.IsDefeated || RaidSense.IsShieldedBoss(world, enemy)) continue;
+                if (enemy.Definition?.Animal != null) continue; // wild animals are hunted by hunters, not fought by bots (ticket 171)
                 var distance = Flat(enemy.Position - from).Length;
                 if (distance >= bestDistance) continue;
                 best = id;

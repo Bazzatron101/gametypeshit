@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cc59fd51f4e136478e9cd8bb15b5b85, type: 3}
+  m_Name: Deer
+  m_EditorClassIdentifier: HunterSystem.Game::HunterSystem.Game.AnimalDefinitionAsset
+  id: deer
+  displayName: Deer
+  habitats:
+  - woods
+  - hills
+  herdMin: 2
+  herdMax: 4
+  maxHealth: 30
+  moveSpeed: 1.2
+  fleeSpeed: 8
+  fleeDistance: 18
+  calmDistance: 30
+  xpReward: 4
+  height: 1.4
+  flies: 0
+  drops:
+  - material: {fileID: 11400000, guid: d31054a52b02236449006b09e7aa431e, type: 2}
+    chancePercent: 100
+    min: 1
+    max: 2
+  colour: {r: 0.6, g: 0.4, b: 0.25, a: 1}

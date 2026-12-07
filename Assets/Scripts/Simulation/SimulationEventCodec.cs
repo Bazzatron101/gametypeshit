@@ -38,6 +38,7 @@ namespace HunterSystem.Simulation
             FloorChanged, CampMade,
             FusionAttempted, ItemCrafted,
             PetJoined, PetLeveledUp, SideQuestChanged, FerryCrossed,
+            AnimalProduceTaken, WareBought, PurchaseRefused,
         }
 
         // What a reward is, in GateRewardGranted.
@@ -164,6 +165,15 @@ namespace HunterSystem.Simulation
                     break;
                 case FerryCrossed x:
                     Head(w, Code.FerryCrossed, e); w.Write(x.FerryId ?? ""); w.Write(x.ToHarbour);
+                    break;
+                case WareBought x:
+                    Head(w, Code.WareBought, e); w.Write(x.Player.Value); w.Write(x.ShopId ?? ""); w.Write(x.ItemId ?? ""); w.Write(x.Gold);
+                    break;
+                case PurchaseRefused x:
+                    Head(w, Code.PurchaseRefused, e); w.Write(x.Player.Value); w.Write(x.ShopId ?? ""); w.Write(x.ItemId ?? ""); w.Write((byte)x.Reason);
+                    break;
+                case AnimalProduceTaken x:
+                    Head(w, Code.AnimalProduceTaken, e); w.Write(x.Player.Value); w.Write(x.Animal.Value); w.Write(x.MaterialId ?? ""); w.Write(x.Count);
                     break;
                 case SideQuestChanged x:
                     Head(w, Code.SideQuestChanged, e); w.Write(x.QuestId ?? ""); w.Write(x.State);
@@ -388,6 +398,27 @@ namespace HunterSystem.Simulation
                 case Code.GateWiped: return new GateWiped(tick, r.ReadInt32());
                 case Code.CampMade: return new CampMade(tick, r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32());
                 case Code.FerryCrossed: return new FerryCrossed(tick, r.ReadString(), r.ReadBoolean());
+                case Code.WareBought:
+                {
+                    var player = Player();
+                    var shop = r.ReadString();
+                    var item = r.ReadString();
+                    return new WareBought(tick, player, shop, item, r.ReadInt32());
+                }
+                case Code.PurchaseRefused:
+                {
+                    var player = Player();
+                    var shop = r.ReadString();
+                    var item = r.ReadString();
+                    return new PurchaseRefused(tick, player, shop, item, (PurchaseRefusal)r.ReadByte());
+                }
+                case Code.AnimalProduceTaken:
+                {
+                    var player = Player();
+                    var animal = Enemy();
+                    var material = r.ReadString();
+                    return new AnimalProduceTaken(tick, player, animal, material, r.ReadInt32());
+                }
                 case Code.SideQuestChanged: return new SideQuestChanged(tick, r.ReadString(), r.ReadInt32());
                 case Code.PetJoined: return new PetJoined(tick, Player(), r.ReadString());
                 case Code.PetLeveledUp: return new PetLeveledUp(tick, Player(), r.ReadString(), r.ReadInt32());

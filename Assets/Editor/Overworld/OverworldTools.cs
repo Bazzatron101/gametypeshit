@@ -209,7 +209,12 @@ namespace HunterSystem.Editor
             var towns = PlanTowns(source, (x, z) => ground.HeightAt(new Vec3(x, 0f, z)), (x, z) => ground.KindAt(new Vec3(x, 0f, z)) == GroundKind.Walkable,
                 (x, z) => ground.KindAt(new Vec3(x, 0f, z)) == GroundKind.Water);
             var buildings = towns.Buildings;
-            BlockFootprints(kinds, columns, rows, source.origin.x, source.origin.y, cellSize, buildings);
+            // Floors levelled and the ground classified again with them (ticket 172), then walls, doors and furniture written in.
+            var plans = InteriorPlans(buildings);
+            LevelFloors(heights, columns + 1, source.origin.x, source.origin.y, cellSize, buildings, plans, rows + 1);
+            kinds = GroundBake.Classify(heights, columns, rows, cellSize, source.rules, (c, r) => climbable[r * columns + c],
+                (c, r) => source.heights.IsPaintedWater(areaMin.x + (c + 0.5f) * cellSize, areaMin.y + (r + 0.5f) * cellSize, areaMin, areaSize));
+            BlockBuildings(kinds, columns, rows, source.origin.x, source.origin.y, cellSize, buildings, plans);
             ground = new HeightmapGround(source.origin.x, source.origin.y, cellSize, columns, rows, heights, kinds);
 
             // One file per tile, streamed in as players move (ticket 40, ADR 0020); each holds its own edge samples.
@@ -231,7 +236,7 @@ namespace HunterSystem.Editor
             }
 
             // The coarse map: the whole world at the far facet size, always loaded.
-            var coarseColumns = Mathf.Max(1, Mathf.CeilToInt(source.AreaSize.x / source.farMeshCellSize));
+            var coarseColumns = Mathf.Max(1, Mathf.CeilToInt(source.AreaSize.x / source.coarseCellSize));
             var coarseCellX = source.AreaSize.x / coarseColumns; // square cells: the rows may reach a little past a non-square map
             var coarseRows = Mathf.Max(1, Mathf.CeilToInt(source.AreaSize.y / coarseCellX - 1e-3f));
             var coarseHeights = new float[(coarseColumns + 1) * (coarseRows + 1)];
@@ -301,7 +306,7 @@ namespace HunterSystem.Editor
 
             // The coarse map, sampled from the recipe at the far facet size.
             step.Restart();
-            var coarseColumns = Mathf.Max(1, Mathf.CeilToInt(areaSize.x / source.farMeshCellSize));
+            var coarseColumns = Mathf.Max(1, Mathf.CeilToInt(areaSize.x / source.coarseCellSize));
             var coarseCell = areaSize.x / coarseColumns;
             var coarseRows = Mathf.Max(1, Mathf.CeilToInt(areaSize.y / coarseCell - 1e-3f));
             var coarseHeights = new float[(coarseColumns + 1) * (coarseRows + 1)];
@@ -355,6 +360,7 @@ namespace HunterSystem.Editor
             var stride = cellsPerTile + 1;
             var result = new TileBakeResult();
             heights.Sample(areaMin.x, areaMin.y, areaMin, areaSize); // prepared here, on the main thread, before any other thread reads it
+            var plans = InteriorPlans(buildings); // ticket 172: every inside, laid out once here
 
             // Tiles sculpted in the editor (ticket 39) come from their Terrain, which only the main thread may read.
             var sculptedTiles = new Dictionary<TileCoord, (float[] heights, bool[] climb)>();
@@ -406,17 +412,26 @@ namespace HunterSystem.Editor
                 }
                 else
                 {
-                    for (var z = 0; z < stride; z++)
-                    for (var x = 0; x < stride; x++)
-                        tileHeights[z * stride + x] = Mathf.Clamp(heights.Sample(minX + x * cellSize, minZ + z * cellSize, areaMin, areaSize), 0f, source.maxHeight);
+                    // The recipe's heights with a sample more all round, then the small detail between them (ticket 173).
+                    var wide = stride + 2;
+                    var extended = new float[wide * wide];
+                    for (var z = 0; z < wide; z++)
+                    for (var x = 0; x < wide; x++)
+                        extended[z * wide + x] = Mathf.Clamp(heights.Sample(minX + (x - 1) * cellSize, minZ + (z - 1) * cellSize, areaMin, areaSize), 0f, source.maxHeight);
+                    GroundBake.AddDetail(extended, stride, minX, minZ, cellSize, source.detailAmplitude, source.detailScale, source.slopeDetail, source.bankSoftening,
+                        (x, z) => heights.IsPaintedWater(x, z, areaMin, areaSize) || heights.IsPaintedWater(x + 2f, z, areaMin, areaSize) || heights.IsPaintedWater(x - 2f, z, areaMin, areaSize)
+                                  || heights.IsPaintedWater(x, z + 2f, areaMin, areaSize) || heights.IsPaintedWater(x, z - 2f, areaMin, areaSize),
+                        tileHeights);
+                    for (var k = 0; k < tileHeights.Length; k++) tileHeights[k] = Mathf.Clamp(tileHeights[k], 0f, source.maxHeight);
                     for (var z = 0; z < cellsPerTile; z++)
                     for (var x = 0; x < cellsPerTile; x++)
                         tileClimb[z * cellsPerTile + x] = heights.IsClimbable(minX + (x + 0.5f) * cellSize, minZ + (z + 0.5f) * cellSize);
                 }
+                LevelFloors(tileHeights, stride, minX, minZ, cellSize, buildings, plans); // floors inside the buildings (ticket 172)
                 var kinds = GroundBake.Classify(tileHeights, cellsPerTile, cellsPerTile, cellSize, source.rules,
                     (c, r) => tileClimb[r * cellsPerTile + c],
                     (c, r) => heights.IsPaintedWater(minX + (c + 0.5f) * cellSize, minZ + (r + 0.5f) * cellSize, areaMin, areaSize));
-                BlockFootprints(kinds, cellsPerTile, cellsPerTile, minX, minZ, cellSize, buildings);
+                BlockBuildings(kinds, cellsPerTile, cellsPerTile, minX, minZ, cellSize, buildings, plans);
                 long b = 0, w = 0, c2 = 0;
                 foreach (var k in kinds)
                 {
@@ -527,6 +542,8 @@ namespace HunterSystem.Editor
                 gates, town != null, town != null ? onGround(town.transform.position) : Vector3.zero, town != null ? town.Radius : 0f,
                 roads, landmarks, source.rules.seaLevel, source.meshCellSize, source.farMeshCellSize, towns.Buildings,
                 PlanBridges(source, onGround).Concat(towns.Docks).ToList(), towns.Streets, towns.Settlements); // docks are decks like bridges (ticket 85)
+            asset.SetWildSites(towns.WildSites); // ticket 171
+            asset.SetGroundDetail(source.meshCellSize, source.midMeshCellSize, source.farMeshCellSize, source.coarseCellSize, source.nearRing, source.midRing); // ticket 173
             EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssets();
             gateCount = gates.Count;
@@ -606,6 +623,7 @@ namespace HunterSystem.Editor
             public readonly List<OverworldAsset.RoadData> Streets = new List<OverworldAsset.RoadData>();
             public readonly List<OverworldAsset.BridgeData> Docks = new List<OverworldAsset.BridgeData>();
             public readonly List<OverworldAsset.SettlementData> Settlements = new List<OverworldAsset.SettlementData>();
+            public readonly List<OverworldAsset.WildSiteData> WildSites = new List<OverworldAsset.WildSiteData>();
         }
 
         /// <summary>
@@ -628,6 +646,7 @@ namespace HunterSystem.Editor
             var kinds = environment.buildings.Where(b => b != null && !string.IsNullOrEmpty(b.id))
                 .Select(b => new TownPlanner.Kind(b.id, b.role, b.footprint)).ToList();
             var walkable = new HashSet<string>(environment.buildings.Where(b => b != null && b.walkable).Select(b => b.id));
+            var roles = environment.buildings.Where(b => b != null && !string.IsNullOrEmpty(b.id)).GroupBy(b => b.id).ToDictionary(g => g.Key, g => g.First().role);
             isWater ??= (x, z) => heightAt(x, z) < source.rules.seaLevel || source.heights.IsPaintedWater(x, z, source.origin, source.AreaSize);
             var land = new TradeChooser.Land { HeightAt = heightAt, IsWater = isWater, IsForest = environment.IsWoodland };
 
@@ -645,17 +664,29 @@ namespace HunterSystem.Editor
             var hub = hubAsset != null ? hubAsset.ToDefinition() : null;
             var board = hub != null ? new Vector2(hub.BoardOffset.X, hub.BoardOffset.Z) : new Vector2(0f, 7f);
 
-            OverworldAsset.BuildingData Stand(TownPlanner.Placement p, float? height, string region) => new OverworldAsset.BuildingData
+            // Each building is named in its place by its role and a count (ticket 172: a shop's stock is keyed by it), in the order the plan lays them.
+            var counts = new Dictionary<string, int>();
+            string settlementLabel = null;
+            OverworldAsset.BuildingData Stand(TownPlanner.Placement p, float? height, string region)
             {
-                // It stands on its lowest corner, so no gap shows underneath on a gentle slope; a boat floats.
-                kindId = p.Id, yaw = p.Yaw, footprint = p.Footprint, region = region, walkable = walkable.Contains(p.Id),
-                position = new Vector3(p.Centre.x, height ?? TownPlanner.Corners(p, 0f).Append(p.Centre).Min(c => heightAt(c.x, c.y)), p.Centre.y),
-            };
+                roles.TryGetValue(p.Id, out var role);
+                var countKey = settlementLabel + "|" + role;
+                counts.TryGetValue(countKey, out var n);
+                counts[countKey] = ++n;
+                return new OverworldAsset.BuildingData
+                {
+                    // It stands on its lowest corner, so no gap shows underneath on a gentle slope; a boat floats.
+                    kindId = p.Id, yaw = p.Yaw, footprint = p.Footprint, region = region, walkable = walkable.Contains(p.Id),
+                    position = new Vector3(p.Centre.x, height ?? TownPlanner.Corners(p, 0f).Append(p.Centre).Min(c => heightAt(c.x, c.y)), p.Centre.y),
+                    role = role, settlement = settlementLabel, key = n == 1 ? role : $"{role}-{n}",
+                };
+            }
 
             foreach (var marker in markers.Where(m => m.Kind == OverworldMarkerKind.Town || m.Kind == OverworldMarkerKind.Village))
             {
                 var centre = new Vector2(marker.transform.position.x, marker.transform.position.z);
                 var isTown = marker.Kind == OverworldMarkerKind.Town;
+                settlementLabel = marker.Label;
                 var style = isTown ? TownStyle.GuildTown : marker.Castle ? TownStyle.Castle : TownStyle.Village;
                 var trade = marker.Trade;
                 var shares = default(TradeChooser.Shares);
@@ -717,7 +748,100 @@ namespace HunterSystem.Editor
                     Debug.Log($"Trade: {marker.Label} is {TradeChooser.Describe(trade, style)}" + (marker.Trade == SettlementTrade.Auto ? $" ({shares})" : " (set by hand)") +
                               $"; {grounds.Pieces.Count} pieces round it, {grounds.Docks.Count} docks, {farm.Count(p => FarmFields.IsField(p.Role))} fields.");
             }
+
+            // Herds of wild animals (ticket 171): sites over the whole land, off the roads, named for the ground round them.
+            var shyGrid = new SegmentGrid(roads.Select(r => ((IReadOnlyList<Vector2>)r.line, r.halfWidth, WildlifePlanner.RoadShyness + 1f)));
+            var area = source.AreaSize;
+            planned.WildSites.AddRange(WildlifePlanner.Plan(source.origin, area, area.x > 5000f ? 300f : 120f, 0.4f,
+                new WildlifePlanner.Land
+                {
+                    HeightAt = heightAt, IsWater = isWater, IsForest = environment.IsWoodland, Standable = buildable,
+                    NearRoad = (x, z) => shyGrid.DistanceToEdge(new Vector2(x, z)) < WildlifePlanner.RoadShyness,
+                },
+                planned.Settlements, planned.Buildings));
             return planned;
+        }
+
+        /// <summary>
+        /// Every enterable building's inside (ticket 172), laid out once on the main thread for the tiles' bake: what blocks is the same for every
+        /// trade (a trade's own things in a home are walked past), so the plan needs only the building.
+        /// </summary>
+        public static Dictionary<OverworldAsset.BuildingData, Interiors.Plan> InteriorPlans(IReadOnlyList<OverworldAsset.BuildingData> buildings)
+        {
+            var plans = new Dictionary<OverworldAsset.BuildingData, Interiors.Plan>();
+            foreach (var b in buildings)
+                if (b != null && !b.walkable && Interiors.IsEnterable(b.role))
+                    plans[b] = Interiors.PlanFor(b.role, SettlementTrade.Auto, b.footprint, Interiors.IdOf(b));
+            return plans;
+        }
+
+        /// <summary>
+        /// Levels each enterable building's floor (ticket 172): the corner samples inside its footprint go to its floor's height, and those on
+        /// the apron in front of its door ease back to the ground, so the way in can be walked. <paramref name="stride"/> samples a row.
+        /// </summary>
+        public static void LevelFloors(float[] heights, int stride, float minX, float minZ, float cellSize, IReadOnlyList<OverworldAsset.BuildingData> buildings,
+            Dictionary<OverworldAsset.BuildingData, Interiors.Plan> plans, int samplesZ = 0)
+        {
+            if (samplesZ <= 0) samplesZ = stride;
+            var maxX = minX + (stride - 1) * cellSize;
+            var maxZ = minZ + (samplesZ - 1) * cellSize;
+            foreach (var b in buildings)
+            {
+                if (b == null || !plans.ContainsKey(b)) continue;
+                var reach = b.footprint.magnitude / 2f + Interiors.ApronDepth + 1f;
+                if (b.position.x + reach < minX || b.position.x - reach > maxX || b.position.z + reach < minZ || b.position.z - reach > maxZ) continue;
+                var c0 = Mathf.Max(0, Mathf.FloorToInt((b.position.x - reach - minX) / cellSize));
+                var c1 = Mathf.Min(stride - 1, Mathf.CeilToInt((b.position.x + reach - minX) / cellSize));
+                var r0 = Mathf.Max(0, Mathf.FloorToInt((b.position.z - reach - minZ) / cellSize));
+                var r1 = Mathf.Min(samplesZ - 1, Mathf.CeilToInt((b.position.z + reach - minZ) / cellSize));
+                for (var r = r0; r <= r1; r++)
+                for (var c = c0; c <= c1; c++)
+                {
+                    var k = r * stride + c;
+                    var level = Interiors.LevelAt(b, minX + c * cellSize, minZ + r * cellSize, heights[k]);
+                    if (level.HasValue) heights[k] = level.Value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Writes the buildings into the ground's kinds (tickets 49 and 172): an enterable building's wall band is blocked, its door gap and floor
+        /// walkable and its large furniture blocked; any other building's footprint is blocked whole, as before. Returns how many cells it blocked.
+        /// </summary>
+        public static int BlockBuildings(GroundKind[] kinds, int columns, int rows, float minX, float minZ, float cellSize, IReadOnlyList<OverworldAsset.BuildingData> buildings,
+            Dictionary<OverworldAsset.BuildingData, Interiors.Plan> plans)
+        {
+            var count = 0;
+            var others = new List<OverworldAsset.BuildingData>();
+            foreach (var b in buildings)
+            {
+                if (b == null || b.walkable) continue;
+                if (!plans.TryGetValue(b, out var plan)) { others.Add(b); continue; }
+                var reach = b.footprint.magnitude / 2f + Interiors.WallBand + 1f;
+                var c0 = Mathf.Max(0, Mathf.FloorToInt((b.position.x - reach - minX) / cellSize));
+                var c1 = Mathf.Min(columns - 1, Mathf.FloorToInt((b.position.x + reach - minX) / cellSize));
+                var r0 = Mathf.Max(0, Mathf.FloorToInt((b.position.z - reach - minZ) / cellSize));
+                var r1 = Mathf.Min(rows - 1, Mathf.FloorToInt((b.position.z + reach - minZ) / cellSize));
+                for (var r = r0; r <= r1; r++)
+                for (var c = c0; c <= c1; c++)
+                {
+                    var cell = Interiors.CellAt(b, plan, minX + (c + 0.5f) * cellSize, minZ + (r + 0.5f) * cellSize);
+                    var k = r * columns + c;
+                    switch (cell)
+                    {
+                        case Interiors.Cell.Wall:
+                        case Interiors.Cell.Furniture:
+                            if (kinds[k] != GroundKind.Blocked) count++;
+                            kinds[k] = GroundKind.Blocked;
+                            break;
+                        case Interiors.Cell.Floor:
+                        case Interiors.Cell.Door:
+                            if (kinds[k] != GroundKind.Water) kinds[k] = GroundKind.Walkable; // a level floor, and the way in
+                            break;
+                    }
+                }
+            }
+            return count + BlockFootprints(kinds, columns, rows, minX, minZ, cellSize, others);
         }
 
         /// <summary>Marks every cell whose middle lies under a building as blocked. Returns how many it changed.</summary>

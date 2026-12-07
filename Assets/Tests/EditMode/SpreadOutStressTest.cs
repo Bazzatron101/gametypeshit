@@ -281,7 +281,10 @@ namespace HunterSystem.Tests
         private const double GuardHostTickMs = 3.0;
         private const double GuardHostStreamingMs = 0.5;
         private const int GuardHostTiles = 450;
-        private const double GuardUploadBytesPerSecond = 32 * 1024; // 51 KB/s at ticket 44; 9.8 KB/s once snapshots went as compressed differences (ticket 31)
+        // 51 KB/s at ticket 44; 9.8 KB/s once snapshots went as compressed differences (ticket 31). Ticket 171 (2026-12-08) filled the land with townsfolk,
+        // wild animals and roaming packs: measured 23 KB/s with none of them and 34.4 KB/s with all (3.8 KB/s a guest), animals sent from 70 m and townsfolk
+        // from 120 m, so the guard went from 32 to 40 KB/s.
+        private const double GuardUploadBytesPerSecond = 40 * 1024;
         private const double GuardClientLoadMs = 1000.0;
 
         /// <summary>

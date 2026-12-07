@@ -81,7 +81,48 @@ namespace HunterSystem.Editor
             ["Soil"] = new Color(0.4f, 0.28f, 0.17f),
             ["Wheat"] = new Color(0.87f, 0.73f, 0.28f),
             ["Crop"] = new Color(0.3f, 0.54f, 0.2f),
+            // Ticket 173: a lamp's glass of its own (it shared the yellow flowers', which now sway), and pebbles.
+            ["LampGlass"] = new Color(1f, 0.88f, 0.45f),
+            ["Pebble"] = new Color(0.58f, 0.56f, 0.52f),
+            ["Clover"] = new Color(0.36f, 0.58f, 0.25f),
         };
+
+        /// <summary>
+        /// Plants that sway in the wind and vary a little in colour (ticket 173): their materials use the foliage shader. The numbers are
+        /// how far the top moves, in metres, and the height that moves most.
+        /// </summary>
+        private static readonly Dictionary<string, (float strength, float height)> Swaying = new Dictionary<string, (float, float)>
+        {
+            ["Pine"] = (0.22f, 9f), ["Leaves"] = (0.25f, 6f), ["Bush"] = (0.08f, 1.4f), ["Grass"] = (0.12f, 0.6f), ["Clover"] = (0.06f, 0.3f),
+            ["Stem"] = (0.1f, 0.45f), ["FlowerYellow"] = (0.1f, 0.45f), ["FlowerPink"] = (0.1f, 0.45f), ["FlowerBlue"] = (0.1f, 0.45f), ["FlowerWhite"] = (0.1f, 0.45f),
+            ["Wheat"] = (0.12f, 1.1f), ["Crop"] = (0.05f, 0.5f),
+        };
+
+        public const string ShaderFolder = "Assets/Art/Shaders";
+        public const string GroundShaderPath = ShaderFolder + "/Ground_AI.shader";
+        public const string FoliageShaderPath = ShaderFolder + "/Foliage_AI.shader";
+
+        /// <summary>The blended ground's material (ticket 173): its shader colours the ground by the mesh's vertex colours.</summary>
+        public static Material GroundMaterial()
+        {
+            var path = $"{MaterialFolder}/Env_Ground_AI.mat";
+            var shader = AssetDatabase.LoadAssetAtPath<Shader>(GroundShaderPath);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                EnsureFolder("Assets/Art", "Environment");
+                EnsureFolder(Folder, "Materials");
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            if (shader != null && material.shader != shader) material.shader = shader;
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Smoothness", 0.06f);
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SetLabels(material, new[] { AiLabel });
+            return material;
+        }
 
         public static EnvironmentAsset SetUp()
         {
@@ -114,6 +155,18 @@ namespace HunterSystem.Editor
                 Prop("brown-mushroom", Save("BrownMushroom", Mushrooms(52)), M("MushroomStem", "CapBrown"), 90f, 0.45f, 260f, 1, 0.7f, 1.4f, 30f, 1.5f, 0.02f, 110f, false),
                 // Large boulders under the mountains (developer playtest, 2026-11-17): only near steep ground.
                 NearSteep(Prop("mountain-boulder", Save("MountainBoulder", Rock(17)), M("Rock"), 5f, 0.9f, 200f, 6, 3.5f, 7f, 40f, 4f, 1.2f, 1000f, true), 35f, 28f),
+            };
+            foreach (var kind in props) Vary(kind);
+
+            // Ground cover round the camera (ticket 173): thick, small, unshadowed, thinning with distance.
+            var cover = new[]
+            {
+                Cover("tufts", Save("CoverTuft", GrassTuft()), M("Grass"), 2.2f, 0.85f, 25f, 0, 0.5f, 1.1f, 40f, 50f),
+                Cover("clover", Save("Clover", Clover()), M("Clover"), 1.2f, 0.45f, 9f, 1, 0.7f, 1.3f, 30f, 35f),
+                Cover("meadow-flowers", Save("MeadowFlowers", Flowers(61)), M("Stem", "FlowerYellow"), 0.25f, 0.3f, 14f, 2, 0.6f, 1f, 28f, 45f),
+                Cover("pink-flowers", Save("PinkFlowers", Flowers(62)), M("Stem", "FlowerPink"), 0.18f, 0.25f, 11f, 3, 0.6f, 1f, 28f, 45f),
+                Cover("small-bushes", Save("SmallBush", SmallBush()), M("Bush"), 0.05f, 0.5f, 30f, 4, 0.5f, 0.9f, 30f, 60f),
+                Cover("pebbles", Save("Pebbles", Pebbles()), M("Pebble"), 0.35f, 0.6f, 12f, 5, 0.6f, 1.4f, 45f, 35f),
             };
             var buildings = new[]
             {
@@ -151,7 +204,7 @@ namespace HunterSystem.Editor
                 Building("boat", "boat", new Vector2(2.2f, 5f), Save("Boat", Boat()), M("Hull", "Timber", "Net")),
                 Building("granary", "granary", new Vector2(6f, 6f), Save("Granary", Granary()), M("Timber", "Thatch", "Door", "Stone")),
                 // The life round the buildings (ticket 87): small props, drawn instanced; only the fence blocks.
-                Small("lamp-post", TownProps.Lamp, new Vector2(0.5f, 0.5f), Save("LampPost", LampPost()), M("Iron", "FlowerYellow")),
+                Small("lamp-post", TownProps.Lamp, new Vector2(0.5f, 0.5f), Save("LampPost", LampPost()), M("Iron", "LampGlass")),
                 Small("market-stall", TownProps.Stall, new Vector2(3.2f, 2.2f), Save("MarketStall", MarketStall()), M("Timber", "Banner", "Tiles")),
                 Small("cart", TownProps.Cart, new Vector2(1.8f, 2.8f), Save("Cart", Cart()), M("Timber", "Iron")),
                 Small("crate", TownProps.Crate, new Vector2(0.9f, 0.9f), Save("Crate", Crate()), M("Timber", "Door")),
@@ -192,6 +245,7 @@ namespace HunterSystem.Editor
             {
                 environment = ScriptableObject.CreateInstance<EnvironmentAsset>();
                 environment.props = props;
+                environment.cover = cover;
                 environment.buildings = buildings;
                 environment.regionLooks = looks;
                 AssetDatabase.CreateAsset(environment, EnvironmentPath);
@@ -204,7 +258,13 @@ namespace HunterSystem.Editor
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
                     have.tree |= made.tree; // forest, for a place's trade (ticket 85)
                     if (!made.castShadows && (have.id == "bush" || have.id == "rock")) have.castShadows = false; // small dressing casts none (ticket 170)
+                    if (have.maxTilt == 0f && have.edgeSoftness == 0f && have.clearings == 0f) // variety (ticket 173), once
+                    {
+                        have.maxTilt = made.maxTilt; have.heightJitter = made.heightJitter; have.edgeSoftness = made.edgeSoftness;
+                        have.clearings = made.clearings; have.clearingSize = made.clearingSize;
+                    }
                 });
+                environment.cover = Merge(environment.cover, cover, k => k.id, (have, made) => { if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; } });
                 environment.buildings = Merge(environment.buildings, buildings, k => k.id, (have, made) =>
                 {
                     if (have.mesh == null) { have.mesh = made.mesh; have.materials = made.materials; }
@@ -213,10 +273,12 @@ namespace HunterSystem.Editor
                     if (!have.instanced && LongReach.Contains(have.role) && have.farDistance <= 900f) have.farDistance = 2500f; // towns read from afar (ticket 170)
                     if (have.id == "keep" && have.footprint == new Vector2(11f, 11f)) have.footprint = made.footprint; // the bigger keep (ticket 88)
                     if (have.id == "fence" && have.footprint.y < 1.5f) have.footprint = made.footprint; // thick enough to block the ground's cells (ticket 89)
+                    if (have.id == "lamp-post" && have.materials != null && have.materials.Length > 1 && have.materials[1] == materials["FlowerYellow"]) have.materials = made.materials; // its own glass (ticket 173)
                 });
                 environment.regionLooks = Merge(environment.regionLooks, looks, l => l.region, (have, made) => { if (have.swaps == null || have.swaps.Length == 0) have.swaps = made.swaps; });
                 EditorUtility.SetDirty(environment);
             }
+            InteriorArtSetup.Dress(environment, MakeMaterial); // buildings you walk into, and their furniture (ticket 172)
             AssetDatabase.SaveAssets();
             return environment;
         }
@@ -241,6 +303,59 @@ namespace HunterSystem.Editor
             id = id, mesh = mesh, materials = materials, perHectare = perHectare, cover = cover, patchSize = patch, patchGroup = group,
             minScale = minScale, maxScale = maxScale, maxSlope = slope, clearance = clearance, sink = sink, drawDistance = draw, castShadows = shadows,
         };
+
+        /// <summary>
+        /// Each kind's variety (ticket 173): trees lean a little and grow in clumps with soft edges and clearings; rocks lean more; small
+        /// plants vary most in height.
+        /// </summary>
+        private static void Vary(EnvironmentAsset.PropKind kind)
+        {
+            var big = kind.tree || kind.id.Contains("boulder");
+            kind.maxTilt = kind.tree ? 4f : kind.id.Contains("rock") || kind.id.Contains("boulder") ? 12f : 8f;
+            kind.heightJitter = kind.tree ? 0.18f : 0.25f;
+            kind.edgeSoftness = big ? 0.4f : 0.3f;
+            kind.clearings = kind.tree ? 0.15f : 0.05f;
+            kind.clearingSize = kind.tree ? 40f : 15f;
+        }
+
+        private static EnvironmentAsset.CoverKind Cover(string id, Mesh mesh, Material[] materials, float perSquareMetre, float cover, float patch, int group,
+            float minScale, float maxScale, float slope, float draw) => new EnvironmentAsset.CoverKind
+        {
+            id = id, mesh = mesh, materials = materials, perSquareMetre = perSquareMetre, cover = cover, patchSize = patch, patchGroup = group,
+            minScale = minScale, maxScale = maxScale, maxSlope = slope, drawDistance = draw, fullWithin = 0.45f, clearance = 0.5f, sink = 0.03f,
+        };
+
+        /// <summary>Three-leafed clover, low to the ground.</summary>
+        private static Mesh Clover()
+        {
+            var kit = new MeshKit(1);
+            for (var i = 0; i < 6; i++)
+            {
+                var a = i * 1.9f;
+                var at = new Vector3(Mathf.Cos(a) * 0.08f, 0f, Mathf.Sin(a) * 0.08f);
+                kit.Blade(0, at, 0.06f, 0.14f + 0.03f * (i % 2), new Vector3(Mathf.Cos(a) * 0.1f, 0f, Mathf.Sin(a) * 0.1f), a);
+            }
+            return kit.Build();
+        }
+
+        /// <summary>A low bush, smaller than the scattered ones.</summary>
+        private static Mesh SmallBush()
+        {
+            var kit = new MeshKit(1);
+            kit.Blob(0, new Vector3(0f, 0.35f, 0f), new Vector3(0.55f, 0.4f, 0.5f), 77);
+            kit.Blob(0, new Vector3(0.3f, 0.25f, 0.2f), new Vector3(0.35f, 0.28f, 0.32f), 78);
+            return kit.Build();
+        }
+
+        /// <summary>A few pebbles lying together.</summary>
+        private static Mesh Pebbles()
+        {
+            var kit = new MeshKit(1);
+            kit.Blob(0, new Vector3(0f, 0.04f, 0f), new Vector3(0.12f, 0.07f, 0.1f), 81, 0.25f);
+            kit.Blob(0, new Vector3(0.2f, 0.03f, 0.1f), new Vector3(0.08f, 0.05f, 0.07f), 82, 0.25f);
+            kit.Blob(0, new Vector3(-0.12f, 0.025f, 0.18f), new Vector3(0.06f, 0.04f, 0.06f), 83, 0.25f);
+            return kit.Build();
+        }
 
         private static EnvironmentAsset.PropKind NearSteep(EnvironmentAsset.PropKind kind, float within, float degrees)
         {
@@ -288,6 +403,15 @@ namespace HunterSystem.Editor
                 AssetDatabase.CreateAsset(material, path);
             }
             var colour = Colours[name];
+            // Plants sway and vary in colour (ticket 173): the foliage shader, keeping the colour.
+            if (Swaying.TryGetValue(name, out var wind) && AssetDatabase.LoadAssetAtPath<Shader>(FoliageShaderPath) is { } foliage)
+            {
+                if (material.shader != foliage) material.shader = foliage;
+                material.SetFloat("_WindStrength", wind.strength);
+                material.SetFloat("_WindHeight", wind.height);
+                material.SetFloat("_WindSpeed", name == "Pine" || name == "Leaves" ? 1.1f : 1.8f);
+                material.SetFloat("_HueVariation", name.StartsWith("Flower") ? 0.15f : 0.3f);
+            }
             material.color = colour;
             if (material.HasProperty("_BaseColor")) material.SetColor("_BaseColor", colour);
             if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.05f);
@@ -966,7 +1090,7 @@ namespace HunterSystem.Editor
         /// Builds flat-shaded meshes: every triangle has its own vertices, so each face is lit as one flat
         /// colour (ADR 0002). Triangles are turned to face away from their part's middle, so winding never matters.
         /// </summary>
-        private sealed class MeshKit
+        internal sealed class MeshKit
         {
             private readonly List<Vector3> _vertices = new List<Vector3>();
             private readonly List<int>[] _triangles;

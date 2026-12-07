@@ -66,11 +66,11 @@ namespace HunterSystem.Editor
                 source = AssetDatabase.LoadAssetAtPath<OverworldSourceAsset>(ContinentSetup.SourcePath); // the new scene unloaded what was loaded before
                 var environment = AssetDatabase.LoadAssetAtPath<EnvironmentAsset>(EnvironmentArtSetup.EnvironmentPath);
                 var overworld = new GameObject("Overworld").AddComponent<OverworldScene>();
-                overworld.Set(null, source, surfaces, sea, gateMarker, environment);
+                overworld.Set(null, source, surfaces, sea, gateMarker, environment, EnvironmentArtSetup.GroundMaterial());
                 PlaceContinentMarkers(overworld.transform, At);
 
                 var baked = OverworldTools.BakeFromRecipe(source);
-                overworld.Set(baked, source, surfaces, sea, gateMarker, environment);
+                overworld.Set(baked, source, surfaces, sea, gateMarker, environment, EnvironmentArtSetup.GroundMaterial());
 
                 // The board stands in the guild town, where the hub puts it.
                 var hub = AssetDatabase.LoadAssetAtPath<HubAsset>(HubPath);

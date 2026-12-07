@@ -59,7 +59,7 @@ namespace HunterSystem.Tests
             PlayerAction.Fuse("scroll-fire", "scroll-ice", "iron"), PlayerAction.Cook("stew"), PlayerAction.LearnRecipe("roast"),
             PlayerAction.MealVote("vit@0"), PlayerAction.MealVote(null), PlayerAction.CampVote(true), PlayerAction.CampVote(false),
             PlayerAction.Craft("blade-recipe", 73), PlayerAction.Smith("blade-recipe", Rarity.Epic), PlayerAction.ReadPage("page-1"),
-            PlayerAction.OpenChest(3, 1), PlayerAction.ChooseHorseCoat(4), PlayerAction.Tame("wild-1"), PlayerAction.SetPet("kangaroo"), PlayerAction.SideQuest("leak"), PlayerAction.Ferry("isles"),
+            PlayerAction.OpenChest(3, 1), PlayerAction.ChooseHorseCoat(4), PlayerAction.Tame("wild-1"), PlayerAction.SetPet("kangaroo"), PlayerAction.SideQuest("leak"), PlayerAction.Ferry("isles"), PlayerAction.BuyWare("iron-sword"),
         };
 
         [Test]

@@ -45,3 +45,67 @@ MonoBehaviour:
     text: '[the guild has heard what became of the village by the leak: write me]'
     ifQuestDone: leak-at-the-village
     ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 
+  - speaker: '[Guild NPC]'
+    text: '[the guild has heard what became of the village by the leak: write me]'
+    ifQuestDone: leak-at-the-village
+    ifQuestNotDone: 

@@ -56,7 +56,7 @@ namespace HunterSystem.Game
                     figure.GetComponent<Renderer>().material.color = new Color(0.85f, 0.7f, 0.3f);
                     _givers[quest.Id] = figure;
                 }
-                figure.SetActive(visible);
+                figure.SetActive(visible && !world.HasTownspersonFor(quest.Id)); // a townsperson asks it now (ticket 171): they are drawn as one
                 figure.transform.position = new Vector3(at.Value.X, at.Value.Y + 1f, at.Value.Z);
             }
             if (!me.HasValue || !world.HasPlayer(me.Value)) return;

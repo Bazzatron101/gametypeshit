@@ -11,6 +11,11 @@ namespace HunterSystem.Simulation
         private void UpdateEnemy(Enemy enemy, int tick)
         {
             if (IsCrystal(enemy)) return; // a raid's crystal (ticket 29) only stands there
+            if (enemy.Definition.Animal != null)
+            {
+                UpdateAnimal(enemy, tick); // a wild animal grazes and flees, and never attacks (ticket 171)
+                return;
+            }
             if (enemy.Definition.Boss != null)
             {
                 UpdateBoss(enemy, tick);

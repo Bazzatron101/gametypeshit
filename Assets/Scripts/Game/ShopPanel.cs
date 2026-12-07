@@ -17,6 +17,9 @@ namespace HunterSystem.Game
         private TextScenePlayer _scenes;
         private GUIStyle _title, _label, _button;
         private Vector2 _scroll;
+        private Vector2 _waresScroll;
+        private string _refusal;
+        private float _refusalUntil;
 
         /// <summary>True while the menu is open (for tests).</summary>
         public bool IsOpen { get; private set; }
@@ -42,6 +45,9 @@ namespace HunterSystem.Game
         private void Update()
         {
             if (IsOpen && InReach == null) SetOpen(false); // walked away, or went into a gate
+            if (_runner != null && _runner.LocalPlayerId.HasValue)
+                foreach (var e in _runner.FrameEvents)
+                    if (e is PurchaseRefused refused && refused.Player == _runner.LocalPlayerId.Value) { _refusal = refused.Message; _refusalUntil = Time.time + 4f; } // ticket 172
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
             if (_scenes == null) _scenes = FindAnyObjectByType<TextScenePlayer>();
@@ -69,6 +75,20 @@ namespace HunterSystem.Game
         /// <summary>Sells one duplicate of <paramref name="itemId"/> at the store in reach.</summary>
         public void Sell(string itemId) => Act(PlayerAction.Sell(itemId));
 
+        /// <summary>Buys one of a business's wares (ticket 172).</summary>
+        public void BuyWare(string itemId) => Act(PlayerAction.BuyWare(itemId));
+
+        /// <summary>Why the last purchase was refused, while it is still shown (tests).</summary>
+        public string Refusal => Time.time < _refusalUntil ? _refusal : null;
+
+        /// <summary>An item's name and how many the player has, for the wares list.</summary>
+        private static string WareName(SimulationWorld world, PlayerId me, string id)
+        {
+            var name = world.LootById(id)?.Name ?? world.PotionById(id)?.Name ?? world.FoodById(id)?.Name ?? world.CampingGearById(id)?.Name ?? id;
+            var have = world.MaterialById(id) != null ? world.MaterialCount(me, id) : world.PotionById(id) != null ? world.PotionCount(me, id) : world.FoodById(id) != null ? world.FoodCount(me, id) : world.HasGear(me, id) ? 1 : 0;
+            return have > 0 ? $"{name}   you have {have}" : name;
+        }
+
         private void OnGUI()
         {
             using var uiScale = UiScale.Begin(); // one scale for every screen (ticket 154)
@@ -86,8 +106,33 @@ namespace HunterSystem.Game
             var area = new Rect(UiScale.Width / 2f - 260, UiScale.Height / 2f - 210, 520, 420);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(shop.Name.ToUpperInvariant(), _title);
-            GUILayout.Label($"Pays {shop.SellPercent}% of an item's value.   Your gold: {me.Gold}", _label);
+            GUILayout.Label(shop.Business ? $"Sells at {shop.BuyPercent}% of an item's value; pays {shop.SellPercent}%.   Your gold: {me.Gold}" : $"Pays {shop.SellPercent}% of an item's value.   Your gold: {me.Gold}", _label);
             GUILayout.Space(8);
+
+            if (shop.Business) // its own wares (ticket 172)
+            {
+                if (!world.ShopIsOpen(shop)) GUILayout.Label("The shutters are down: it opens in the morning.", _label);
+                else
+                {
+                    GUILayout.Label("For sale", _label);
+                    _waresScroll = GUILayout.BeginScrollView(_waresScroll, GUILayout.Height(Mathf.Min(150f, 30f * shop.Wares.Count + 6f)));
+                    foreach (var id in shop.Wares)
+                    {
+                        var price = world.WarePrice(shop, id);
+                        if (price < 0) continue;
+                        GUILayout.BeginHorizontal();
+                        ItemIcons.Layout(id, 26f);
+                        GUILayout.Label(WareName(world, me.Id, id), _label, GUILayout.Width(300));
+                        GUI.enabled = me.Gold >= price;
+                        if (GUILayout.Button($"Buy for {price} gold", _button, GUILayout.Height(26))) BuyWare(id);
+                        GUI.enabled = true;
+                        GUILayout.EndHorizontal();
+                    }
+                    GUILayout.EndScrollView();
+                }
+                if (Refusal != null) GUILayout.Label(Refusal, _title);
+                GUILayout.Space(6);
+            }
 
             if (shop.Stock.Count > 0) // potions for sale (ticket 142)
             {
@@ -184,7 +229,7 @@ namespace HunterSystem.Game
 
             GUILayout.FlexibleSpace();
             if (world.Shops.Any(s => s.SellPercent > shop.SellPercent)) GUILayout.Label("Other stores pay more.", _label);
-            GUILayout.Label("Gold buys nothing yet.", _label);
+            if (!shop.Business && shop.Stock.Count == 0) GUILayout.Label("This store only buys. The town's shops sell.", _label);
             GUILayout.Label("[E] or [Esc] to close", _label);
             GUILayout.EndArea();
         }

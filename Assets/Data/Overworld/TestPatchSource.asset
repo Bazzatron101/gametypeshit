@@ -89,7 +89,7 @@ MonoBehaviour:
   rules:
     maxWalkableSlopeDegrees: 40
     seaLevel: 4
-  meshCellSize: 4
-  farMeshCellSize: 16
+  meshCellSize: 1
+  farMeshCellSize: 4
   bakeFromRecipe: 0
   sculptTiles: []

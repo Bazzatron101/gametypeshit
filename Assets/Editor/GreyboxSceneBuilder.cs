@@ -692,7 +692,8 @@ namespace HunterSystem.Editor
                 var reward = modifiers.Where(m => m.Id == trialRewards[c.Id]).ToArray();
                 return new[] { GetOrCreateTrial(c.DisplayName, "D", reward), GetOrCreateTrial(c.DisplayName, "B", reward) };
             });
-            var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers), GetOrCreateCellarWarren() }.Concat(trials.Values.SelectMany(t => t)).ToArray();
+            var gates = new[] { GetOrCreateGoblinWarren(modifiers), GetOrCreateThornwoodHollow(), GetOrCreateGoblinKingRaid(modifiers), GetOrCreateCellarWarren() }.Concat(trials.Values.SelectMany(t => t))
+                .Concat(GetOrCreateHiddenGates()).ToArray(); // ticket 171: more hidden gates out in the land
             ReworkTheRaidAsTheBattlefield(gates); // ticket 111
             ReworkGatesWithTheNewPieces(gates); // ticket 79
             GiveWarriorItsSpecialties(classes.First(c => c.Id == "warrior"), trials["warrior"], passives);
@@ -766,8 +767,11 @@ namespace HunterSystem.Editor
                     "Read it to learn " + skill.DisplayName + ".", skill, skill.Specialty != null ? new ClassDefinitionAsset[0] : lockedClass, lockedSpecialty, 50));
             })));
             MakeIngredients(races); // ticket 133
+            MakeWildIngredients(); // ticket 171: what hunted animals drop
             content.SetMaterials(WithEveryProjectAsset(content.Materials, MaterialData.Select(m =>
                 GetOrCreate<MaterialDefinitionAsset>("Materials", m.name, a => a.Set(m.id, m.name, m.tier, m.value, m.text)))));
+            content.SetWildlife(WithEveryProjectAsset(content.Animals, MakeAnimals(content)), MakeTownsfolk()); // ticket 171
+            MakeBusinesses(); // ticket 172: every business's own stock, in the shops list below with every other store
             content.ReplaceContent(tuning, progression,
                 WithEveryProjectAsset(content.Classes, classes),
                 WithEveryProjectAsset(content.Skills, skills),

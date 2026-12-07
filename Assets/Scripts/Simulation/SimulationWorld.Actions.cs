@@ -12,6 +12,7 @@ namespace HunterSystem.Simulation
             {
                 case ActionKind.Tame: TryTame(player, action.Id, tick); break;
                 case ActionKind.Ferry: TryBoardFerry(player, action.Id); break;
+                case ActionKind.BuyWare: TryBuyWare(player, action.Id, tick); break; // ticket 172
                 case ActionKind.SideQuest: TrySideQuest(player, action.Id, tick); break;
                 case ActionKind.SetPet: TrySetPetOut(player, action.Id, tick); break;
                 case ActionKind.HorseCoat: TryChooseHorseCoat(player, action.Number, tick); break;

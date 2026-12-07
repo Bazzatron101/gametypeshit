@@ -78,7 +78,7 @@ namespace HunterSystem.Tests
             new GearEquipped(48, P, GearSlot.Weapon, "staff"),
             new GearUnequipped(49, P, GearSlot.Weapon, "staff"),
             new LookChanged(50, P, new CharacterLook(3, Build.Slim)),
-            new PetJoined(51, P, "kangaroo"), new SideQuestChanged(53, "leak", 2), new FerryCrossed(54, "isles", true), new PetLeveledUp(52, P, "kangaroo", 2),
+            new PetJoined(51, P, "kangaroo"), new SideQuestChanged(53, "leak", 2), new FerryCrossed(54, "isles", true), new AnimalProduceTaken(55, P, E, "venison", 2), new WareBought(56, P, "Sciacca/smithy", "iron-sword", 120), new PurchaseRefused(57, P, "Sciacca/smithy", "iron-sword", PurchaseRefusal.BagFull), new PetLeveledUp(52, P, "kangaroo", 2),
             new GateFound(51, "bridge", P),
             new MountChanged(52, P, true),
             new MountGranted(53, P),

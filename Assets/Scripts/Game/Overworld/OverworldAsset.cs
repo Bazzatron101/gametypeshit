@@ -53,6 +53,20 @@ namespace HunterSystem.Game
             public Vector2 footprint;
             [Tooltip("The region it stands in, for its look (ticket 84)")] public string region;
             [Tooltip("Walked over rather than round (a stump, a cart track): its ground is not blocked (ticket 85)")] public bool walkable;
+            [Tooltip("What it is in a layout (its kind's role, ticket 84): house, inn, smithy, stall…")] public string role;
+            [Tooltip("The settlement it belongs to, by label (tickets 171, 172); empty for none")] public string settlement;
+            [Tooltip("Its name within its settlement, the same at every bake while the place keeps it: its role and a count (smithy, stall-2) (ticket 172)")] public string key;
+
+            /// <summary>A business's shop id (ticket 172): its settlement and key.</summary>
+            public string ShopId => string.IsNullOrEmpty(settlement) || string.IsNullOrEmpty(key) ? null : settlement + "/" + key;
+        }
+
+        /// <summary>Where a herd of wild animals lives (ticket 171), planned by the bake from the land.</summary>
+        [Serializable]
+        public sealed class WildSiteData
+        {
+            public Vector3 position;
+            [Tooltip("pasture, woods, fields, hills or coast")] public string habitat;
         }
 
         /// <summary>A village, castle town or the guild town (ticket 85): its name, reach and what it lives by.</summary>
@@ -106,6 +120,26 @@ namespace HunterSystem.Game
         [SerializeField, Tooltip("Laid out by the bake from the environment's buildings (ticket 49); their footprints are blocked in the tiles")] private List<BuildingData> buildings = new List<BuildingData>();
 
         [SerializeField, Tooltip("Tiles that are all deep sea (ticket 126): not baked, never loaded; each is row * tilesX + column")] private List<int> deepSeaTiles = new List<int>();
+        [SerializeField, Tooltip("Where herds of wild animals live (ticket 171), from the bake")] private List<WildSiteData> wildSites = new List<WildSiteData>();
+
+        [Header("Life in the land (ticket 171)")]
+        [SerializeField, Min(0), Tooltip("Monsters each gate keeps round its entrance")] private int leakCount = 5;
+        [SerializeField, Min(1f), Tooltip("How far from a gate's entrance its monsters appear, in metres")] private float leakRadius = 16f;
+        [SerializeField, Min(1f), Tooltip("A gate's monsters chase players only within this many metres of it")] private float leakLeash = 45f;
+        [SerializeField, Min(1f), Tooltip("Seconds after one is killed before the gate leaks another")] private float leakRespawnSeconds = 60f;
+        [SerializeField, Min(0), Tooltip("Roaming packs out at once in each region")] private int packsPerRegion = 2;
+        [SerializeField, Min(0)] private int packSize = 3;
+        [SerializeField, Min(1f), Tooltip("A pack chases players only within this many metres of where it roams")] private float packLeash = 40f;
+        [SerializeField, Min(1f), Tooltip("Seconds after a pack is killed before another comes, elsewhere in the region")] private float packRespawnSeconds = 240f;
+        [SerializeField, Min(1f)] private float packWanderRadius = 90f;
+        [SerializeField, Min(1f)] private float packWanderSeconds = 25f;
+        [SerializeField, Min(50f), Tooltip("The spacing of the places packs roam from, in metres")] private float packSiteSpacing = 320f;
+        [SerializeField, Min(0f), Tooltip("Metres a pack keeps from a settlement's edge")] private float packTownMargin = 80f;
+        [SerializeField, Min(0f), Tooltip("Metres a pack keeps from a gate's entrance")] private float packGateClearance = 80f;
+        [SerializeField, Min(1f), Tooltip("Seconds after a wild animal is killed before its herd has another")] private float wildRespawnSeconds = 150f;
+        [SerializeField, Min(1f), Tooltip("How far from its site a wild animal wanders, in metres")] private float wildWanderRadius = 25f;
+        [SerializeField, Min(0.5f)] private float grazeSecondsMin = 12f;
+        [SerializeField, Min(0.5f)] private float grazeSecondsMax = 30f;
 
         [Header("Rules")]
         [SerializeField] private List<string> startingRegions = new List<string> { "greenmarch" };
@@ -114,8 +148,13 @@ namespace HunterSystem.Game
         [SerializeField, Range(0, 100)] private int unopenedRegionXpPercent = 25;
 
         [Header("Shown ground (built from the baked ground as tiles load)")]
-        [SerializeField, Min(0.5f), Tooltip("Facet size close up, in metres")] private float meshCellSize = 4f;
-        [SerializeField, Min(1f), Tooltip("Facet size far away, in metres (the coarse map's)")] private float farMeshCellSize = 16f;
+        [SerializeField, Min(0.5f), Tooltip("Cell size close up, in metres (ticket 173: 1 m)")] private float meshCellSize = 1f;
+        [SerializeField, Min(0.5f), Tooltip("Cell size in the middle ring, in metres")] private float midMeshCellSize = 2f;
+        [SerializeField, Min(1f), Tooltip("Cell size of a loaded tile far off, in metres (ticket 173: 4 m)")] private float farMeshCellSize = 4f;
+        [SerializeField, Min(1f), Tooltip("Cell size of a tile not loaded at all (drawn from the coarse map, out to the horizon), in metres")] private float horizonMeshCellSize = 16f;
+        [SerializeField, Min(0f), Tooltip("A loaded tile this close to the camera is drawn at the close-up cell size, in metres")] private float nearRing = 150f;
+        [SerializeField, Min(0f), Tooltip("A loaded tile this close is drawn at the middle cell size; further, at the far one")] private float midRing = 350f;
+        [SerializeField, Tooltip("The close-up cell size on Low, Medium and High: Low may keep a coarser one (ticket 173)")] private float[] nearCellByLevel = { 2f, 1f, 1f };
         [SerializeField] private float seaLevel = 4f;
         [SerializeField, Min(0f), Tooltip("Ground this far above the sea is drawn as sand")] private float sandAboveSea = 1.2f;
 
@@ -157,9 +196,40 @@ namespace HunterSystem.Game
             return best;
         }
         public IReadOnlyList<BridgeData> Bridges => bridges;
+        public IReadOnlyList<WildSiteData> WildSites => wildSites;
+
+        /// <summary>For the bake (ticket 171).</summary>
+        public void SetWildSites(List<WildSiteData> sites) => wildSites = sites ?? new List<WildSiteData>();
         public IReadOnlyList<BuildingData> Buildings => buildings;
         public float MeshCellSize => meshCellSize;
+        public float MidMeshCellSize => midMeshCellSize;
         public float FarMeshCellSize => farMeshCellSize;
+        public float HorizonMeshCellSize => horizonMeshCellSize;
+        public float NearRing => nearRing;
+        public float MidRing => midRing;
+
+        /// <summary>
+        /// The cell size a loaded tile is drawn at, <paramref name="distance"/> metres from the camera (0 inside it), at graphics level
+        /// <paramref name="level"/> (0 Low, 1 Medium, 2 High): close up, the middle ring, or far (ticket 173).
+        /// </summary>
+        public float CellForDistance(float distance, int level)
+        {
+            var near = Mathf.Max(meshCellSize, EnvironmentAsset.ForLevel(nearCellByLevel, level, meshCellSize));
+            if (distance <= nearRing) return near;
+            if (distance <= midRing) return Mathf.Max(near, midMeshCellSize);
+            return Mathf.Max(near, farMeshCellSize);
+        }
+
+        /// <summary>For editor tooling (ticket 173): the shown ground's detail.</summary>
+        public void SetGroundDetail(float near, float mid, float far, float horizon, float nearReach, float midReach)
+        {
+            meshCellSize = near;
+            midMeshCellSize = mid;
+            farMeshCellSize = far;
+            horizonMeshCellSize = horizon;
+            nearRing = nearReach;
+            midRing = midReach;
+        }
         public float SeaLevel => seaLevel;
         public float SandAboveSea => sandAboveSea;
 
@@ -299,6 +369,24 @@ namespace HunterSystem.Game
                 });
             }
             overworld.StartingRegions.AddRange(startingRegions);
+            // Life in the land (ticket 171).
+            overworld.LeakCount = leakCount;
+            overworld.LeakRadius = leakRadius;
+            overworld.LeakLeash = leakLeash;
+            overworld.LeakRespawnSeconds = leakRespawnSeconds;
+            overworld.Packs = new RoamingPacksDefinition
+            {
+                PacksPerRegion = packsPerRegion, PackSize = packSize, Leash = packLeash, RespawnSeconds = packRespawnSeconds, WanderRadius = packWanderRadius,
+                WanderSeconds = packWanderSeconds, SiteSpacing = packSiteSpacing, TownMargin = packTownMargin, GateClearance = packGateClearance,
+            };
+            overworld.Wildlife = new WildlifeDefinition
+            {
+                RespawnSeconds = wildRespawnSeconds, WanderRadius = wildWanderRadius, GrazeSecondsMin = grazeSecondsMin, GrazeSecondsMax = Mathf.Max(grazeSecondsMin, grazeSecondsMax),
+            };
+            foreach (var site in wildSites ?? new List<WildSiteData>())
+                if (site != null && !string.IsNullOrEmpty(site.habitat))
+                    overworld.WildSites.Add(new WildSite { Position = new Vec3(site.position.x, site.position.y, site.position.z), Habitat = site.habitat });
+            overworld.Towns.AddRange(TownLayouts.Build(this));
             foreach (var site in gates)
                 overworld.Gates.Add(new GateSite
                 {
@@ -318,7 +406,43 @@ namespace HunterSystem.Game
             if (config == null) throw new ArgumentNullException(nameof(config));
             config.Ground = ground ?? CreateTiledGround();
             config.Overworld = ToDefinition();
+            config.Shops = PlaceBusinesses(config.Shops);
             if (hasTown && config.Hub != null) config.Hub.Centre = new Vec3(townCentre.x, 0f, townCentre.z);
+        }
+
+        /// <summary>
+        /// Each business's shop (ticket 172) stands at its building's counter, where its customers stand, and a market stall's in front of the
+        /// stall; it is found by its id (the settlement and the building's key). A business whose building this world does not have is left out.
+        /// </summary>
+        public IReadOnlyList<ShopDefinition> PlaceBusinesses(IReadOnlyList<ShopDefinition> shops)
+        {
+            if (shops == null) return null;
+            var byId = new Dictionary<string, BuildingData>(StringComparer.Ordinal);
+            foreach (var b in buildings) if (b?.ShopId != null && !byId.ContainsKey(b.ShopId)) byId[b.ShopId] = b;
+            var placed = new List<ShopDefinition>();
+            foreach (var shop in shops)
+            {
+                if (shop == null || !shop.Business) { placed.Add(shop); continue; }
+                if (!byId.TryGetValue(shop.Id, out var b)) continue;
+                var at = CustomerSpot(b);
+                var copy = new ShopDefinition
+                {
+                    Id = shop.Id, Name = shop.Name, Position = new Vec3(at.x, b.position.y, at.y), Radius = Mathf.Max(shop.Radius, 2.2f), SellPercent = shop.SellPercent,
+                    Repairs = shop.Repairs, Business = true, BuyPercent = shop.BuyPercent, OpensHour = shop.OpensHour, ClosesHour = shop.ClosesHour,
+                };
+                copy.Stock.AddRange(shop.Stock);
+                copy.Wares.AddRange(shop.Wares);
+                placed.Add(copy);
+            }
+            return placed;
+        }
+
+        /// <summary>Where a business's customers stand (ticket 172): in front of its counter inside, or of its stall.</summary>
+        public static Vector2 CustomerSpot(BuildingData b)
+        {
+            if (b.role == TownProps.Stall) return Interiors.ToWorld(b, new Vector2(0f, b.footprint.y / 2f + 0.9f));
+            var plan = Interiors.PlanFor(b.role, SettlementTrade.Auto, b.footprint, Interiors.IdOf(b));
+            return Interiors.ToWorld(b, plan.HasCounter ? plan.Customer : plan.Inside);
         }
 
         /// <summary>For the bake, which writes the whole asset at once.</summary>

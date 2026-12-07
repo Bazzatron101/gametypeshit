@@ -74,6 +74,7 @@ namespace HunterSystem.Game
                     state.IsBoss && bossMaterial != null ? bossMaterial : enemyMaterial);
                 if (state.IsBoss) view.transform.localScale = Vector3.one * BossScale;
                 if (world.HasGate && world.Gate.Raid != null && world.Gate.Raid.IsCrystal(id)) LookLikeACrystal(view);
+                if (state.Definition.Animal != null) TownsfolkLooks.DressAsAnimal(view, state.Definition.Animal); // a wild animal (ticket 171)
                 view.Bind(id);
                 _enemies.Add(id, view);
             }
@@ -115,6 +116,7 @@ namespace HunterSystem.Game
                 if (placed.Contains(id)) continue;
                 var state = world.GetEnemy(id);
                 var view = GreyboxVisuals.CreateEnemy(state.Definition.Name, _runner.GetRenderPosition(id), null, enemyMaterial);
+                if (state.Definition.Animal != null) TownsfolkLooks.DressAsAnimal(view, state.Definition.Animal); // a wild animal (ticket 171)
                 view.Bind(id);
                 _enemies.Add(id, view);
             }

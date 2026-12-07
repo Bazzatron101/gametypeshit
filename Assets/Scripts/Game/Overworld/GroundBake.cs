@@ -81,6 +81,65 @@ namespace HunterSystem.Game
             return result;
         }
 
+        /// <summary>
+        /// Smooth value noise from -1 to 1 at world (x, z), with features about <paramref name="scale"/> metres across (two octaves): the small
+        /// natural detail the bake lays between the recipe's samples (ticket 173). The same for every tile, so tiles meet without a step.
+        /// </summary>
+        public static float DetailNoise(float x, float z, float scale, int seed)
+        {
+            var a = ValueNoise(x / scale, z / scale, seed);
+            var b = ValueNoise(x / (scale * 0.45f) + 17.3f, z / (scale * 0.45f) - 9.1f, seed + 1);
+            return (a * 0.7f + b * 0.3f) * 2f - 1f;
+        }
+
+        private static float ValueNoise(float u, float v, int seed)
+        {
+            var iu = (int)Math.Floor(u);
+            var iv = (int)Math.Floor(v);
+            var fu = u - iu;
+            var fv = v - iv;
+            fu = fu * fu * (3f - 2f * fu);
+            fv = fv * fv * (3f - 2f * fv);
+            float H(int i, int j) => EnvironmentScatter.Unit(EnvironmentScatter.Hash(seed, 173, i, j));
+            var a = H(iu, iv);
+            var b = H(iu + 1, iv);
+            var c = H(iu, iv + 1);
+            var d = H(iu + 1, iv + 1);
+            return a + (b - a) * fu + (c - a) * fv + (a - b - c + d) * fu * fv;
+        }
+
+        /// <summary>
+        /// Lays the small detail on one tile's corner samples (ticket 173). <paramref name="extended"/> holds the recipe's heights on the tile's
+        /// grid with one more sample all round ((stride + 2)²), so slopes and bank smoothing at the tile's edge read the same samples its
+        /// neighbour does, and shared edges match. Bumps grow on slopes; ground by a river or lake (<paramref name="nearWater"/>) is smoothed.
+        /// </summary>
+        public static void AddDetail(float[] extended, int stride, float minX, float minZ, float cellSize, float amplitude, float scale, float slopeDetail,
+            float bankSoftening, Func<float, float, bool> nearWater, float[] result, int seed = 173)
+        {
+            var wide = stride + 2;
+            for (var z = 0; z < stride; z++)
+            for (var x = 0; x < stride; x++)
+            {
+                var i = (z + 1) * wide + (x + 1);
+                var h = extended[i];
+                var gx = (extended[i + 1] - extended[i - 1]) / (2f * cellSize);
+                var gz = (extended[i + wide] - extended[i - wide]) / (2f * cellSize);
+                var slope = (float)Math.Sqrt(gx * gx + gz * gz);
+                var wx = minX + x * cellSize;
+                var wz = minZ + z * cellSize;
+                if (bankSoftening > 0f && nearWater != null && nearWater(wx, wz))
+                {
+                    var sum = 0f;
+                    for (var dz = -1; dz <= 1; dz++)
+                    for (var dx = -1; dx <= 1; dx++) sum += extended[i + dz * wide + dx];
+                    h += (sum / 9f - h) * bankSoftening;
+                }
+                else if (amplitude > 0f)
+                    h += DetailNoise(wx, wz, scale, seed) * amplitude * Math.Min(3f, 0.4f + slope * slopeDetail);
+                result[z * stride + x] = h;
+            }
+        }
+
         public static byte[] Encode(float originX, float originZ, float cellSize, int columns, int rows, float[] heights, GroundKind[] kinds)
         {
             using var stream = new MemoryStream();

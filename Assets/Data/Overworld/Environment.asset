@@ -33,6 +33,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 1
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: leafy-tree
     mesh: {fileID: 4300000, guid: 284d27ae62cd3824d9f91f06015bf351, type: 2}
     materials:
@@ -52,6 +57,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 1
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: bush
     mesh: {fileID: 4300000, guid: 7cad314bdb4a95542b84f684df8651f9, type: 2}
     materials:
@@ -70,6 +80,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: rock
     mesh: {fileID: 4300000, guid: f0b220e1c7a176a4fbfb4b2f6667371a, type: 2}
     materials:
@@ -88,6 +103,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: boulder
     mesh: {fileID: 4300000, guid: 2ad95f4c43e8e0e4b9295dfe19a918a7, type: 2}
     materials:
@@ -106,6 +126,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: grass
     mesh: {fileID: 4300000, guid: 2679d617f67d1834289cd2c2bbdc081c, type: 2}
     materials:
@@ -124,6 +149,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: old-pine
     mesh: {fileID: 4300000, guid: 8852e597f60dab9439033d4179781a2b, type: 2}
     materials:
@@ -143,6 +173,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 1
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: mountain-boulder
     mesh: {fileID: 4300000, guid: bff3859df1b65b14b86709787e961fcc, type: 2}
     materials:
@@ -161,6 +196,11 @@ MonoBehaviour:
     nearSteepWithin: 35
     steepDegrees: 28
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: flowers-yellow
     mesh: {fileID: 4300000, guid: fe916cc7f9d620641956c612a3a064c0, type: 2}
     materials:
@@ -180,6 +220,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: flowers-pink
     mesh: {fileID: 4300000, guid: 267cee371925bcd44ad8fd2935666488, type: 2}
     materials:
@@ -199,6 +244,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: flowers-blue
     mesh: {fileID: 4300000, guid: 05d55697863ee7145b214d8f0ded50ec, type: 2}
     materials:
@@ -218,6 +268,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: flowers-white
     mesh: {fileID: 4300000, guid: 7c59336bc9edbd44b90032bd584c1daf, type: 2}
     materials:
@@ -237,6 +292,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: red-mushroom
     mesh: {fileID: 4300000, guid: 9c902f7a241ad754ab9dbe2b173aedfb, type: 2}
     materials:
@@ -256,6 +316,11 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   - id: brown-mushroom
     mesh: {fileID: 4300000, guid: bb991ac3385d6b54b9ee633bf11a1e1f, type: 2}
     materials:
@@ -275,9 +340,14 @@ MonoBehaviour:
     nearSteepWithin: 0
     steepDegrees: 30
     tree: 0
+    maxTilt: 4
+    heightJitter: 0.15
+    edgeSoftness: 0.35
+    clearings: 0.12
+    clearingSize: 30
   buildings:
   - id: guild-hall
-    mesh: {fileID: 4300000, guid: ca9f58871d5ebc34980906a08f45d879, type: 2}
+    mesh: {fileID: 4300000, guid: 5c4e3e90180056e43aae62fc7fe0f612, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
@@ -289,8 +359,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 2500
+    roof: {fileID: 4300000, guid: c8de119177ee4c24bb0614871b71b98e, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 5
   - id: inn
-    mesh: {fileID: 4300000, guid: 9e9c858846d99384483df015a150af3b, type: 2}
+    mesh: {fileID: 4300000, guid: b10675bcdc2816e45b8fff85f222be12, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -302,8 +375,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 1b9cb118c668e6a498d096207c7adfb3, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 5.5
   - id: shop
-    mesh: {fileID: 4300000, guid: 4e8962e65ce385742b174bcc06b2acf3, type: 2}
+    mesh: {fileID: 4300000, guid: 1be5e94c45b732d4ea47e723ba307a85, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -315,8 +391,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: b38d5de6ecc58e7439053a8cc777f4ab, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.2
   - id: house
-    mesh: {fileID: 4300000, guid: 169df3db67ce18a4588f4c96237051d4, type: 2}
+    mesh: {fileID: 4300000, guid: 7d73f3987e938044fb3b88a0c6c0a790, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -328,8 +407,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: af5f09d3022c057469bda3334405f0b5, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3
   - id: cottage
-    mesh: {fileID: 4300000, guid: e78d602c95820ee41ab83cc40d0e867a, type: 2}
+    mesh: {fileID: 4300000, guid: 47697deee9dfef74fb75f5892440e8f7, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -341,8 +423,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 2747c10bb4ce85a45816e76e138d31a0, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 2.6
   - id: long-house
-    mesh: {fileID: 4300000, guid: 60b1a0392c91b7c4899a88ed4a903d64, type: 2}
+    mesh: {fileID: 4300000, guid: 060612dc0c1dc8f48bd50de915ce7121, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -354,6 +439,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 1da824d915b7b634ea2eac49d0925872, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3
   - id: well
     mesh: {fileID: 4300000, guid: c693e0d9894b8ad4a94f76814a5b25db, type: 2}
     materials:
@@ -366,6 +454,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: tower
     mesh: {fileID: 4300000, guid: 154fed454c4bc4649b829b1c09056ba5, type: 2}
     materials:
@@ -377,8 +468,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 2500
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: keep
-    mesh: {fileID: 4300000, guid: 8a8f1cce158c90b4fa2ded0e7d56fa95, type: 2}
+    mesh: {fileID: 4300000, guid: d5af117efddb9c749983017f936ede11, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
@@ -390,8 +484,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 2500
+    roof: {fileID: 4300000, guid: 8a5e43c48c546bc4b828f00cd4aaeda0, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 9
   - id: two-storey-house
-    mesh: {fileID: 4300000, guid: a6e91463f3b210c4c8d7767974c93f0c, type: 2}
+    mesh: {fileID: 4300000, guid: 703b77d22f69b724b8bfc3fb953180a8, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -403,8 +500,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 00e5aad9edf9c8f4c93927d3cb4ed550, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 5.5
   - id: small-cottage
-    mesh: {fileID: 4300000, guid: 81ed250e26233dc42a472f074f01aea0, type: 2}
+    mesh: {fileID: 4300000, guid: 2fee0d0100dc95b46aeac7f9c5d19915, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -416,8 +516,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 0934867615a857b4184d392b69cfbd90, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 2.4
   - id: smithy
-    mesh: {fileID: 4300000, guid: 993ead5e132c7e54cbf6c870e4df6988, type: 2}
+    mesh: {fileID: 4300000, guid: cd3862fff44b66e4884deb4993b8c9bc, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
@@ -429,8 +532,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 3e45c69205eea5d4c9b620345a4e517e, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.2
   - id: chapel
-    mesh: {fileID: 4300000, guid: 0b8252c14b17e3140a560c803186f2ec, type: 2}
+    mesh: {fileID: 4300000, guid: 082c43f1f6d008549a6ef6449957771d, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
@@ -442,8 +548,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 6bec0f10672129c429630e98446c7f98, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 5
   - id: stables
-    mesh: {fileID: 4300000, guid: bbf3f5d279d469f40b91e3a57b78231a, type: 2}
+    mesh: {fileID: 4300000, guid: dbe981cc199a06540ab413798977c139, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -455,8 +564,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: f23d5cad00e70524cba28e08b4b3e60c, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 2.6
   - id: barn
-    mesh: {fileID: 4300000, guid: d56dac31b49289545bdb0a655b5d2bb2, type: 2}
+    mesh: {fileID: 4300000, guid: cb6c0816a716c1144888e28db8522940, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -468,8 +580,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 2cf5bcad5f0c21342b0b44b672fa8ac7, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.6
   - id: warehouse
-    mesh: {fileID: 4300000, guid: f7963b32c684f0f43a3e2d3c688da491, type: 2}
+    mesh: {fileID: 4300000, guid: db5738efaf79d69448f268ae7736210b, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -481,8 +596,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 14497b61125c1fb45a6f22604f5625f2, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 4.2
   - id: workshop
-    mesh: {fileID: 4300000, guid: 9e6dec63e1f564b4d96fd123c945c8b0, type: 2}
+    mesh: {fileID: 4300000, guid: a5ea7d4fcca9d044a8ab8ebc2cfd6694, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -494,8 +612,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: ec9e6aec87ee0114bb119cfb8b18eb24, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3
   - id: market-hall
-    mesh: {fileID: 4300000, guid: 63e630608ee40d74d900c2210ff0f5ac, type: 2}
+    mesh: {fileID: 4300000, guid: 2bf20573638a3d547b8de96f5b8605be, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: 189684892c4961745991c75234c21e27, type: 2}
@@ -507,8 +628,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: cf93f1aa57bcf9d4e877fccfae8620e2, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 4
   - id: sawmill
-    mesh: {fileID: 4300000, guid: fb2cde2d5cba33b4faa91666ae255a9d, type: 2}
+    mesh: {fileID: 4300000, guid: 6fc6f8479526b214eb274e385440a500, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -520,18 +644,25 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: e3900702b5b6a8341a47fc367c803ae1, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.6
   - id: woodyard
-    mesh: {fileID: 4300000, guid: 29096ebb8990f5b48b469dcb1d6c44ef, type: 2}
+    mesh: {fileID: 4300000, guid: 64b0492244ebab541bdaf147ae3d1443, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: e688933d100c04b46a7ae80ae9634bef, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     footprint: {x: 9, y: 7}
     role: woodyard
     walkable: 0
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: b867c4529f31d3a4cad88d49b174c525, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3
   - id: log-pile
     mesh: {fileID: 4300000, guid: ad5f6801793ff344e9a7960a1d9bc09c, type: 2}
     materials:
@@ -543,6 +674,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: stump
     mesh: {fileID: 4300000, guid: 94da557aa701639489c5fd355c840411, type: 2}
     materials:
@@ -554,6 +688,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: mine
     mesh: {fileID: 4300000, guid: fb017b7a46e7f9442809212e04e24679, type: 2}
     materials:
@@ -566,6 +703,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: spoil-heap
     mesh: {fileID: 4300000, guid: 4d7a8d430aea04f4f9a37db5797289e0, type: 2}
     materials:
@@ -577,6 +717,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: cart-track
     mesh: {fileID: 4300000, guid: 01411d077e12eba4eb703bc350d3d542, type: 2}
     materials:
@@ -588,6 +731,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: ore-cart
     mesh: {fileID: 4300000, guid: d5d21ff92e56c214e9765ca1b4ca1d8a, type: 2}
     materials:
@@ -600,8 +746,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: smelter
-    mesh: {fileID: 4300000, guid: ac62fd64444afd947b9def5235c9a87a, type: 2}
+    mesh: {fileID: 4300000, guid: eb8a0e38d85e79d448b2bffb7b532fc8, type: 2}
     materials:
     - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
     - {fileID: 2100000, guid: af5473ab487b8d14785ea37431f833b5, type: 2}
@@ -613,8 +762,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 7bf0833eae0e472458146c8b405947b9, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.6
   - id: net-shed
-    mesh: {fileID: 4300000, guid: 001ca7bb2825dbf44b2e36520cc7cec7, type: 2}
+    mesh: {fileID: 4300000, guid: 8203140ed151328488a41ef6445b33e6, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -626,6 +778,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: daf723c294e72cc45ae39c8a98f301fa, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 2.6
   - id: fish-racks
     mesh: {fileID: 4300000, guid: 7f8374ff556ad824d9f2ec1427d9ece4, type: 2}
     materials:
@@ -637,6 +792,9 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: boat
     mesh: {fileID: 4300000, guid: 3de6caa19668ad740bf27c579be34519, type: 2}
     materials:
@@ -649,8 +807,11 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: granary
-    mesh: {fileID: 4300000, guid: 9a7607f510431ca469b179dd3ceff1f8, type: 2}
+    mesh: {fileID: 4300000, guid: 1715b67bb341a4049b277f94c1435237, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -662,17 +823,23 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 0ae1e0d7e64827946a7e904668490a55, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3.6
   - id: lamp-post
     mesh: {fileID: 4300000, guid: 108bf191720a55b4ead560b0f184b5e9, type: 2}
     materials:
     - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
-    - {fileID: 2100000, guid: c63364677ee44f644a8fe73b097d73ff, type: 2}
+    - {fileID: 2100000, guid: ece0a0003441f274aaf3cf63a19e9b67, type: 2}
     footprint: {x: 0.5, y: 0.5}
     role: lamp
     walkable: 1
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: market-stall
     mesh: {fileID: 4300000, guid: 01dee5e724017da4d9513267c6b92272, type: 2}
     materials:
@@ -685,6 +852,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: cart
     mesh: {fileID: 4300000, guid: 757464a7f03e24f40b364ea3be63795d, type: 2}
     materials:
@@ -696,6 +866,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: crate
     mesh: {fileID: 4300000, guid: 3245491e45ab54f4f9aab439a5c8787a, type: 2}
     materials:
@@ -707,6 +880,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: barrel
     mesh: {fileID: 4300000, guid: e7f79a14472b83048b4f302432a62215, type: 2}
     materials:
@@ -718,6 +894,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: sign
     mesh: {fileID: 4300000, guid: afaaed1f7082998489b0d13fe136d77d, type: 2}
     materials:
@@ -729,6 +908,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: bench
     mesh: {fileID: 4300000, guid: 512acdb56f9e20e42ab4068f03f21870, type: 2}
     materials:
@@ -740,6 +922,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: washing-line
     mesh: {fileID: 4300000, guid: fa22612c052cd9845b3a3ed112281e6d, type: 2}
     materials:
@@ -752,6 +937,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: fence
     mesh: {fileID: 4300000, guid: 453151a6098f388439bff1373b778cf7, type: 2}
     materials:
@@ -762,6 +950,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: wheat-field
     mesh: {fileID: 4300000, guid: 0cc74c40fe3c01044a15b597a3610d67, type: 2}
     materials:
@@ -773,6 +964,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 420
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: vegetable-field
     mesh: {fileID: 4300000, guid: 5b90337782c2b82469e7edcb48cfc31b, type: 2}
     materials:
@@ -784,6 +978,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 420
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: orchard
     mesh: {fileID: 4300000, guid: 763244e94bcf7b34f974e5aa5a904e08, type: 2}
     materials:
@@ -796,6 +993,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 420
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: pasture
     mesh: {fileID: 4300000, guid: 4edb2bbc713e2764b8c6616a6a996eae, type: 2}
     materials:
@@ -807,8 +1007,11 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 420
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: farmhouse
-    mesh: {fileID: 4300000, guid: e90696e8ffa862b4e888c02aa89b0c0b, type: 2}
+    mesh: {fileID: 4300000, guid: 34739b58b8211174592fc29628022ece, type: 2}
     materials:
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
@@ -820,18 +1023,25 @@ MonoBehaviour:
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: acbc1aa41ed901647a87fd86199cb599, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 3
   - id: windmill
-    mesh: {fileID: 4300000, guid: e613649a65527f64f8ca771bb29769a2, type: 2}
+    mesh: {fileID: 4300000, guid: bf5a1d2b1e311e74f9b9abf46ba5c238, type: 2}
     materials:
     - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
     - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: c250a90df478e634a89f9363e7d6b664, type: 2}
     footprint: {x: 5.5, y: 5.5}
     role: windmill
     walkable: 0
     instanced: 0
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 4300000, guid: 2f00d517724cc7343a53fdf5664dbeda, type: 2}
+    door: {fileID: 4300000, guid: 322c9c348bdb6a74e99cc0889037d78a, type: 2}
+    wallHeight: 6
   - id: wall-segment
     mesh: {fileID: 4300000, guid: 62de55bca4deab44294ddabbbb6752d5, type: 2}
     materials:
@@ -843,6 +1053,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: wall-tower
     mesh: {fileID: 4300000, guid: 36e2643bdc83a014f813f37f4d41d80a, type: 2}
     materials:
@@ -854,6 +1067,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: gate-tower
     mesh: {fileID: 4300000, guid: 801c67d962123254d9eadbc62e6f9105, type: 2}
     materials:
@@ -865,6 +1081,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: gate-arch
     mesh: {fileID: 4300000, guid: c1a9c899e1766014d891971ae65720c9, type: 2}
     materials:
@@ -876,6 +1095,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   - id: fountain
     mesh: {fileID: 4300000, guid: 0dfc29fc9e3497f479aff9ff5df7fa42, type: 2}
     materials:
@@ -887,6 +1109,9 @@ MonoBehaviour:
     instanced: 1
     drawDistance: 220
     farDistance: 900
+    roof: {fileID: 0}
+    door: {fileID: 0}
+    wallHeight: 3
   regionLooks:
   - region: greenmarch
     swaps: []
@@ -938,6 +1163,320 @@ MonoBehaviour:
       to: {fileID: 2100000, guid: 7e154da359e0f3c4b9122ccac75e6111, type: 2}
     - from: {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
       to: {fileID: 2100000, guid: bbd60c87d5ae03a4eaeabbbebea817b3, type: 2}
+  ground:
+    grass: {r: 0.45, g: 0.62, b: 0.29, a: 1}
+    dryGrass: {r: 0.62, g: 0.63, b: 0.33, a: 1}
+    dirt: {r: 0.47, g: 0.37, b: 0.25, a: 1}
+    rock: {r: 0.5, g: 0.48, b: 0.45, a: 1}
+    sand: {r: 0.86, g: 0.79, b: 0.58, a: 1}
+    mud: {r: 0.33, g: 0.27, b: 0.19, a: 1}
+    road: {r: 0.6, g: 0.53, b: 0.41, a: 1}
+    plot: {r: 0.52, g: 0.45, b: 0.35, a: 1}
+    climbable: {r: 0.55, g: 0.42, b: 0.3, a: 1}
+    rockFrom: 26
+    rockFull: 40
+    mudReach: 4
+    dryPatches: 0.35
+    patchSize: 40
+    colourNoise: 0.06
+    regions:
+    - region: greenmarch
+      tint: {r: 1, g: 1, b: 1, a: 1}
+    - region: brokenstone
+      tint: {r: 0.92, g: 0.9, b: 0.82, a: 1}
+    - region: saltreach
+      tint: {r: 1.05, g: 1, b: 0.85, a: 1}
+    - region: fenward
+      tint: {r: 0.78, g: 0.82, b: 0.7, a: 1}
+    - region: ashen
+      tint: {r: 0.72, g: 0.66, b: 0.62, a: 1}
+    - region: riftlands
+      tint: {r: 0.85, g: 0.8, b: 0.9, a: 1}
+  cover:
+  - id: tufts
+    mesh: {fileID: 4300000, guid: 8775d2dd6d869cd4ba27450553ec4d33, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d60fe23bae634834cbfd0f15b0f2f250, type: 2}
+    perSquareMetre: 2.2
+    cover: 0.85
+    patchSize: 25
+    patchGroup: 0
+    minScale: 0.5
+    maxScale: 1.1
+    maxSlope: 40
+    clearance: 0.5
+    drawDistance: 50
+    fullWithin: 0.45
+    sink: 0.03
+  - id: clover
+    mesh: {fileID: 4300000, guid: bc5dc83fccf0c23409556fcf90bef34b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 9253214b012961d44b49679521c02b9d, type: 2}
+    perSquareMetre: 1.2
+    cover: 0.45
+    patchSize: 9
+    patchGroup: 1
+    minScale: 0.7
+    maxScale: 1.3
+    maxSlope: 30
+    clearance: 0.5
+    drawDistance: 35
+    fullWithin: 0.45
+    sink: 0.03
+  - id: meadow-flowers
+    mesh: {fileID: 4300000, guid: 56cecd834759d204ab15cb6c8011c0bf, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 9fb6d43284367c947aa0b948b5022c3b, type: 2}
+    - {fileID: 2100000, guid: c63364677ee44f644a8fe73b097d73ff, type: 2}
+    perSquareMetre: 0.25
+    cover: 0.3
+    patchSize: 14
+    patchGroup: 2
+    minScale: 0.6
+    maxScale: 1
+    maxSlope: 28
+    clearance: 0.5
+    drawDistance: 45
+    fullWithin: 0.45
+    sink: 0.03
+  - id: pink-flowers
+    mesh: {fileID: 4300000, guid: 461d1e23ee2e8e049a6c4ec25797e614, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 9fb6d43284367c947aa0b948b5022c3b, type: 2}
+    - {fileID: 2100000, guid: 420c0d9e1e51bb84c9c5b7be1419e2bd, type: 2}
+    perSquareMetre: 0.18
+    cover: 0.25
+    patchSize: 11
+    patchGroup: 3
+    minScale: 0.6
+    maxScale: 1
+    maxSlope: 28
+    clearance: 0.5
+    drawDistance: 45
+    fullWithin: 0.45
+    sink: 0.03
+  - id: small-bushes
+    mesh: {fileID: 4300000, guid: 28ba93d0b9241c24287566ed229d2038, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 55e11615de1dbdd4ba95db7cce5eeb7c, type: 2}
+    perSquareMetre: 0.05
+    cover: 0.5
+    patchSize: 30
+    patchGroup: 4
+    minScale: 0.5
+    maxScale: 0.9
+    maxSlope: 30
+    clearance: 0.5
+    drawDistance: 60
+    fullWithin: 0.45
+    sink: 0.03
+  - id: pebbles
+    mesh: {fileID: 4300000, guid: ff6cc99ad0fe7a1498e8d3577906d296, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 62eaef189cbfd11499bffc0fc8a874ac, type: 2}
+    perSquareMetre: 0.35
+    cover: 0.6
+    patchSize: 12
+    patchGroup: 5
+    minScale: 0.6
+    maxScale: 1.4
+    maxSlope: 45
+    clearance: 0.5
+    drawDistance: 35
+    fullWithin: 0.45
+    sink: 0.03
+  coverDensityByLevel:
+  - 0.35
+  - 0.7
+  - 1
+  coverDistanceByLevel:
+  - 0.6
+  - 0.85
+  - 1
+  smallNatureByLevel:
+  - 0.5
+  - 0.8
+  - 1
+  interiors:
+  - id: counter
+    mesh: {fileID: 4300000, guid: eea8a33a03c3eed4488f35b25d75e249, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 0c6a6dacc49207e49ad94b87f5fa72ae, type: 2}
+  - id: bar
+    mesh: {fileID: 4300000, guid: 7a28e0bbf7d032a4a9e4467272ca4b7c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 0c6a6dacc49207e49ad94b87f5fa72ae, type: 2}
+  - id: altar
+    mesh: {fileID: 4300000, guid: 684c456343f936a41a8fd9a27b4f7e9b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
+  - id: table
+    mesh: {fileID: 4300000, guid: 9276bcd83d83de442b0463537febc1d2, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: bed
+    mesh: {fileID: 4300000, guid: 46add60cd1daf7b46832d658af604b68, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: a936947593042804c8e4cf93ada3846f, type: 2}
+  - id: barrel
+    mesh: {fileID: 4300000, guid: a0807befc57864740a43b0357ed8c3c8, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: chair
+    mesh: {fileID: 4300000, guid: e14a91b6270cf5d478455ba9905f3baa, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+  - id: hearth
+    mesh: {fileID: 4300000, guid: 554871aff72a1294cb304b11ae36300b, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: 7e2f1b6f437d8464ebb957ce439bfabf, type: 2}
+  - id: forge
+    mesh: {fileID: 4300000, guid: 32142e92e995284478dd6b7f1d37d255, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: ece0a0003441f274aaf3cf63a19e9b67, type: 2}
+  - id: anvil
+    mesh: {fileID: 4300000, guid: 7824850856a4b4f42a4b1871592e62da, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: weapon-rack
+    mesh: {fileID: 4300000, guid: 8b26bd5c524d38a4ba8a6bb5e22ecdae, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: tool-rack
+    mesh: {fileID: 4300000, guid: 2cb8df2428986d34bae179f26fc9bac7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: shelf
+    mesh: {fileID: 4300000, guid: 906c8c2d9e904164c80c0b0387dff0f8, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
+  - id: goods
+    mesh: {fileID: 4300000, guid: 5879284cc8b4efe4b9d0937d89d3276c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: a204a2e5f382d3140822786a771b2ff3, type: 2}
+  - id: crate
+    mesh: {fileID: 4300000, guid: 1fc554fbfab33a14598066ff3fe8b58c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+  - id: sacks
+    mesh: {fileID: 4300000, guid: 6e310567cf508e94fb53d344c3d3d238, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a936947593042804c8e4cf93ada3846f, type: 2}
+    - {fileID: 2100000, guid: a936947593042804c8e4cf93ada3846f, type: 2}
+  - id: pew
+    mesh: {fileID: 4300000, guid: 14633213be050514890af0bbec2cae5e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 0c6a6dacc49207e49ad94b87f5fa72ae, type: 2}
+    - {fileID: 2100000, guid: 0c6a6dacc49207e49ad94b87f5fa72ae, type: 2}
+  - id: candles
+    mesh: {fileID: 4300000, guid: 852bd2ac813ea634a9fe76a9e32e8cc8, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    - {fileID: 2100000, guid: ece0a0003441f274aaf3cf63a19e9b67, type: 2}
+  - id: long-table
+    mesh: {fileID: 4300000, guid: 493511267fcb28842a407f19f761a63e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: banner
+    mesh: {fileID: 4300000, guid: 1eeb0e7781c82e649997a905ea99850a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 7e9368e82d9f568408ff81804db002ae, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: hay
+    mesh: {fileID: 4300000, guid: b6e48e9d461916e4696540d29ae03b65, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
+    - {fileID: 2100000, guid: 09ef0fc012f934245b775561d261d672, type: 2}
+  - id: stall
+    mesh: {fileID: 4300000, guid: 0bb89507b7d337346a9ba2168e8cb3c4, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+  - id: trough
+    mesh: {fileID: 4300000, guid: d255cba0895db1843a0ac5fb072cf443, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 9f1dc27afd8051e4db3842c2a5090d59, type: 2}
+  - id: workbench
+    mesh: {fileID: 4300000, guid: 3268cc3fdc7e1ad4c8c30f2515c04ac7, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: saw-bench
+    mesh: {fileID: 4300000, guid: c46960e60bc14f047ba80c4435766622, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: logs
+    mesh: {fileID: 4300000, guid: 278bbeb03f043f94ab760b479b61de74, type: 2}
+    materials:
+    - {fileID: 2100000, guid: e688933d100c04b46a7ae80ae9634bef, type: 2}
+    - {fileID: 2100000, guid: e688933d100c04b46a7ae80ae9634bef, type: 2}
+  - id: axe-rack
+    mesh: {fileID: 4300000, guid: 791029d1aee5962468eee6ece8e2fb1f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: furnace
+    mesh: {fileID: 4300000, guid: 16cce032c456ee547b6250c6c8df358d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: ece0a0003441f274aaf3cf63a19e9b67, type: 2}
+  - id: ore
+    mesh: {fileID: 4300000, guid: 2b3ced8f8c7129143b19e11781221469, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 5c6ef3de72819bf4e84ef5b0b099c607, type: 2}
+    - {fileID: 2100000, guid: 5c6ef3de72819bf4e84ef5b0b099c607, type: 2}
+  - id: ingots
+    mesh: {fileID: 4300000, guid: dce301f7aba4b004587f49ee73462d96, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  - id: nets
+    mesh: {fileID: 4300000, guid: f6d270175a3b4c44eb5e3f36316eac0f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 00f563b85f1936c419fe24f8c970b416, type: 2}
+    - {fileID: 2100000, guid: 00f563b85f1936c419fe24f8c970b416, type: 2}
+  - id: fish-box
+    mesh: {fileID: 4300000, guid: 9a0d2d3d48b41eb46991e5c0e1406e26, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 80513108f9a814b4baa204730b35ebc1, type: 2}
+  - id: millstone
+    mesh: {fileID: 4300000, guid: e232a29ee8a040e4e97ea244d22c7c06, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+    - {fileID: 2100000, guid: 809bd5cdcfca1a24db1fe1b549dc71fd, type: 2}
+  - id: picks
+    mesh: {fileID: 4300000, guid: 53411c836dfc54d4b848866f9938ab55, type: 2}
+    materials:
+    - {fileID: 2100000, guid: b12b7bfe7e66ae44896f7a4f577eb5bc, type: 2}
+    - {fileID: 2100000, guid: 92c10823658c18f48acf6c80282cfad8, type: 2}
+  interiorDistanceByLevel:
+  - 25
+  - 40
+  - 60
+  cutAwayHeight: 1.1
+  nightLightsByLevel: 03000000060000000a000000i
+  nightLightRange: 7
+  nightLightIntensity: 2.5
+  nightLightColour: {r: 1, g: 0.72, b: 0.4, a: 1}
   squareRadius: 12
   roadClearance: 3
   buildingGap: 3

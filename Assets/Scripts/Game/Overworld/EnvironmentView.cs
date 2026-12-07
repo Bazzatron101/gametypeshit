@@ -197,31 +197,71 @@ namespace HunterSystem.Game
         public static float CullHeight(float size, float distance) =>
             Mathf.Clamp(HighLodBias * size / (2f * Mathf.Max(1f, distance) * Mathf.Tan(30f * Mathf.Deg2Rad)), 0.0001f, 1f);
 
-        public static int PlaceBuildings(EnvironmentAsset environment, OverworldAsset overworld, Transform parent)
+        /// <summary>A building you walk into (ticket 172), as placed: its walls (cut down while a hunter is inside) and its roof (hidden then).</summary>
+        public sealed class EnterableBuilding
+        {
+            public int Index;
+            public OverworldAsset.BuildingData Data;
+            public EnvironmentAsset.BuildingKind Kind;
+            public Transform Shell;
+            public Renderer Roof;
+            public Material Door;
+        }
+
+        public static int PlaceBuildings(EnvironmentAsset environment, OverworldAsset overworld, Transform parent, List<EnterableBuilding> enterable = null)
         {
             if (environment == null || overworld == null) return 0;
             var root = new GameObject("Buildings");
             root.transform.SetParent(parent, false);
             var made = 0;
-            foreach (var b in overworld.Buildings)
+            for (var index = 0; index < overworld.Buildings.Count; index++)
             {
+                var b = overworld.Buildings[index];
                 var kind = b != null ? environment.Building(b.kindId) : null;
                 if (kind?.mesh == null || kind.instanced) continue; // small props are drawn instanced (ticket 87)
                 var go = new GameObject(kind.id);
                 go.transform.SetParent(root.transform, false);
                 go.transform.SetPositionAndRotation(b.position, Quaternion.Euler(0f, b.yaw, 0f));
-                go.AddComponent<MeshFilter>().sharedMesh = kind.mesh;
-                var renderer = go.AddComponent<MeshRenderer>();
-                renderer.sharedMaterials = environment.MaterialsFor(kind, b.region); // its region's look (ticket 84)
+                var materials = environment.MaterialsFor(kind, b.region); // its region's look (ticket 84)
+                var renderers = new List<Renderer>();
+                var walkedInto = kind.roof != null && Interiors.IsEnterable(kind.role) && !b.walkable;
+                if (walkedInto)
+                {
+                    // Ticket 172: the shell (walls, floor, door frame) and the roof apart, so the roof can hide and the walls be cut down while a hunter is inside.
+                    var shell = Part(go.transform, "Shell", kind.mesh, materials);
+                    var roof = Part(go.transform, "Roof", kind.roof, new[] { materials.Length > 1 ? materials[1] : materials[0] });
+                    renderers.Add(shell);
+                    renderers.Add(roof);
+                    enterable?.Add(new EnterableBuilding { Index = index, Data = b, Kind = kind, Shell = shell.transform, Roof = roof, Door = materials.Length > 2 ? materials[2] : materials[0] });
+                }
+                else
+                {
+                    go.AddComponent<MeshFilter>().sharedMesh = kind.mesh;
+                    var renderer = go.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterials = materials;
+                    renderers.Add(renderer);
+                }
                 // Drawn out to its own distance, then not at all (ticket 170): one LOD whose height is where it stops. The GPU Resident Drawer batches the
                 // buildings by mesh, so the old runtime "static" flag (which did nothing) is gone.
                 var group = go.AddComponent<LODGroup>();
-                var size = Mathf.Max(kind.mesh.bounds.size.x, kind.mesh.bounds.size.y, kind.mesh.bounds.size.z);
-                group.SetLODs(new[] { new LOD(CullHeight(size, kind.farDistance), new Renderer[] { renderer }) });
+                var bounds = kind.mesh.bounds;
+                if (walkedInto) bounds.Encapsulate(kind.roof.bounds);
+                var size = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
+                group.SetLODs(new[] { new LOD(CullHeight(size, kind.farDistance), renderers.ToArray()) });
                 group.RecalculateBounds();
                 made++;
             }
             return made;
+        }
+
+        private static MeshRenderer Part(Transform parent, string name, Mesh mesh, Material[] materials)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials = materials;
+            return renderer;
         }
     }
 }

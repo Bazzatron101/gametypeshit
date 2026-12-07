@@ -102,6 +102,8 @@ namespace HunterSystem.Simulation
                 w.Write(e.Breathing);
                 w.Write(e.EnrageAtOverride);
                 w.Write(e.BreathReadyAtTick);
+                WriteVec(w, e.WanderGoal); // ticket 171
+                w.Write(e.WanderAtTick);
             }
 
             w.Write(resolvedSkills.Count);
@@ -161,6 +163,8 @@ namespace HunterSystem.Simulation
             WriteSummons(w);
             WriteEnemyShots(w); // ticket 64
             WriteHazards(w); // ticket 96
+            WritePacks(w); // ticket 171
+            WriteTownsfolk(w, interest); // ticket 171
 
             w.Flush();
             return stream.ToArray();
@@ -237,6 +241,8 @@ namespace HunterSystem.Simulation
             _hazards.AddRange(parsed.Hazards);
             _nextHazardId = parsed.NextHazardId;
             _nextEnemyShotId = parsed.NextEnemyShotId;
+            RestorePacks(parsed.Packs);
+            RestoreTownsfolk(parsed.NextTownspersonId, parsed.Townsfolk);
             _events.Clear();
             _pendingOperations.Clear();
         }
@@ -356,6 +362,7 @@ namespace HunterSystem.Simulation
             w.Write(d.Height);
             WriteRace(w, d.Race);
             WriteNullable(w, d.Elite?.Id); // ticket 68: which elite, by id; its numbers are the ones above
+            WriteNullable(w, d.Animal?.Id); // ticket 171: which wild animal, by id
             w.Write(d.Ranged != null);
             if (d.Ranged != null)
             {
@@ -541,6 +548,9 @@ namespace HunterSystem.Simulation
             public List<Summon> Summons = new List<Summon>();
             public int NextEnemyShotId = 1;
             public List<EnemyShot> EnemyShots = new List<EnemyShot>();
+            public List<(string key, int generation, int site, bool filled, int nextTick)> Packs;
+            public int NextTownspersonId = 1;
+            public List<Townsperson> Townsfolk;
         }
 
         private ParsedSnapshot Parse(byte[] snapshot)
@@ -609,6 +619,8 @@ namespace HunterSystem.Simulation
                 e.Breathing = r.ReadBoolean();
                 e.EnrageAtOverride = r.ReadInt32();
                 e.BreathReadyAtTick = r.ReadInt32();
+                e.WanderGoal = ReadVec(r);
+                e.WanderAtTick = r.ReadInt32();
                 parsed.Enemies.Add(e);
                 enemiesById.Add(e.Id.Value, e);
             }
@@ -671,6 +683,8 @@ namespace HunterSystem.Simulation
             (parsed.NextEnemyShotId, parsed.EnemyShots) = ReadEnemyShots(r);
             (parsed.NextHazardId, parsed.Hazards) = ReadHazards(r, () => ReadCount(r));
 
+            parsed.Packs = ReadPacks(r); // ticket 171
+            (parsed.NextTownspersonId, parsed.Townsfolk) = ReadTownsfolk(r);
             if (r.BaseStream.Position != r.BaseStream.Length) throw new FormatException("Unexpected bytes after the snapshot.");
             return parsed;
         }
@@ -871,6 +885,10 @@ namespace HunterSystem.Simulation
             var eliteId = ReadNullable(r);
             if (eliteId != null)
                 d.Elite = EliteById(eliteId) ?? throw new FormatException($"The snapshot names elite '{eliteId}', which this world does not have.");
+            var animalId = ReadNullable(r);
+            if (animalId != null)
+                d.Animal = (_config.Animals ?? Array.Empty<AnimalDefinition>()).FirstOrDefault(a => a != null && a.Id == animalId)
+                           ?? throw new FormatException($"The snapshot names animal '{animalId}', which this world does not have.");
             if (r.ReadBoolean())
             {
                 d.Ranged = new RangedAttackDefinition
